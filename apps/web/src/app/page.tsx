@@ -1,0 +1,23 @@
+import { DEFAULT_LOCALE } from '@revion/schemas';
+import { asset } from '@/lib/paths';
+
+/**
+ * `/` → `/tr/`. Static hosting has no server redirects, so we use a meta
+ * refresh (no inline script → CSP friendly) plus a visible fallback link.
+ */
+export default function RootRedirect() {
+  const target = asset(`/${DEFAULT_LOCALE}/`);
+  return (
+    <html lang={DEFAULT_LOCALE}>
+      <head>
+        <meta httpEquiv="refresh" content={`0; url=${target}`} />
+        <meta name="robots" content="noindex" />
+        <link rel="canonical" href={target} />
+        <title>Revion</title>
+      </head>
+      <body>
+        <a href={target}>Revion</a>
+      </body>
+    </html>
+  );
+}

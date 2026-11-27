@@ -1,0 +1,45 @@
+# Revion
+
+Website for **Revion**, a company that does sound, impact and vibration isolation for homes, building mechanical rooms, studios and industrial facilities.
+
+> **Phase 1 (live preview):** a static UI on GitHub Pages at `https://iskburcin.github.io/revion/`.
+> Forms work end-to-end in the browser: validation, drafts, files and an outbox. Nothing is sent to a server yet. The admin panel, database and real uploads arrive in phase 2.
+
+## Features (phase 1)
+- **The lobby.** One home screen with three doors: Ev Sahipleri, Müteahhit & Mimarlar, Stüdyo & Endüstriyel. Each door has its own tone and content.
+- **Guided stepper forms.** One per door, driven by data. They include inline guides (airborne vs impact noise, wall type, dB measurement), "Emin değilim" options and links to related blog posts.
+- **Offline-first.** Drafts and attached files survive a refresh or a lost connection (IndexedDB). A service worker precaches the whole site, and the site is an installable PWA.
+- **File infrastructure.** Per-door upload policies. A file is accepted only if its extension, MIME type and magic bytes all agree. Object keys are random UUIDs, never the user's file name. Phase 2 adds presigned uploads to MinIO in Türkiye, with a quarantine → scan → clean pipeline.
+- **TR/EN, dark/light theme.** Accessibility checks with axe; the target is WCAG 2.2 AA.
+- **Social & maps.** Social profile links, share buttons (no SDKs), a WhatsApp button and Google Maps that loads only on click (KVKK).
+- **Security & KVKK.** A hashed CSP on every page. Personal data is never logged and is never persisted on the shared github.io origin. A "Verilerimi sil" (delete my data) control.
+
+## Repository
+```
+apps/web            Next.js 16 static site
+packages/schemas    Zod schemas: content types, form definitions, lead validation
+packages/storage    Upload policies, magic-byte validation, storage ports & adapters
+packages/logger     Structured, PII-redacting logger
+packages/config     Shared TypeScript presets
+docs/               Architecture, ADRs, security, devops, testing, open questions
+.claude/agents/     AI sub-agent roles (security, devops, backend, frontend, tester, dba, ux-content)
+```
+
+## Getting started
+```bash
+pnpm install
+pnpm dev                 # http://localhost:3000/tr/
+pnpm test                # unit + component tests (all packages)
+pnpm lint && pnpm typecheck
+```
+Production-like preview (same base path as GitHub Pages):
+```bash
+NEXT_PUBLIC_BASE_PATH=/revion pnpm build
+NEXT_PUBLIC_BASE_PATH=/revion node apps/web/scripts/serve-out.mjs   # http://localhost:4173/revion/
+pnpm --filter @revion/web test:e2e                                    # Playwright + axe
+```
+
+## Documentation
+- [Phase 1 plan](docs/architecture/phase-1-plan.md) · [Architecture overview](docs/architecture/overview.md) · [Data model](docs/architecture/data-model.md)
+- [Threat model](docs/security/threat-model-phase-1.md) · [Infrastructure](docs/devops/infrastructure.md) · [Testing](docs/testing.md)
+- [ADRs](docs/adr/) · [Changelog](docs/changelog/) · [Open questions](docs/questions/)

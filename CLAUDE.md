@@ -1,0 +1,40 @@
+# Revion — Project Guide
+
+Website for **Revion**, an acoustic / vibration insulation company (homes, building mechanical rooms, studios, industry).
+Owner/engineer: Burçin (`iskburcin`). Client: Burçin's brother. Repo is public on GitHub (`iskburcin/revion`).
+
+## Monorepo layout
+```
+apps/web            Next.js (App Router), static export → GitHub Pages (phase 1)
+packages/schemas    Zod schemas + domain types (single source of truth for validation & content shape)
+packages/logger     Structured logger (pino-compatible API, PII redaction, correlation ids)
+packages/storage    File storage abstraction: upload policy, validation (magic bytes), providers
+packages/config     Shared tsconfig / eslint / vitest presets
+docs/               Architecture, ADRs, security, devops, testing, questions
+.claude/agents/     Sub-agent roles: security, devops, backend, frontend, tester, dba, ux-content
+```
+
+## Commands
+- `pnpm install` — install
+- `pnpm dev` — run the web app (http://localhost:3000)
+- `pnpm build` — build all packages + static export (`apps/web/out`)
+- `pnpm test` — all unit/component tests (Vitest)
+- `pnpm lint` / `pnpm typecheck`
+- `pnpm --filter @revion/web test:e2e` — Playwright smoke tests against the static export
+
+## Engineering rules (apply to every change)
+1. **SOLID / DRY / KISS / YAGNI.** One responsibility per module. Depend on interfaces (ports), inject adapters.
+2. **Validation lives in `packages/schemas` only.** Forms and (phase 2) server handlers import the same schema.
+3. **Content is data.** Door pages, packages, form steps, blog posts are typed data under `apps/web/src/content`, loaded through a `ContentRepository`, so phase 2 can swap in the CMS.
+4. **Every user-facing string is translated** (`apps/web/messages/{tr,en}.json`). `tr` is the default locale.
+5. **Logging is mandatory** for every service/adapter via `@revion/logger` (`createLogger({ module })`). Never log PII.
+6. **Tests accompany every change** (Vitest unit/component; Playwright for flows). Bug fix ⇒ regression test.
+7. **Docs accompany every change**: package README, `docs/` page, and an ADR in `docs/adr/` for decisions.
+8. Static-export constraints in phase 1: no server actions, middleware or API routes in `apps/web`.
+9. KVKK: personal data must stay on Turkish infrastructure (ADR-0003). Third-party embeds are click-to-load.
+
+## Feature workflow (agents)
+1. **Design** — relevant agents review the plan (security always; dba for persisted data; devops for build/deploy).
+2. **Implement** — backend/frontend agents (or the orchestrator) implement.
+3. **Verify** — tester runs/extends tests; security reviews the diff.
+4. **Document** — update README/docs/ADR; record results in `docs/changelog/`.

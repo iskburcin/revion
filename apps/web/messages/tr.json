@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "title": "Revion — Ses, Darbe ve Titreşim Yalıtımı",
+    "description": "Konut, bina mekanik sistemleri, stüdyo ve endüstriyel tesisler için ses, darbe ve titreşim yalıtımı."
+  },
+  "nav": {
+    "skip": "İçeriğe geç",
+    "home": "Lobi",
+    "blog": "Rehber",
+    "contact": "İletişim",
+    "cta": "Ücretsiz ön analiz",
+    "menu": "Menü",
+    "close": "Kapat",
+    "primary": "Ana menü"
+  },
+  "theme": {
+    "toggle": "Temayı değiştir",
+    "light": "Açık tema",
+    "dark": "Koyu tema",
+    "system": "Sistem"
+  },
+  "locale": {
+    "switch": "Dil",
+    "tr": "Türkçe",
+    "en": "English"
+  },
+  "lobby": {
+    "eyebrow": "Akustik & titreşim mühendisliği",
+    "choose": "Size uygun kapıyı seçin",
+    "enter": "İçeri girin",
+    "unsure": "Hangisi bana uygun, emin değilim",
+    "unsureHint": "Kısa rehberimizle sesin türünü ve kaynağını birlikte bulalım.",
+    "trust": {
+      "survey": "Yerinde keşif",
+      "clean": "Temiz ve planlı uygulama",
+      "engineering": "Mühendislik temelli çözümler"
+    }
+  },
+  "door": {
+    "problemsTitle": "Tanıdık geliyor mu?",
+    "solutionsTitle": "Çözümlerimiz",
+    "packagesTitle": "Paketler",
+    "processTitle": "Nasıl çalışıyoruz?",
+    "days": "{min}–{max} gün",
+    "recommended": "Önerilen",
+    "priceOnRequest": "Fiyat keşif sonrası netleşir",
+    "ctaTitle": "Sorununuzu birkaç adımda anlatın",
+    "ctaBody": "Rehberli formumuz sorununuzu daha iyi anlamanıza yardım eder; biz de size doğru çözümle dönelim.",
+    "ctaButton": "Ön analize başla",
+    "guidesTitle": "Faydalı rehberler",
+    "backToLobby": "Lobiye dön"
+  },
+  "form": {
+    "title": "Ön analiz formu",
+    "stepOf": "Adım {current} / {total}",
+    "next": "Devam",
+    "back": "Geri",
+    "submit": "Talebi gönder",
+    "submitting": "Gönderiliyor…",
+    "optional": "isteğe bağlı",
+    "required": "zorunlu",
+    "selectMany": "Birden fazla seçebilirsiniz",
+    "guideToggle": "Nasıl anlarım?",
+    "readMore": "Rehberi oku",
+    "saved": "Taslak bu cihazda kaydedildi",
+    "saving": "Kaydediliyor…",
+    "saveError": "Taslak kaydedilemedi",
+    "savingDisabled": "Taslak kaydı kapalı",
+    "restored": "Kaldığınız yerden devam ediyorsunuz.",
+    "restoredPiiNote": "Güvenliğiniz için iletişim bilgileriniz bu cihazda saklanmaz.",
+    "startOver": "Baştan başla",
+    "dismiss": "Tamam",
+    "doNotSave": "Bu cihazda taslak kaydetme",
+    "honeypot": "Bu alanı boş bırakın",
+    "consentLink": "Metni oku",
+    "files": {
+      "drop": "Dosyaları buraya sürükleyin veya seçin",
+      "choose": "Dosya seç",
+      "limits": "En fazla {count} dosya · dosya başına {size}",
+      "remove": "{name} dosyasını kaldır",
+      "preview": "Önizleme",
+      "rejected": {
+        "too_many_files": "Dosya sınırına ulaşıldı",
+        "file_too_large": "Dosya çok büyük",
+        "total_too_large": "Toplam boyut sınırı aşıldı",
+        "empty_file": "Dosya boş",
+        "extension_not_allowed": "Bu dosya türü kabul edilmiyor",
+        "content_not_allowed": "Dosya içeriği tanınmadı",
+        "type_mismatch": "Dosya uzantısı içeriğiyle uyuşmuyor"
+      }
+    },
+    "success": {
+      "title": "Önizleme: talebiniz bu cihazda kaydedildi",
+      "reference": "Referans: {reference}",
+      "demoNotice": "Bu bir önizleme sürümüdür: talebiniz henüz bize iletilmedi, yalnızca bu cihazda sıraya alındı. Acil durumlar için lütfen telefon veya WhatsApp ile ulaşın.",
+      "next": "Talebiniz henüz bize ulaşmadı. Hemen görüşmek için bizi arayın veya WhatsApp’tan yazın.",
+      "newRequest": "Yeni talep oluştur"
+    },
+    "errors": {
+      "lead_invalid": "Bazı alanlar eksik veya hatalı. Lütfen kontrol edin.",
+      "spam_detected": "Talebiniz gönderilemedi.",
+      "unknown": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin."
+    },
+    "localNotice": "Girdiğiniz bilgiler sayfa yenilense de kaybolmasın diye yalnızca bu cihazda taslak olarak tutulur.",
+    "privacySettings": "Gizlilik ve veri ayarları",
+    "call": "Ara"
+  },
+  "validation": {
+    "required": "Bu alan zorunlu",
+    "email": "Geçerli bir e-posta girin",
+    "phone": "Geçerli bir telefon numarası girin",
+    "tooLong": "Metin çok uzun",
+    "number": "Bir sayı girin",
+    "min": "Değer çok küçük",
+    "max": "Değer çok büyük",
+    "choice": "Geçerli bir seçenek seçin",
+    "consent": "Devam etmek için onay vermeniz gerekiyor"
+  },
+  "blog": {
+    "title": "Rehber & Blog",
+    "subtitle": "Sesin türünü anlamaktan endüstriyel ölçüme kadar, karar vermenizi kolaylaştıran yazılar.",
+    "readingTime": "{minutes} dk okuma",
+    "all": "Tümü",
+    "related": "İlgili yazılar",
+    "share": "Paylaş",
+    "copyLink": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı",
+    "back": "Tüm yazılar",
+    "forDoor": "Bu yazı şu kapı için: {door}"
+  },
+  "contact": {
+    "title": "İletişim",
+    "subtitle": "Telefon, WhatsApp veya e-posta ile bize ulaşın; ya da rehberli formla ön analiz başlatın.",
+    "phone": "Telefon",
+    "whatsapp": "WhatsApp",
+    "email": "E-posta",
+    "address": "Adres",
+    "hours": "Çalışma saatleri",
+    "directions": "Yol tarifi al",
+    "social": "Sosyal medya",
+    "followUs": "Bizi takip edin",
+    "map": {
+      "title": "Konumumuz",
+      "load": "Haritayı göster",
+      "notice": "Harita Google tarafından sağlanır. Gösterdiğinizde Google’a bağlantı kurulur ve çerez kullanılabilir.",
+      "iframeTitle": "Revion konumu, Google Haritalar"
+    }
+  },
+  "footer": {
+    "rights": "Tüm hakları saklıdır.",
+    "privacy": "KVKK & Gizlilik",
+    "doors": "Çözümler",
+    "company": "Kurumsal",
+    "builtFor": "Konut · Bina Mekanik · Stüdyo · Endüstriyel"
+  },
+  "whatsapp": {
+    "label": "WhatsApp ile yazın",
+    "message": "Merhaba, ses yalıtımı hakkında bilgi almak istiyorum."
+  },
+  "privacy": {
+    "title": "KVKK Aydınlatma Metni & Gizlilik",
+    "draftTitle": "Bu cihazdaki verileriniz",
+    "draftBody": "Form taslaklarınız ve eklediğiniz dosyalar, sayfa yenilense veya internet kesilse bile kaybolmaması için yalnızca bu tarayıcıda saklanır ve 30 gün sonra otomatik silinir.",
+    "clear": "Verilerimi bu cihazdan sil",
+    "cleared": "Bu cihazdaki tüm taslaklar ve dosyalar silindi.",
+    "optOut": "Bu cihazda taslak kaydetme"
+  },
+  "pwa": {
+    "offline": "Çevrimdışısınız. Daha önce açtığınız sayfalar ve form taslaklarınız kullanılabilir.",
+    "online": "Bağlantı yeniden kuruldu.",
+    "update": "Sitenin yeni bir sürümü hazır.",
+    "reload": "Yenile",
+    "offlineTitle": "Çevrimdışısınız",
+    "offlineBody": "Bu sayfa henüz cihazınıza kaydedilmedi. Bağlantınız geldiğinde tekrar deneyin; başladığınız form taslakları güvende."
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
+    "home": "Lobiye dön"
+  }
+}

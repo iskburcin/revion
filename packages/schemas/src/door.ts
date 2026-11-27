@@ -1,0 +1,53 @@
+import { z } from 'zod';
+import { localizedStringSchema } from './i18n';
+
+/**
+ * The three "lobby doors" (audiences). Each door has its own tone, content and form.
+ * IDs are stable keys; slugs are what appears in the URL.
+ */
+export const DOOR_IDS = ['homeowners', 'projects', 'engineering'] as const;
+export type DoorId = (typeof DOOR_IDS)[number];
+export const doorIdSchema = z.enum(DOOR_IDS);
+
+const slugSchema = z
+  .string()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug must be kebab-case');
+
+export const solutionSchema = z.object({
+  id: slugSchema,
+  icon: z.string(),
+  title: localizedStringSchema,
+  summary: localizedStringSchema,
+});
+export type Solution = z.infer<typeof solutionSchema>;
+
+export const packageSchema = z.object({
+  id: slugSchema,
+  name: localizedStringSchema,
+  summary: localizedStringSchema,
+  durationDays: z.object({ min: z.number().int().positive(), max: z.number().int().positive() }),
+  features: z.array(localizedStringSchema).min(1),
+  highlighted: z.boolean().default(false),
+  /** Phase 1: prices are not shown until the client decides (TODO(client)). */
+  priceFrom: z.number().positive().optional(),
+});
+export type Package = z.infer<typeof packageSchema>;
+
+export const doorSchema = z.object({
+  id: doorIdSchema,
+  slug: slugSchema,
+  order: z.number().int().nonnegative(),
+  icon: z.string(),
+  /** Short label on the lobby card. */
+  label: localizedStringSchema,
+  teaser: localizedStringSchema,
+  hero: z.object({ title: localizedStringSchema, subtitle: localizedStringSchema }),
+  problems: z.array(solutionSchema),
+  solutions: z.array(solutionSchema),
+  packages: z.array(packageSchema).default([]),
+  /** Ordered list of process steps shown on the door page. */
+  process: z.array(z.object({ title: localizedStringSchema, body: localizedStringSchema })),
+  formId: z.string(),
+});
+export type Door = z.infer<typeof doorSchema>;
+export type DoorInput = z.input<typeof doorSchema>;

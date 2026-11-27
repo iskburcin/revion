@@ -1,0 +1,113 @@
+import { openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction, type StoreNames } from 'idb';
+import type { LeadSubmission } from '@revion/schemas';
+import type { StoredObjectMeta } from '@revion/storage';
+import { createAppLogger } from '../logger';
+
+/**
+ * Browser database `revion` (see docs/architecture/data-model.md §1).
+ * Every structural change bumps DB_VERSION and adds a numbered migration.
+ */
+export const DB_NAME = 'revion';
+export const DB_VERSION = 1;
+
+export interface DraftRecord {
+  readonly formId: string;
+  readonly door: string;
+  readonly stepIndex: number;
+  readonly answers: Record<string, unknown>;
+  /** Form definition version the answers were written against. */
+  readonly schemaVersion: number;
+  readonly updatedAt: string;
+  readonly expiresAt: string;
+}
+
+export interface DraftFileRecord extends StoredObjectMeta {
+  readonly blob: Blob;
+}
+
+export interface OutboxRecord {
+  readonly id: string;
+  readonly reference: string;
+  readonly payload: LeadSubmission;
+  readonly fileKeys: readonly string[];
+  readonly createdAt: string;
+  readonly attempts: number;
+}
+
+export interface RevionDB extends DBSchema {
+  drafts: { key: string; value: DraftRecord; indexes: { byExpiresAt: string } };
+  draftFiles: { key: string; value: DraftFileRecord; indexes: { byOwner: string } };
+  outbox: { key: string; value: OutboxRecord; indexes: { byCreatedAt: string } };
+}
+
+type UpgradeTx = IDBPTransaction<RevionDB, StoreNames<RevionDB>[], 'versionchange'>;
+type Migration = (db: IDBPDatabase<RevionDB>, tx: UpgradeTx) => void;
+
+const MIGRATIONS: Readonly<Record<number, Migration>> = {
+  1: (db) => {
+    db.createObjectStore('drafts', { keyPath: 'formId' }).createIndex('byExpiresAt', 'expiresAt');
+    db.createObjectStore('draftFiles', { keyPath: 'key' }).createIndex('byOwner', 'owner');
+    db.createObjectStore('outbox', { keyPath: 'id' }).createIndex('byCreatedAt', 'createdAt');
+  },
+};
+
+const log = createAppLogger('offline/db');
+
+export function isIndexedDbAvailable(): boolean {
+  return typeof indexedDB !== 'undefined';
+}
+
+export function openRevionDb(name: string = DB_NAME): Promise<IDBPDatabase<RevionDB>> {
+  return openDB<RevionDB>(name, DB_VERSION, {
+    upgrade(db, oldVersion, newVersion, tx) {
+      const target = newVersion ?? DB_VERSION;
+      for (let version = oldVersion + 1; version <= target; version += 1) {
+        MIGRATIONS[version]?.(db, tx);
+        log.info('db migrated', { version });
+      }
+    },
+    blocked() {
+      log.warn('db upgrade blocked by another tab');
+    },
+  });
+}
+
+let shared: Promise<IDBPDatabase<RevionDB>> | undefined;
+
+/** Lazily opened, shared connection. */
+export function getDb(): Promise<IDBPDatabase<RevionDB>> {
+  shared ??= openRevionDb();
+  return shared;
+}
+
+/**
+ * Retention: removes outbox entries and stored files older than `ttlDays`
+ * (drafts have their own expiresAt). Returns how many records were removed.
+ */
+export async function purgeStaleLocalData(db: IDBPDatabase<RevionDB>, now: Date, ttlDays: number): Promise<number> {
+  const cutoff = new Date(now.getTime() - ttlDays * 24 * 60 * 60 * 1000).toISOString();
+  const outboxKeys = await db.getAllKeysFromIndex('outbox', 'byCreatedAt', IDBKeyRange.upperBound(cutoff));
+  const fileKeys = (await db.getAll('draftFiles')).filter((f) => f.createdAt < cutoff).map((f) => f.key);
+  const tx = db.transaction(['outbox', 'draftFiles'], 'readwrite');
+  await Promise.all([
+    ...outboxKeys.map((k) => tx.objectStore('outbox').delete(k)),
+    ...fileKeys.map((k) => tx.objectStore('draftFiles').delete(k)),
+    tx.done,
+  ]);
+  const removed = outboxKeys.length + fileKeys.length;
+  if (removed) log.info('stale local data purged', { removed });
+  return removed;
+}
+
+/** "Verilerimi sil": wipes every locally stored draft, file and queued submission. */
+export async function clearAllLocalData(db?: IDBPDatabase<RevionDB>): Promise<void> {
+  const database = db ?? (await getDb());
+  const tx = database.transaction(['drafts', 'draftFiles', 'outbox'], 'readwrite');
+  await Promise.all([
+    tx.objectStore('drafts').clear(),
+    tx.objectStore('draftFiles').clear(),
+    tx.objectStore('outbox').clear(),
+    tx.done,
+  ]);
+  log.info('local data cleared');
+}

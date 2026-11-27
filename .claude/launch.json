@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["apps/web/scripts/serve-out.mjs", "4173"],
+      "env": { "NEXT_PUBLIC_BASE_PATH": "/revion" },
+      "port": 4173,
+      "url": "http://localhost:4173"
+    },
+    {
+      "name": "web-dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@revion/web", "dev"],
+      "port": 3000
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "title": "Revion — Sound, Impact and Vibration Isolation",
+    "description": "Sound, impact and vibration isolation for homes, building services, studios and industrial facilities."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "Lobby",
+    "blog": "Guides",
+    "contact": "Contact",
+    "cta": "Free assessment",
+    "menu": "Menu",
+    "close": "Close",
+    "primary": "Main menu"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "system": "System"
+  },
+  "locale": {
+    "switch": "Language",
+    "tr": "Türkçe",
+    "en": "English"
+  },
+  "lobby": {
+    "eyebrow": "Acoustic & vibration engineering",
+    "choose": "Choose the door that fits you",
+    "enter": "Step inside",
+    "unsure": "I'm not sure which one fits me",
+    "unsureHint": "Our short guide helps you find the type and source of the noise.",
+    "trust": {
+      "survey": "On-site survey",
+      "clean": "Clean, planned installation",
+      "engineering": "Engineering-led solutions"
+    }
+  },
+  "door": {
+    "problemsTitle": "Sound familiar?",
+    "solutionsTitle": "Our solutions",
+    "packagesTitle": "Packages",
+    "processTitle": "How we work",
+    "days": "{min}–{max} days",
+    "recommended": "Recommended",
+    "priceOnRequest": "Price confirmed after the survey",
+    "ctaTitle": "Describe your problem in a few steps",
+    "ctaBody": "Our guided form helps you understand the problem better, and helps us come back with the right solution.",
+    "ctaButton": "Start assessment",
+    "guidesTitle": "Helpful guides",
+    "backToLobby": "Back to lobby"
+  },
+  "form": {
+    "title": "Assessment form",
+    "stepOf": "Step {current} of {total}",
+    "next": "Continue",
+    "back": "Back",
+    "submit": "Send request",
+    "submitting": "Sending…",
+    "optional": "optional",
+    "required": "required",
+    "selectMany": "You can choose more than one",
+    "guideToggle": "How can I tell?",
+    "readMore": "Read the guide",
+    "saved": "Draft saved on this device",
+    "saving": "Saving…",
+    "saveError": "Draft could not be saved",
+    "savingDisabled": "Draft saving is off",
+    "restored": "You're continuing where you left off.",
+    "restoredPiiNote": "For your security, contact details are not stored on this device.",
+    "startOver": "Start over",
+    "dismiss": "OK",
+    "doNotSave": "Don't save drafts on this device",
+    "honeypot": "Leave this field empty",
+    "consentLink": "Read the notice",
+    "files": {
+      "drop": "Drag files here or choose them",
+      "choose": "Choose files",
+      "limits": "Up to {count} files · {size} each",
+      "remove": "Remove {name}",
+      "preview": "Preview",
+      "rejected": {
+        "too_many_files": "File limit reached",
+        "file_too_large": "File is too large",
+        "total_too_large": "Total size limit exceeded",
+        "empty_file": "File is empty",
+        "extension_not_allowed": "This file type is not accepted",
+        "content_not_allowed": "File content not recognised",
+        "type_mismatch": "File extension does not match its content"
+      }
+    },
+    "success": {
+      "title": "Preview: your request was saved on this device",
+      "reference": "Reference: {reference}",
+      "demoNotice": "This is a preview version: your request has not been sent to us yet, it is only queued on this device. For urgent matters please call or message us on WhatsApp.",
+      "next": "Your request has not reached us yet. Call us or message us on WhatsApp to talk right away.",
+      "newRequest": "Create a new request"
+    },
+    "errors": {
+      "lead_invalid": "Some fields are missing or invalid. Please check them.",
+      "spam_detected": "Your request could not be sent.",
+      "unknown": "Something went wrong. Please try again."
+    },
+    "localNotice": "Your answers are kept as a draft on this device only, so a refresh does not lose them.",
+    "privacySettings": "Privacy & data settings",
+    "call": "Call"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid e-mail address",
+    "phone": "Enter a valid phone number",
+    "tooLong": "Text is too long",
+    "number": "Enter a number",
+    "min": "Value is too small",
+    "max": "Value is too large",
+    "choice": "Choose a valid option",
+    "consent": "Please give your consent to continue"
+  },
+  "blog": {
+    "title": "Guides & Blog",
+    "subtitle": "From telling noise types apart to industrial measurement — articles that make decisions easier.",
+    "readingTime": "{minutes} min read",
+    "all": "All",
+    "related": "Related articles",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "back": "All articles",
+    "forDoor": "This article is for: {door}"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Reach us by phone, WhatsApp or e-mail — or start a guided assessment.",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "address": "Address",
+    "hours": "Working hours",
+    "directions": "Get directions",
+    "social": "Social media",
+    "followUs": "Follow us",
+    "map": {
+      "title": "Find us",
+      "load": "Show map",
+      "notice": "The map is provided by Google. Showing it connects to Google and may set cookies.",
+      "iframeTitle": "Revion location on Google Maps"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "privacy": "Privacy notice",
+    "doors": "Solutions",
+    "company": "Company",
+    "builtFor": "Homes · Building Services · Studios · Industry"
+  },
+  "whatsapp": {
+    "label": "Message us on WhatsApp",
+    "message": "Hello, I'd like information about sound insulation."
+  },
+  "privacy": {
+    "title": "Privacy Notice",
+    "draftTitle": "Your data on this device",
+    "draftBody": "Form drafts and attached files are stored only in this browser so they survive a refresh or a lost connection, and are deleted automatically after 30 days.",
+    "clear": "Delete my data from this device",
+    "cleared": "All drafts and files on this device were deleted.",
+    "optOut": "Don't save drafts on this device"
+  },
+  "pwa": {
+    "offline": "You're offline. Pages you've visited and your form drafts are still available.",
+    "online": "Back online.",
+    "update": "A new version of the site is ready.",
+    "reload": "Reload",
+    "offlineTitle": "You're offline",
+    "offlineBody": "This page hasn't been saved to your device yet. Try again when you're back online — your form drafts are safe."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for may have moved or been removed.",
+    "home": "Back to lobby"
+  }
+}

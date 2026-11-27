@@ -1,0 +1,21 @@
+# @revion/schemas
+
+Single source of truth for **content shapes** and **validation rules** (Zod 4).
+Used by the web app today and by the Payload CMS / API in phase 2.
+
+| Module | What it defines |
+|---|---|
+| `i18n.ts` | `LOCALES` (`tr` default, `en`), `LocalizedString`, `localize()` |
+| `door.ts` | The three lobby doors (`homeowners`, `projects`, `engineering`), solutions, packages, process steps |
+| `blog.ts` | Blog post front-matter + body |
+| `site.ts` | Company/contact info, map location, social links (https only) |
+| `form-definition.ts` | Data-driven stepper forms: steps, fields (`choice`, `text`, `textarea`, `number`, `email`, `tel`, `files`, `consent`), inline guides, `pii` flag |
+| `lead.ts` | `buildStepSchema()` / `buildLeadAnswersSchema()` turn a form definition into a Zod schema; `leadSubmissionSchema` envelope with honeypot |
+
+## Principles
+- **DRY:** the form definition is written once; UI and server validation are both derived from it.
+- **i18n-ready errors:** validation messages are translation keys (`VALIDATION.*`), translated by the UI.
+- **KVKK:** fields carry a `pii` flag. Drafts skip PII fields on shared origins; logs redact them.
+
+## Tests
+`pnpm --filter @revion/schemas test`
