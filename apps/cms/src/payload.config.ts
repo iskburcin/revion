@@ -2,7 +2,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer';
-import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { s3Storage } from '@payloadcms/storage-s3';
 import { en } from '@payloadcms/translations/languages/en';
 import { tr } from '@payloadcms/translations/languages/tr';
@@ -55,7 +54,6 @@ export default buildConfig({
   cors: [env.SERVER_URL],
   csrf: [env.SERVER_URL],
   graphQL: { disable: true },
-  editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: env.DATABASE_URL },
     // Dev: schema auto-push. Production: versioned migrations (`pnpm --filter @revion/cms migrate`).
