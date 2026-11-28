@@ -10,13 +10,15 @@ import {
   type Locale,
   type SiteConfig,
 } from '@revion/schemas';
-import { postsEn } from '@/content/blog/posts-en';
-import { postsTr } from '@/content/blog/posts-tr';
-import { doors as rawDoors } from '@/content/doors';
-import { engineeringForm } from '@/content/forms/engineering';
-import { homeownersForm } from '@/content/forms/homeowners';
-import { projectsForm } from '@/content/forms/projects';
-import { siteConfig as rawSite } from '@/content/site';
+import {
+  doors as rawDoors,
+  engineeringForm,
+  homeownersForm,
+  postsEn,
+  postsTr,
+  projectsForm,
+  siteConfig as rawSite,
+} from '@revion/content';
 import { createAppLogger } from '../logger';
 import type { ContentRepository } from './repository';
 

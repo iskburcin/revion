@@ -9,7 +9,7 @@ The client described two segmentations: by audience (homeowners / contractors & 
 - Implement the **audience model** from the client's "lobby" message: `homeowners`, `projects`, `engineering`.
 - Building-mechanical problems are reachable from two doors: homeowners (source "Asansör / hidrofor") and engineering (facility "Bina mekanik dairesi").
 - A small "Emin değilim" link under the doors leads to the noise-type guide.
-- Doors, their copy and their forms are **data** (`apps/web/src/content`), so switching to 4 doors or a two-level model is a content change, not a code change.
+- Doors, their copy and their forms are **data** (`packages/content/src`), so switching to 4 doors or a two-level model is a content change, not a code change.
 
 ## Consequences
 + Matches the client's preferred UX; low cost to change later.

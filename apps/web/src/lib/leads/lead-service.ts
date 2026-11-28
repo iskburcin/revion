@@ -1,6 +1,7 @@
 import type { IDBPDatabase } from 'idb';
 import {
   buildLeadAnswersSchema,
+  createLeadReference,
   leadSubmissionSchema,
   piiFieldIds,
   type FormDefinition,
@@ -19,6 +20,10 @@ export interface SubmitLeadInput {
   readonly files: readonly StoredObjectMeta[];
   readonly locale: Locale;
   readonly honeypot: string;
+  /** Reads a selected file's bytes (needed by adapters that upload). */
+  readonly getFile?: (key: string) => Promise<Blob | null>;
+  /** Idempotency key, stable across retries of the same submission. */
+  readonly clientFormId?: string;
 }
 
 export interface SubmitLeadResult {
@@ -44,22 +49,8 @@ export interface LeadService {
   submit(input: SubmitLeadInput): Promise<SubmitLeadResult>;
 }
 
-const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-
-/** Human-friendly reference, e.g. RV-261127-7K3M. */
-const cryptoRandom = (): number => {
-  const buf = new Uint32Array(1);
-  globalThis.crypto.getRandomValues(buf);
-  return buf[0]! / 2 ** 32;
-};
-
-export function createReference(now: Date = new Date(), random: () => number = cryptoRandom): string {
-  const yy = String(now.getUTCFullYear()).slice(2);
-  const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
-  const dd = String(now.getUTCDate()).padStart(2, '0');
-  const suffix = Array.from({ length: 4 }, () => ALPHABET[Math.floor(random() * ALPHABET.length)]).join('');
-  return `RV-${yy}${mm}${dd}-${suffix}`;
-}
+/** Shared with the API (single implementation in @revion/schemas). */
+export const createReference = createLeadReference;
 
 /** Validates answers + envelope with the shared schemas (same as the phase-2 API). */
 export function buildSubmission(input: SubmitLeadInput, now: Date) {

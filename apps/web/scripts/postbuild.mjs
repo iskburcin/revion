@@ -25,14 +25,23 @@ export function inlineScriptHashes(html) {
   return [...hashes];
 }
 
-export function buildCsp(scriptHashes) {
+/** Extra connect-src origins: the API and object storage (phase 2), from build env. */
+export function connectOrigins(env = process.env) {
+  const list = [env.NEXT_PUBLIC_API_URL, ...(env.NEXT_PUBLIC_UPLOAD_ORIGINS ?? '').split(',')]
+    .map((v) => (v ?? '').trim())
+    .filter(Boolean)
+    .map((v) => new URL(v).origin);
+  return [...new Set(list)];
+}
+
+export function buildCsp(scriptHashes, extraConnect = connectOrigins()) {
   return [
     "default-src 'self'",
     `script-src 'self' ${scriptHashes.join(' ')}`.trim(),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    "connect-src 'self'",
+    `connect-src 'self' ${extraConnect.join(' ')}`.trim(),
     'frame-src https://www.google.com',
     "worker-src 'self'",
     "manifest-src 'self'",

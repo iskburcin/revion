@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
+import { submitErrorKey } from '@/lib/leads/errors';
 import { useLeadForm, type LeadFormState, type SaveStatus } from '@/hooks/use-lead-form';
 import type { ClientServices } from '@/lib/services';
 import type { PersistencePolicy } from '@/lib/offline/persistence-policy';
@@ -100,15 +101,18 @@ function RenderField({ field, formId, state }: { field: FieldDefinition; formId:
   }
 }
 
-function SuccessPanel({ reference, onNew }: { reference: string; onNew: () => void }) {
+function SuccessPanel({ reference, status, onNew }: { reference: string; status: 'queued' | 'sent'; onNew: () => void }) {
   const t = useTranslations('form.success');
+  const sent = status === 'sent';
   return (
     <div role="status" className="rounded-3xl border border-border bg-surface p-8 text-center shadow-card">
       <CircleCheck className="mx-auto h-14 w-14 text-success" aria-hidden="true" />
-      <h2 className="mt-4 font-display text-3xl">{t('title')}</h2>
+      <h2 className="mt-4 font-display text-3xl">{sent ? t('sentTitle') : t('title')}</h2>
       <p className="mt-3 font-mono text-lg">{t('reference', { reference })}</p>
-      <p className="mt-3 text-muted">{t('next')}</p>
-      <p className="mx-auto mt-6 max-w-lg rounded-xl border border-dashed border-accent bg-surface-2 p-4 text-sm">{t('demoNotice')}</p>
+      <p className="mt-3 text-muted">{sent ? t('sentNext') : t('next')}</p>
+      {!sent && (
+        <p className="mx-auto mt-6 max-w-lg rounded-xl border border-dashed border-accent bg-surface-2 p-4 text-sm">{t('demoNotice')}</p>
+      )}
       <Button variant="secondary" className="mt-6" onClick={onNew}>
         {t('newRequest')}
       </Button>
@@ -151,7 +155,7 @@ export function LeadStepper({ form, services, policy }: LeadStepperProps) {
   }
 
   if (state.result) {
-    return <SuccessPanel reference={state.result.reference} onNew={() => void state.reset()} />;
+    return <SuccessPanel reference={state.result.reference} status={state.result.status} onNew={() => void state.reset()} />;
   }
 
   const onSubmit = (event: FormEvent) => {
@@ -211,7 +215,7 @@ export function LeadStepper({ form, services, policy }: LeadStepperProps) {
 
         {state.submitError && (
           <p role="alert" className="mt-6 rounded-xl bg-surface-2 p-3 text-sm text-danger">
-            {t(`errors.${state.submitError in { lead_invalid: 1, spam_detected: 1 } ? state.submitError : 'unknown'}` as never)}
+            {t(`errors.${submitErrorKey(state.submitError)}` as never)}
           </p>
         )}
 

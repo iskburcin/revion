@@ -1,0 +1,145 @@
+# Revion local stack (phase 2 services).
+#
+#   pnpm dev          → starts the infra services below (detached, waits for healthchecks),
+#                       then runs web + cms on the host with hot reload.
+#   pnpm dev:docker   → everything in containers, including web and cms (profile "apps").
+#   pnpm infra:down   → stop; pnpm infra:reset → stop and delete volumes.
+#
+# Production mirrors this topology on a server in Türkiye (ADR-0003, ADR-0007).
+name: revion
+
+x-healthcheck: &healthcheck
+  interval: 5s
+  timeout: 5s
+  retries: 20
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-revion}
+      POSTGRES_USER: ${POSTGRES_USER:-revion}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-revion_dev_password}
+    ports: ['127.0.0.1:${POSTGRES_PORT:-5432}:5432']
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      <<: *healthcheck
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes', '--requirepass', '${REDIS_PASSWORD:-revion_dev_redis}']
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-revion_dev_redis}
+    ports: ['127.0.0.1:${REDIS_PORT:-6379}:6379']
+    volumes: [redis-data:/data]
+    healthcheck:
+      <<: *healthcheck
+      test: ['CMD-SHELL', 'redis-cli -a "$${REDIS_PASSWORD}" --no-auth-warning ping | grep PONG']
+
+  # MinIO no longer publishes images on Docker Hub (2025); bitnamilegacy is a frozen,
+  # pinned build that is fine for local dev. Production object storage: see ADR-0007.
+  minio:
+    image: bitnamilegacy/minio:2025.7.23
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-revion}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-revion_dev_minio}
+      # Browser presigned uploads come from the website origin.
+      MINIO_API_CORS_ALLOW_ORIGIN: ${WEB_ORIGIN:-http://localhost:3500}
+    ports:
+      - '127.0.0.1:${MINIO_PORT:-9000}:9000'
+      - '127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001'
+    volumes: [minio-data:/bitnami/minio/data]
+    healthcheck:
+      <<: *healthcheck
+      test: ['CMD', 'curl', '-fsS', 'http://localhost:9000/minio/health/live']
+
+  # One-shot: creates buckets + lifecycle rules (quarantine objects expire after 1 day).
+  minio-init:
+    image: bitnamilegacy/minio:2025.7.23
+    depends_on:
+      minio: { condition: service_healthy }
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-revion}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-revion_dev_minio}
+    volumes: ['./minio/init.sh:/init.sh:ro']
+    entrypoint: ['/bin/sh', '/init.sh']
+    user: root
+    restart: 'no'
+
+  clamav:
+    image: clamav/clamav:1.4
+    restart: unless-stopped
+    ports: ['127.0.0.1:${CLAMAV_PORT:-3310}:3310']
+    volumes: [clamav-data:/var/lib/clamav]
+    healthcheck:
+      <<: *healthcheck
+      retries: 60
+      start_period: 120s
+      test: ['CMD', 'clamdcheck.sh']
+
+  # Catches all outgoing e-mail in development: http://localhost:8026
+  mailpit:
+    image: axllent/mailpit:v1.24
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${MAILPIT_SMTP_PORT:-1026}:1025'
+      - '127.0.0.1:${MAILPIT_UI_PORT:-8026}:8025'
+    healthcheck:
+      <<: *healthcheck
+      test: ['CMD', '/mailpit', 'readyz']
+
+  # ── Application containers (profile "apps": pnpm dev:docker / production-like) ──
+  cms:
+    profiles: [apps]
+    build:
+      context: ..
+      dockerfile: apps/cms/Dockerfile
+    restart: unless-stopped
+    # Secrets come from apps/cms/.env (created by `pnpm dev`, never committed);
+    # the values below override host-specific addresses for the container network.
+    env_file:
+      - path: ../apps/cms/.env
+        required: false
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${POSTGRES_USER:-revion}:${POSTGRES_PASSWORD:-revion_dev_password}@postgres:5432/${POSTGRES_DB:-revion}
+      S3_ENDPOINT: http://minio:9000
+      S3_PUBLIC_ENDPOINT: http://localhost:${MINIO_PORT:-9000}
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      CLAMAV_HOST: clamav
+      SERVER_URL: http://localhost:${CMS_PORT:-3501}
+      ALLOWED_ORIGINS: http://localhost:${WEB_PORT:-3500}
+    ports: ['127.0.0.1:${CMS_PORT:-3501}:3001']
+    depends_on:
+      postgres: { condition: service_healthy }
+      minio-init: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      <<: *healthcheck
+      start_period: 60s
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:3001/api/health || exit 1']
+
+  web:
+    profiles: [apps]
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_BASE_PATH: ''
+        NEXT_PUBLIC_API_URL: http://localhost:${CMS_PORT:-3501}
+        NEXT_PUBLIC_UPLOAD_ORIGINS: http://localhost:${MINIO_PORT:-9000}
+    restart: unless-stopped
+    ports: ['127.0.0.1:${WEB_PORT:-3500}:8080']
+    depends_on:
+      cms: { condition: service_healthy }
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:
+  clamav-data:

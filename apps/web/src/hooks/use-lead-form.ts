@@ -62,6 +62,8 @@ export function useLeadForm({ form, locale, services: injected, policy: injected
   const [result, setResult] = useState<SubmitLeadResult | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // One idempotency key per submission attempt series; renewed after success/reset.
+  const clientFormId = useRef<string>(createCorrelationId());
 
   // Restore draft + files once.
   useEffect(() => {
@@ -226,7 +228,16 @@ export function useLeadForm({ form, locale, services: injected, policy: injected
       setSubmitting(true);
       setSubmitError(null);
       try {
-        const outcome = await services.leads.submit({ form, answers, files, locale, honeypot });
+        const outcome = await services.leads.submit({
+          form,
+          answers,
+          files,
+          locale,
+          honeypot,
+          getFile: getFileBlob,
+          clientFormId: clientFormId.current,
+        });
+        clientFormId.current = createCorrelationId();
         clearTimeout(saveTimer.current);
         // Phase 1 never transmits files: drop the local copies once queued.
         await fileStore.deleteByOwner(form.id);
@@ -239,7 +250,7 @@ export function useLeadForm({ form, locale, services: injected, policy: injected
         setSubmitting(false);
       }
     },
-    [answers, files, fileStore, form, locale, log, services.leads, stepIndex, validateStep],
+    [answers, files, fileStore, form, getFileBlob, locale, log, services.leads, stepIndex, validateStep],
   );
 
   const reset = useCallback(async () => {

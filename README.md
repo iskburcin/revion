@@ -17,6 +17,8 @@ Website for **Revion**, a company that does sound, impact and vibration isolatio
 ## Repository
 ```
 apps/web            Next.js 16 static site
+apps/cms            Payload CMS admin panel + public API (Postgres, MinIO, ClamAV)
+infra/              Docker Compose local stack
 packages/schemas    Zod schemas: content types, form definitions, lead validation
 packages/storage    Upload policies, magic-byte validation, storage ports & adapters
 packages/logger     Structured, PII-redacting logger
@@ -28,7 +30,8 @@ docs/               Architecture, ADRs, security, devops, testing, open question
 ## Getting started
 ```bash
 pnpm install
-pnpm dev                 # http://localhost:3000/tr/
+pnpm dev                 # Docker infra + web http://localhost:3500/tr/ + admin http://localhost:3501/admin
+pnpm seed                # load content into the CMS (first run)
 pnpm test                # unit + component tests (all packages)
 pnpm lint && pnpm typecheck
 ```
@@ -40,6 +43,6 @@ pnpm --filter @revion/web test:e2e                                    # Playwrig
 ```
 
 ## Documentation
-- [Phase 1 plan](docs/architecture/phase-1-plan.md) · [Architecture overview](docs/architecture/overview.md) · [Data model](docs/architecture/data-model.md)
+- [Local development](docs/devops/local-development.md) · [Phase 1 plan](docs/architecture/phase-1-plan.md) · [Architecture overview](docs/architecture/overview.md) · [Data model](docs/architecture/data-model.md)
 - [Threat model](docs/security/threat-model-phase-1.md) · [Infrastructure](docs/devops/infrastructure.md) · [Testing](docs/testing.md)
 - [ADRs](docs/adr/) · [Changelog](docs/changelog/) · [Open questions](docs/questions/)

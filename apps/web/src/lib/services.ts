@@ -1,6 +1,7 @@
 'use client';
 
 import { InMemoryStorageProvider, type StorageProvider } from '@revion/storage';
+import { HttpLeadService } from './leads/http-lead-service';
 import { buildSubmission, createReference, OutboxLeadService, type LeadService } from './leads/lead-service';
 import { createAppLogger } from './logger';
 import { getDb, isIndexedDbAvailable } from './offline/db';
@@ -10,7 +11,8 @@ import { IndexedDbStorageProvider } from './offline/indexeddb-storage-provider';
 
 /**
  * Client-side composition root: the only place that picks concrete adapters.
- * Phase 2 swaps OutboxLeadService for an HTTP implementation here.
+ * With NEXT_PUBLIC_API_URL (local dev / production with backend) leads go to the
+ * API; without it (GitHub Pages preview) they are queued in the local outbox.
  */
 export interface ClientServices {
   readonly drafts: DraftStore;
@@ -48,10 +50,22 @@ export function getClientServices(): ClientServices {
   services = {
     drafts: new IndexedDbDraftStore(getDb),
     files: new IndexedDbStorageProvider(getDb),
-    leads: new OutboxLeadService(getDb, () => new Date(), currentPolicy),
+    leads: createLeadService(),
     persistent: true,
   };
   return services;
+}
+
+/** Picks the lead adapter from build-time configuration. */
+export function createLeadService(env: Record<string, string | undefined> = {
+  NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+  NEXT_PUBLIC_UPLOAD_ORIGINS: process.env.NEXT_PUBLIC_UPLOAD_ORIGINS,
+}): LeadService {
+  const apiBaseUrl = env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '');
+  if (!apiBaseUrl) return new OutboxLeadService(getDb, () => new Date(), currentPolicy);
+  const allowedUploadOrigins = (env.NEXT_PUBLIC_UPLOAD_ORIGINS ?? '').split(',').map((o) => o.trim()).filter(Boolean);
+  log.info('lead api enabled');
+  return new HttpLeadService({ apiBaseUrl, allowedUploadOrigins });
 }
 
 /** Test hook. */

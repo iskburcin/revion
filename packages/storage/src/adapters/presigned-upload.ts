@@ -95,7 +95,8 @@ export class PresignedUploadClient {
       response = await this.fetchImpl(`${this.options.apiBaseUrl}${path}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        credentials: 'include',
+        // Public API: no cookies (also removes the CSRF surface).
+        credentials: 'omit',
         body: JSON.stringify(body),
       });
     } catch (cause) {

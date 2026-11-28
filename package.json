@@ -6,8 +6,17 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "turbo run dev --filter=@revion/web",
+    "dev": "node scripts/dev.mjs dev",
+    "web": "node scripts/dev.mjs dev",
+    "dev:docker": "node scripts/dev.mjs docker",
+    "dev:web-only": "turbo run dev --filter=@revion/web",
+    "infra:up": "node scripts/dev.mjs up",
+    "infra:down": "node scripts/dev.mjs down",
+    "infra:reset": "node scripts/dev.mjs reset",
+    "infra:logs": "node scripts/dev.mjs logs",
+    "seed": "pnpm --filter @revion/cms seed",
     "build": "turbo run build",
+    "build:web": "turbo run build --filter=@revion/web",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
     "lint": "turbo run lint",
@@ -25,5 +34,13 @@
     "turbo": "^2.11.13",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "esbuild",
+      "unrs-resolver",
+      "@tailwindcss/oxide"
+    ]
   }
 }

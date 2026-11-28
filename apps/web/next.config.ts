@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   poweredByHeader: false,
-  transpilePackages: ['@revion/logger', '@revion/schemas', '@revion/storage'],
+  transpilePackages: ['@revion/content', '@revion/logger', '@revion/schemas', '@revion/storage'],
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 

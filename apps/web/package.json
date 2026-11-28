@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3500",
     "build": "next build && node scripts/postbuild.mjs",
     "start": "npx serve out",
     "lint": "eslint .",
@@ -14,6 +14,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@revion/content": "workspace:*",
     "@revion/logger": "workspace:*",
     "@revion/schemas": "workspace:*",
     "@revion/storage": "workspace:*",

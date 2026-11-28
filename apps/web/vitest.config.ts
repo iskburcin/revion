@@ -12,7 +12,7 @@ export default defineConfig({
     include: ['test/**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',
-      include: ['src/lib/**', 'src/hooks/**', 'src/components/**', 'src/content/**'],
+      include: ['src/lib/**', 'src/hooks/**', 'src/components/**'],
       thresholds: { lines: 75, functions: 75, branches: 70 },
     },
   },

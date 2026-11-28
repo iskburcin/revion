@@ -94,12 +94,16 @@
       "reference": "Referans: {reference}",
       "demoNotice": "Bu bir önizleme sürümüdür: talebiniz henüz bize iletilmedi, yalnızca bu cihazda sıraya alındı. Acil durumlar için lütfen telefon veya WhatsApp ile ulaşın.",
       "next": "Talebiniz henüz bize ulaşmadı. Hemen görüşmek için bizi arayın veya WhatsApp’tan yazın.",
-      "newRequest": "Yeni talep oluştur"
+      "newRequest": "Yeni talep oluştur",
+      "sentTitle": "Talebiniz alındı",
+      "sentNext": "Ekibimiz bilgileri inceleyip en kısa sürede size dönüş yapacak."
     },
     "errors": {
       "lead_invalid": "Bazı alanlar eksik veya hatalı. Lütfen kontrol edin.",
       "spam_detected": "Talebiniz gönderilemedi.",
-      "unknown": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin."
+      "unknown": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.",
+      "network_error": "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin; taslağınız kaydedildi.",
+      "rate_limited": "Çok fazla deneme yapıldı. Lütfen bir dakika sonra tekrar deneyin."
     },
     "localNotice": "Girdiğiniz bilgiler sayfa yenilense de kaybolmasın diye yalnızca bu cihazda taslak olarak tutulur.",
     "privacySettings": "Gizlilik ve veri ayarları",

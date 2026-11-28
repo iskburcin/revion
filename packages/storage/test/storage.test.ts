@@ -201,6 +201,8 @@ describe('PresignedUploadClient', () => {
     const body = fetchMock.mock.calls[1]?.[1]?.body as FormData;
     expect(body.get('key')).toBe('quarantine/2026/01/u1.jpg');
     expect((body.get('file') as File).name).toBe('upload');
+    // Regression: the public API must be called without cookies (CORS + CSRF).
+    expect(fetchMock.mock.calls[0]?.[1]?.credentials).toBe('omit');
   });
 
   it('maps network and HTTP failures to StorageError', async () => {

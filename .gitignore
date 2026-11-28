@@ -13,3 +13,9 @@ test-results/
 .DS_Store
 .claude/settings.local.json
 apps/web/public/sw-manifest.js
+!.env.development
+apps/cms/src/payload-types.ts.bak
+apps/cms/AGENTS.md
+apps/*/coverage/
+apps/*/AGENTS.md
+next-env.d.ts

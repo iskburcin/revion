@@ -1,0 +1,16 @@
+{
+  "extends": "@revion/config/tsconfig.react.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "incremental": true,
+    "verbatimModuleSyntax": false,
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@payload-config": ["./src/payload.config.ts"]
+    },
+    "types": ["node"]
+  },
+  "include": ["next-env.d.ts", "src", "test", ".next/types/**/*.ts", "*.ts"],
+  "exclude": ["node_modules", ".next"]
+}

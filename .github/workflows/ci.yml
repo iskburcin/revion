@@ -56,7 +56,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      - run: pnpm build:web
       - name: CSP guard (every page has a CSP meta; no unsafe-inline/eval in script-src)
         run: |
           missing=$(grep -rL 'http-equiv="Content-Security-Policy"' apps/web/out --include=*.html || true)
@@ -77,10 +77,47 @@ jobs:
         with:
           path: apps/web/out
 
+  integration:
+    name: API integration (Docker stack + smoke)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_BASE_PATH: ''
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Start infra (postgres, redis, minio, mailpit, clamav)
+        run: node scripts/dev.mjs up
+      - name: Start CMS
+        run: |
+          pnpm --filter @revion/cms dev > cms.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://localhost:3501/api/health && break; sleep 3; done
+      - run: pnpm seed
+      - run: node scripts/smoke-api.mjs
+      - if: failure()
+        run: tail -200 cms.log
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker compose -f infra/docker-compose.yml --profile apps build
+
   deploy:
     name: Deploy to GitHub Pages
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [quality, build]
+    needs: [quality, build, integration]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

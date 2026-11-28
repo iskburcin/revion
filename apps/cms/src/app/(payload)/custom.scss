@@ -1,0 +1,9 @@
+/* Revion admin theme: brand accent on top of Payload's design tokens. */
+:root {
+  --theme-success-500: #2a7263;
+}
+
+.nav__brand,
+.graphic-logo {
+  font-family: Georgia, 'Times New Roman', serif;
+}

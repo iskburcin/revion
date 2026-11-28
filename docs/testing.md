@@ -6,6 +6,8 @@
 | Component | Vitest + Testing Library + jsdom + fake-indexeddb | `apps/web/test/*.test.tsx` | `pnpm test` |
 | E2E / smoke | Playwright (Chromium desktop + Pixel 7) on the static export | `apps/web/e2e` | `pnpm --filter @revion/web test:e2e` (after `pnpm build`) |
 | Accessibility | axe-core (WCAG 2.0/2.1 A & AA) | `apps/web/e2e/site.spec.ts` | same as e2e |
+| CMS unit | Vitest (fake clamd over TCP, fake stores) | `apps/cms/test` | `pnpm --filter @revion/cms test` |
+| API integration | `scripts/smoke-api.mjs` against the Docker stack | CI job `integration` | `pnpm dev` then `node scripts/smoke-api.mjs` |
 | Coverage | v8 | per package | `pnpm test:coverage` (thresholds: packages 90 % lines, web 75 %) |
 
 ## What is covered

@@ -14,7 +14,7 @@ The home page is a "hotel lobby": logo, slogan and three doors (audiences). Each
 Visitors of one door are not confronted with the other doors' content.
 
 ## Rules
-- Content and config are **data** (`apps/web/src/content`, typed by `packages/schemas`), not hard-coded JSX, so phase 2 can load them from the CMS.
+- Content and config are **data** (`packages/content/src`, typed by `packages/schemas`), not hard-coded JSX, so phase 2 can load them from the CMS.
 - All user-facing strings go through next-intl (`tr` default, `en`).
 - Theme via CSS variables + `next-themes`; every component works in both themes and passes WCAG 2.2 AA contrast.
 - Static-export compatible: no server actions, no middleware, no runtime API routes in phase 1; `generateStaticParams` on every dynamic route.
