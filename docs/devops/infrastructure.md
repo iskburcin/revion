@@ -1,6 +1,6 @@
 # Infrastructure & Deployment
 
-Status: design proposal (DevOps), 2026-11-27. The owner's answers are recorded in `docs/questions/02-engineer-questions.md`.
+Status: design proposal (DevOps), 2026-11-27. The owner's answers are recorded in the private engineer questionnaire (`docs/private/questions/`, not in git).
 Owner inputs: public repo `iskburcin/revion`, no domain yet, Cloudflare DNS later, no staging (local → prod),
 ~50-100 forms/month at first and growing within 5-6 months. KVKK: personal data must stay in Turkey (ADR-0003, still to be written).
 

@@ -17,7 +17,16 @@ export const SiteSettings: GlobalConfig = {
           fields: [
             { name: 'name', type: 'text', required: true, defaultValue: 'Revion' },
             { name: 'legalName', type: 'text', required: true, label: { tr: 'Ticari ünvan', en: 'Legal name' } },
-            { name: 'slogan', type: 'text', required: true, localized: true },
+            { name: 'slogan', type: 'text', required: true, localized: true, label: { tr: 'Ana başlık / motto', en: 'Slogan' } },
+            { name: 'heroSubtitle', type: 'textarea', required: true, localized: true, label: { tr: 'Motto altı metin', en: 'Subtitle' } },
+            {
+              name: 'disclaimer',
+              type: 'textarea',
+              required: true,
+              localized: true,
+              label: { tr: 'Alt bilgi notu', en: 'Disclaimer' },
+              admin: { description: { tr: 'Lobinin en altında küçük punto ile gösterilir.', en: 'Shown in small print at the bottom of the lobby.' } },
+            },
             { name: 'description', type: 'textarea', required: true, localized: true },
             { name: 'logo', type: 'upload', relationTo: 'media' },
           ],

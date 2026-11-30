@@ -8,7 +8,15 @@ import { t } from './helpers';
 export const siteConfig: SiteConfig = {
   name: 'Revion',
   legalName: 'Revion Akustik ve Titreşim Yalıtımı (TODO: ticari ünvan)',
-  slogan: t('Binaların Fiziğini Değiştiriyoruz', 'We Change the Physics of Buildings'),
+  slogan: t('Lüks görünen değil, duyulmayandır.', 'True luxury is not what you see, but what you don’t hear.'),
+  heroSubtitle: t(
+    'Asıl konfor ve mahremiyet, göz boyayan yüzeylerde değil; ses ve titreşimi kesen görünmeyen sistemlerde kurulur.',
+    'Real comfort and privacy are not built with eye-catching surfaces, but with invisible systems that stop sound and vibration.',
+  ),
+  disclaimer: t(
+    'Saha ve yapı koşullarına göre her ortamda "sıfır ses" taahhüdü verilmez; amaç rahatsız edici gürültü ve titreşimi kontrol altına almaktır.',
+    'Depending on site and building conditions, "zero noise" cannot be promised in every setting; the goal is to bring disturbing noise and vibration under control.',
+  ),
   description: t(
     'Konut, bina mekanik sistemleri, stüdyo ve endüstriyel tesisler için ses, darbe ve titreşim yalıtımı.',
     'Sound, impact and vibration isolation for homes, building services, studios and industrial facilities.',

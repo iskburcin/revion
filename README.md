@@ -45,4 +45,4 @@ pnpm --filter @revion/web test:e2e                                    # Playwrig
 ## Documentation
 - [Local development](docs/devops/local-development.md) · [Phase 1 plan](docs/architecture/phase-1-plan.md) · [Architecture overview](docs/architecture/overview.md) · [Data model](docs/architecture/data-model.md)
 - [Threat model](docs/security/threat-model-phase-1.md) · [Infrastructure](docs/devops/infrastructure.md) · [Testing](docs/testing.md)
-- [ADRs](docs/adr/) · [Changelog](docs/changelog/) · [Open questions](docs/questions/)
+- [ADRs](docs/adr/) · [Docs overview](docs/README.md) (version history, user guide and developer docs are kept privately in `docs/private/`)

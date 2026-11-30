@@ -11,10 +11,10 @@ export const doors: DoorInput[] = [
     slug: 'ev-sahipleri',
     order: 0,
     icon: 'home',
-    label: t('Ev Sahipleri', 'Homeowners'),
+    label: t('Ev & Konut Yalıtımı', 'Home & Residential Insulation'),
     teaser: t(
-      'Komşu sesi, üst kat ayak sesi, tesisat uğultusu… Evinizde huzuru geri getirin.',
-      'Neighbours, footsteps from upstairs, humming pipes… Bring peace back to your home.',
+      'Komşu duvar, üst kat/tavan darbe ve konuşma sesi ile zemin/parke altı çözümleri; yaşam alanlarında sessizlik ve mahremiyet odaklı katman kurgusu.',
+      'Party walls, impact and voice noise from upstairs, and under-floor/parquet solutions: layered build-ups focused on quiet and privacy at home.',
     ),
     hero: {
       title: t(
@@ -73,14 +73,55 @@ export const doors: DoorInput[] = [
     formId: 'homeowners-v1',
   },
   {
+    id: 'mechanical',
+    slug: 'mekanik-tesisat',
+    order: 1,
+    icon: 'cog',
+    label: t('Mekanik & Tesisat Daireleri', 'Mechanical & Plant Rooms'),
+    teaser: t(
+      'Hidrofor, su deposu, jeneratör, chiller ve mekanik tesisat kaynaklı ses ile yapısal titreşimlerin kontrol altına alınması.',
+      'Bringing noise and structural vibration from booster pumps, water tanks, generators, chillers and building services under control.',
+    ),
+    hero: {
+      title: t(
+        'Makine dairesinin sesi, yaşam alanına taşınmasın.',
+        'Keep the plant room’s noise out of living and working spaces.',
+      ),
+      subtitle: t(
+        'Hidrofor, jeneratör, chiller ve tesisat titreşimini kaynağında izole ediyor; yapıya ve dairelere geçen uğultuyu ölçerek kontrol altına alıyoruz.',
+        'We isolate booster pump, generator, chiller and piping vibration at the source, and measure and control the hum that reaches the structure and the flats.',
+      ),
+    },
+    problems: [
+      { id: 'booster-pump', icon: 'droplets', title: t('Hidrofor ve pompa darbesi', 'Booster pump knocks'), summary: t('Pompa devreye girip çıkarken yapıya geçen tık ve uğultu.', 'Knocks and hum passed into the structure when pumps cycle.') },
+      { id: 'generator', icon: 'zap', title: t('Jeneratör gürültüsü', 'Generator noise'), summary: t('Gövde, egzoz ve havalandırma kaynaklı yüksek dB(A) seviyeleri.', 'High dB(A) levels from casing, exhaust and ventilation.') },
+      { id: 'chiller', icon: 'fan', title: t('Chiller ve soğutma grupları', 'Chillers and cooling units'), summary: t('Çatı ve teras ekipmanlarının sürekli vınlaması ve titreşimi.', 'Constant droning and vibration from roof-top equipment.') },
+      { id: 'piping', icon: 'cog', title: t('Tesisat ve su deposu', 'Piping and water tanks'), summary: t('Boru, kelepçe ve depo bağlantılarından yayılan yapısal ses.', 'Structure-borne noise from pipes, clamps and tank connections.') },
+    ],
+    solutions: [
+      { id: 'isolators', icon: 'anchor', title: t('Yaylı ve elastomer izolatörler', 'Spring and elastomer isolators'), summary: t('Makinenin ağırlığı ve devrine göre hesaplanan titreşim takozları.', 'Vibration mounts sized to machine weight and speed.') },
+      { id: 'inertia-base', icon: 'square-stack', title: t('Atalet kaidesi ve yüzer taban', 'Inertia bases and floating slabs'), summary: t('Ağır ekipman için yapıdan ayrılmış beton kaide.', 'Concrete bases decoupled from the structure for heavy plant.') },
+      { id: 'flexible-connections', icon: 'waves', title: t('Esnek bağlantılar', 'Flexible connections'), summary: t('Boru ve kanallarda titreşimi kesen kompansatör ve askılar.', 'Compensators and hangers that stop vibration along pipes and ducts.') },
+      { id: 'enclosure', icon: 'box', title: t('Akustik kabin ve susturucu', 'Acoustic enclosures and silencers'), summary: t('Jeneratör ve fanlar için kabin, menfez ve susturucu çözümleri.', 'Enclosures, louvres and silencers for generators and fans.') },
+    ],
+    packages: [],
+    process: [
+      { title: t('Keşif & ölçüm', 'Survey & measurement'), body: t('Kaynağın frekansı ve titreşim seviyesi yerinde ölçülür.', 'Source frequency and vibration level are measured on site.') },
+      { title: t('Çözüm tasarımı', 'Solution design'), body: t('İzolatör seçimi ve bağlantı detayları hazırlanır.', 'Isolators are selected and connection details prepared.') },
+      { title: t('Uygulama', 'Installation'), body: t('Sistem çalışma düzeni bozulmadan, planlı uygulama.', 'Planned installation with minimal downtime.') },
+      { title: t('Doğrulama', 'Verification'), body: t('Uygulama sonrası tekrar ölçüm ve rapor.', 'Follow-up measurement and report.') },
+    ],
+    formId: 'mechanical-v1',
+  },
+  {
     id: 'projects',
     slug: 'proje-cozumleri',
-    order: 1,
+    order: 2,
     icon: 'building-2',
-    label: t('Müteahhit & Mimarlar', 'Contractors & Architects'),
+    label: t('İnşaat Aşamasındaki Yapılar & Projeler', 'Buildings Under Construction & Projects'),
     teaser: t(
-      'Betonarme ve hafif/ağır çelik yapılar için m² bazlı, şeffaf akustik konfor sistemleri.',
-      'Transparent, per-m² acoustic comfort systems for concrete and light/heavy steel structures.',
+      'Henüz yapım aşamasındaki binalarda, betonarme ile hafif/ağır çelik taşıyıcı sistemlere göre ayrı kurgulanan katman, uygulama ve projelendirme/danışmanlık çözümleri.',
+      'For buildings still under construction: layer build-ups, installation and design/consulting tailored separately to concrete and light/heavy steel structures.',
     ),
     hero: {
       title: t(
@@ -116,25 +157,25 @@ export const doors: DoorInput[] = [
   {
     id: 'engineering',
     slug: 'ileri-muhendislik',
-    order: 2,
+    order: 3,
     icon: 'audio-waveform',
-    label: t('Stüdyo & Endüstriyel', 'Studio & Industrial'),
+    label: t('Stüdyo & Endüstriyel Alanlar', 'Studio & Industrial Spaces'),
     teaser: t(
-      'Oda içinde oda, sismik takozlar, yüzer döşemeler ve makine titreşim izolasyonu.',
-      'Room-in-room, seismic mounts, floating floors and machine vibration isolation.',
+      'Oda içinde oda ve yüzer döşeme kurgularından sismik/elastomerik takoz ve endüstriyel titreşim/gürültü izolasyonuna kadar özel çözümler.',
+      'Bespoke solutions from room-in-room and floating floors to seismic/elastomeric mounts and industrial vibration/noise isolation.',
     ),
     hero: {
       title: t('Ses ve titreşimin mühendisliği.', 'The engineering of sound and vibration.'),
       subtitle: t(
-        'Stüdyolardan jeneratör odalarına, fabrikalardan bina mekanik dairelerine: ölçüm, modelleme ve sertifikalı malzemelerle ileri düzey izolasyon.',
-        'From studios to generator rooms, factories to building plant rooms: advanced isolation backed by measurement, modelling and certified materials.',
+        'Kayıt stüdyolarından ev sinemalarına, preslerden üretim hatlarına: ölçüm, modelleme ve sertifikalı malzemelerle ileri düzey izolasyon.',
+        'From recording studios to home cinemas, presses to production lines: advanced isolation backed by measurement, modelling and certified materials.',
       ),
     },
     problems: [
       { id: 'studio', icon: 'mic', title: t('Stüdyo ve prova odaları', 'Studios and rehearsal rooms'), summary: t('Yüksek ses basıncı ve düşük frekanslı enerji, yapı doğuşlu iletim.', 'High sound pressure, low-frequency energy and structure-borne transmission.') },
       { id: 'machinery', icon: 'factory', title: t('Makine gürültüsü ve titreşimi', 'Machine noise and vibration'), summary: t('Pres, kompresör, fan ve pompaların yapıya aktardığı titreşim.', 'Vibration transmitted by presses, compressors, fans and pumps.') },
-      { id: 'generator', icon: 'zap', title: t('Jeneratör odaları', 'Generator rooms'), summary: t('Egzoz, havalandırma ve gövde kaynaklı yüksek dB(A) seviyeleri.', 'High dB(A) levels from exhaust, ventilation and casing.') },
-      { id: 'building-plant', icon: 'cog', title: t('Bina mekanik daireleri', 'Building plant rooms'), summary: t('Asansör makine dairesi, hidrofor ve kazan dairesi titreşimleri.', 'Vibration from lift machine rooms, booster pumps and boiler rooms.') },
+      { id: 'workplace-noise', icon: 'activity', title: t('Çalışma alanında gürültü', 'Workplace noise exposure'), summary: t('Çalışanların maruz kaldığı ses basınç seviyesinin düşürülmesi.', 'Reducing the sound pressure level workers are exposed to.') },
+      { id: 'precision', icon: 'ruler', title: t('Hassas cihaz ve makine temelleri', 'Precision equipment and machine foundations'), summary: t('Titreşime duyarlı cihazlar ve ağır makineler için ayrık temel kurguları.', 'Decoupled foundations for vibration-sensitive equipment and heavy machines.') },
     ],
     solutions: [
       { id: 'room-in-room', icon: 'box', title: t('Oda içinde oda', 'Room-in-room'), summary: t('Ana yapıdan tamamen ayrık, yaylı/elastomer mesnetli iç kabuk.', 'An inner shell fully decoupled from the structure on spring/elastomer mounts.') },

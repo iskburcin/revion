@@ -10,6 +10,7 @@ import {
   isStaff,
   nobody,
   ownerOnlyField,
+  ownerOrFirstUserField,
   publishedOrEditor,
   selfOrOwner,
 } from '../src/access/roles';
@@ -60,6 +61,16 @@ describe('encrypted JSON envelope (regression: must stay valid JSON)', () => {
     expect(sealJson(null, KEY)).toBeNull();
     expect(openJson({ enc: encrypt('{}', OTHER) }, KEY)).toBeNull();
     expect(openJson({ plain: 1 }, KEY)).toEqual({ plain: 1 });
+  });
+});
+
+describe('stable JSON comparison (regression: jsonb key order)', () => {
+  it('treats objects with reordered keys as equal, real changes as different', async () => {
+    const { sameJson, stableStringify } = await import('../src/lib/stable-json');
+    expect(sameJson({ a: 1, b: { c: [1, { d: 2, e: 3 }] } }, { b: { c: [1, { e: 3, d: 2 }] }, a: 1 })).toBe(true);
+    expect(sameJson({ a: 1 }, { a: 2 })).toBe(false);
+    expect(sameJson([1, 2], [2, 1])).toBe(false);
+    expect(stableStringify({ z: 1, a: null })).toBe('{"a":null,"z":1}');
   });
 });
 
@@ -174,6 +185,12 @@ describe('access control', () => {
     expect(isStaff(req(null))).toBe(false);
     expect(anyone(req(null))).toBe(true);
     expect(nobody(req({ roles: ['owner'] }))).toBe(false);
+  });
+
+  it('allows roles on the anonymous create-first-user form (regression: form crash)', () => {
+    expect(ownerOrFirstUserField({ req: { user: null } } as never)).toBe(true);
+    expect(ownerOrFirstUserField({ req: { user: { roles: ['owner'] } } } as never)).toBe(true);
+    expect(ownerOrFirstUserField({ req: { user: { roles: ['sales'] } } } as never)).toBe(false);
   });
 
   it('prevents privilege escalation', () => {

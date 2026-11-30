@@ -12,8 +12,8 @@ import { APP_REDACT_KEYS } from '@/lib/logger';
 describe('StaticContentRepository', () => {
   const content = new StaticContentRepository();
 
-  it('loads three doors in lobby order, each with a valid form', () => {
-    expect(content.listDoors().map((d) => d.id)).toEqual(['homeowners', 'projects', 'engineering']);
+  it('loads four doors in lobby order, each with a valid form', () => {
+    expect(content.listDoors().map((d) => d.id)).toEqual(['homeowners', 'mechanical', 'projects', 'engineering']);
     for (const door of content.listDoors()) {
       expect(content.getForm(door.formId).door).toBe(door.id);
     }

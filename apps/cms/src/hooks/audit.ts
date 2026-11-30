@@ -6,6 +6,7 @@ import type {
   PayloadRequest,
 } from 'payload';
 import { createCmsLogger } from '../lib/logger';
+import { sameJson } from '../lib/stable-json';
 
 const log = createCmsLogger('audit');
 
@@ -13,7 +14,7 @@ const log = createCmsLogger('audit');
 export function changedFieldNames(before: Record<string, unknown> | undefined, after: Record<string, unknown>): string[] {
   const ignore = new Set(['updatedAt', 'createdAt']);
   const keys = new Set([...Object.keys(before ?? {}), ...Object.keys(after)]);
-  return [...keys].filter((k) => !ignore.has(k) && JSON.stringify(before?.[k]) !== JSON.stringify(after[k])).sort();
+  return [...keys].filter((k) => !ignore.has(k) && !sameJson(before?.[k], after[k])).sort();
 }
 
 async function write(req: PayloadRequest, entry: { action: string; entityType: string; entityId?: string; changedFields?: string[] }) {

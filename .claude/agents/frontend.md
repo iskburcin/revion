@@ -18,6 +18,7 @@ Visitors of one door are not confronted with the other doors' content.
 - All user-facing strings go through next-intl (`tr` default, `en`).
 - Theme via CSS variables + `next-themes`; every component works in both themes and passes WCAG 2.2 AA contrast.
 - Static-export compatible: no server actions, no middleware, no runtime API routes in phase 1; `generateStaticParams` on every dynamic route.
-- Mobile-first, keyboard accessible, `prefers-reduced-motion` respected, images with dimensions and alt text.
+- **Responsive is a design requirement, not a fix-later task** (CLAUDE.md rule 11): design every component mobile-first and verify it at 320 / 375 / 768 / 1024 / 1440 px, portrait and landscape. No horizontal scroll, no fixed-width containers, touch targets ≥ 44 px, body text ≥ 16 px on mobile, long text wraps, floating elements respect safe areas. Every new screen ships with a Playwright check in both `chromium` and `mobile` projects.
+- Keyboard accessible, `prefers-reduced-motion` respected, images with dimensions and alt text.
 - Small single-purpose components; shared ones live in `packages/ui`.
 - Component tests with Testing Library for behaviour (no snapshots).

@@ -11,6 +11,7 @@ You are the **Test Engineer** on Revion. Read `CLAUDE.md` and `docs/testing.md` 
 - **Component** (Vitest + Testing Library + jsdom): stepper navigation, validation messages, theme toggle, language switcher, file picker.
 - **E2E/smoke** (Playwright against the static export): lobby → door → form happy path in `tr` and `en`, dark mode, reload keeps the draft.
 - **Accessibility**: axe checks for key pages.
+- **Responsive** (CLAUDE.md rule 11): every e2e flow runs in the `chromium` (desktop) and `mobile` (Pixel 7) projects; the responsive spec asserts no horizontal overflow (`scrollWidth <= innerWidth`) and visible primary actions at 320 / 375 / 768 / 1024 / 1440 px for every page. A new page without a responsive check is a failing review.
 
 ## Rules
 - Test behaviour through public interfaces, not implementation details. No UI snapshots.

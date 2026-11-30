@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload';
-import { isOwner, ownerOnlyField, ROLES, selfOrOwner } from '../access/roles';
+import { isOwner, ownerOnlyField, ownerOrFirstUserField, ROLES, selfOrOwner } from '../access/roles';
 import { auditAfterChange, auditAfterDelete } from '../hooks/audit';
 
 /** Staff accounts only — customers never log in (data-model.md §2.2). */
@@ -25,7 +25,11 @@ export const Users: CollectionConfig = {
     // Only the very first account (created at /admin/create-first-user) becomes owner.
     beforeChange: [
       async ({ data, operation, req }) => {
-        if (operation !== 'create') return data;
+        if (operation !== 'create') {
+          // Never leave an account without a role (would silently lock it out).
+          if (Array.isArray(data.roles) && data.roles.length === 0) throw new Error('En az bir rol seçin.');
+          return data;
+        }
         const { totalDocs } = await req.payload.count({ collection: 'users', overrideAccess: true, req });
         if (totalDocs === 0) return { ...data, roles: ['owner'] };
         if (!Array.isArray(data.roles) || data.roles.length === 0) throw new Error('En az bir rol seçin.');
@@ -41,10 +45,13 @@ export const Users: CollectionConfig = {
       name: 'roles',
       type: 'select',
       hasMany: true,
-      required: true,
+      // Not required in the form: the first account becomes owner automatically;
+      // every later account must get at least one role (enforced in beforeChange).
+      required: false,
+      admin: { description: { tr: 'İlk hesap otomatik olarak yönetici olur.', en: 'The first account becomes owner automatically.' } },
       defaultValue: [],
       saveToJWT: true,
-      access: { create: ownerOnlyField, update: ownerOnlyField },
+      access: { create: ownerOrFirstUserField, update: ownerOnlyField },
       label: { tr: 'Roller', en: 'Roles' },
       options: ROLES.map((role) => ({
         value: role,

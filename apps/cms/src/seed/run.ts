@@ -10,7 +10,7 @@ import { formDefinitionSchema, type DoorInput, type LocalizedString } from '@rev
 import config from '../payload.config';
 import { createCmsLogger } from '../lib/logger';
 // Phase-1 content (packages/content) seeds a fresh environment.
-import { doors, engineeringForm, homeownersForm, postsEn, postsTr, projectsForm, siteConfig } from '@revion/content';
+import { doors, engineeringForm, homeownersForm, mechanicalForm, postsEn, postsTr, projectsForm, siteConfig } from '@revion/content';
 
 const log = createCmsLogger('seed');
 type Locale = 'tr' | 'en';
@@ -30,7 +30,7 @@ const cards = (items: DoorInput['problems'], locale: Locale) =>
 
 async function seedForms(payload: Payload) {
   const ids: Record<string, string | number> = {};
-  for (const raw of [homeownersForm, projectsForm, engineeringForm]) {
+  for (const raw of [homeownersForm, mechanicalForm, projectsForm, engineeringForm]) {
     const definition = formDefinitionSchema.parse(raw);
     const doc = await upsert(
       payload,
@@ -129,6 +129,8 @@ async function seedSettings(payload: Payload) {
         name: siteConfig.name,
         legalName: siteConfig.legalName,
         slogan: pick(siteConfig.slogan, locale),
+        heroSubtitle: pick(siteConfig.heroSubtitle, locale),
+        disclaimer: pick(siteConfig.disclaimer, locale),
         description: pick(siteConfig.description, locale),
         phone: siteConfig.contact.phone,
         whatsapp: siteConfig.contact.whatsapp,

@@ -2,6 +2,7 @@ import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload';
 import { formDefinitionSchema, piiFieldIds } from '@revion/schemas';
 import { anyone, hasRole, isContentEditor } from '../access/roles';
 import { doorSelect } from '../fields/common';
+import { sameJson } from '../lib/stable-json';
 import { auditAfterChange } from '../hooks/audit';
 
 /**
@@ -22,7 +23,8 @@ const protectReferencedVersions: CollectionBeforeChangeHook = async ({ operation
   if ([...before].some((id) => !after.has(id)) && !hasRole(req.user as never, 'owner')) {
     throw new Error('Kişisel veri (pii) işaretini yalnızca yönetici kaldırabilir.');
   }
-  const definitionChanged = JSON.stringify(originalDoc.definition) !== JSON.stringify(data.definition);
+  // Order-insensitive: jsonb reorders keys, plain JSON.stringify gave false positives.
+  const definitionChanged = data.definition !== undefined && !sameJson(originalDoc.definition, data.definition);
   if (!definitionChanged) return data;
   const used = await req.payload.count({ collection: 'leads', where: { formDefinition: { equals: originalDoc.id } }, req });
   if (used.totalDocs > 0) {

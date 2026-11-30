@@ -2,11 +2,13 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('lobby & navigation', () => {
-  test('root redirects to Turkish lobby with three doors', async ({ page }) => {
+  test('root redirects to Turkish lobby with four doors, subtitle and disclaimer', async ({ page }) => {
     await page.goto('./');
     await expect(page).toHaveURL(/\/tr\/$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Binaların Fiziğini Değiştiriyoruz');
-    await expect(page.locator('#kapilar li')).toHaveCount(3);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lüks görünen değil, duyulmayandır.');
+    await expect(page.getByText('görünmeyen sistemlerde kurulur')).toBeVisible();
+    await expect(page.getByText('sıfır ses', { exact: false })).toBeVisible();
+    await expect(page.locator('#kapilar li')).toHaveCount(4);
   });
 
   test('door page speaks to its own audience only', async ({ page }) => {

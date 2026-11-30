@@ -27,6 +27,14 @@ export const UPLOAD_POLICIES = {
     maxFileBytes: 50 * MB,
     maxTotalBytes: 150 * MB,
   },
+  /** Plant rooms: photos/videos/recordings of the machine, measurement PDFs. */
+  mechanical: {
+    id: 'mechanical',
+    allowedKinds: [...IMAGES, 'pdf', ...MEDIA],
+    maxFiles: 10,
+    maxFileBytes: 50 * MB,
+    maxTotalBytes: 150 * MB,
+  },
   /** Contractors/architects: plus project PDFs and DWG drawings. */
   projects: {
     id: 'projects',

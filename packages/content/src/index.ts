@@ -8,6 +8,7 @@ export { postsTr } from './blog/posts-tr';
 export { doors } from './doors';
 export { engineeringForm } from './forms/engineering';
 export { homeownersForm } from './forms/homeowners';
+export { mechanicalForm } from './forms/mechanical';
 export { projectsForm } from './forms/projects';
 export { siteConfig } from './site';
 export { t } from './helpers';

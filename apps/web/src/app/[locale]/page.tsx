@@ -33,7 +33,7 @@ export default async function LobbyPage({ params }: { params: Promise<{ locale: 
           <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl leading-[1.1] sm:text-6xl">
             {localize(site.slogan, locale)}
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-muted">{localize(site.description, locale)}</p>
+          <p className="mx-auto mt-5 max-w-2xl text-base text-muted sm:text-lg">{localize(site.heroSubtitle, locale)}</p>
         </Container>
       </section>
 
@@ -42,7 +42,7 @@ export default async function LobbyPage({ params }: { params: Promise<{ locale: 
           <h2 id="doors-title" className="mb-6 text-center text-sm font-semibold tracking-wide text-muted uppercase">
             {t('choose')}
           </h2>
-          <ul className="grid gap-5 md:grid-cols-3">
+          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {doors.map((door) => (
               <li key={door.id} data-door={door.id}>
                 <Link
@@ -53,7 +53,7 @@ export default async function LobbyPage({ params }: { params: Promise<{ locale: 
                   <span className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-2 text-(--door)">
                     <Icon name={door.icon} className="h-7 w-7" />
                   </span>
-                  <span className="font-display text-2xl">{localize(door.label, locale)}</span>
+                  <span className="font-display text-xl leading-snug break-words sm:text-2xl">{localize(door.label, locale)}</span>
                   <span className="mt-3 flex-1 text-muted">{localize(door.teaser, locale)}</span>
                   <span className="mt-6 inline-flex items-center gap-2 font-medium text-(--door)">
                     {t('enter')}
@@ -87,6 +87,9 @@ export default async function LobbyPage({ params }: { params: Promise<{ locale: 
             </li>
           ))}
         </ul>
+        <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-relaxed text-muted">
+          {localize(site.disclaimer, locale)}
+        </p>
       </Container>
     </>
   );

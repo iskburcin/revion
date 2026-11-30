@@ -195,6 +195,8 @@ describe('content schemas', () => {
       name: 'Revion',
       legalName: 'Revion',
       slogan: t('s'),
+      heroSubtitle: t('h'),
+      disclaimer: t('x'),
       description: t('d'),
       contact: {
         phone: '+90',

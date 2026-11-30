@@ -2,7 +2,7 @@
 
 Status: **design draft** (2026-11-27, DBA design round, no code yet) · Owner: dba agent.
 Source of truth for shapes: `packages/schemas` (Zod). This page describes how those shapes are **persisted**.
-Open business inputs are marked `TODO(client)` / `TODO(client/lawyer)` and map to `docs/questions/01-client-questions.md`.
+Open business inputs are marked `TODO(client)` / `TODO(client/lawyer)` and map to the client questionnaire (kept privately in `docs/private/questions/`).
 
 ---
 
@@ -68,7 +68,7 @@ enforced separately and do not need to fit in IndexedDB.)
 2. `onupgradeneeded` runs an ordered list `migrations[oldVersion+1 .. newVersion]`; each step is idempotent, lives in
    `packages/storage/src/indexeddb/migrations/NNN-*.ts`, and has a unit test using `fake-indexeddb` starting from the previous version's fixture.
 3. Additive only where possible (new store/index). Destructive changes (drop/rename) copy data within the upgrade transaction;
-   if copying is impossible, drop the store and record it in `docs/changelog/` (drafts are disposable; outbox is not — outbox data must always be migrated).
+   if copying is impossible, drop the store and record it in the private changelog (drafts are disposable; outbox is not — outbox data must always be migrated).
 4. Handle `onblocked` / `onversionchange`: close the connection and ask the user to reload (other tab open).
 5. On open failure (private mode, corrupted DB): fall back to `InMemoryStorageProvider`, log `error`, continue.
 6. Shape changes inside a value (e.g. `answers`) do **not** bump the DB version; they use `schemaVersion` migrators.

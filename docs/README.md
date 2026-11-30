@@ -1,0 +1,17 @@
+# Documentation
+
+## Public (in git)
+| Folder | Contents |
+|---|---|
+| [`adr/`](adr/) | Architecture Decision Records (0001–0007) |
+| [`architecture/`](architecture/) | Overview, phase-1 plan, data model |
+| [`security/`](security/) | Threat model |
+| [`devops/`](devops/) | Infrastructure, local development, service-worker kill switch |
+| [`testing.md`](testing.md) | Test strategy |
+
+## Private (`docs/private/`, gitignored)
+Kept only on the owner's machine:
+- `user-guide/`: admin panel guide for staff (Turkish).
+- `developer/`: detailed developer docs, including a table-by-table database reference. Regenerate the schema reference with `node scripts/db-docs.mjs`.
+- `changelog/`: version history.
+- `questions/`: client and engineer questionnaires.

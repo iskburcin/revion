@@ -69,7 +69,7 @@ Hafif duvarlarda ses **boşlukta rezonansa** girer ve farklı bir çözüm gerek
     title: 'Apartmanda asansör ve hidrofor gürültüsü: Nedenleri ve çözümleri',
     excerpt:
       'Gece duyulan uğultu, tık sesleri ve titreşim çoğunlukla bina makinelerinden gelir. Çözüm, makineyi yapıdan ayırmaktır.',
-    doors: ['homeowners', 'engineering'],
+    doors: ['homeowners', 'mechanical'],
     category: 'Bina Mekanik Sistemleri',
     tags: ['asansör', 'hidrofor', 'titreşim'],
     publishedAt: '2026-11-15',
@@ -130,7 +130,7 @@ Akustik detaylar tasarım aşamasında çözülürse ek maliyet, inşaat sonras�
     title: 'Endüstriyel gürültü: Ses basınç seviyesini düşürmenin yolları',
     excerpt:
       'Fabrika ve jeneratör odalarında dB(A) seviyesini düşürmek için kaynak–yol–alıcı yaklaşımı ve ölçümün önemi.',
-    doors: ['engineering'],
+    doors: ['engineering', 'mechanical'],
     category: 'Endüstriyel',
     tags: ['dB(A)', 'jeneratör', 'fabrika'],
     publishedAt: '2026-11-05',

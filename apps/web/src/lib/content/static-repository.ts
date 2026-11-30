@@ -14,6 +14,7 @@ import {
   doors as rawDoors,
   engineeringForm,
   homeownersForm,
+  mechanicalForm,
   postsEn,
   postsTr,
   projectsForm,
@@ -52,7 +53,7 @@ export interface StaticContentSources {
 export const defaultSources: StaticContentSources = {
   site: rawSite,
   doors: rawDoors,
-  forms: [homeownersForm, projectsForm, engineeringForm],
+  forms: [homeownersForm, mechanicalForm, projectsForm, engineeringForm],
   posts: { tr: postsTr, en: postsEn },
 };
 

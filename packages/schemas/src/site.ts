@@ -23,6 +23,11 @@ export const siteConfigSchema = z.object({
   name: z.string().min(1),
   legalName: z.string().min(1),
   slogan: localizedStringSchema,
+  /** Line under the slogan on the lobby. */
+  heroSubtitle: localizedStringSchema,
+  /** Small print at the bottom of the lobby (no 'zero noise' promise). */
+  disclaimer: localizedStringSchema,
+  /** Meta description / footer blurb. */
   description: localizedStringSchema,
   contact: z.object({
     phone: z.string().min(1),

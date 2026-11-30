@@ -49,3 +49,15 @@ export const selfOrOwner: Access = (args) => {
 
 /** Only owners can change roles (prevents privilege escalation via self-update). */
 export const ownerOnlyField: FieldAccess = ({ req }) => hasRole(req.user as MaybeUser, 'owner');
+
+/**
+ * Roles on CREATE: owners, or an anonymous visitor on /admin/create-first-user.
+ * Payload rebuilds that form with the visitor's field permissions; denying the
+ * field there made the client schema lack `roles` and crashed the form
+ * ("Cannot use 'in' operator to search for 'hidden' in undefined").
+ * Safe because: collection `create` is owner-only, Payload's first-register
+ * route only works while no user exists, and Users.beforeChange forces the
+ * first account to ['owner'] whatever is submitted.
+ */
+export const ownerOrFirstUserField: FieldAccess = ({ req }) =>
+  !req.user || hasRole(req.user as MaybeUser, 'owner');

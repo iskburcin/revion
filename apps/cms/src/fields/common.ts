@@ -26,9 +26,10 @@ export const doorSelect = (name = 'door', hasMany = false): Field => ({
   options: DOOR_IDS.map((id) => ({
     value: id,
     label: {
-      homeowners: { tr: 'Ev Sahipleri', en: 'Homeowners' },
-      projects: { tr: 'Müteahhit & Mimarlar', en: 'Contractors & Architects' },
-      engineering: { tr: 'Stüdyo & Endüstriyel', en: 'Studio & Industrial' },
+      homeowners: { tr: 'Ev & Konut Yalıtımı', en: 'Home & Residential' },
+      mechanical: { tr: 'Mekanik & Tesisat Daireleri', en: 'Mechanical & Plant Rooms' },
+      projects: { tr: 'İnşaat Aşamasındaki Yapılar & Projeler', en: 'Buildings Under Construction & Projects' },
+      engineering: { tr: 'Stüdyo & Endüstriyel Alanlar', en: 'Studio & Industrial Spaces' },
     }[id],
   })),
 });

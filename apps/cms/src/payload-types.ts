@@ -158,7 +158,7 @@ export interface UserAuthOperations {
  */
 export interface Door {
   id: number;
-  key: 'homeowners' | 'projects' | 'engineering';
+  key: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
   slug: string;
   order?: number | null;
   isPublished?: boolean | null;
@@ -272,7 +272,7 @@ export interface FormDefinition {
    * ör. homeowners-v1
    */
   formKey: string;
-  door: 'homeowners' | 'projects' | 'engineering';
+  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
   version: number;
   isActive?: boolean | null;
   definition:
@@ -293,7 +293,7 @@ export interface FormDefinition {
  */
 export interface Package {
   id: number;
-  door: 'homeowners' | 'projects' | 'engineering';
+  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
   key: string;
   order?: number | null;
   isPublished?: boolean | null;
@@ -320,7 +320,7 @@ export interface Package {
  */
 export interface ServiceCategory {
   id: number;
-  door: 'homeowners' | 'projects' | 'engineering';
+  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
   slug: string;
   parent?: (number | null) | ServiceCategory;
   order?: number | null;
@@ -348,7 +348,7 @@ export interface BlogPost {
    * ## heading, - list, **bold**, [link](https://…)
    */
   body: string;
-  doors: ('homeowners' | 'projects' | 'engineering')[];
+  doors: ('homeowners' | 'mechanical' | 'projects' | 'engineering')[];
   category: string;
   tags?: string[] | null;
   cover?: (number | null) | Media;
@@ -371,7 +371,7 @@ export interface Lead {
   id: number;
   reference: string;
   status: 'new' | 'contacted' | 'survey_scheduled' | 'quoted' | 'won' | 'lost' | 'spam';
-  door: 'homeowners' | 'projects' | 'engineering';
+  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
   assignedTo?: (number | null) | User;
   /**
    * Stored encrypted (KVKK).
@@ -433,7 +433,10 @@ export interface Lead {
 export interface User {
   id: number;
   displayName?: string | null;
-  roles: ('owner' | 'editor' | 'sales' | 'field')[];
+  /**
+   * The first account becomes owner automatically.
+   */
+  roles?: ('owner' | 'editor' | 'sales' | 'field')[] | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1054,6 +1057,11 @@ export interface SiteSetting {
   name: string;
   legalName: string;
   slogan: string;
+  heroSubtitle: string;
+  /**
+   * Shown in small print at the bottom of the lobby.
+   */
+  disclaimer: string;
   description: string;
   logo?: (number | null) | Media;
   phone: string;
@@ -1104,6 +1112,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   name?: T;
   legalName?: T;
   slogan?: T;
+  heroSubtitle?: T;
+  disclaimer?: T;
   description?: T;
   logo?: T;
   phone?: T;

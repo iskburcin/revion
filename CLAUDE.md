@@ -39,9 +39,15 @@ docs/               Architecture, ADRs, security, devops, testing, questions
 8. `apps/web` stays a static export (no server actions/middleware/API routes); server logic lives in `apps/cms` behind ports (services/*) with adapters wired in `services/container.ts`.
 9. KVKK: personal data must stay on Turkish infrastructure (ADR-0003). Third-party embeds are click-to-load.
 10. Public API endpoints: Origin allow-list + rate limit + shared-schema validation; never create leads via generic REST.
+11. **Responsive by design, every item.** Every page, component and state (menus, cards, stepper, file list, dialogs, tables, admin customisations) is designed and implemented mobile-first and must work at **320 px, 375 px, 768 px, 1024 px and ≥1440 px** in portrait and landscape:
+    - no horizontal scroll, no clipped/overlapping text, touch targets ≥ 44×44 px, readable type (≥ 16 px body on mobile);
+    - layouts use fluid grids/flex + Tailwind breakpoints (`sm md lg xl`), never fixed pixel widths for containers;
+    - images/media have intrinsic dimensions and scale (`max-w-full`), long words/URLs wrap (`break-words`);
+    - interactive patterns have a mobile variant (e.g. hamburger nav, stacked stepper buttons, bottom-safe floating buttons);
+    - a feature is not "done" until it is checked at those widths (Playwright `desktop` + `mobile` projects, plus a screenshot review at 320 px for new screens).
 
 ## Feature workflow (agents)
 1. **Design** — relevant agents review the plan (security always; dba for persisted data; devops for build/deploy).
 2. **Implement** — backend/frontend agents (or the orchestrator) implement.
 3. **Verify** — tester runs/extends tests; security reviews the diff.
-4. **Document** — update README/docs/ADR; record results in `docs/changelog/`.
+4. **Document** — update README/docs/ADR; record results in `docs/private/changelog/` (gitignored, owner-only). Private user guide + developer docs live in `docs/private/{user-guide,developer}` — keep them in sync (DB schema: `node scripts/db-docs.mjs`).

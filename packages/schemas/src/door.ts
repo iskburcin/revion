@@ -5,7 +5,8 @@ import { localizedStringSchema } from './i18n';
  * The three "lobby doors" (audiences). Each door has its own tone, content and form.
  * IDs are stable keys; slugs are what appears in the URL.
  */
-export const DOOR_IDS = ['homeowners', 'projects', 'engineering'] as const;
+/** Lobby order (client decision 2026-11-30, ADR-0006): home, plant rooms, projects, studio/industry. */
+export const DOOR_IDS = ['homeowners', 'mechanical', 'projects', 'engineering'] as const;
 export type DoorId = (typeof DOOR_IDS)[number];
 export const doorIdSchema = z.enum(DOOR_IDS);
 
