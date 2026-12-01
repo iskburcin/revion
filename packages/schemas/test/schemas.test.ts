@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   blogPostSchema,
+  resolveRefs,
+  TR_PROVINCE_OPTIONS,
   buildLeadAnswersSchema,
   buildStepSchema,
   formDefinitionSchema,
@@ -64,8 +66,10 @@ const form: FormDefinition = formDefinitionSchema.parse({
   ],
 });
 
-const issuesOf = (result: { success: boolean; error?: { issues: { path: PropertyKey[]; message: string }[] } }) =>
-  Object.fromEntries((result.error?.issues ?? []).map((i) => [i.path.join('.'), i.message]));
+const issuesOf = (result: {
+  success: boolean;
+  error?: { issues: { path: PropertyKey[]; message: string }[] };
+}) => Object.fromEntries((result.error?.issues ?? []).map((i) => [i.path.join('.'), i.message]));
 
 describe('form definitions', () => {
   it('rejects duplicate field ids', () => {
@@ -169,7 +173,9 @@ describe('lead submission envelope', () => {
       submittedAt: '2026-11-27T10:00:00Z',
     };
     expect(leadSubmissionSchema.safeParse({ ...base, website: '' }).success).toBe(true);
-    expect(leadSubmissionSchema.safeParse({ ...base, website: 'spam.example' }).success).toBe(false);
+    expect(leadSubmissionSchema.safeParse({ ...base, website: 'spam.example' }).success).toBe(
+      false,
+    );
   });
 });
 
@@ -217,5 +223,35 @@ describe('content schemas', () => {
     expect(localize({ tr: 'Merhaba', en: '' }, 'en')).toBe('Merhaba');
     expect(isLocale('en')).toBe(true);
     expect(isLocale('de')).toBe(false);
+  });
+});
+
+describe('resolveRefs (curated references, 08 §8.5)', () => {
+  type Item = { id: number; locales: string[] };
+  const opts = {
+    isAvailable: (i: Item, l: string) => i.locales.includes(l),
+    keyOf: (i: Item) => String(i.id),
+  };
+  const a = { id: 1, locales: ['tr', 'en'] };
+  const trOnly = { id: 2, locales: ['tr'] };
+
+  it('filters by showIn and per-locale availability, drops deleted, dedupes, caps', () => {
+    const rows = [
+      { item: a, showIn: ['tr', 'en'] as const },
+      { item: trOnly, showIn: ['tr', 'en'] as const },
+      { item: null, showIn: ['tr'] as const },
+      { item: a, showIn: ['tr'] as const },
+      { item: { id: 3, locales: ['tr', 'en'] }, showIn: ['tr'] as const },
+    ];
+    expect(resolveRefs(rows, 'tr', opts).map((i) => i.id)).toEqual([1, 2, 3]);
+    expect(resolveRefs(rows, 'en', opts).map((i) => i.id)).toEqual([1]);
+    expect(resolveRefs(rows, 'tr', { ...opts, maxRows: 2 }).map((i) => i.id)).toEqual([1, 2]);
+    expect(resolveRefs(undefined, 'tr', opts)).toEqual([]);
+  });
+
+  it('exposes 81 provinces with plate codes', () => {
+    expect(TR_PROVINCE_OPTIONS).toHaveLength(81);
+    expect(TR_PROVINCE_OPTIONS[33]).toEqual({ value: 'tr-34', label: 'İstanbul' });
+    expect(TR_PROVINCE_OPTIONS[5]).toEqual({ value: 'tr-06', label: 'Ankara' });
   });
 });

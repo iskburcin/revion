@@ -4,7 +4,15 @@ import { getEnv } from '../env';
 import { ClamdScanner } from '../lib/clamav';
 import { createCmsLogger } from '../lib/logger';
 import { InMemoryRateLimiter, type RateLimiter } from '../lib/rate-limit';
-import { EmailLeadNotifier, PayloadLeadStore, PayloadUploadStore, S3ObjectStorage } from './adapters';
+import {
+  EmailInviteMailer,
+  EmailLeadNotifier,
+  PayloadInviteDirectory,
+  PayloadLeadStore,
+  PayloadUploadStore,
+  S3ObjectStorage,
+} from './adapters';
+import { InvitationService } from './invitations';
 import { LeadIntakeService } from './lead-intake';
 import { ScanService, type ImageSanitizer } from './scan';
 import { UploadService, type ObjectStorage } from './uploads';
@@ -19,6 +27,7 @@ export interface Services {
   readonly scan: ScanService;
   readonly rateLimiter: RateLimiter;
   readonly storage: ObjectStorage;
+  readonly invitations: InvitationService;
 }
 
 /** Re-encode → drops EXIF/GPS/ICC metadata (sharp keeps none unless asked). */
@@ -60,6 +69,25 @@ export function getServices(payload: Payload): Services {
     }),
     rateLimiter: new InMemoryRateLimiter(env.RATE_LIMIT_PER_MINUTE),
     storage,
+    invitations: new InvitationService({
+      directory: new PayloadInviteDirectory(payload),
+      mailer: new EmailInviteMailer(payload),
+      serverUrl: env.SERVER_URL,
+      logger: createCmsLogger('invitations'),
+      audit: async (action, entityId, actorId) => {
+        await payload.create({
+          collection: 'audit-logs',
+          data: {
+            occurredAt: new Date().toISOString(),
+            action,
+            entityType: 'users',
+            entityId,
+            actor: actorId,
+          } as never,
+          overrideAccess: true,
+        });
+      },
+    }),
   };
   return services;
 }

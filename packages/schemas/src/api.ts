@@ -53,10 +53,28 @@ const cryptoRandom = (): number => {
 };
 
 /** Human-friendly lead reference, e.g. RV-261127-7K3M (no ambiguous 0/O/1/I). */
-export function createLeadReference(now: Date = new Date(), random: () => number = cryptoRandom): string {
+export function createLeadReference(
+  now: Date = new Date(),
+  random: () => number = cryptoRandom,
+): string {
   const yy = String(now.getUTCFullYear()).slice(2);
   const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
   const dd = String(now.getUTCDate()).padStart(2, '0');
-  const suffix = Array.from({ length: 4 }, () => ALPHABET[Math.floor(random() * ALPHABET.length)]).join('');
+  const suffix = Array.from(
+    { length: 4 },
+    () => ALPHABET[Math.floor(random() * ALPHABET.length)],
+  ).join('');
   return `RV-${yy}${mm}${dd}-${suffix}`;
 }
+
+/** Staff roles (single source; the CMS access rules import these). */
+export const STAFF_ROLES = ['owner', 'editor', 'sales', 'field'] as const;
+export type StaffRole = (typeof STAFF_ROLES)[number];
+
+/** Owner invites a staff member (no password: the invitee sets it via the invite link). */
+export const inviteUserSchema = z.object({
+  email: z.email().max(254),
+  displayName: z.string().trim().max(120).optional(),
+  roles: z.array(z.enum(STAFF_ROLES)).min(1).max(STAFF_ROLES.length),
+});
+export type InviteUserRequest = z.infer<typeof inviteUserSchema>;

@@ -23,3 +23,6 @@ next-env.d.ts
 # Private docs (owner's notes, version history, user guide, developer docs).
 # Kept only on the owner's machine — see docs/README.md.
 docs/private/
+
+# Local throwaway scripts
+.tmp/

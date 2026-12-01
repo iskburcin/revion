@@ -1,6 +1,7 @@
 import type { BlogPost } from '@revion/schemas';
 
-type PostInput = Omit<BlogPost, 'locale' | 'author' | 'tags'> & { tags?: string[] };
+type PostInput = Omit<BlogPost, 'locale' | 'author' | 'tags' | 'categories' | 'template'> &
+  Partial<Pick<BlogPost, 'tags' | 'categories' | 'template'>>;
 
 /** Turkish guide articles. Phase 2: "BlogPosts" collection in the CMS. */
 export const postsTr: PostInput[] = [

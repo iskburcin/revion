@@ -18,7 +18,13 @@ import { allowedOrigins, envSchema, getEnv } from '../src/env';
 import { changedFieldNames } from '../src/hooks/audit';
 import { ClamdScanner, encodeInstream, parseClamdReply } from '../src/lib/clamav';
 import { blindIndex, CryptoError, decrypt, encrypt, isEncrypted } from '../src/lib/crypto';
-import { assertAllowedOrigin, errorResponse, HttpError, jsonResponse, readJson } from '../src/lib/http';
+import {
+  assertAllowedOrigin,
+  errorResponse,
+  HttpError,
+  jsonResponse,
+  readJson,
+} from '../src/lib/http';
 import { clientKey, InMemoryRateLimiter } from '../src/lib/rate-limit';
 
 const KEY = 'a'.repeat(64);
@@ -67,7 +73,9 @@ describe('encrypted JSON envelope (regression: must stay valid JSON)', () => {
 describe('stable JSON comparison (regression: jsonb key order)', () => {
   it('treats objects with reordered keys as equal, real changes as different', async () => {
     const { sameJson, stableStringify } = await import('../src/lib/stable-json');
-    expect(sameJson({ a: 1, b: { c: [1, { d: 2, e: 3 }] } }, { b: { c: [1, { e: 3, d: 2 }] }, a: 1 })).toBe(true);
+    expect(
+      sameJson({ a: 1, b: { c: [1, { d: 2, e: 3 }] } }, { b: { c: [1, { e: 3, d: 2 }] }, a: 1 }),
+    ).toBe(true);
     expect(sameJson({ a: 1 }, { a: 2 })).toBe(false);
     expect(sameJson([1, 2], [2, 1])).toBe(false);
     expect(stableStringify({ z: 1, a: null })).toBe('{"a":null,"z":1}');
@@ -87,7 +95,9 @@ describe('rate limiter', () => {
   it('uses only the address appended by the trusted proxy (spoof-resistant)', () => {
     const spoofed = new Headers({ 'x-forwarded-for': 'forged-by-client, 9.9.9.9' });
     expect(clientKey(spoofed, 1)).toBe('9.9.9.9');
-    expect(clientKey(new Headers({ 'x-forwarded-for': 'a, 1.1.1.1, 10.0.0.2' }), 2)).toBe('1.1.1.1');
+    expect(clientKey(new Headers({ 'x-forwarded-for': 'a, 1.1.1.1, 10.0.0.2' }), 2)).toBe(
+      '1.1.1.1',
+    );
     expect(clientKey(spoofed, 0)).toBe('direct');
     expect(clientKey(new Headers(), 1)).toBe('unknown');
   });
@@ -95,9 +105,19 @@ describe('rate limiter', () => {
 
 describe('http helpers', () => {
   it('enforces the Origin allow-list (CSRF)', () => {
-    expect(assertAllowedOrigin(new Headers({ origin: 'http://localhost:3000' }), ['http://localhost:3000'])).toBe('http://localhost:3000');
-    expect(() => assertAllowedOrigin(new Headers({ origin: 'https://evil.example' }), ['http://localhost:3000'])).toThrow(HttpError);
-    expect(() => assertAllowedOrigin(new Headers(), ['http://localhost:3000'])).toThrow('origin_not_allowed');
+    expect(
+      assertAllowedOrigin(new Headers({ origin: 'http://localhost:3000' }), [
+        'http://localhost:3000',
+      ]),
+    ).toBe('http://localhost:3000');
+    expect(() =>
+      assertAllowedOrigin(new Headers({ origin: 'https://evil.example' }), [
+        'http://localhost:3000',
+      ]),
+    ).toThrow(HttpError);
+    expect(() => assertAllowedOrigin(new Headers(), ['http://localhost:3000'])).toThrow(
+      'origin_not_allowed',
+    );
   });
 
   it('never leaks internals in error responses', async () => {
@@ -105,16 +125,29 @@ describe('http helpers', () => {
     expect(internal.status).toBe(500);
     expect(await internal.json()).toEqual({ error: 'internal_error' });
     const known = errorResponse(new HttpError(422, 'invalid_answers', { fields: ['phone'] }));
-    expect(await known.json()).toEqual({ error: 'invalid_answers', details: { fields: ['phone'] } });
+    expect(await known.json()).toEqual({
+      error: 'invalid_answers',
+      details: { fields: ['phone'] },
+    });
     expect(jsonResponse({ ok: 1 }).headers.get('cache-control')).toBe('no-store');
   });
 
   it('parses JSON bodies with size limits', async () => {
     await expect(readJson({ json: async () => ({ a: 1 }) })).resolves.toEqual({ a: 1 });
-    await expect(readJson({ json: async () => { throw new SyntaxError('bad'); } })).rejects.toMatchObject({ status: 400 });
-    await expect(readJson({ json: async () => ({ big: 'x'.repeat(100) }) }, 50)).rejects.toMatchObject({ status: 413 });
+    await expect(
+      readJson({
+        json: async () => {
+          throw new SyntaxError('bad');
+        },
+      }),
+    ).rejects.toMatchObject({ status: 400 });
+    await expect(
+      readJson({ json: async () => ({ big: 'x'.repeat(100) }) }, 50),
+    ).rejects.toMatchObject({ status: 413 });
     const json = vi.fn();
-    await expect(readJson({ json, headers: new Headers({ 'content-length': '999999' }) })).rejects.toMatchObject({ status: 413 });
+    await expect(
+      readJson({ json, headers: new Headers({ 'content-length': '999999' }) }),
+    ).rejects.toMatchObject({ status: 413 });
     expect(json).not.toHaveBeenCalled(); // rejected before buffering the body
   });
 });
@@ -126,8 +159,15 @@ describe('ClamAV client', () => {
     expect(frames[1]!.readUInt32BE()).toBe(65_536);
     expect(frames.at(-1)).toEqual(Buffer.alloc(4));
     expect(parseClamdReply('stream: OK\0')).toEqual({ clean: true });
-    expect(parseClamdReply('stream: Eicar-Signature FOUND\0')).toEqual({ clean: false, reason: 'infected', signature: 'Eicar-Signature' });
-    expect(parseClamdReply('INSTREAM size limit exceeded. ERROR\0')).toEqual({ clean: false, reason: 'error' });
+    expect(parseClamdReply('stream: Eicar-Signature FOUND\0')).toEqual({
+      clean: false,
+      reason: 'infected',
+      signature: 'Eicar-Signature',
+    });
+    expect(parseClamdReply('INSTREAM size limit exceeded. ERROR\0')).toEqual({
+      clean: false,
+      reason: 'error',
+    });
   });
 
   const server = createServer((socket) => {
@@ -135,22 +175,34 @@ describe('ClamAV client', () => {
     socket.on('data', (chunk) => {
       received = Buffer.concat([received, chunk]);
       if (received.subarray(-4).equals(Buffer.alloc(4))) {
-        socket.end(received.includes(Buffer.from('EICAR')) ? 'stream: Eicar-Test-Signature FOUND\0' : 'stream: OK\0');
+        socket.end(
+          received.includes(Buffer.from('EICAR'))
+            ? 'stream: Eicar-Test-Signature FOUND\0'
+            : 'stream: OK\0',
+        );
       }
     });
   });
-  const ready = new Promise<number>((resolve) => server.listen(0, '127.0.0.1', () => resolve((server.address() as AddressInfo).port)));
+  const ready = new Promise<number>((resolve) =>
+    server.listen(0, '127.0.0.1', () => resolve((server.address() as AddressInfo).port)),
+  );
   afterAll(() => server.close());
 
   it('talks to a clamd-compatible server', async () => {
     const scanner = new ClamdScanner('127.0.0.1', await ready);
     await expect(scanner.scan(Buffer.from('hello'))).resolves.toEqual({ clean: true });
-    await expect(scanner.scan(Buffer.from('X5O...EICAR...'))).resolves.toMatchObject({ clean: false, reason: 'infected' });
+    await expect(scanner.scan(Buffer.from('X5O...EICAR...'))).resolves.toMatchObject({
+      clean: false,
+      reason: 'infected',
+    });
   });
 
   it('fails closed when clamd is unreachable', async () => {
     const scanner = new ClamdScanner('127.0.0.1', 1, 2000);
-    await expect(scanner.scan(Buffer.from('x'))).resolves.toEqual({ clean: false, reason: 'error' });
+    await expect(scanner.scan(Buffer.from('x'))).resolves.toEqual({
+      clean: false,
+      reason: 'error',
+    });
   });
 });
 
@@ -203,14 +255,31 @@ describe('access control', () => {
 
 describe('env & audit helpers', () => {
   it('validates configuration and splits origins', () => {
-    const env = getEnv({ NODE_ENV: 'test', ALLOWED_ORIGINS: 'http://a.test, https://b.test' } as NodeJS.ProcessEnv);
+    const env = getEnv({
+      NODE_ENV: 'test',
+      ALLOWED_ORIGINS: 'http://a.test, https://b.test',
+    } as NodeJS.ProcessEnv);
     expect(allowedOrigins(env)).toEqual(['http://a.test', 'https://b.test']);
-    expect(() => getEnv({ NODE_ENV: 'test', LEAD_ENCRYPTION_KEY: 'nope' } as NodeJS.ProcessEnv)).toThrow('LEAD_ENCRYPTION_KEY');
+    expect(() =>
+      getEnv({ NODE_ENV: 'test', LEAD_ENCRYPTION_KEY: 'nope' } as NodeJS.ProcessEnv),
+    ).toThrow('LEAD_ENCRYPTION_KEY');
     expect(envSchema.shape.RATE_LIMIT_PER_MINUTE).toBeDefined();
   });
 
   it('lists changed field names only', () => {
-    expect(changedFieldNames({ status: 'new', phone: 'x', updatedAt: 1 }, { status: 'won', phone: 'x', updatedAt: 2 })).toEqual(['status']);
+    expect(
+      changedFieldNames(
+        { status: 'new', phone: 'x', updatedAt: 1 },
+        { status: 'won', phone: 'x', updatedAt: 2 },
+      ),
+    ).toEqual(['status']);
     expect(changedFieldNames(undefined, { a: 1 })).toEqual(['a']);
+    // Auth internals never appear, not even as names.
+    expect(
+      changedFieldNames(
+        { hash: 'a', salt: 'b', sessions: [] },
+        { hash: 'c', salt: 'd', sessions: [{ id: 1 }], isActive: false },
+      ),
+    ).toEqual(['isActive']);
   });
 });

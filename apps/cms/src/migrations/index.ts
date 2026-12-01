@@ -2,6 +2,9 @@ import * as migration_20261128_185927_initial from './20261128_185927_initial';
 import * as migration_20261128_192456_jobs_schedule_and_access from './20261128_192456_jobs_schedule_and_access';
 import * as migration_20261130_080549_four_doors_site_settings from './20261130_080549_four_doors_site_settings';
 import * as migration_20261201_115958_faqs from './20261201_115958_faqs';
+import * as migration_20261201_124831_invites from './20261201_124831_invites';
+import * as migration_20261201_125624_categories_projects_refs from './20261201_125624_categories_projects_refs';
+import * as migration_20261201_131328_form_builder from './20261201_131328_form_builder';
 
 export const migrations = [
   {
@@ -22,6 +25,21 @@ export const migrations = [
   {
     up: migration_20261201_115958_faqs.up,
     down: migration_20261201_115958_faqs.down,
-    name: '20261201_115958_faqs'
+    name: '20261201_115958_faqs',
+  },
+  {
+    up: migration_20261201_124831_invites.up,
+    down: migration_20261201_124831_invites.down,
+    name: '20261201_124831_invites',
+  },
+  {
+    up: migration_20261201_125624_categories_projects_refs.up,
+    down: migration_20261201_125624_categories_projects_refs.down,
+    name: '20261201_125624_categories_projects_refs',
+  },
+  {
+    up: migration_20261201_131328_form_builder.up,
+    down: migration_20261201_131328_form_builder.down,
+    name: '20261201_131328_form_builder'
   },
 ];

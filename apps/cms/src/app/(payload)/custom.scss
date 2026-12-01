@@ -1,9 +1,370 @@
-/* Revion admin theme: brand accent on top of Payload's design tokens. */
+/*
+ * Revion admin theme (ADR-0009): Payload's admin, dressed in the website's
+ * design language — warm ivory/graphite neutrals, one amber/copper accent,
+ * Inter for UI text, Fraunces for headings. Fonts are self-hosted (KVKK).
+ */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+
 :root {
-  --theme-success-500: #2a7263;
+  --color-base-0: rgb(255, 255, 255);
+  --color-base-50: rgb(246, 244, 239);
+  --color-base-100: rgb(239, 236, 228);
+  --color-base-150: rgb(226, 221, 209);
+  --color-base-200: rgb(212, 207, 195);
+  --color-base-250: rgb(199, 193, 180);
+  --color-base-300: rgb(185, 179, 166);
+  --color-base-350: rgb(170, 165, 152);
+  --color-base-400: rgb(156, 150, 139);
+  --color-base-450: rgb(142, 136, 126);
+  --color-base-500: rgb(127, 122, 112);
+  --color-base-550: rgb(113, 112, 109);
+  --color-base-600: rgb(99, 101, 106);
+  --color-base-650: rgb(85, 91, 103);
+  --color-base-700: rgb(62, 68, 78);
+  --color-base-750: rgb(39, 44, 52);
+  --color-base-800: rgb(27, 31, 38);
+  --color-base-850: rgb(20, 23, 28);
+  --color-base-900: rgb(12, 14, 17);
+  --color-base-950: rgb(8, 10, 12);
+  --color-base-1000: rgb(5, 6, 7);
+  --color-success-0: rgb(255, 253, 248);
+  --color-success-50: rgb(253, 247, 236);
+  --color-success-100: rgb(248, 236, 214);
+  --color-success-150: rgb(244, 226, 191);
+  --color-success-200: rgb(239, 216, 173);
+  --color-success-250: rgb(235, 206, 156);
+  --color-success-300: rgb(230, 196, 138);
+  --color-success-350: rgb(224, 182, 115);
+  --color-success-400: rgb(217, 168, 92);
+  --color-success-450: rgb(201, 151, 72);
+  --color-success-500: rgb(185, 134, 52);
+  --color-success-550: rgb(162, 114, 40);
+  --color-success-600: rgb(138, 93, 28);
+  --color-success-650: rgb(125, 84, 25);
+  --color-success-700: rgb(112, 74, 22);
+  --color-success-750: rgb(99, 65, 20);
+  --color-success-800: rgb(86, 56, 17);
+  --color-success-850: rgb(69, 45, 15);
+  --color-success-900: rgb(53, 34, 12);
+  --color-success-950: rgb(36, 23, 10);
+  --color-success-1000: rgb(18, 11, 4);
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --rv-font-display: 'Fraunces Variable', Georgia, serif;
+  --rv-accent: var(--color-success-600);
+  --rv-accent-ink: #ffffff;
+  --rv-radius: 14px;
+  --rv-radius-lg: 22px;
+  --rv-shadow: 0 1px 2px rgb(20 20 20 / 0.04), 0 8px 24px rgb(20 20 20 / 0.06);
+  --style-radius-s: 8px;
+  --style-radius-m: 12px;
+  --style-radius-l: 18px;
 }
 
-.nav__brand,
-.graphic-logo {
-  font-family: Georgia, 'Times New Roman', serif;
+html[data-theme='dark'] {
+  --rv-accent: var(--color-success-400);
+  --rv-accent-ink: #14110a;
+  --rv-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+.doc-header__title,
+.render-title,
+.list-header h1,
+.collection-list__title {
+  font-family: var(--rv-font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  background: var(--theme-elevation-50);
+  border-right: 1px solid var(--theme-border-color);
+}
+.nav-group__toggle {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-500);
+}
+.nav__link {
+  border-radius: 10px;
+  margin: 1px 0;
+}
+.nav__link:hover,
+.nav__link.active,
+.nav__link--active {
+  background: var(--theme-elevation-100);
+  color: var(--theme-text);
+}
+.nav__link.active::before,
+.nav__link--active::before {
+  background: var(--rv-accent);
+}
+
+/* ---------- Buttons ---------- */
+.btn--style-primary {
+  background: var(--rv-accent);
+  color: var(--rv-accent-ink);
+  border-radius: 999px;
+}
+.btn--style-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--rv-accent) 88%, black);
+  color: var(--rv-accent-ink);
+}
+.btn--style-secondary,
+.btn--style-pill {
+  border-radius: 999px;
+}
+
+/* ---------- Surfaces ---------- */
+.card,
+.collection-list .table,
+.field-type.array-field .array-field__row,
+.field-type.blocks-field .blocks-field__row {
+  border-radius: var(--rv-radius);
+}
+.table table {
+  border-radius: var(--rv-radius);
+  overflow: hidden;
+}
+.table thead th {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-500);
+}
+.pill {
+  border-radius: 999px;
+}
+
+/* ---------- Login ---------- */
+.template-minimal {
+  background:
+    radial-gradient(
+      60rem 30rem at 50% -10%,
+      color-mix(in srgb, var(--rv-accent) 16%, transparent),
+      transparent
+    ),
+    var(--theme-bg);
+}
+.template-minimal__wrap {
+  background: var(--theme-elevation-0);
+  border: 1px solid var(--theme-border-color);
+  border-radius: var(--rv-radius-lg);
+  box-shadow: var(--rv-shadow);
+  padding: 2.5rem 2rem;
+  max-width: 28rem;
+}
+
+/* ---------- Revion components (dashboard, invite, badges) ---------- */
+.rv-page {
+  padding: 2rem var(--gutter-h, 2rem) 3rem;
+  max-width: 100rem;
+}
+.rv-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+.rv-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rv-accent);
+  margin: 0 0 0.35rem;
+}
+.rv-title {
+  font-family: var(--rv-font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 1.1;
+  margin: 0;
+}
+.rv-muted {
+  color: var(--theme-elevation-500);
+}
+.rv-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.rv-grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+.rv-card {
+  background: var(--theme-elevation-0);
+  border: 1px solid var(--theme-border-color);
+  border-radius: var(--rv-radius-lg);
+  box-shadow: var(--rv-shadow);
+  padding: 1.25rem 1.4rem;
+  min-width: 0;
+}
+.rv-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.9rem;
+}
+.rv-kpi__label {
+  font-size: 0.8rem;
+  color: var(--theme-elevation-500);
+  margin: 0;
+}
+.rv-kpi__value {
+  font-family: var(--rv-font-display);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  margin: 0.35rem 0 0;
+}
+.rv-kpi__value--accent {
+  color: var(--rv-accent);
+}
+.rv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.rv-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--theme-border-color);
+  background: var(--theme-elevation-0);
+  color: var(--theme-text);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.rv-action:hover {
+  border-color: var(--rv-accent);
+}
+.rv-action--primary {
+  background: var(--rv-accent);
+  color: var(--rv-accent-ink);
+  border-color: transparent;
+}
+.rv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rv-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--theme-border-color);
+}
+.rv-list li:first-child {
+  border-top: 0;
+}
+.rv-list a {
+  color: var(--theme-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+.rv-list a:hover {
+  color: var(--rv-accent);
+}
+.rv-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--theme-elevation-100);
+  color: var(--theme-elevation-800);
+  white-space: nowrap;
+}
+.rv-badge--accent {
+  background: color-mix(in srgb, var(--rv-accent) 18%, transparent);
+  color: var(--rv-accent);
+}
+.rv-badge--ok {
+  background: var(--theme-success-100);
+  color: var(--theme-success-800);
+}
+.rv-badge--warn {
+  background: var(--theme-warning-100);
+  color: var(--theme-warning-800);
+}
+.rv-badge--muted {
+  background: var(--theme-elevation-100);
+  color: var(--theme-elevation-500);
+}
+.rv-empty {
+  color: var(--theme-elevation-500);
+  font-size: 0.9rem;
+  margin: 0;
+}
+.rv-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+}
+.rv-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.rv-form input,
+.rv-form select {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--theme-border-color);
+  background: var(--theme-input-bg);
+  color: var(--theme-text);
+  padding: 0.5rem 0.8rem;
+  font: inherit;
+}
+.rv-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.rv-roles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 500;
+  border: 1px solid var(--theme-border-color);
+  border-radius: 12px;
+  padding: 0.45rem 0.9rem;
+  min-height: 44px;
+}
+.rv-alert {
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  background: var(--theme-elevation-100);
+}
+.rv-alert--ok {
+  background: var(--theme-success-100);
+  color: var(--theme-success-900);
+}
+.rv-alert--error {
+  background: var(--theme-error-100);
+  color: var(--theme-error-800);
+}
+
+@media (max-width: 768px) {
+  .rv-page {
+    padding: 1.25rem 1rem 2rem;
+  }
+  .rv-kpi__value {
+    font-size: 1.8rem;
+  }
 }

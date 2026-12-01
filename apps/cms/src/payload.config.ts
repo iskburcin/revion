@@ -10,6 +10,8 @@ import sharp from 'sharp';
 import { AuditLogs } from './collections/AuditLogs';
 import { BlogPosts } from './collections/BlogPosts';
 import { Doors } from './collections/Doors';
+import { Categories } from './collections/Categories';
+import { Projects } from './collections/Projects';
 import { FormDefinitions } from './collections/FormDefinitions';
 import { LeadFiles } from './collections/LeadFiles';
 import { Leads } from './collections/Leads';
@@ -32,7 +34,25 @@ export default buildConfig({
   secret: env.PAYLOAD_SECRET,
   admin: {
     user: Users.slug,
-    meta: { titleSuffix: '· Revion Yönetim' },
+    meta: {
+      titleSuffix: '· Revion Yönetim',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
+    },
+    // Revion design (ADR-0009): brand marks, own dashboard, theme in custom.scss.
+    components: {
+      graphics: {
+        Logo: '/components/admin/Brand#Logo',
+        Icon: '/components/admin/Brand#Icon',
+      },
+      views: {
+        dashboard: { Component: '/components/admin/Dashboard#Dashboard' },
+        invite: {
+          Component: '/components/admin/InviteView#InviteView',
+          path: '/davet',
+          meta: { title: 'Kullanıcı davet et' },
+        },
+      },
+    },
     importMap: { baseDir: path.resolve(dirname) },
   },
   // Admin UI language (Turkish first).
@@ -46,7 +66,20 @@ export default buildConfig({
     defaultLocale: 'tr',
     fallback: true,
   },
-  collections: [Doors, Packages, ServiceCategories, BlogPosts, Media, FormDefinitions, Leads, LeadFiles, Users, AuditLogs],
+  collections: [
+    Doors,
+    Packages,
+    ServiceCategories,
+    Categories,
+    BlogPosts,
+    Projects,
+    Media,
+    FormDefinitions,
+    Leads,
+    LeadFiles,
+    Users,
+    AuditLogs,
+  ],
   globals: [SiteSettings],
   endpoints: publicEndpoints,
   // Staff cookies are accepted ONLY from the admin origin. The website talks to the

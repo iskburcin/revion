@@ -70,7 +70,9 @@ export interface Config {
     doors: Door;
     packages: Package;
     'service-categories': ServiceCategory;
+    categories: Category;
     'blog-posts': BlogPost;
+    projects: Project;
     media: Media;
     'form-definitions': FormDefinition;
     leads: Lead;
@@ -92,7 +94,9 @@ export interface Config {
     doors: DoorsSelect<false> | DoorsSelect<true>;
     packages: PackagesSelect<false> | PackagesSelect<true>;
     'service-categories': ServiceCategoriesSelect<false> | ServiceCategoriesSelect<true>;
+    categories: CategoriesSelect<false> | CategoriesSelect<true>;
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'form-definitions': FormDefinitionsSelect<false> | FormDefinitionsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
@@ -212,6 +216,24 @@ export interface Door {
       }[]
     | null;
   form?: (number | null) | FormDefinition;
+  /**
+   * Projects / posts shown on this door page (only items tagged with this door).
+   */
+  featured?:
+    | {
+        item:
+          | {
+              relationTo: 'projects';
+              value: number | Project;
+            }
+          | {
+              relationTo: 'blog-posts';
+              value: number | BlogPost;
+            };
+        showIn: ('tr' | 'en')[];
+        id?: string | null;
+      }[]
+    | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -268,21 +290,184 @@ export interface Media {
   };
 }
 /**
- * Steps, fields and guide notes of the stepper forms.
+ * Questions of the stepper forms: steps → questions → options, with info boxes and blog links.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "form-definitions".
  */
 export interface FormDefinition {
   id: number;
+  steps?:
+    | {
+        /**
+         * Stable identifier used in reports.
+         */
+        key: string;
+        title: string;
+        description?: string | null;
+        fields?:
+          | (
+              | {
+                  /**
+                   * Stable identifier used in reports.
+                   */
+                  key: string;
+                  label: string;
+                  help?: string | null;
+                  required?: boolean | null;
+                  pii?: boolean | null;
+                  guide?: {
+                    enabled?: boolean | null;
+                    title?: string | null;
+                    blog?: (number | null) | BlogPost;
+                    body?: string | null;
+                  };
+                  multiple?: boolean | null;
+                  options?:
+                    | {
+                        value: string;
+                        label: string;
+                        icon?: string | null;
+                        hint?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'fdChoice';
+                }
+              | {
+                  /**
+                   * Stable identifier used in reports.
+                   */
+                  key: string;
+                  label: string;
+                  help?: string | null;
+                  required?: boolean | null;
+                  pii?: boolean | null;
+                  guide?: {
+                    enabled?: boolean | null;
+                    title?: string | null;
+                    blog?: (number | null) | BlogPost;
+                    body?: string | null;
+                  };
+                  variant?: ('text' | 'textarea') | null;
+                  maxLength?: number | null;
+                  placeholder?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'fdText';
+                }
+              | {
+                  /**
+                   * Stable identifier used in reports.
+                   */
+                  key: string;
+                  label: string;
+                  help?: string | null;
+                  required?: boolean | null;
+                  pii?: boolean | null;
+                  guide?: {
+                    enabled?: boolean | null;
+                    title?: string | null;
+                    blog?: (number | null) | BlogPost;
+                    body?: string | null;
+                  };
+                  min?: number | null;
+                  max?: number | null;
+                  unit?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'fdNumber';
+                }
+              | {
+                  /**
+                   * Stable identifier used in reports.
+                   */
+                  key: string;
+                  label: string;
+                  help?: string | null;
+                  required?: boolean | null;
+                  pii?: boolean | null;
+                  guide?: {
+                    enabled?: boolean | null;
+                    title?: string | null;
+                    blog?: (number | null) | BlogPost;
+                    body?: string | null;
+                  };
+                  variant?: ('email' | 'tel') | null;
+                  placeholder?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'fdContact';
+                }
+              | {
+                  /**
+                   * Stable identifier used in reports.
+                   */
+                  key: string;
+                  label: string;
+                  help?: string | null;
+                  required?: boolean | null;
+                  pii?: boolean | null;
+                  guide?: {
+                    enabled?: boolean | null;
+                    title?: string | null;
+                    blog?: (number | null) | BlogPost;
+                    body?: string | null;
+                  };
+                  policyId: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'fdFiles';
+                }
+              | {
+                  /**
+                   * Stable identifier used in reports.
+                   */
+                  key: string;
+                  label: string;
+                  help?: string | null;
+                  required?: boolean | null;
+                  pii?: boolean | null;
+                  guide?: {
+                    enabled?: boolean | null;
+                    title?: string | null;
+                    blog?: (number | null) | BlogPost;
+                    body?: string | null;
+                  };
+                  documentHref: string;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'fdConsent';
+                }
+            )[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * ör. homeowners-v1
    */
   formKey: string;
   door: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
   version: number;
+  /**
+   * An active form must be complete in both languages.
+   */
   isActive?: boolean | null;
-  definition:
+  lockedAt?: string | null;
+  definition?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  definitionHash?: string | null;
+  compileErrors?:
     | {
         [k: string]: unknown;
       }
@@ -293,6 +478,203 @@ export interface FormDefinition {
     | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-posts".
+ */
+export interface BlogPost {
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string;
+  /**
+   * ## heading, - list, **bold**, [link](https://…)
+   */
+  body: string;
+  doors: ('homeowners' | 'mechanical' | 'projects' | 'engineering')[];
+  categories?: (number | Category)[] | null;
+  /**
+   * Use "Categories" instead.
+   */
+  category?: string | null;
+  tags?: string[] | null;
+  cover?: (number | null) | Media;
+  template: 'standard' | 'guide';
+  author?: string | null;
+  publishedAt: string;
+  readingMinutes?: number | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Shared categories for posts and projects. Max 2 levels.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  name: string;
+  slug: string;
+  description?: string | null;
+  scope: 'blog' | 'project' | 'both';
+  parent?: (number | null) | Category;
+  order?: number | null;
+  isPublished?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Completed work.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: number;
+  title: string;
+  summary: string;
+  /**
+   * Problem → solution → result.
+   */
+  body?: string | null;
+  cover?: (number | null) | Media;
+  gallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  beforeAfter?:
+    | {
+        before: number | Media;
+        after: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  doors: ('homeowners' | 'mechanical' | 'projects' | 'engineering')[];
+  categories?: (number | Category)[] | null;
+  /**
+   * Province and optional district only.
+   */
+  location?: {
+    city?:
+      | (
+          | 'tr-01'
+          | 'tr-02'
+          | 'tr-03'
+          | 'tr-04'
+          | 'tr-05'
+          | 'tr-06'
+          | 'tr-07'
+          | 'tr-08'
+          | 'tr-09'
+          | 'tr-10'
+          | 'tr-11'
+          | 'tr-12'
+          | 'tr-13'
+          | 'tr-14'
+          | 'tr-15'
+          | 'tr-16'
+          | 'tr-17'
+          | 'tr-18'
+          | 'tr-19'
+          | 'tr-20'
+          | 'tr-21'
+          | 'tr-22'
+          | 'tr-23'
+          | 'tr-24'
+          | 'tr-25'
+          | 'tr-26'
+          | 'tr-27'
+          | 'tr-28'
+          | 'tr-29'
+          | 'tr-30'
+          | 'tr-31'
+          | 'tr-32'
+          | 'tr-33'
+          | 'tr-34'
+          | 'tr-35'
+          | 'tr-36'
+          | 'tr-37'
+          | 'tr-38'
+          | 'tr-39'
+          | 'tr-40'
+          | 'tr-41'
+          | 'tr-42'
+          | 'tr-43'
+          | 'tr-44'
+          | 'tr-45'
+          | 'tr-46'
+          | 'tr-47'
+          | 'tr-48'
+          | 'tr-49'
+          | 'tr-50'
+          | 'tr-51'
+          | 'tr-52'
+          | 'tr-53'
+          | 'tr-54'
+          | 'tr-55'
+          | 'tr-56'
+          | 'tr-57'
+          | 'tr-58'
+          | 'tr-59'
+          | 'tr-60'
+          | 'tr-61'
+          | 'tr-62'
+          | 'tr-63'
+          | 'tr-64'
+          | 'tr-65'
+          | 'tr-66'
+          | 'tr-67'
+          | 'tr-68'
+          | 'tr-69'
+          | 'tr-70'
+          | 'tr-71'
+          | 'tr-72'
+          | 'tr-73'
+          | 'tr-74'
+          | 'tr-75'
+          | 'tr-76'
+          | 'tr-77'
+          | 'tr-78'
+          | 'tr-79'
+          | 'tr-80'
+          | 'tr-81'
+        )
+      | null;
+    /**
+     * Recommended empty for homes.
+     */
+    district?: string | null;
+  };
+  year?: number | null;
+  /**
+   * Customer names, addresses or recognisable home photos require written consent.
+   */
+  consent?: {
+    basis?: ('no-personal-data' | 'written-consent') | null;
+    recordRef?: string | null;
+    recordedAt?: string | null;
+  };
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  slug: string;
+  template: 'gallery-first' | 'story' | 'before-after';
+  publishedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -341,34 +723,6 @@ export interface ServiceCategory {
   image?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "blog-posts".
- */
-export interface BlogPost {
-  id: number;
-  slug: string;
-  title: string;
-  excerpt: string;
-  /**
-   * ## heading, - list, **bold**, [link](https://…)
-   */
-  body: string;
-  doors: ('homeowners' | 'mechanical' | 'projects' | 'engineering')[];
-  category: string;
-  tags?: string[] | null;
-  cover?: (number | null) | Media;
-  author?: string | null;
-  publishedAt: string;
-  readingMinutes?: number | null;
-  seo?: {
-    title?: string | null;
-    description?: string | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -434,6 +788,8 @@ export interface Lead {
   createdAt: string;
 }
 /**
+ * Only invited people can sign in. Use "Invite user" to add someone.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -444,6 +800,15 @@ export interface User {
    * The first account becomes owner automatically.
    */
   roles?: ('owner' | 'editor' | 'sales' | 'field')[] | null;
+  /**
+   * Unticking closes the account and ends its sessions.
+   */
+  isActive?: boolean | null;
+  inviteStatus?: ('pending' | 'accepted' | 'expired' | 'send_failed') | null;
+  invitedAt?: string | null;
+  invitedBy?: (number | null) | User;
+  inviteAcceptedAt?: string | null;
+  deactivatedAt?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -636,8 +1001,16 @@ export interface PayloadLockedDocument {
         value: number | ServiceCategory;
       } | null)
     | ({
+        relationTo: 'categories';
+        value: number | Category;
+      } | null)
+    | ({
         relationTo: 'blog-posts';
         value: number | BlogPost;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: number | Project;
       } | null)
     | ({
         relationTo: 'media';
@@ -757,6 +1130,13 @@ export interface DoorsSelect<T extends boolean = true> {
         id?: T;
       };
   form?: T;
+  featured?:
+    | T
+    | {
+        item?: T;
+        showIn?: T;
+        id?: T;
+      };
   seo?:
     | T
     | {
@@ -811,6 +1191,21 @@ export interface ServiceCategoriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  scope?: T;
+  parent?: T;
+  order?: T;
+  isPublished?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "blog-posts_select".
  */
 export interface BlogPostsSelect<T extends boolean = true> {
@@ -819,9 +1214,11 @@ export interface BlogPostsSelect<T extends boolean = true> {
   excerpt?: T;
   body?: T;
   doors?: T;
+  categories?: T;
   category?: T;
   tags?: T;
   cover?: T;
+  template?: T;
   author?: T;
   publishedAt?: T;
   readingMinutes?: T;
@@ -831,6 +1228,59 @@ export interface BlogPostsSelect<T extends boolean = true> {
         title?: T;
         description?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  body?: T;
+  cover?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  beforeAfter?:
+    | T
+    | {
+        before?: T;
+        after?: T;
+        caption?: T;
+        id?: T;
+      };
+  doors?: T;
+  categories?: T;
+  location?:
+    | T
+    | {
+        city?: T;
+        district?: T;
+      };
+  year?: T;
+  consent?:
+    | T
+    | {
+        basis?: T;
+        recordRef?: T;
+        recordedAt?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  slug?: T;
+  template?: T;
+  publishedAt?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -895,11 +1345,160 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "form-definitions_select".
  */
 export interface FormDefinitionsSelect<T extends boolean = true> {
+  steps?:
+    | T
+    | {
+        key?: T;
+        title?: T;
+        description?: T;
+        fields?:
+          | T
+          | {
+              fdChoice?:
+                | T
+                | {
+                    key?: T;
+                    label?: T;
+                    help?: T;
+                    required?: T;
+                    pii?: T;
+                    guide?:
+                      | T
+                      | {
+                          enabled?: T;
+                          title?: T;
+                          blog?: T;
+                          body?: T;
+                        };
+                    multiple?: T;
+                    options?:
+                      | T
+                      | {
+                          value?: T;
+                          label?: T;
+                          icon?: T;
+                          hint?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                    blockName?: T;
+                  };
+              fdText?:
+                | T
+                | {
+                    key?: T;
+                    label?: T;
+                    help?: T;
+                    required?: T;
+                    pii?: T;
+                    guide?:
+                      | T
+                      | {
+                          enabled?: T;
+                          title?: T;
+                          blog?: T;
+                          body?: T;
+                        };
+                    variant?: T;
+                    maxLength?: T;
+                    placeholder?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              fdNumber?:
+                | T
+                | {
+                    key?: T;
+                    label?: T;
+                    help?: T;
+                    required?: T;
+                    pii?: T;
+                    guide?:
+                      | T
+                      | {
+                          enabled?: T;
+                          title?: T;
+                          blog?: T;
+                          body?: T;
+                        };
+                    min?: T;
+                    max?: T;
+                    unit?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              fdContact?:
+                | T
+                | {
+                    key?: T;
+                    label?: T;
+                    help?: T;
+                    required?: T;
+                    pii?: T;
+                    guide?:
+                      | T
+                      | {
+                          enabled?: T;
+                          title?: T;
+                          blog?: T;
+                          body?: T;
+                        };
+                    variant?: T;
+                    placeholder?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              fdFiles?:
+                | T
+                | {
+                    key?: T;
+                    label?: T;
+                    help?: T;
+                    required?: T;
+                    pii?: T;
+                    guide?:
+                      | T
+                      | {
+                          enabled?: T;
+                          title?: T;
+                          blog?: T;
+                          body?: T;
+                        };
+                    policyId?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              fdConsent?:
+                | T
+                | {
+                    key?: T;
+                    label?: T;
+                    help?: T;
+                    required?: T;
+                    pii?: T;
+                    guide?:
+                      | T
+                      | {
+                          enabled?: T;
+                          title?: T;
+                          blog?: T;
+                          body?: T;
+                        };
+                    documentHref?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+            };
+        id?: T;
+      };
   formKey?: T;
   door?: T;
   version?: T;
   isActive?: T;
+  lockedAt?: T;
   definition?: T;
+  definitionHash?: T;
+  compileErrors?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -960,6 +1559,12 @@ export interface LeadFilesSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   displayName?: T;
   roles?: T;
+  isActive?: T;
+  inviteStatus?: T;
+  invitedAt?: T;
+  invitedBy?: T;
+  inviteAcceptedAt?: T;
+  deactivatedAt?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -1096,6 +1701,24 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Projects and posts on the home page. Hidden in a language where they are not published.
+   */
+  lobbyFeatured?:
+    | {
+        item:
+          | {
+              relationTo: 'projects';
+              value: number | Project;
+            }
+          | {
+              relationTo: 'blog-posts';
+              value: number | BlogPost;
+            };
+        showIn: ('tr' | 'en')[];
+        id?: string | null;
+      }[]
+    | null;
   social?:
     | {
         platform: 'instagram' | 'linkedin' | 'youtube' | 'facebook' | 'x' | 'tiktok' | 'whatsapp';
@@ -1150,6 +1773,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         question?: T;
         answer?: T;
+        id?: T;
+      };
+  lobbyFeatured?:
+    | T
+    | {
+        item?: T;
+        showIn?: T;
         id?: T;
       };
   social?:

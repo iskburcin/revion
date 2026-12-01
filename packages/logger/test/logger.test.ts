@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { maskString } from '../src/redact';
 import {
   createConsoleTransport,
   createCorrelationId,
@@ -120,6 +121,12 @@ describe('createLogger', () => {
 });
 
 describe('helpers', () => {
+  it('maskString hides reset / invite tokens in links', () => {
+    expect(maskString('open https://cms.example/admin/reset/AbC_12-x9 now')).toBe(
+      'open https://cms.example/admin/reset/[TOKEN] now',
+    );
+  });
+
   it('serializeError handles non-errors', () => {
     expect(serializeError('nope')).toEqual({ name: 'NonError', message: 'nope' });
   });

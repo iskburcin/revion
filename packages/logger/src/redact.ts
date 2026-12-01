@@ -36,12 +36,17 @@ const MAX_DEPTH = 6;
 const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 // Phone-like sequences of 10+ digits (spaces, dashes, dots, parentheses allowed).
 const PHONE_RE = /\+?\d[\d\s().-]{8,}\d/g;
+// Password-reset / invitation links carry a bearer token in the path.
+const RESET_TOKEN_RE = /\/reset\/[A-Za-z0-9_-]+/g;
 
 const normalise = (key: string): string => key.toLowerCase().replace(/[_-]/g, '');
 
-/** Masks e-mail addresses and phone numbers that leak into free text. */
+/** Masks e-mail addresses, phone numbers and reset/invite tokens that leak into free text. */
 export function maskString(value: string): string {
-  return value.replace(EMAIL_RE, '[EMAIL]').replace(PHONE_RE, '[PHONE]');
+  return value
+    .replace(RESET_TOKEN_RE, '/reset/[TOKEN]')
+    .replace(EMAIL_RE, '[EMAIL]')
+    .replace(PHONE_RE, '[PHONE]');
 }
 
 export function createRedactor(extraKeys: readonly string[] = []) {

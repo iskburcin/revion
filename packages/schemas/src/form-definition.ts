@@ -106,12 +106,26 @@ export const formDefinitionSchema = z
   })
   .superRefine((form, ctx) => {
     const seen = new Set<string>();
+    const steps = new Set<string>();
     for (const step of form.steps) {
+      if (steps.has(step.id))
+        ctx.addIssue({ code: 'custom', message: `duplicate step id "${step.id}"` });
+      steps.add(step.id);
       for (const field of step.fields) {
         if (seen.has(field.id)) {
           ctx.addIssue({ code: 'custom', message: `duplicate field id "${field.id}"` });
         }
         seen.add(field.id);
+        if (field.type === 'choice') {
+          const values = field.options.map((o) => o.value);
+          if (new Set(values).size !== values.length)
+            ctx.addIssue({ code: 'custom', message: `duplicate option value in "${field.id}"` });
+        }
+        if (field.type === 'number' && field.min > field.max)
+          ctx.addIssue({ code: 'custom', message: `min > max in "${field.id}"` });
+        // Contact data is always personal data (encrypted at rest, never in shared drafts).
+        if ((field.type === 'email' || field.type === 'tel') && !field.pii)
+          ctx.addIssue({ code: 'custom', message: `"${field.id}" must be pii` });
       }
     }
   });

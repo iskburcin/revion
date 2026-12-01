@@ -11,6 +11,12 @@ import type { FormDefinition } from '@revion/schemas';
 import type { FileKindId } from '@revion/storage';
 import type { Env } from '../env';
 import type { LeadNotifier, LeadStore, NewLead } from './lead-intake';
+import {
+  inviteEmail,
+  type InviteDirectory,
+  type InvitedUser,
+  type InviteMailer,
+} from './invitations';
 import type { ObjectStorage, UploadRecord, UploadStore } from './uploads';
 
 /** Adapters binding the service ports to Payload (Postgres) and S3 (MinIO). */
@@ -44,12 +50,31 @@ export class PayloadLeadStore implements LeadStore {
 
   async createLead(lead: NewLead) {
     const purgeAfter = new Date(Date.now() + LEAD_RETENTION_DAYS * 86_400_000).toISOString();
+    // Lock BEFORE storing: a failure here means no lead was stored, so the visitor's retry is safe.
+    await this.lockForm(lead.formDefinition);
     const doc = await this.payload.create({
       collection: 'leads',
       data: { ...lead, status: 'new', purgeAfter } as never,
       overrideAccess: true,
     });
     return { id: doc.id };
+  }
+
+  /** First lead locks its form version (ADR-0011); no hooks, so the compile step is not re-run. */
+  private async lockForm(id: string | number) {
+    const form = (await this.payload.findByID({
+      collection: 'form-definitions',
+      id,
+      depth: 0,
+      overrideAccess: true,
+    })) as { lockedAt?: string | null };
+    if (!form.lockedAt) {
+      await this.payload.db.updateOne({
+        collection: 'form-definitions',
+        id,
+        data: { lockedAt: new Date().toISOString() },
+      });
+    }
   }
 
   private claimableWhere(uploadIds: readonly string[], draftId: string) {
@@ -106,7 +131,12 @@ export class PayloadUploadStore implements UploadStore {
 
   async find(id: string): Promise<UploadRecord | null> {
     try {
-      const doc = (await this.payload.findByID({ collection: 'lead-files', id, depth: 0, overrideAccess: true })) as unknown as {
+      const doc = (await this.payload.findByID({
+        collection: 'lead-files',
+        id,
+        depth: 0,
+        overrideAccess: true,
+      })) as unknown as {
         id: string | number;
         draftId: string;
         bucket: string;
@@ -123,7 +153,12 @@ export class PayloadUploadStore implements UploadStore {
   }
 
   async update(id: string, patch: Parameters<UploadStore['update']>[1]) {
-    await this.payload.update({ collection: 'lead-files', id, data: patch as never, overrideAccess: true });
+    await this.payload.update({
+      collection: 'lead-files',
+      id,
+      data: patch as never,
+      overrideAccess: true,
+    });
   }
 }
 
@@ -172,7 +207,9 @@ export class S3ObjectStorage implements ObjectStorage {
   }
 
   async put(bucket: string, key: string, body: Buffer, contentType: string) {
-    await this.internal.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: body, ContentType: contentType }));
+    await this.internal.send(
+      new PutObjectCommand({ Bucket: bucket, Key: key, Body: body, ContentType: contentType }),
+    );
   }
 
   async delete(bucket: string, key: string) {
@@ -194,5 +231,98 @@ export class EmailLeadNotifier implements LeadNotifier {
       subject: `Yeni talep: ${reference} (${door})`,
       text: `Yeni bir ön analiz talebi geldi.\n\nReferans: ${reference}\nKapı: ${door}\n\nDetaylar için yönetim paneline giriş yapın: ${this.adminUrl}/admin/collections/leads`,
     });
+  }
+}
+
+/** Invite directory on Payload's users collection (security review R1–R3). */
+export class PayloadInviteDirectory implements InviteDirectory {
+  constructor(private readonly payload: Payload) {}
+
+  private map(doc: Record<string, unknown>): InvitedUser {
+    return {
+      id: doc.id as string | number,
+      email: String(doc.email),
+      isActive: doc.isActive !== false,
+      inviteStatus: (doc.inviteStatus as InvitedUser['inviteStatus']) ?? null,
+    };
+  }
+
+  async findByEmail(email: string) {
+    const { docs } = await this.payload.find({
+      collection: 'users',
+      where: { email: { equals: email } },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    });
+    return docs[0] ? this.map(docs[0] as never) : null;
+  }
+
+  async findById(id: string) {
+    try {
+      return this.map(
+        (await this.payload.findByID({
+          collection: 'users',
+          id,
+          depth: 0,
+          overrideAccess: true,
+        })) as never,
+      );
+    } catch {
+      return null;
+    }
+  }
+
+  async create(data: Parameters<InviteDirectory['create']>[0]) {
+    const doc = await this.payload.create({
+      collection: 'users',
+      data: { ...data, isActive: true, inviteStatus: 'pending' } as never,
+      overrideAccess: true,
+      // Tells Users.access.create this is the sanctioned invite path.
+      context: { invite: true },
+    });
+    return this.map(doc as never);
+  }
+
+  async issueToken(user: InvitedUser, expiresAt: Date) {
+    const token = await this.payload.forgotPassword({
+      collection: 'users',
+      data: { email: user.email },
+      disableEmail: true,
+      // Lets the users beforeOperation hook tell invites apart from public forgot-password calls.
+      context: { invite: true },
+    });
+    if (!token) throw new Error('reset token not issued');
+    // Invites live 72 h; normal resets keep auth.forgotPassword.expiration (1 h).
+    await this.payload.db.updateOne({
+      collection: 'users',
+      where: { id: { equals: user.id } },
+      data: { resetPasswordExpiration: expiresAt.toISOString() },
+    });
+    return token;
+  }
+
+  async setStatus(
+    id: string | number,
+    status: InvitedUser['inviteStatus'] & string,
+    extra: { invitedAt?: string } = {},
+  ) {
+    await this.payload.update({
+      collection: 'users',
+      id,
+      data: { inviteStatus: status, ...extra } as never,
+      overrideAccess: true,
+      context: { system: true },
+    });
+  }
+}
+
+/** Invite e-mails through Payload's configured mail transport (Mailpit in dev). */
+export class EmailInviteMailer implements InviteMailer {
+  constructor(private readonly payload: Payload) {}
+
+  async send(input: Parameters<InviteMailer['send']>[0]) {
+    const { subject, text, html } = inviteEmail(input);
+    await this.payload.sendEmail({ to: input.to, subject, text, html });
   }
 }
