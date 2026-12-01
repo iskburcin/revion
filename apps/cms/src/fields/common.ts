@@ -73,6 +73,18 @@ export const cardArray = (name: string, label: { tr: string; en: string }): Fiel
   ],
 });
 
+/** Localized question/answer list (accordion + FAQPage on the site). */
+export const faqArray = (name = 'faqs'): Field => ({
+  name,
+  type: 'array',
+  localized: true,
+  label: { tr: 'Sıkça sorulan sorular', en: 'FAQ' },
+  fields: [
+    { name: 'question', type: 'text', required: true, label: { tr: 'Soru', en: 'Question' } },
+    { name: 'answer', type: 'textarea', required: true, label: { tr: 'Cevap', en: 'Answer' } },
+  ],
+});
+
 export const seoGroup: Field = {
   name: 'seo',
   type: 'group',

@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PostCard } from '@/components/blog/post-card';
+import { FaqList } from '@/components/faq/faq-list';
 import { buttonClasses } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Container, Section } from '@/components/ui/layout';
@@ -40,6 +41,7 @@ export default async function DoorPage({ params }: { params: Params }) {
   if (!door) notFound();
   const t = await getTranslations('door');
   const guides = content.listPosts(locale, { door: door.id }).slice(0, 3);
+  const otherDoors = content.listDoors().filter((d) => d.id !== door.id);
   const l = (value: Parameters<typeof localize>[0]) => localize(value, locale);
 
   return (
@@ -150,6 +152,31 @@ export default async function DoorPage({ params }: { params: Params }) {
           </ul>
         </Section>
       )}
+
+      {door.faqs.length > 0 && (
+        <Section id="faq">
+          <FaqList items={door.faqs} locale={locale} title={t('faqTitle')} id={`faq-${door.id}`} />
+        </Section>
+      )}
+
+      <Section id="other" title={t('otherSolutions')} className="bg-surface-2/60">
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {otherDoors.map((other) => (
+            <li key={other.id}>
+              <Link
+                href={`/${other.slug}`}
+                className="group flex h-full gap-4 rounded-2xl border border-border bg-surface p-5 transition hover:border-accent"
+              >
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-accent">
+                  <Icon name={other.icon} className="h-5 w-5" />
+                </span>
+                {/* Label only: each audience must not meet another door's technical copy (ADR-0006). */}
+                <span className="self-center font-semibold break-words">{l(other.label)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Container className="py-16">
         <div className="rounded-3xl bg-ink px-8 py-12 text-center text-bg sm:px-16">

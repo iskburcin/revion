@@ -11,7 +11,9 @@
     "cta": "Free assessment",
     "menu": "Menu",
     "close": "Close",
-    "primary": "Main menu"
+    "primary": "Main menu",
+    "solutions": "Solutions",
+    "allSolutions": "All solutions"
   },
   "theme": {
     "toggle": "Toggle theme",
@@ -34,6 +36,67 @@
       "survey": "On-site survey",
       "clean": "Clean, planned installation",
       "engineering": "Engineering-led solutions"
+    },
+    "ctaPrimary": "Start a free assessment",
+    "ctaSecondary": "Call us",
+    "ctaNote": "No obligation — our engineers review your request and get back to you.",
+    "map": {
+      "title": "Our solutions across a building",
+      "hint": "Tap a point to open the matching solution.",
+      "points": {
+        "mechanical": "Roof and basement plant rooms",
+        "homeowners": "Flats and living spaces",
+        "projects": "Floors under construction",
+        "engineering": "Studios and production spaces"
+      }
+    },
+    "finder": {
+      "title": "Find the right solution",
+      "subtitle": "Two quick questions and we point you to the right door.",
+      "where": "Where is the problem?",
+      "whereOptions": {
+        "homeowners": "In my home / flat",
+        "mechanical": "Plant room, pumps, generator",
+        "projects": "In a project under construction",
+        "engineering": "In a studio, cinema or production space"
+      },
+      "what": "What kind of noise?",
+      "whatOptions": {
+        "airborne": "Voices, music, TV",
+        "impact": "Footsteps, impacts, vibration",
+        "machine": "Machine hum",
+        "unsure": "I'm not sure"
+      },
+      "result": "Recommended solution",
+      "go": "Enter this door",
+      "guide": "Tell noise types apart in one minute",
+      "pick": "First choose where the problem is."
+    },
+    "features": {
+      "title": "How we work",
+      "survey": {
+        "title": "On-site survey and measurement",
+        "body": "We inspect the source and the structure on site and measure dB and vibration when needed."
+      },
+      "engineering": {
+        "title": "Engineering calculation",
+        "body": "Layers and isolators are selected from the structural system and the source."
+      },
+      "clean": {
+        "title": "Clean, planned installation",
+        "body": "Belongings are protected, dust is controlled and the job ends on the planned day."
+      },
+      "verify": {
+        "title": "Verifying the result",
+        "body": "After installation we review the result together, with measurement when needed."
+      }
+    },
+    "db": {
+      "title": "What does a decibel reduction mean?",
+      "body": "Hearing is logarithmic: roughly every 10 dB of reduction makes a sound seem about half as loud.",
+      "label": "{db} dB reduction",
+      "perceived": "Perceived loudness drops by about {pct}%",
+      "note": "General acoustics knowledge; the achievable result depends on the building and the source."
     }
   },
   "door": {
@@ -48,7 +111,9 @@
     "ctaBody": "Our guided form helps you understand the problem better, and helps us come back with the right solution.",
     "ctaButton": "Start assessment",
     "guidesTitle": "Helpful guides",
-    "backToLobby": "Back to lobby"
+    "backToLobby": "Back to lobby",
+    "otherSolutions": "Our other solutions",
+    "faqTitle": "Frequently asked questions"
   },
   "form": {
     "title": "Assessment form",
@@ -181,5 +246,8 @@
     "title": "Page not found",
     "body": "The page you're looking for may have moved or been removed.",
     "home": "Back to lobby"
+  },
+  "faq": {
+    "title": "Frequently asked questions"
   }
 }

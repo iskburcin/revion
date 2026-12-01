@@ -1,4 +1,4 @@
-import { LOCALES, localize, type BlogPost, type Locale, type SiteConfig } from '@revion/schemas';
+import { LOCALES, localize, type BlogPost, type FaqItem, type Locale, type SiteConfig } from '@revion/schemas';
 import type { Metadata } from 'next';
 import { absoluteUrl, asset } from './paths';
 
@@ -62,6 +62,20 @@ export function articleJsonLd(post: BlogPost) {
     author: { '@type': 'Organization', name: post.author },
     publisher: { '@type': 'Organization', name: 'Revion', logo: { '@type': 'ImageObject', url: absoluteUrl('/icon.svg') } },
     mainEntityOfPage: absoluteUrl(`/${post.locale}/blog/${post.slug}/`),
+  };
+}
+
+/** schema.org FAQPage for an accordion of questions. */
+export function faqJsonLd(items: FaqItem[], locale: Locale) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: locale,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: localize(item.question, locale),
+      acceptedAnswer: { '@type': 'Answer', text: localize(item.answer, locale) },
+    })),
   };
 }
 

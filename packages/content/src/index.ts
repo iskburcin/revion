@@ -12,3 +12,4 @@ export { mechanicalForm } from './forms/mechanical';
 export { projectsForm } from './forms/projects';
 export { siteConfig } from './site';
 export { t } from './helpers';
+export { doorFaqs, generalFaqs } from './faqs';

@@ -1,4 +1,4 @@
-import { isLocale, type Locale } from '@revion/schemas';
+import { isLocale, localize, type Locale } from '@revion/schemas';
 import type { Metadata, Viewport } from 'next';
 import { Fraunces, Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
@@ -57,7 +57,15 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body className="min-h-screen antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider locale={locale} messages={messages}>
-            <Header />
+            <Header
+              solutions={content.listDoors().map((door) => ({
+                id: door.id,
+                slug: door.slug,
+                icon: door.icon,
+                label: localize(door.label, locale),
+                teaser: localize(door.teaser, locale),
+              }))}
+            />
             <main id="main" tabIndex={-1} className="outline-none">
               {children}
             </main>

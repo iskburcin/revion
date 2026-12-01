@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload';
 import { SOCIAL_PLATFORMS } from '@revion/schemas';
 import { anyone, isContentEditor } from '../access/roles';
+import { faqArray } from '../fields/common';
 
 /** Company, contact, map and social settings (mirrors `siteConfigSchema`). */
 export const SiteSettings: GlobalConfig = {
@@ -53,6 +54,10 @@ export const SiteSettings: GlobalConfig = {
             },
             { name: 'mapsQuery', type: 'text', required: true, label: { tr: 'Google Haritalar arama metni', en: 'Google Maps query' } },
           ],
+        },
+        {
+          label: { tr: 'SSS', en: 'FAQ' },
+          fields: [faqArray()],
         },
         {
           label: { tr: 'Sosyal medya', en: 'Social' },

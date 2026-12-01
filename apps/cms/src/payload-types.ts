@@ -204,6 +204,13 @@ export interface Door {
         id?: string | null;
       }[]
     | null;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
   form?: (number | null) | FormDefinition;
   seo?: {
     title?: string | null;
@@ -742,6 +749,13 @@ export interface DoorsSelect<T extends boolean = true> {
         body?: T;
         id?: T;
       };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   form?: T;
   seo?:
     | T
@@ -1075,6 +1089,13 @@ export interface SiteSetting {
   lat: number;
   lng: number;
   mapsQuery: string;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
   social?:
     | {
         platform: 'instagram' | 'linkedin' | 'youtube' | 'facebook' | 'x' | 'tiktok' | 'whatsapp';
@@ -1124,6 +1145,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   lat?: T;
   lng?: T;
   mapsQuery?: T;
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   social?:
     | T
     | {

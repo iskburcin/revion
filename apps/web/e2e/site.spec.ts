@@ -7,8 +7,38 @@ test.describe('lobby & navigation', () => {
     await expect(page).toHaveURL(/\/tr\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lüks görünen değil, duyulmayandır.');
     await expect(page.getByText('görünmeyen sistemlerde kurulur')).toBeVisible();
-    await expect(page.getByText('sıfır ses', { exact: false })).toBeVisible();
+    await expect(page.getByText(/taahhüdü verilmez/)).toBeVisible();
     await expect(page.locator('#kapilar li')).toHaveCount(4);
+  });
+
+  test('solutions menu lists all four doors', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'desktop mega menu');
+    await page.goto('tr/');
+    await page.getByRole('button', { name: 'Çözümler' }).click();
+    const menu = page.locator('#solutions-menu');
+    await expect(menu.getByRole('link')).toHaveCount(4);
+    await menu.getByRole('link', { name: /Mekanik & Tesisat/ }).click();
+    await expect(page).toHaveURL(/\/tr\/mekanik-tesisat\/$/);
+  });
+
+  test('building map hotspots and solution finder route to doors', async ({ page }) => {
+    await page.goto('tr/');
+    await page.getByRole('link', { name: 'Stüdyo & Endüstriyel Alanlar' }).first().click();
+    await expect(page).toHaveURL(/ileri-muhendislik\/$/);
+    await page.goto('tr/');
+    await page.getByRole('button', { name: /İnşaatı süren bir projede/ }).click();
+    await page.getByRole('link', { name: 'Bu kapıdan girin' }).click();
+    await expect(page).toHaveURL(/proje-cozumleri\/kesif\/$/);
+  });
+
+  test('door pages show their FAQ and the other solutions', async ({ page }) => {
+    await page.goto('tr/mekanik-tesisat/');
+    const faq = page.locator('details').first();
+    await faq.locator('summary').click();
+    await expect(faq).toHaveAttribute('open', '');
+    await expect(page.locator('#other-title')).toBeVisible();
+    const ldTypes = await page.$$eval('script[type="application/ld+json"]', (nodes) => nodes.map((n) => JSON.parse(n.textContent ?? '{}')['@type']));
+    expect(ldTypes).toContain('FAQPage');
   });
 
   test('door page speaks to its own audience only', async ({ page }) => {

@@ -1,11 +1,12 @@
 import type { DoorInput } from '@revion/schemas';
+import { doorFaqs } from './faqs';
 import { t } from './helpers';
 
 /**
  * The three lobby doors. Each audience only sees its own language and offers.
  * Phase 2: "Doors" collection in the CMS. Claims marked TODO(client) need a source.
  */
-export const doors: DoorInput[] = [
+const doorList: DoorInput[] = [
   {
     id: 'homeowners',
     slug: 'ev-sahipleri',
@@ -193,3 +194,5 @@ export const doors: DoorInput[] = [
     formId: 'engineering-v1',
   },
 ];
+
+export const doors: DoorInput[] = doorList.map((door) => ({ ...door, faqs: doorFaqs[door.id] }));

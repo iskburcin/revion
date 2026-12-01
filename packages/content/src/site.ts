@@ -1,4 +1,5 @@
 import type { SiteConfig } from '@revion/schemas';
+import { generalFaqs } from './faqs';
 import { t } from './helpers';
 
 /**
@@ -29,6 +30,7 @@ export const siteConfig: SiteConfig = {
     workingHours: t('Hafta içi 09:00–18:00', 'Weekdays 09:00–18:00'),
   },
   location: { lat: 41.0082, lng: 28.9784, mapsQuery: 'İstanbul, Türkiye' },
+  faqs: generalFaqs,
   social: [
     { platform: 'instagram', url: 'https://www.instagram.com/revion', handle: '@revion' },
     { platform: 'linkedin', url: 'https://www.linkedin.com/company/revion', handle: 'Revion' },

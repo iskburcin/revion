@@ -11,7 +11,9 @@
     "cta": "Ücretsiz ön analiz",
     "menu": "Menü",
     "close": "Kapat",
-    "primary": "Ana menü"
+    "primary": "Ana menü",
+    "solutions": "Çözümler",
+    "allSolutions": "Tüm çözümler"
   },
   "theme": {
     "toggle": "Temayı değiştir",
@@ -34,6 +36,67 @@
       "survey": "Yerinde keşif",
       "clean": "Temiz ve planlı uygulama",
       "engineering": "Mühendislik temelli çözümler"
+    },
+    "ctaPrimary": "Ücretsiz ön analiz başlat",
+    "ctaSecondary": "Bizi arayın",
+    "ctaNote": "Yükümlülük yok — mühendislerimiz talebinizi inceleyip size döner.",
+    "map": {
+      "title": "Bina kesitinde çözümlerimiz",
+      "hint": "Bir noktaya dokunun, ilgili çözüme gidin.",
+      "points": {
+        "mechanical": "Çatı ve bodrum makine daireleri",
+        "homeowners": "Daireler ve yaşam alanları",
+        "projects": "İnşaatı süren katlar",
+        "engineering": "Stüdyo ve üretim alanları"
+      }
+    },
+    "finder": {
+      "title": "Doğru çözümü bulun",
+      "subtitle": "İki kısa soru; sizi doğru kapıya yönlendirelim.",
+      "where": "Sorun nerede?",
+      "whereOptions": {
+        "homeowners": "Evimde / dairemde",
+        "mechanical": "Makine dairesi, hidrofor, jeneratör",
+        "projects": "İnşaatı süren bir projede",
+        "engineering": "Stüdyo, sinema veya üretim alanında"
+      },
+      "what": "Ne tür bir ses?",
+      "whatOptions": {
+        "airborne": "Konuşma, müzik, TV",
+        "impact": "Ayak sesi, darbe, titreşim",
+        "machine": "Makine uğultusu",
+        "unsure": "Emin değilim"
+      },
+      "result": "Size önerilen çözüm",
+      "go": "Bu kapıdan girin",
+      "guide": "Ses türünü 1 dakikada ayırt edin",
+      "pick": "Önce sorunun nerede olduğunu seçin."
+    },
+    "features": {
+      "title": "Nasıl çalışırız?",
+      "survey": {
+        "title": "Yerinde keşif ve ölçüm",
+        "body": "Sesin kaynağını ve yapıyı yerinde inceler, gerektiğinde dB ve titreşim ölçeriz."
+      },
+      "engineering": {
+        "title": "Mühendislik hesabı",
+        "body": "Katman ve izolatör seçimi, yapı sistemine ve kaynağa göre hesaplanır."
+      },
+      "clean": {
+        "title": "Temiz ve planlı uygulama",
+        "body": "Eşyalar korunur, toz kontrol altında tutulur, iş planlanan günde biter."
+      },
+      "verify": {
+        "title": "Sonucu doğrulama",
+        "body": "Uygulama sonrası kontrol ve gerektiğinde ölçümle sonucu birlikte değerlendiririz."
+      }
+    },
+    "db": {
+      "title": "Desibel azaltımı ne anlama gelir?",
+      "body": "Kulak sesi logaritmik algılar: yaklaşık her 10 dB azaltım, sesi kabaca yarı yarıya daha sessiz duyulur hale getirir.",
+      "label": "{db} dB azaltım",
+      "perceived": "Algılanan ses yüksekliği yaklaşık %{pct} azalır",
+      "note": "Genel akustik bilgisidir; ulaşılabilecek sonuç yapıya ve kaynağa göre değişir."
     }
   },
   "door": {
@@ -48,7 +111,9 @@
     "ctaBody": "Rehberli formumuz sorununuzu daha iyi anlamanıza yardım eder; biz de size doğru çözümle dönelim.",
     "ctaButton": "Ön analize başla",
     "guidesTitle": "Faydalı rehberler",
-    "backToLobby": "Lobiye dön"
+    "backToLobby": "Lobiye dön",
+    "otherSolutions": "Diğer çözümlerimiz",
+    "faqTitle": "Sıkça sorulan sorular"
   },
   "form": {
     "title": "Ön analiz formu",
@@ -181,5 +246,8 @@
     "title": "Sayfa bulunamadı",
     "body": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
     "home": "Lobiye dön"
+  },
+  "faq": {
+    "title": "Sıkça sorulan sorular"
   }
 }

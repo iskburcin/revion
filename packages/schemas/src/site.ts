@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { faqItemSchema } from './door';
 import { localizedStringSchema } from './i18n';
 
 export const SOCIAL_PLATFORMS = [
@@ -43,5 +44,7 @@ export const siteConfigSchema = z.object({
     mapsQuery: z.string().min(1),
   }),
   social: z.array(socialLinkSchema),
+  /** General questions shown on the lobby. */
+  faqs: z.array(faqItemSchema).default([]),
 });
 export type SiteConfig = z.infer<typeof siteConfigSchema>;

@@ -14,6 +14,13 @@ const slugSchema = z
   .string()
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug must be kebab-case');
 
+/** Question/answer pair (rendered as an accordion + schema.org FAQPage). */
+export const faqItemSchema = z.object({
+  question: localizedStringSchema,
+  answer: localizedStringSchema,
+});
+export type FaqItem = z.infer<typeof faqItemSchema>;
+
 export const solutionSchema = z.object({
   id: slugSchema,
   icon: z.string(),
@@ -48,6 +55,7 @@ export const doorSchema = z.object({
   packages: z.array(packageSchema).default([]),
   /** Ordered list of process steps shown on the door page. */
   process: z.array(z.object({ title: localizedStringSchema, body: localizedStringSchema })),
+  faqs: z.array(faqItemSchema).default([]),
   formId: z.string(),
 });
 export type Door = z.infer<typeof doorSchema>;

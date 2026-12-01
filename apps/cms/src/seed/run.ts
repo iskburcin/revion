@@ -63,6 +63,7 @@ async function seedDoors(payload: Payload, formIds: Record<string, string | numb
           problems: cards(door.problems, locale),
           solutions: cards(door.solutions, locale),
           process: door.process.map((p) => ({ title: pick(p.title, locale), body: pick(p.body, locale) })),
+          faqs: (door.faqs ?? []).map((f) => ({ question: pick(f.question, locale), answer: pick(f.answer, locale) })),
           form: formIds[door.formId],
         },
         locale,
@@ -141,6 +142,7 @@ async function seedSettings(payload: Payload) {
         lng: siteConfig.location.lng,
         mapsQuery: siteConfig.location.mapsQuery,
         social: siteConfig.social,
+        faqs: (siteConfig.faqs ?? []).map((f) => ({ question: pick(f.question, locale), answer: pick(f.answer, locale) })),
       } as never,
     });
   }

@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload';
 import { DOOR_IDS } from '@revion/schemas';
 import { isContentEditor, publishedOrEditor } from '../access/roles';
-import { cardArray, iconField, orderField, publishedField, seoGroup, slugField } from '../fields/common';
+import { cardArray, faqArray, iconField, orderField, publishedField, seoGroup, slugField } from '../fields/common';
 import { auditAfterChange } from '../hooks/audit';
 
 /** The lobby doors (ADR-0006). Shape mirrors `doorSchema` in @revion/schemas. */
@@ -50,6 +50,7 @@ export const Doors: CollectionConfig = {
         { name: 'body', type: 'textarea', required: true },
       ],
     },
+    faqArray(),
     {
       name: 'form',
       type: 'relationship',
