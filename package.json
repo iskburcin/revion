@@ -41,6 +41,9 @@
       "esbuild",
       "unrs-resolver",
       "@tailwindcss/oxide"
-    ]
+    ],
+    "overrides": {
+      "cross-spawn@>=7.0.0 <7.1.0": "^7.1.2"
+    }
   }
 }
