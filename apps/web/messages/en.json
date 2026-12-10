@@ -27,7 +27,7 @@
     "en": "English"
   },
   "lobby": {
-    "eyebrow": "Acoustic & vibration engineering",
+    "eyebrow": "Sound and vibration insulation",
     "choose": "Choose the door that fits you",
     "enter": "Step inside",
     "unsure": "I'm not sure which one fits me",
@@ -35,19 +35,20 @@
     "trust": {
       "survey": "On-site survey",
       "clean": "Clean, planned installation",
-      "engineering": "Engineering-led solutions"
+      "engineering": "Build-ups matched to your structure"
     },
     "ctaPrimary": "Start a free assessment",
     "ctaSecondary": "Call us",
-    "ctaNote": "No obligation — our engineers review your request and get back to you.",
+    "ctaNote": "No obligation. We review your request and get back to you.",
     "map": {
       "title": "Our solutions across a building",
       "hint": "Tap a point to open the matching solution.",
       "points": {
-        "mechanical": "Roof and basement plant rooms",
+        "mechanical": "Plant rooms and facilities",
         "homeowners": "Flats and living spaces",
         "projects": "Floors under construction",
-        "engineering": "Studios and production spaces"
+        "engineering": "Studios and home cinemas",
+        "commercial": "Restaurants, offices and halls"
       }
     },
     "finder": {
@@ -56,9 +57,10 @@
       "where": "Where is the problem?",
       "whereOptions": {
         "homeowners": "In my home / flat",
-        "mechanical": "Plant room, pumps, generator",
-        "projects": "In a project under construction",
-        "engineering": "In a studio, cinema or production space"
+        "mechanical": "Plant room",
+        "projects": "Project under construction",
+        "engineering": "Studio / cinema",
+        "commercial": "Commercial venue"
       },
       "what": "What kind of noise?",
       "whatOptions": {
@@ -79,8 +81,8 @@
         "body": "We inspect the source and the structure on site and measure dB and vibration when needed."
       },
       "engineering": {
-        "title": "Engineering calculation",
-        "body": "Layers and isolators are selected from the structural system and the source."
+        "title": "Layer build-up and calculation",
+        "body": "Layers and isolators are chosen for the structure and the source, with specialist engineering support where needed."
       },
       "clean": {
         "title": "Clean, planned installation",
@@ -173,6 +175,13 @@
     "localNotice": "Your answers are kept as a draft on this device only, so a refresh does not lose them.",
     "privacySettings": "Privacy & data settings",
     "call": "Call"
+  },
+  "preAnalysis": {
+    "title": "Free initial assessment",
+    "subtitle": "Describe the problem with a few short questions and add a photo or recording if you like. We review your request and get back to you.",
+    "where": "Where is the problem?",
+    "note": "No obligation. If you would rather write to us than fill in the form:",
+    "whatsapp": "Message us on WhatsApp"
   },
   "validation": {
     "required": "This field is required",

@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "og:image": "node scripts/og-image.mjs"
   },
   "dependencies": {
     "@revion/content": "workspace:*",

@@ -126,7 +126,7 @@ export function Header({ solutions = [] }: { solutions?: HeaderSolution[] }) {
         <div className="flex items-center gap-1.5">
           <LocaleSwitcher />
           <ThemeToggle />
-          <Link href="/#kapilar" className={buttonClasses('primary', 'sm', 'hidden lg:inline-flex')}>
+          <Link href="/on-analiz" className={buttonClasses('primary', 'sm', 'hidden lg:inline-flex')}>
             {t('cta')}
           </Link>
           <button

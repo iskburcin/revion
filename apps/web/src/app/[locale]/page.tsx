@@ -14,7 +14,7 @@ import { getContent } from '@/lib/content/static-repository';
 import { localBusinessJsonLd } from '@/lib/seo';
 
 /**
- * The Lobby: brand line + building cross-section, the four doors, a solution
+ * The Lobby: brand line + building cross-section, the five doors, a solution
  * finder, how we work, a dB explainer and general FAQ. Full-width layout on
  * large screens (no wasted side space), single column on phones.
  */
@@ -48,7 +48,7 @@ export default async function LobbyPage({ params }: { params: Promise<{ locale: 
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base text-muted sm:text-lg lg:mx-0">{localize(site.heroSubtitle, locale)}</p>
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <Link href="/#kapilar" className={buttonClasses('primary', 'lg', 'w-full sm:w-auto')}>
+              <Link href="/on-analiz" className={buttonClasses('primary', 'lg', 'w-full sm:w-auto')}>
                 {t('ctaPrimary')}
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
@@ -68,7 +68,7 @@ export default async function LobbyPage({ params }: { params: Promise<{ locale: 
           <h2 id="doors-title" className="mb-6 text-center text-sm font-semibold tracking-wide text-muted uppercase lg:text-left">
             {t('choose')}
           </h2>
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
             {doors.map((door) => (
               <li key={door.id} data-door={door.id}>
                 <Link
@@ -121,10 +121,6 @@ export default async function LobbyPage({ params }: { params: Promise<{ locale: 
           <FaqList items={site.faqs} locale={locale} title={tFaq('title')} id="lobby-faq" />
         </Container>
       </section>
-
-      <Container className="pb-4">
-        <p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-muted">{localize(site.disclaimer, locale)}</p>
-      </Container>
     </>
   );
 }

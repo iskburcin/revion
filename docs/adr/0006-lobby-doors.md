@@ -1,6 +1,6 @@
 # ADR-0006: Lobby with four doors
 
-- Status: **accepted** (2026-11-30; client decision). It answers question 0.1 of the private client questionnaire (`docs/private/questions/`).
+- Status: **accepted** (2026-11-30; client decision). **Door list superseded by [ADR-0013](0013-five-doors-and-shared-vocabulary.md)** (five doors, brief v3). It answers question 0.1 of the private client questionnaire (`docs/private/questions/`).
 
 ## Context
 The client first described two segmentations: by audience, and by problem area. "Building mechanical" (pumps, tanks, generators, chillers) had no natural home among three doors. On 2026-11-30 the client chose four doors and supplied their names and copy.

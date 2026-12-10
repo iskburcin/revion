@@ -27,7 +27,7 @@
     "en": "English"
   },
   "lobby": {
-    "eyebrow": "Akustik & titreşim mühendisliği",
+    "eyebrow": "Ses ve titreşim yalıtımı",
     "choose": "Size uygun kapıyı seçin",
     "enter": "İçeri girin",
     "unsure": "Hangisi bana uygun, emin değilim",
@@ -35,19 +35,20 @@
     "trust": {
       "survey": "Yerinde keşif",
       "clean": "Temiz ve planlı uygulama",
-      "engineering": "Mühendislik temelli çözümler"
+      "engineering": "Yapıya uygun katman kurgusu"
     },
     "ctaPrimary": "Ücretsiz ön analiz başlat",
     "ctaSecondary": "Bizi arayın",
-    "ctaNote": "Yükümlülük yok — mühendislerimiz talebinizi inceleyip size döner.",
+    "ctaNote": "Yükümlülük yok. Talebinizi inceliyor, size dönüyoruz.",
     "map": {
       "title": "Bina kesitinde çözümlerimiz",
       "hint": "Bir noktaya dokunun, ilgili çözüme gidin.",
       "points": {
-        "mechanical": "Çatı ve bodrum makine daireleri",
+        "mechanical": "Makine daireleri ve tesisler",
         "homeowners": "Daireler ve yaşam alanları",
         "projects": "İnşaatı süren katlar",
-        "engineering": "Stüdyo ve üretim alanları"
+        "engineering": "Stüdyo ve ev sineması",
+        "commercial": "Restoran, ofis ve salonlar"
       }
     },
     "finder": {
@@ -56,9 +57,10 @@
       "where": "Sorun nerede?",
       "whereOptions": {
         "homeowners": "Evimde / dairemde",
-        "mechanical": "Makine dairesi, hidrofor, jeneratör",
-        "projects": "İnşaatı süren bir projede",
-        "engineering": "Stüdyo, sinema veya üretim alanında"
+        "mechanical": "Makine dairesi",
+        "projects": "İnşaatı süren proje",
+        "engineering": "Stüdyo / sinema",
+        "commercial": "Ticari mekân"
       },
       "what": "Ne tür bir ses?",
       "whatOptions": {
@@ -79,8 +81,8 @@
         "body": "Sesin kaynağını ve yapıyı yerinde inceler, gerektiğinde dB ve titreşim ölçeriz."
       },
       "engineering": {
-        "title": "Mühendislik hesabı",
-        "body": "Katman ve izolatör seçimi, yapı sistemine ve kaynağa göre hesaplanır."
+        "title": "Katman kurgusu ve hesap",
+        "body": "Katman ve izolatör seçimi yapıya ve kaynağa göre yapılır; gerektiğinde konusunda uzman mühendis desteğiyle."
       },
       "clean": {
         "title": "Temiz ve planlı uygulama",
@@ -173,6 +175,13 @@
     "localNotice": "Girdiğiniz bilgiler sayfa yenilense de kaybolmasın diye yalnızca bu cihazda taslak olarak tutulur.",
     "privacySettings": "Gizlilik ve veri ayarları",
     "call": "Ara"
+  },
+  "preAnalysis": {
+    "title": "Ücretsiz ön analiz",
+    "subtitle": "Birkaç kısa soruyla sorununuzu anlatın, isterseniz fotoğraf veya ses kaydı ekleyin. Talebinizi inceliyor, size dönüyoruz.",
+    "where": "Sorun nerede?",
+    "note": "Yükümlülük yok. Formu doldurmak yerine yazmayı tercih ederseniz:",
+    "whatsapp": "WhatsApp’tan yazın"
   },
   "validation": {
     "required": "Bu alan zorunlu",

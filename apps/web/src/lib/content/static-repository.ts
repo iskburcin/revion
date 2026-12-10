@@ -11,6 +11,7 @@ import {
   type SiteConfig,
 } from '@revion/schemas';
 import {
+  commercialForm,
   doors as rawDoors,
   engineeringForm,
   homeownersForm,
@@ -53,7 +54,7 @@ export interface StaticContentSources {
 export const defaultSources: StaticContentSources = {
   site: rawSite,
   doors: rawDoors,
-  forms: [homeownersForm, mechanicalForm, projectsForm, engineeringForm],
+  forms: [homeownersForm, mechanicalForm, projectsForm, engineeringForm, commercialForm],
   posts: { tr: postsTr, en: postsEn },
 };
 

@@ -27,7 +27,7 @@ export const UPLOAD_POLICIES = {
     maxFileBytes: 50 * MB,
     maxTotalBytes: 150 * MB,
   },
-  /** Plant rooms: photos/videos/recordings of the machine, measurement PDFs. */
+  /** Mechanical & industrial: photos/videos/recordings of the machine, measurement PDFs. */
   mechanical: {
     id: 'mechanical',
     allowedKinds: [...IMAGES, 'pdf', ...MEDIA],
@@ -43,9 +43,17 @@ export const UPLOAD_POLICIES = {
     maxFileBytes: 50 * MB,
     maxTotalBytes: 150 * MB,
   },
-  /** Studio/industrial: measurement reports, drawings, recordings. */
+  /** Studio & cinema: measurement reports, drawings, recordings. */
   engineering: {
     id: 'engineering',
+    allowedKinds: [...IMAGES, 'pdf', 'dwg', ...MEDIA],
+    maxFiles: 10,
+    maxFileBytes: 50 * MB,
+    maxTotalBytes: 150 * MB,
+  },
+  /** Commercial & large venues: photos, plans (PDF/DWG), videos and recordings. */
+  commercial: {
+    id: 'commercial',
     allowedKinds: [...IMAGES, 'pdf', 'dwg', ...MEDIA],
     maxFiles: 10,
     maxFileBytes: 50 * MB,

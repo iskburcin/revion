@@ -2,11 +2,12 @@ import { z } from 'zod';
 import { localizedStringSchema } from './i18n';
 
 /**
- * The three "lobby doors" (audiences). Each door has its own tone, content and form.
- * IDs are stable keys; slugs are what appears in the URL.
+ * The five "lobby doors" (customer types, brief v3 axis 1). Each door has its own tone,
+ * content and form. IDs are stable keys; slugs are what appears in the URL.
+ * Lobby order (ADR-0013): home, mechanical & industrial, construction & projects,
+ * studio & cinema (`engineering`, kept for data compatibility), commercial & large venues.
  */
-/** Lobby order (client decision 2026-11-30, ADR-0006): home, plant rooms, projects, studio/industry. */
-export const DOOR_IDS = ['homeowners', 'mechanical', 'projects', 'engineering'] as const;
+export const DOOR_IDS = ['homeowners', 'mechanical', 'projects', 'engineering', 'commercial'] as const;
 export type DoorId = (typeof DOOR_IDS)[number];
 export const doorIdSchema = z.enum(DOOR_IDS);
 

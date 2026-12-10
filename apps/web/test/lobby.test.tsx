@@ -60,7 +60,7 @@ describe('solution finder', () => {
     await userEvent.click(screen.getByRole('button', { name: /makine dairesi/i }));
     await userEvent.click(screen.getByRole('button', { name: /makine uğultusu/i }));
     expect(screen.getByRole('button', { name: /makine dairesi/i })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('link', { name: /bu kapıdan girin/i })).toHaveAttribute('href', '/mekanik-tesisat/kesif');
+    expect(screen.getByRole('link', { name: /bu kapıdan girin/i })).toHaveAttribute('href', '/mekanik-endustriyel/kesif');
     expect(screen.queryByRole('link', { name: /ayırt edin/i })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: /emin değilim/i }));
     expect(screen.getByRole('link', { name: /ayırt edin/i })).toBeInTheDocument();

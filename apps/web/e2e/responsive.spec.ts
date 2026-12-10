@@ -7,14 +7,17 @@ import { expect, test } from '@playwright/test';
 const WIDTHS = [320, 375, 768, 1024, 1440] as const;
 const PAGES = [
   'tr/',
-  'tr/ev-sahipleri/',
-  'tr/proje-cozumleri/',
-  'tr/ileri-muhendislik/',
-  'tr/ev-sahipleri/kesif/',
-  'tr/proje-cozumleri/kesif/',
-  'tr/ileri-muhendislik/kesif/',
-  'tr/mekanik-tesisat/',
-  'tr/mekanik-tesisat/kesif/',
+  'tr/ev-konut/',
+  'tr/insaat-projeler/',
+  'tr/studyo-sinema/',
+  'tr/ev-konut/kesif/',
+  'tr/insaat-projeler/kesif/',
+  'tr/studyo-sinema/kesif/',
+  'tr/mekanik-endustriyel/',
+  'tr/mekanik-endustriyel/kesif/',
+  'tr/ticari-mekanlar/',
+  'tr/ticari-mekanlar/kesif/',
+  'tr/on-analiz/',
   'tr/blog/',
   'tr/blog/celik-ve-betonarme-yapilarda-ses-yalitimi/',
   'tr/iletisim/',
@@ -51,7 +54,7 @@ test.describe('responsive layout', () => {
 
   test('stepper actions stay tappable (≥ 44 px) on small screens', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    await page.goto('tr/ev-sahipleri/kesif/');
+    await page.goto('tr/ev-konut/kesif/');
     const box = await page.getByRole('button', { name: 'Devam' }).boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
     const option = await page.getByText('Yatak odası').locator('xpath=ancestor::label').boundingBox();

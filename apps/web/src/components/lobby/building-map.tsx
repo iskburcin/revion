@@ -14,6 +14,7 @@ const HOTSPOTS: Record<DoorId, { x: number; y: number }> = {
   homeowners: { x: 34, y: 46 },
   projects: { x: 82, y: 34 },
   engineering: { x: 34, y: 86 },
+  commercial: { x: 48, y: 73 },
 };
 
 export async function BuildingMap({ doors, locale }: { doors: Door[]; locale: Locale }) {
@@ -42,6 +43,8 @@ export async function BuildingMap({ doors, locale }: { doors: Door[]; locale: Lo
           ))}
           {/* sound waves between flats */}
           <path d="M120 128c6-6 6-14 0-20M128 132c10-10 10-22 0-32" className="fill-none stroke-accent" strokeWidth="2" strokeLinecap="round" />
+          {/* ground-floor shop awning (commercial door) */}
+          <path d="M150 206h80l-6 10h-68z" className="fill-accent/20 stroke-accent" strokeWidth="1.5" />
           {/* basement studio */}
           <rect x="40" y="236" width="190" height="52" rx="4" className="fill-surface-2 stroke-border" strokeWidth="2" />
           <rect x="62" y="248" width="146" height="30" rx="3" className="fill-none stroke-accent" strokeWidth="2" strokeDasharray="5 4" />

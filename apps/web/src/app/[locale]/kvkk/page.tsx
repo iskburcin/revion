@@ -27,7 +27,7 @@ Talebinizi değerlendirmek, sizinle iletişime geçmek ve keşif/teklif sürecin
 
 ## Saklama yeri ve süresi
 
-Kişisel verileriniz yalnızca **Türkiye’de bulunan sunucularda** saklanır. Sonuçlanmayan talepler 6 ay, sözleşmeye dönüşen talepler yasal süreler boyunca saklanır (süreler TODO: hukuki onay).
+Verilerinizin saklanacağı yer, form altyapısı devreye alındığında bu bölümde açıkça belirtilecektir. Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır ve üçüncü kişilerle paylaşılmaz. Sonuçlanmayan talepler 6 ay, sözleşmeye dönüşen talepler yasal süreler boyunca saklanır (süreler TODO: hukuki onay).
 
 ## Önizleme sürümü hakkında
 
@@ -35,7 +35,7 @@ Bu site şu an önizleme aşamasındadır: formlar henüz sunucuya veri **gönde
 
 ## Haklarınız
 
-KVKK m.11 kapsamındaki haklarınız için bize e-posta ile ulaşabilirsiniz.`,
+KVKK m.11 kapsamındaki haklarınız için iletişim sayfasındaki kanallardan bize ulaşabilirsiniz.`,
   en: `## Data controller
 
 Revion (legal name and contact details: TODO). This is a draft pending legal review.
@@ -50,7 +50,7 @@ To assess your request, contact you and run the survey/quotation process. Market
 
 ## Where and how long
 
-Personal data is stored **only on servers located in Türkiye**. Unsuccessful requests are kept for 6 months (periods TODO: legal approval).
+Where your data is stored will be stated here once the form infrastructure goes live. Your details are used only to respond to your request and are not shared with third parties. Unsuccessful requests are kept for 6 months (periods TODO: legal approval).
 
 ## About this preview
 
@@ -58,7 +58,7 @@ This site is a preview: forms do **not** send data to a server yet. The hosting 
 
 ## Your rights
 
-Contact us by e-mail to exercise your rights under the Turkish data protection law (KVKK art. 11).`,
+Use the channels on our contact page to exercise your rights under the Turkish data protection law (KVKK art. 11).`,
 };
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

@@ -2,37 +2,36 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('lobby & navigation', () => {
-  test('root redirects to Turkish lobby with four doors, subtitle and disclaimer', async ({ page }) => {
+  test('root redirects to Turkish lobby with five doors and subtitle', async ({ page }) => {
     await page.goto('./');
     await expect(page).toHaveURL(/\/tr\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lüks görünen değil, duyulmayandır.');
     await expect(page.getByText('görünmeyen sistemlerde kurulur')).toBeVisible();
-    await expect(page.getByText(/taahhüdü verilmez/)).toBeVisible();
-    await expect(page.locator('#kapilar li')).toHaveCount(4);
+    await expect(page.locator('#kapilar li')).toHaveCount(5);
   });
 
-  test('solutions menu lists all four doors', async ({ page, isMobile }) => {
+  test('solutions menu lists all five doors', async ({ page, isMobile }) => {
     test.skip(isMobile, 'desktop mega menu');
     await page.goto('tr/');
     await page.getByRole('button', { name: 'Çözümler' }).click();
     const menu = page.locator('#solutions-menu');
-    await expect(menu.getByRole('link')).toHaveCount(4);
-    await menu.getByRole('link', { name: /Mekanik & Tesisat/ }).click();
-    await expect(page).toHaveURL(/\/tr\/mekanik-tesisat\/$/);
+    await expect(menu.getByRole('link')).toHaveCount(5);
+    await menu.getByRole('link', { name: /Mekanik & Endüstriyel/ }).click();
+    await expect(page).toHaveURL(/\/tr\/mekanik-endustriyel\/$/);
   });
 
   test('building map hotspots and solution finder route to doors', async ({ page }) => {
     await page.goto('tr/');
-    await page.getByRole('link', { name: 'Stüdyo & Endüstriyel Alanlar' }).first().click();
-    await expect(page).toHaveURL(/ileri-muhendislik\/$/);
+    await page.getByRole('link', { name: 'Stüdyo & Sinema' }).first().click();
+    await expect(page).toHaveURL(/studyo-sinema\/$/);
     await page.goto('tr/');
-    await page.getByRole('button', { name: /İnşaatı süren bir projede/ }).click();
+    await page.getByRole('button', { name: /İnşaatı süren proje/ }).click();
     await page.getByRole('link', { name: 'Bu kapıdan girin' }).click();
-    await expect(page).toHaveURL(/proje-cozumleri\/kesif\/$/);
+    await expect(page).toHaveURL(/insaat-projeler\/kesif\/$/);
   });
 
   test('door pages show their FAQ and the other solutions', async ({ page }) => {
-    await page.goto('tr/mekanik-tesisat/');
+    await page.goto('tr/mekanik-endustriyel/');
     const faq = page.locator('details').first();
     await faq.locator('summary').click();
     await expect(faq).toHaveAttribute('open', '');
@@ -42,7 +41,7 @@ test.describe('lobby & navigation', () => {
   });
 
   test('door page speaks to its own audience only', async ({ page }) => {
-    await page.goto('tr/ev-sahipleri/');
+    await page.goto('tr/ev-konut/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('kaderiniz değil');
     await expect(page.getByText('sismik', { exact: false })).toHaveCount(0);
   });
@@ -83,7 +82,7 @@ test.describe('lobby & navigation', () => {
 
 test.describe('lead form', () => {
   test('validates, advances and keeps the draft after a reload', async ({ page }) => {
-    await page.goto('tr/ev-sahipleri/kesif/');
+    await page.goto('tr/ev-konut/kesif/');
     await page.getByRole('button', { name: 'Devam' }).click();
     await expect(page.getByRole('alert').first()).toHaveText('Bu alan zorunlu');
 
@@ -100,7 +99,7 @@ test.describe('lead form', () => {
   });
 
   test('accepts a real image and rejects a disguised file', async ({ page }) => {
-    await page.goto('tr/ev-sahipleri/kesif/');
+    await page.goto('tr/ev-konut/kesif/');
     // Jump to the evidence step through a stored draft.
     await page.evaluate(async () => {
       const req = indexedDB.open('revion', 1);
@@ -135,7 +134,7 @@ test.describe('lead form', () => {
 });
 
 test.describe('accessibility', () => {
-  for (const path of ['tr/', 'tr/ev-sahipleri/', 'tr/ev-sahipleri/kesif/', 'en/blog/', 'tr/iletisim/']) {
+  for (const path of ['tr/', 'tr/ev-konut/', 'tr/ev-konut/kesif/', 'en/blog/', 'tr/iletisim/']) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();

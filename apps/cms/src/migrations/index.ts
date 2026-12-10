@@ -6,6 +6,7 @@ import * as migration_20261201_124831_invites from './20261201_124831_invites';
 import * as migration_20261201_125624_categories_projects_refs from './20261201_125624_categories_projects_refs';
 import * as migration_20261201_131328_form_builder from './20261201_131328_form_builder';
 import * as migration_20261210_191257_optional_contact from './20261210_191257_optional_contact';
+import * as migration_20261210_193635_five_doors from './20261210_193635_five_doors';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261210_191257_optional_contact.up,
     down: migration_20261210_191257_optional_contact.down,
-    name: '20261210_191257_optional_contact'
+    name: '20261210_191257_optional_contact',
+  },
+  {
+    up: migration_20261210_193635_five_doors.up,
+    down: migration_20261210_193635_five_doors.down,
+    name: '20261210_193635_five_doors'
   },
 ];

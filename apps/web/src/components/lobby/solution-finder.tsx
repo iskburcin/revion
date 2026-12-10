@@ -1,15 +1,12 @@
 'use client';
 
-import { DOOR_IDS, type DoorId } from '@revion/schemas';
+import { DOOR_IDS, NOISE_TYPES, type DoorId, type NoiseType } from '@revion/schemas';
 import { ArrowRight, Lightbulb } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import { buttonClasses } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
-
-const NOISE_TYPES = ['airborne', 'impact', 'machine', 'unsure'] as const;
-type NoiseType = (typeof NOISE_TYPES)[number];
 
 export interface FinderDoor {
   readonly id: DoorId;

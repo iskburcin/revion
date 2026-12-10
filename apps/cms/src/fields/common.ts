@@ -13,7 +13,7 @@ export const slugField = (name = 'slug'): Field => ({
   validate: (value: unknown) =>
     typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)
       ? true
-      : 'Küçük harf, rakam ve tire kullanın (ör. ev-sahipleri)',
+      : 'Küçük harf, rakam ve tire kullanın (ör. ev-konut)',
   admin: { position: 'sidebar' },
 });
 
@@ -26,10 +26,11 @@ export const doorSelect = (name = 'door', hasMany = false): Field => ({
   options: DOOR_IDS.map((id) => ({
     value: id,
     label: {
-      homeowners: { tr: 'Ev & Konut Yalıtımı', en: 'Home & Residential' },
-      mechanical: { tr: 'Mekanik & Tesisat Daireleri', en: 'Mechanical & Plant Rooms' },
-      projects: { tr: 'İnşaat Aşamasındaki Yapılar & Projeler', en: 'Buildings Under Construction & Projects' },
-      engineering: { tr: 'Stüdyo & Endüstriyel Alanlar', en: 'Studio & Industrial Spaces' },
+      homeowners: { tr: 'Ev & Konut', en: 'Home & Residential' },
+      mechanical: { tr: 'Mekanik & Endüstriyel', en: 'Mechanical & Industrial' },
+      projects: { tr: 'İnşaat Aşaması & Projeler', en: 'Construction Stage & Projects' },
+      engineering: { tr: 'Stüdyo & Sinema', en: 'Studio & Cinema' },
+      commercial: { tr: 'Ticari & Büyük Mekânlar', en: 'Commercial & Large Venues' },
     }[id],
   })),
 });

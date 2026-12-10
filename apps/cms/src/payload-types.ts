@@ -162,7 +162,7 @@ export interface UserAuthOperations {
  */
 export interface Door {
   id: number;
-  key: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
+  key: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
   slug: string;
   order?: number | null;
   isPublished?: boolean | null;
@@ -416,7 +416,7 @@ export interface FormDefinition {
                     blog?: (number | null) | BlogPost;
                     body?: string | null;
                   };
-                  policyId: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
+                  policyId: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
                   id?: string | null;
                   blockName?: string | null;
                   blockType: 'fdFiles';
@@ -450,7 +450,7 @@ export interface FormDefinition {
    * ör. homeowners-v1
    */
   formKey: string;
-  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
+  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
   version: number;
   /**
    * An active form must be complete in both languages.
@@ -492,7 +492,7 @@ export interface BlogPost {
    * ## heading, - list, **bold**, [link](https://…)
    */
   body: string;
-  doors: ('homeowners' | 'mechanical' | 'projects' | 'engineering')[];
+  doors: ('homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial')[];
   categories?: (number | Category)[] | null;
   /**
    * Use "Categories" instead.
@@ -560,7 +560,7 @@ export interface Project {
         id?: string | null;
       }[]
     | null;
-  doors: ('homeowners' | 'mechanical' | 'projects' | 'engineering')[];
+  doors: ('homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial')[];
   categories?: (number | Category)[] | null;
   /**
    * Province and optional district only.
@@ -682,7 +682,7 @@ export interface Project {
  */
 export interface Package {
   id: number;
-  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
+  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
   key: string;
   order?: number | null;
   isPublished?: boolean | null;
@@ -709,7 +709,7 @@ export interface Package {
  */
 export interface ServiceCategory {
   id: number;
-  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
+  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
   slug: string;
   parent?: (number | null) | ServiceCategory;
   order?: number | null;
@@ -732,7 +732,7 @@ export interface Lead {
   id: number;
   reference: string;
   status: 'new' | 'contacted' | 'survey_scheduled' | 'quoted' | 'won' | 'lost' | 'spam';
-  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering';
+  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
   assignedTo?: (number | null) | User;
   /**
    * Stored encrypted (KVKK).

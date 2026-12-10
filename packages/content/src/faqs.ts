@@ -27,14 +27,15 @@ export const generalFaqs: FaqItem[] = [
   q(
     'Hangi çözümün bana uygun olduğunu nasıl anlarım?',
     'How do I know which solution fits me?',
-    'Lobideki dört kapıdan size en yakın olanı seçin veya "Doğru çözümü bulun" bölümündeki iki soruyu yanıtlayın. Emin değilseniz formda "Emin değilim" seçeneği her zaman vardır.',
-    'Choose the closest of the four doors in the lobby, or answer the two questions in "Find the right solution". If you are unsure, every form offers an "I\'m not sure" option.',
+    'Lobideki beş kapıdan size en yakın olanı seçin veya "Doğru çözümü bulun" bölümündeki iki soruyu yanıtlayın. Emin değilseniz formda "Emin değilim" seçeneği her zaman vardır.',
+    'Choose the closest of the five doors in the lobby, or answer the two questions in "Find the right solution". If you are unsure, every form offers an "I\'m not sure" option.',
   ),
   q(
     'Gönderdiğim fotoğraf ve bilgiler nasıl korunuyor?',
     'How are my photos and details protected?',
-    'Kişisel verileriniz yalnızca Türkiye’deki sunucularda, şifreli olarak saklanır; dosyalarınız virüs taramasından geçer ve herkese açık değildir. Ayrıntılar KVKK sayfasında.',
-    'Personal data is stored encrypted, only on servers in Türkiye; files are virus-scanned and never public. Details on the privacy page.',
+    // Brief v3 §8: only claims the live infrastructure really provides (hosting decision: client question S33).
+    'Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır ve üçüncü kişilerle paylaşılmaz. Ayrıntılar KVKK sayfasında.',
+    'Your details are used only to respond to your request and are not shared with third parties. Details on the privacy page.',
   ),
 ];
 
@@ -78,6 +79,12 @@ export const doorFaqs: Record<DoorId, FaqItem[]> = {
       'Ortak alan ekipmanları için karar genellikle site/bina yönetimindedir. Sakin olarak da talep oluşturabilirsiniz; süreci yönetimle birlikte planlarız.',
       'Decisions on shared equipment usually rest with building management. Residents can also make a request; we plan the process together with management.',
     ),
+    q(
+      'Endüstriyel tesislerde üretimi durdurmak gerekir mi?',
+      'Does production need to stop in industrial plants?',
+      'Çoğu uygulama vardiya planına göre aşamalı yapılır; makine temeli gibi işler için kısa ve planlı duruşlar gerekebilir.',
+      'Most work is phased around shift schedules; jobs such as machine foundations may need short, planned stops.',
+    ),
   ],
   projects: [
     q(
@@ -112,11 +119,26 @@ export const doorFaqs: Record<DoorId, FaqItem[]> = {
       'Evet. Uygulama öncesi mevcut durum, sonrası ise sonuç ölçülerek raporlanır.',
       'Yes. The baseline is measured before and the result after installation, both reported.',
     ),
+  ],
+  // Verbatim from brief v3 §7.3 (knowledge centre); the knowledge-centre module will link them.
+  commercial: [
     q(
-      'Endüstriyel tesislerde üretimi durdurmak gerekir mi?',
-      'Does production need to stop in industrial plants?',
-      'Çoğu uygulama vardiya planına göre aşamalı yapılır; makine temeli gibi işler için kısa ve planlı duruşlar gerekebilir.',
-      'Most work is phased around shift schedules; jobs such as machine foundations may need short, planned stops.',
+      'Ses yalıtımı ile ses emilimi (akustik düzenleme) aynı şey mi?',
+      'Are sound insulation and sound absorption (room acoustics) the same thing?',
+      'Hayır. Ses yalıtımı, sesin bir mekândan başka bir mekâna geçmesini engellemeyi hedefler. Bunun için ağır, sızdırmaz ve gerektiğinde ayrık yapılar kullanılır. Ses emilimi ise oda içindeki yankıyı azaltır ve genellikle gözenekli, yumuşak malzemelerle yapılır. Köpük, sünger ya da yumurta kolisi yankıyı azaltabilir ama komşuya geçen sesi belirgin biçimde azaltmaz.',
+      'No. Sound insulation aims to stop sound passing from one space to another, using heavy, airtight and, where needed, decoupled constructions. Sound absorption reduces reverberation inside a room and usually uses porous, soft materials. Foam, sponge or egg boxes can reduce echo but do not noticeably reduce the sound reaching the neighbours.',
+    ),
+    q(
+      'Kapı, pencere ve havalandırma neden zayıf halkadır?',
+      'Why are doors, windows and ventilation the weak link?',
+      'Ses en kolay hava sızıntılarından geçer. Kapı altındaki boşluk, pencere çevresi, havalandırma ya da priz kutuları küçük açıklıklar bile yalıtımı belirgin biçimde düşürür. Bu nedenle sızdırmazlık, yalıtım kadar önemlidir.',
+      'Sound passes most easily through air leaks. The gap under a door, around a window, ventilation openings or socket boxes: even small openings noticeably reduce insulation. That is why airtightness matters as much as insulation.',
+    ),
+    q(
+      'Fiyat nasıl belirlenir?',
+      'How is the price determined?',
+      'Fiyat, mekânın büyüklüğüne, yapı tipine, ses türüne, istenen yalıtım seviyesine ve uygulama zorluğuna göre keşif sonrası belirlenir. Telefonda sabit fiyat verilmez, çünkü yapıyı görmeden doğru hesap yapılamaz. Ücretsiz ön analiz ile süreci başlatabilirsiniz.',
+      'The price is set after the survey, based on the size of the space, the building type, the type of noise, the target level and how difficult the installation is. We do not give fixed prices over the phone, because a correct calculation is impossible without seeing the building. You can start with the free initial assessment.',
     ),
   ],
 };

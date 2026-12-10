@@ -15,6 +15,7 @@ import { saveBuilderDoc } from '../forms/persist';
 // Phase-1 content (packages/content) seeds a fresh environment.
 import {
   doors,
+  commercialForm,
   engineeringForm,
   homeownersForm,
   mechanicalForm,
@@ -80,7 +81,7 @@ async function seedForms(payload: Payload) {
   const postIdBySlug = new Map(
     posts.docs.map((p) => [(p as { slug: string }).slug, (p as { id: string | number }).id]),
   );
-  for (const raw of [homeownersForm, mechanicalForm, projectsForm, engineeringForm]) {
+  for (const raw of [homeownersForm, mechanicalForm, projectsForm, engineeringForm, commercialForm]) {
     const definition = formDefinitionSchema.parse(raw);
     const { docs } = await payload.find({
       collection: 'form-definitions',
