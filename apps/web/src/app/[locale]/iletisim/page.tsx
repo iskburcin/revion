@@ -57,9 +57,11 @@ export default async function ContactPage({ params }: { params: Params }) {
                 {wa('label')}
               </a>
             </ContactRow>
-            <ContactRow icon={<Mail className="h-5 w-5" aria-hidden="true" />} label={t('email')}>
-              <a href={`mailto:${contact.email}`} className="font-medium hover:text-accent">{contact.email}</a>
-            </ContactRow>
+            {contact.email && (
+              <ContactRow icon={<Mail className="h-5 w-5" aria-hidden="true" />} label={t('email')}>
+                <a href={`mailto:${contact.email}`} className="font-medium break-words hover:text-accent">{contact.email}</a>
+              </ContactRow>
+            )}
             <ContactRow icon={<MapPin className="h-5 w-5" aria-hidden="true" />} label={t('address')}>
               <address className="not-italic">{localize(contact.address, locale)}</address>
             </ContactRow>
@@ -67,7 +69,7 @@ export default async function ContactPage({ params }: { params: Params }) {
               {localize(contact.workingHours, locale)}
             </ContactRow>
           </ul>
-          <a href={mapsDirectionsUrl(location.lat, location.lng)} target="_blank" rel="noopener noreferrer" className={buttonClasses('secondary', 'md', 'mt-8 w-full')}>
+          <a href={mapsDirectionsUrl(location)} target="_blank" rel="noopener noreferrer" className={buttonClasses('secondary', 'md', 'mt-8 w-full')}>
             <Navigation className="h-4 w-4" aria-hidden="true" />
             {t('directions')}
           </a>

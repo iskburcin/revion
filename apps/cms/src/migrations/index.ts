@@ -5,6 +5,7 @@ import * as migration_20261201_115958_faqs from './20261201_115958_faqs';
 import * as migration_20261201_124831_invites from './20261201_124831_invites';
 import * as migration_20261201_125624_categories_projects_refs from './20261201_125624_categories_projects_refs';
 import * as migration_20261201_131328_form_builder from './20261201_131328_form_builder';
+import * as migration_20261210_191257_optional_contact from './20261210_191257_optional_contact';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261201_131328_form_builder.up,
     down: migration_20261201_131328_form_builder.down,
-    name: '20261201_131328_form_builder'
+    name: '20261201_131328_form_builder',
+  },
+  {
+    up: migration_20261210_191257_optional_contact.up,
+    down: migration_20261210_191257_optional_contact.down,
+    name: '20261210_191257_optional_contact'
   },
 ];

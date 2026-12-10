@@ -65,7 +65,16 @@ export const SiteSettings: GlobalConfig = {
               required: true,
               admin: { description: 'Ülke koduyla, sadece rakam: 905xxxxxxxxx' },
             },
-            { name: 'email', type: 'email', required: true },
+            {
+              name: 'email',
+              type: 'email',
+              admin: {
+                description: {
+                  tr: 'Boşsa sitede e-posta satırı gösterilmez.',
+                  en: 'Hidden on the site when empty.',
+                },
+              },
+            },
             { name: 'address', type: 'textarea', required: true, localized: true },
             { name: 'workingHours', type: 'text', required: true, localized: true },
           ],
@@ -76,8 +85,19 @@ export const SiteSettings: GlobalConfig = {
             {
               type: 'row',
               fields: [
-                { name: 'lat', type: 'number', required: true, min: -90, max: 90 },
-                { name: 'lng', type: 'number', required: true, min: -180, max: 180 },
+                {
+                  name: 'lat',
+                  type: 'number',
+                  min: -90,
+                  max: 90,
+                  admin: {
+                    description: {
+                      tr: 'Boşsa yol tarifi adres metniyle yapılır.',
+                      en: 'Empty: directions use the query.',
+                    },
+                  },
+                },
+                { name: 'lng', type: 'number', min: -180, max: 180 },
               ],
             },
             {

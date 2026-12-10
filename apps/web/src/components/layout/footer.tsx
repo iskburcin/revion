@@ -38,7 +38,9 @@ export async function Footer({ site, doors, locale }: { site: SiteConfig; doors:
             <li><Link href="/iletisim" className="hover:text-ink">{nav('contact')}</Link></li>
             <li><Link href="/kvkk" className="hover:text-ink">{t('privacy')}</Link></li>
             <li><a href={`tel:${site.contact.phone.replace(/\s/g, '')}`} className="hover:text-ink">{site.contact.phone}</a></li>
-            <li><a href={`mailto:${site.contact.email}`} className="hover:text-ink">{site.contact.email}</a></li>
+            {site.contact.email && (
+              <li><a href={`mailto:${site.contact.email}`} className="break-words hover:text-ink">{site.contact.email}</a></li>
+            )}
           </ul>
         </nav>
       </Container>

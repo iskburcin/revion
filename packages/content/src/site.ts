@@ -4,12 +4,15 @@ import { t } from './helpers';
 
 /**
  * Company & contact configuration. Phase 2: "Site Settings" global in the CMS.
- * TODO(client): real phone, address, coordinates and social handles.
+ * Contact data from the client (2026-12-10). Still open: e-mail, exact map pin, legal name.
  */
 export const siteConfig: SiteConfig = {
   name: 'Revion',
   legalName: 'Revion Akustik ve Titreşim Yalıtımı (TODO: ticari ünvan)',
-  slogan: t('Lüks görünen değil, duyulmayandır.', 'True luxury is not what you see, but what you don’t hear.'),
+  slogan: t(
+    'Lüks görünen değil, duyulmayandır.',
+    'True luxury is not what you see, but what you don’t hear.',
+  ),
   heroSubtitle: t(
     'Asıl konfor ve mahremiyet, göz boyayan yüzeylerde değil; ses ve titreşimi kesen görünmeyen sistemlerde kurulur.',
     'Real comfort and privacy are not built with eye-catching surfaces, but with invisible systems that stop sound and vibration.',
@@ -23,18 +26,30 @@ export const siteConfig: SiteConfig = {
     'Sound, impact and vibration isolation for homes, building services, studios and industrial facilities.',
   ),
   contact: {
-    phone: '+90 212 000 00 00',
-    whatsapp: '905000000000',
-    email: 'info@revion.example',
-    address: t('İstanbul, Türkiye', 'Istanbul, Türkiye'),
+    phone: '+90 542 456 54 82',
+    whatsapp: '905424565482',
+    // TODO(client): e-mail address not provided yet (the site hides the line until then).
+    address: t(
+      'Runguçpaşa Mah., Runguçpaşa Sk., B. Helvacı Apt. No: 9, 16700 Karacabey / Bursa',
+      'Runguçpaşa Mah., Runguçpaşa Sk., B. Helvacı Apt. No: 9, 16700 Karacabey / Bursa, Türkiye',
+    ),
+    // TODO(client): confirm working hours.
     workingHours: t('Hafta içi 09:00–18:00', 'Weekdays 09:00–18:00'),
   },
-  location: { lat: 41.0082, lng: 28.9784, mapsQuery: 'İstanbul, Türkiye' },
+  // No exact pin yet: the map and directions use the address query.
+  location: { mapsQuery: 'Runguçpaşa Sk. No:9, Runguçpaşa, 16700 Karacabey/Bursa' },
   faqs: generalFaqs,
   social: [
-    { platform: 'instagram', url: 'https://www.instagram.com/revion', handle: '@revion' },
-    { platform: 'linkedin', url: 'https://www.linkedin.com/company/revion', handle: 'Revion' },
-    { platform: 'youtube', url: 'https://www.youtube.com/@revion', handle: '@revion' },
-    { platform: 'whatsapp', url: 'https://wa.me/905000000000', handle: 'WhatsApp' },
+    {
+      platform: 'instagram',
+      url: 'https://www.instagram.com/revion.yapiakustigi',
+      handle: '@revion.yapiakustigi',
+    },
+    {
+      platform: 'youtube',
+      url: 'https://www.youtube.com/@revion.akustik',
+      handle: '@revion.akustik',
+    },
+    { platform: 'whatsapp', url: 'https://wa.me/c/905424565482', handle: '@revion.sesizolasyonu' },
   ],
 };

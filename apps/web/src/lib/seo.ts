@@ -1,4 +1,11 @@
-import { LOCALES, localize, type BlogPost, type FaqItem, type Locale, type SiteConfig } from '@revion/schemas';
+import {
+  LOCALES,
+  localize,
+  type BlogPost,
+  type FaqItem,
+  type Locale,
+  type SiteConfig,
+} from '@revion/schemas';
 import type { Metadata } from 'next';
 import { absoluteUrl, asset } from './paths';
 
@@ -43,11 +50,26 @@ export function localBusinessJsonLd(site: SiteConfig, locale: Locale) {
     name: site.name,
     description: localize(site.description, locale),
     telephone: site.contact.phone,
-    email: site.contact.email,
-    address: { '@type': 'PostalAddress', addressLocality: localize(site.contact.address, locale), addressCountry: 'TR' },
-    geo: { '@type': 'GeoCoordinates', latitude: site.location.lat, longitude: site.location.lng },
+    ...(site.contact.email ? { email: site.contact.email } : {}),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: localize(site.contact.address, locale),
+      addressLocality: 'Karacabey',
+      addressRegion: 'Bursa',
+      postalCode: '16700',
+      addressCountry: 'TR',
+    },
+    ...(site.location.lat !== undefined && site.location.lng !== undefined
+      ? {
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: site.location.lat,
+            longitude: site.location.lng,
+          },
+        }
+      : {}),
     sameAs: site.social.filter((s) => s.platform !== 'whatsapp').map((s) => s.url),
-    logo: absoluteUrl('/icon.svg'),
+    logo: absoluteUrl('/brand/revion-logo-original.png'),
   };
 }
 
@@ -60,7 +82,11 @@ export function articleJsonLd(post: BlogPost) {
     datePublished: post.publishedAt,
     inLanguage: post.locale,
     author: { '@type': 'Organization', name: post.author },
-    publisher: { '@type': 'Organization', name: 'Revion', logo: { '@type': 'ImageObject', url: absoluteUrl('/icon.svg') } },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Revion',
+      logo: { '@type': 'ImageObject', url: absoluteUrl('/icon.svg') },
+    },
     mainEntityOfPage: absoluteUrl(`/${post.locale}/blog/${post.slug}/`),
   };
 }

@@ -1,24 +1,48 @@
 import { cn } from '@/lib/utils';
 
+/** The pulse of the official Revion logo (a vibration signal running into the wordmark). */
+export const PULSE_POINTS = '0,20 9,20 11,15 13,24 15,3 18,37 21,9 24,29 26,20 30,20';
+
 /**
- * Placeholder wordmark (TODO(client): replace with the official vector logo).
- * The mark is a stylised wave being "cut" by a wall — sound being stopped.
+ * Official Revion wordmark (client logo, 2026-12-10; original: /brand/revion-logo-original.png):
+ * red vibration pulse + heavy condensed "REVION". The pulse keeps the brand red in both
+ * themes; the wordmark follows the text colour so it stays readable in dark mode.
  */
 export function Logo({ className, withText = true }: { className?: string; withText?: boolean }) {
   return (
-    <span className={cn('inline-flex items-center gap-2', className)}>
-      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
-        <rect width="32" height="32" rx="9" className="fill-ink" />
-        <path
-          d="M5 16c2.2-5 4.4-5 6.6 0s4.4 5 6.6 0"
+    <span className={cn('inline-flex items-center', className)} role="img" aria-label="Revion">
+      <svg viewBox="0 0 30 40" className="h-8 w-auto shrink-0" aria-hidden="true">
+        <polyline
+          points={PULSE_POINTS}
           fill="none"
-          className="stroke-bg"
-          strokeWidth="2.4"
+          className="stroke-brand-pulse"
+          strokeWidth="2.2"
           strokeLinecap="round"
+          strokeLinejoin="round"
         />
-        <rect x="21" y="7" width="3.2" height="18" rx="1.6" className="fill-accent" />
       </svg>
-      {withText && <span className="font-display text-xl font-semibold tracking-tight">Revion</span>}
+      {withText && (
+        <>
+          <span
+            aria-hidden="true"
+            className="font-wordmark text-[1.75rem] leading-none tracking-wide text-ink"
+          >
+            {/* Literal capitals: CSS uppercase in Turkish would render "REVİON". */}
+            REVION
+          </span>
+          <svg viewBox="0 0 12 40" className="h-8 w-3 shrink-0" aria-hidden="true">
+            <line
+              x1="0"
+              y1="20"
+              x2="12"
+              y2="20"
+              className="stroke-brand-pulse"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+          </svg>
+        </>
+      )}
     </span>
   );
 }

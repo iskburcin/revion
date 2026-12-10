@@ -44,7 +44,8 @@ describe('paths, maps, utils', () => {
 
   it('builds maps URLs with encoded queries', () => {
     expect(mapsEmbedUrl('İstanbul & Co', 'tr')).toBe('https://www.google.com/maps?q=%C4%B0stanbul%20%26%20Co&hl=tr&output=embed');
-    expect(mapsDirectionsUrl(41, 29)).toBe('https://www.google.com/maps/dir/?api=1&destination=41,29');
+    expect(mapsDirectionsUrl({ lat: 41, lng: 29, mapsQuery: 'x' })).toBe('https://www.google.com/maps/dir/?api=1&destination=41%2C29');
+    expect(mapsDirectionsUrl({ mapsQuery: 'No:9, Karacabey' })).toBe('https://www.google.com/maps/dir/?api=1&destination=No%3A9%2C%20Karacabey');
   });
 
   it('merges classes and formats bytes', () => {

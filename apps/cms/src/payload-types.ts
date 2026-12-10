@@ -1688,11 +1688,17 @@ export interface SiteSetting {
    * Ülke koduyla, sadece rakam: 905xxxxxxxxx
    */
   whatsapp: string;
-  email: string;
+  /**
+   * Hidden on the site when empty.
+   */
+  email?: string | null;
   address: string;
   workingHours: string;
-  lat: number;
-  lng: number;
+  /**
+   * Empty: directions use the query.
+   */
+  lat?: number | null;
+  lng?: number | null;
   mapsQuery: string;
   faqs?:
     | {

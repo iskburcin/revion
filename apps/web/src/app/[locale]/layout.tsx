@@ -1,6 +1,6 @@
 import { isLocale, localize, type Locale } from '@revion/schemas';
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Inter } from 'next/font/google';
+import { Anton, Fraunces, Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
@@ -18,6 +18,8 @@ import { pageMetadata } from '@/lib/seo';
 // Fonts are downloaded at build time and self-hosted (no runtime Google requests).
 const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap' });
 const fraunces = Fraunces({ subsets: ['latin', 'latin-ext'], variable: '--font-fraunces', display: 'swap' });
+// Logo wordmark only (heavy condensed, matches the official Revion logo).
+const anton = Anton({ weight: '400', subsets: ['latin', 'latin-ext'], variable: '--font-anton', display: 'swap' });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -53,7 +55,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = await getTranslations({ locale, namespace: 'whatsapp' });
 
   return (
-    <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${fraunces.variable} ${anton.variable}`}>
       <body className="min-h-screen antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider locale={locale} messages={messages}>

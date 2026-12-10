@@ -33,13 +33,15 @@ export const siteConfigSchema = z.object({
   contact: z.object({
     phone: z.string().min(1),
     whatsapp: z.string().regex(/^\d{10,15}$/, 'digits only, with country code'),
-    email: z.email(),
+    /** Optional until the client provides one: the site hides the e-mail line when absent. */
+    email: z.email().optional(),
     address: localizedStringSchema,
     workingHours: localizedStringSchema,
   }),
   location: z.object({
-    lat: z.number().min(-90).max(90),
-    lng: z.number().min(-180).max(180),
+    /** Optional: without an exact pin, directions use `mapsQuery`. */
+    lat: z.number().min(-90).max(90).optional(),
+    lng: z.number().min(-180).max(180).optional(),
     /** Search query used for the Google Maps embed and directions link. */
     mapsQuery: z.string().min(1),
   }),

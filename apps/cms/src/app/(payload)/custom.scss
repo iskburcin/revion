@@ -5,6 +5,7 @@
  */
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/fraunces';
+@import '@fontsource/anton';
 
 :root {
   --color-base-0: rgb(255, 255, 255);
@@ -52,6 +53,8 @@
   --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --rv-font-display: 'Fraunces Variable', Georgia, serif;
   --rv-accent: var(--color-success-600);
+  --rv-font-wordmark: 'Anton', Impact, 'Arial Black', sans-serif;
+  --rv-pulse: #f8395b;
   --rv-accent-ink: #ffffff;
   --rv-radius: 14px;
   --rv-radius-lg: 22px;
