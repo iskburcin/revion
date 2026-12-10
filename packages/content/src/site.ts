@@ -13,9 +13,10 @@ export const siteConfig: SiteConfig = {
     'Lüks görünen değil, duyulmayandır.',
     'True luxury is not what you see, but what you don’t hear.',
   ),
+  // Brief v3 §4.2 subtitle. The slogan above is shown as the hero's second line (TODO(client S35)).
   heroSubtitle: t(
-    'Asıl konfor ve mahremiyet, göz boyayan yüzeylerde değil; ses ve titreşimi kesen görünmeyen sistemlerde kurulur.',
-    'Real comfort and privacy are not built with eye-catching surfaces, but with invisible systems that stop sound and vibration.',
+    'Konut, bina mekaniği, stüdyo ve endüstriyel tesislerde ses, darbe ve titreşim yalıtımı.',
+    'Sound, impact and vibration insulation for homes, building services, studios and industrial facilities.',
   ),
   disclaimer: t(
     'Saha ve yapı koşullarına göre her ortamda "sıfır ses" taahhüdü verilmez; amaç rahatsız edici gürültü ve titreşimi kontrol altına almaktır.',

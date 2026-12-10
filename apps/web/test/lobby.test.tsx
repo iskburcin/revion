@@ -1,12 +1,14 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { buildingTypeLabels, buildingTypeUnknownHint, noiseTypeLabels } from '@revion/content';
+import { BUILDING_TYPES, NOISE_TYPES, localize } from '@revion/schemas';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import messages from '../messages/tr.json';
 import { FaqList } from '@/components/faq/faq-list';
-import { DbExplainer, perceivedReductionPercent } from '@/components/lobby/db-explainer';
-import { recommend, SolutionFinder } from '@/components/lobby/solution-finder';
+import { finderResult, SolutionFinder, type FinderLabels } from '@/components/lobby/solution-finder';
+import { resolveSoundPaths, SOUND_PATHS } from '@/components/lobby/sound-paths';
 import { getContent } from '@/lib/content/static-repository';
 import { faqJsonLd } from '@/lib/seo';
 
@@ -27,49 +29,95 @@ const wrap = (ui: ReactNode) =>
 
 const content = getContent();
 const doors = content.listDoors().map((d) => ({ id: d.id, slug: d.slug, label: d.label.tr }));
+const labels: FinderLabels = {
+  noise: Object.fromEntries(NOISE_TYPES.map((k) => [k, localize(noiseTypeLabels[k], 'tr')])) as FinderLabels['noise'],
+  building: Object.fromEntries(BUILDING_TYPES.map((k) => [k, localize(buildingTypeLabels[k], 'tr')])) as FinderLabels['building'],
+  buildingUnknownHint: buildingTypeUnknownHint.tr,
+};
 
-describe('perceivedReductionPercent (10 dB ≈ half as loud)', () => {
-  it('follows the 2^(-dB/10) rule of thumb', () => {
-    expect(perceivedReductionPercent(0)).toBe(0);
-    expect(perceivedReductionPercent(10)).toBe(50);
-    expect(perceivedReductionPercent(20)).toBe(75);
-    expect(perceivedReductionPercent(30)).toBe(88);
+describe('finderResult (brief §4.5)', () => {
+  it('picks the door from "where" and infers only certain scenarios', () => {
+    expect(finderResult({ where: 'homeowners', noise: 'impact', building: 'concrete' })).toEqual({
+      door: 'homeowners',
+      scenario: 'footsteps',
+      showNoiseHelp: false,
+      showBuildingHelp: false,
+    });
+    expect(finderResult({ where: 'mechanical', noise: 'machine', building: null }).scenario).toBeNull();
+    expect(finderResult({ where: null, noise: null, building: null }).door).toBeNull();
+  });
+
+  it('shows help for "Emin değilim" and "Bilmiyorum"', () => {
+    const r = finderResult({ where: null, noise: 'unsure', building: 'unknown' });
+    expect(r.showNoiseHelp).toBe(true);
+    expect(r.showBuildingHelp).toBe(true);
   });
 });
 
-describe('<DbExplainer>', () => {
-  it('updates the perceived reduction when the slider moves', async () => {
-    wrap(<DbExplainer />);
-    expect(screen.getByRole('status')).toHaveTextContent('%50');
-    // jsdom has no keyboard support for range inputs; drive it via a change event.
-    fireEvent.change(screen.getByRole('slider'), { target: { value: '20' } });
-    expect(screen.getByRole('status')).toHaveTextContent('%75');
-  });
-});
-
-describe('solution finder', () => {
-  it('recommends by location and suggests the guide when unsure', () => {
-    expect(recommend('mechanical', 'machine')).toEqual({ door: 'mechanical', showGuide: false });
-    expect(recommend('homeowners', 'unsure')).toEqual({ door: 'homeowners', showGuide: true });
-    expect(recommend(null, null)).toEqual({ door: null, showGuide: true });
-  });
-
-  it('routes the visitor to the chosen door form', async () => {
-    wrap(<SolutionFinder doors={doors} />);
+describe('<SolutionFinder>', () => {
+  it('asks three questions with the shared vocabulary', () => {
+    wrap(<SolutionFinder doors={doors} labels={labels} />);
+    expect(screen.getAllByRole('group')).toHaveLength(3);
+    for (const id of BUILDING_TYPES) expect(screen.getByRole('button', { name: labels.building[id] })).toBeInTheDocument();
     expect(screen.getByText('Önce sorunun nerede olduğunu seçin.')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: /makine dairesi/i }));
-    await userEvent.click(screen.getByRole('button', { name: /makine uğultusu/i }));
-    expect(screen.getByRole('button', { name: /makine dairesi/i })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('link', { name: /bu kapıdan girin/i })).toHaveAttribute('href', '/mekanik-endustriyel/kesif');
-    expect(screen.queryByRole('link', { name: /ayırt edin/i })).toBeNull();
-    await userEvent.click(screen.getByRole('button', { name: /emin değilim/i }));
-    expect(screen.getByRole('link', { name: /ayırt edin/i })).toBeInTheDocument();
+  });
+
+  it('carries the answers to the door as query params', async () => {
+    wrap(<SolutionFinder doors={doors} labels={labels} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Evimde' }));
+    await userEvent.click(screen.getByRole('button', { name: /ayak sesi/i }));
+    await userEvent.click(screen.getByRole('button', { name: /hafif çelik/i }));
+    expect(screen.getByRole('button', { name: 'Evimde' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('link', { name: /^girin/i })).toHaveAttribute('href', '/ev-konut/?senaryo=footsteps&ses=impact&yapi=light-steel');
+    expect(screen.getByRole('link', { name: /yapınız için özet/i })).toHaveAttribute('href', '/yapi-tipleri/#light-steel');
+  });
+
+  it('drops "not sure" answers and links the knowledge centre help', async () => {
+    wrap(<SolutionFinder doors={doors} labels={labels} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Makine dairesi' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Emin değilim' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Bilmiyorum' }));
+    expect(screen.getByRole('link', { name: /^girin/i })).toHaveAttribute('href', '/mekanik-endustriyel/');
+    expect(screen.getByRole('link', { name: /darbe sesi farkını/i })).toHaveAttribute('href', '/bilgi-merkezi/#havadan-ses-darbe-sesi-farki');
+    expect(screen.getByText(/yapım yılını/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /hangi bilgileri/i })).toHaveAttribute('href', '/bilgi-merkezi/#hangi-bilgileri-gondermeliyim');
+  });
+});
+
+describe('signature image (brief §4.3a)', () => {
+  it('has three sound paths that resolve to real door scenarios', () => {
+    expect(SOUND_PATHS.map((p) => p.id)).toEqual(['airborne', 'impact', 'vibration']);
+    const resolved = resolveSoundPaths(content.listDoors(), 'tr');
+    expect(resolved).toHaveLength(3);
+    for (const path of resolved) expect(path.scenarioLabel, path.id).not.toBeNull();
+    expect(resolved.map((p) => p.href)).toEqual([
+      '/ev-konut/?senaryo=neighbour-wall&ses=airborne',
+      '/ev-konut/?senaryo=footsteps&ses=impact',
+      '/mekanik-endustriyel/?senaryo=booster-pump&ses=machine',
+    ]);
+  });
+});
+
+describe('lobby copy (brief §1, §4)', () => {
+  it('uses the brief hero and team language, no "mühendislerimiz"', () => {
+    expect(messages.lobby.hero.title).toBe('Duyduğunuz sesin yolunu bulur, ölçer ve keseriz.');
+    expect(messages.lobby.team.body).toBe(
+      'Keşif, ölçüm ve uygulamayı kendimiz yürütüyoruz. Gerektiğinde konusunda uzman mühendislerle çalışıyoruz.',
+    );
+    const all = JSON.stringify(messages.lobby).toLocaleLowerCase('tr');
+    for (const banned of ['mühendislerimiz', 'mühendis onaylı', 'garantili', 'sıfır ses', '%100']) expect(all).not.toContain(banned);
+  });
+
+  it('has a problem sentence for every door', () => {
+    for (const door of content.listDoors()) expect(messages.lobby.doors[door.id], door.id).toBeTruthy();
   });
 });
 
 describe('FAQ', () => {
-  it('every door and the lobby have questions', () => {
-    expect(content.getSiteConfig().faqs.length).toBeGreaterThan(0);
+  it('the lobby shows 5–6 knowledge-centre questions and every door has questions', () => {
+    const faqs = content.getSiteConfig().faqs;
+    expect(faqs.length).toBeGreaterThanOrEqual(5);
+    expect(faqs.length).toBeLessThanOrEqual(6);
     for (const door of content.listDoors()) expect(door.faqs.length, door.id).toBeGreaterThan(0);
   });
 

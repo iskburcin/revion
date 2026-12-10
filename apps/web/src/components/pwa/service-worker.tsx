@@ -66,7 +66,7 @@ export function ServiceWorkerManager() {
   }, [online]);
 
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex flex-col items-center gap-2 px-4 sm:bottom-6">
+    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-center gap-2 px-4 lg:bottom-6">
       {!online && (
         <p className="pointer-events-auto flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm text-bg shadow-card">
           <WifiOff className="h-4 w-4" aria-hidden="true" />

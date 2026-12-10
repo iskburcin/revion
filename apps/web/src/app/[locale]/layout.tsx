@@ -8,6 +8,7 @@ import { ThemeProvider } from 'next-themes';
 import type { ReactNode } from 'react';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
+import { MobileActionBar } from '@/components/layout/mobile-action-bar';
 import { ServiceWorkerManager } from '@/components/pwa/service-worker';
 import { WhatsAppButton } from '@/components/social/whatsapp-button';
 import { routing } from '@/i18n/routing';
@@ -72,6 +73,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
               {children}
             </main>
             <Footer site={site} doors={content.listDoors()} locale={locale} />
+            <MobileActionBar whatsapp={site.contact.whatsapp} />
             <WhatsAppButton number={site.contact.whatsapp} message={t('message')} label={t('label')} />
             <ServiceWorkerManager />
           </NextIntlClientProvider>

@@ -11,31 +11,47 @@ const q = (questionTr: string, questionEn: string, answerTr: string, answerEn: s
   answer: t(answerTr, answerEn),
 });
 
+/**
+ * Lobby FAQ (brief v3 §4.11): six questions from the knowledge centre (§7.3), Turkish
+ * answers verbatim. Once the knowledge-centre content lands, this list can reference
+ * its slugs instead of repeating the text.
+ */
 export const generalFaqs: FaqItem[] = [
   q(
-    'Ön analiz ve keşif ücretli mi?',
-    'Is the initial assessment or survey charged?',
-    'Online ön analiz formu ücretsizdir ve hiçbir yükümlülük doğurmaz. Yerinde keşif ve ölçüm koşulları talebinize göre ayrıca bildirilir.',
-    'The online assessment form is free and without obligation. Conditions for an on-site survey and measurement are communicated for each request.',
+    'Ses yalıtımı ile ses emilimi (akustik düzenleme) aynı şey mi?',
+    'Are sound insulation and sound absorption (room acoustics) the same thing?',
+    'Hayır. Ses yalıtımı, sesin bir mekândan başka bir mekâna geçmesini engellemeyi hedefler. Bunun için ağır, sızdırmaz ve gerektiğinde ayrık yapılar kullanılır. Ses emilimi ise oda içindeki yankıyı azaltır ve genellikle gözenekli, yumuşak malzemelerle yapılır. Köpük, sünger ya da yumurta kolisi yankıyı azaltabilir ama komşuya geçen sesi belirgin biçimde azaltmaz.',
+    'No. Sound insulation aims to stop sound passing from one space to another. It uses heavy, airtight and, where needed, decoupled constructions. Sound absorption reduces the echo inside a room and is usually done with porous, soft materials. Foam, sponge or egg boxes can reduce echo but do not noticeably reduce the sound reaching the neighbours.',
   ),
   q(
-    'Sesi tamamen yok edebilir misiniz?',
-    'Can you eliminate noise completely?',
-    'Hayır, her ortamda "sıfır ses" sözü verilmez. Amacımız, ölçüm ve doğru katman kurgusuyla rahatsız edici gürültü ve titreşimi kontrol altına almaktır.',
-    'No, "zero noise" cannot be promised everywhere. Our goal is to bring disturbing noise and vibration under control through measurement and the right build-up.',
+    'Yalıtım yaptırırsam ses tamamen kesilir mi?',
+    'If I have insulation installed, will the noise stop completely?',
+    'Hayır. Tam sessizlik vaat edilemez. Yapı, ses türü ve uygulama kalitesine göre azalma değişir. Amaç, rahatsız edici sesi ölçüyle kabul edilebilir seviyeye indirmektir. Bu yüzden önce keşif ve ölçüm yapıyoruz.',
+    'No. Complete silence cannot be promised. The reduction depends on the building, the type of noise and the quality of the work. The aim is to bring disturbing noise down to an acceptable level, verified by measurement. That is why we start with a survey and measurement.',
   ),
   q(
-    'Hangi çözümün bana uygun olduğunu nasıl anlarım?',
-    'How do I know which solution fits me?',
-    'Lobideki beş kapıdan size en yakın olanı seçin veya "Doğru çözümü bulun" bölümündeki iki soruyu yanıtlayın. Emin değilseniz formda "Emin değilim" seçeneği her zaman vardır.',
-    'Choose the closest of the five doors in the lobby, or answer the two questions in "Find the right solution". If you are unsure, every form offers an "I\'m not sure" option.',
+    'Fiyat nasıl belirlenir?',
+    'How is the price determined?',
+    'Fiyat, mekânın büyüklüğüne, yapı tipine, ses türüne, istenen yalıtım seviyesine ve uygulama zorluğuna göre keşif sonrası belirlenir. Telefonda sabit fiyat verilmez, çünkü yapıyı görmeden doğru hesap yapılamaz. Ücretsiz ön analiz ile süreci başlatabilirsiniz.',
+    'The price is set after the survey, based on the size of the space, the building type, the type of noise, the insulation level required and how difficult the work is. We do not give fixed prices over the phone, because a correct calculation is not possible without seeing the building. You can start with the free pre-analysis.',
   ),
   q(
-    'Gönderdiğim fotoğraf ve bilgiler nasıl korunuyor?',
-    'How are my photos and details protected?',
-    // Brief v3 §8: only claims the live infrastructure really provides (hosting decision: client question S33).
-    'Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır ve üçüncü kişilerle paylaşılmaz. Ayrıntılar KVKK sayfasında.',
-    'Your details are used only to respond to your request and are not shared with third parties. Details on the privacy page.',
+    'Yalıtım uygulaması ne kadar sürer, evden taşınmam gerekir mi?',
+    'How long does the work take, and do I need to move out?',
+    'Süre yapıya ve kapsama göre değişir. Bazı işler dolu evde, bazıları (döşeme sökümü gibi) boşaltılmış alanda yapılır. Keşifte net bilgi veririz.',
+    'It depends on the building and the scope. Some work is done in a furnished home, some (such as removing a floor) in an emptied space. We give clear information at the survey.',
+  ),
+  q(
+    'Hangi bilgileri ve fotoğrafı göndermem gerekir?',
+    'What information and photos should I send?',
+    'Sorunun nerede ve ne zaman olduğu, kaç katlı bir binada olduğunuz ve yapı tipi (biliyorsanız), ilgili odanın birkaç fotoğrafı yeterli. Bilmediğiniz noktaları keşifte biz belirleriz.',
+    'Where and when the problem occurs, how many floors the building has, the building type (if you know it) and a few photos of the room are enough. We work out what you do not know during the survey.',
+  ),
+  q(
+    'Binalarda ses yalıtımı için yönetmelik var mı?',
+    'Is there a regulation on sound insulation in buildings?',
+    'Evet. Türkiye’de ilgili düzenleme “Binaların Gürültüye Karşı Korunması Hakkında Yönetmelik”tir (Çevre, Şehircilik ve İklim Değişikliği Bakanlığı). Konut, okul, hastane, büro gibi bina işlevlerine göre bölme elemanlarında en düşük havadan ses yalıtımını, döşemelerde en yüksek darbe sesi seviyesini belirler. Yeni yapılacak binalarda en az C akustik performans sınıfı istenir. Sınır değerleri bina işlevine göre değişir, güncel metin Mevzuat Bilgi Sistemi’nde (mevzuat.gov.tr) yayımlanır.',
+    'Yes. In Türkiye the relevant rule is the “Regulation on the Protection of Buildings against Noise” (Ministry of Environment, Urbanisation and Climate Change). Depending on the building’s use — housing, school, hospital, office and so on — it sets the minimum airborne sound insulation for separating elements and the maximum impact sound level for floors. New buildings must reach at least acoustic performance class C. Limit values depend on the building’s use; the current text is published in the Legislation Information System (mevzuat.gov.tr).',
   ),
 ];
 

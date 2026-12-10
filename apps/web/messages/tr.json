@@ -13,7 +13,11 @@
     "close": "Kapat",
     "primary": "Ana menü",
     "solutions": "Çözümler",
-    "allSolutions": "Tüm çözümler"
+    "homeLabel": "Revion ana sayfa",
+    "buildingTypes": "Yapı tipine göre",
+    "howWeWork": "Nasıl çalışıyoruz",
+    "knowledge": "Bilgi Merkezi",
+    "whatsappShort": "WhatsApp"
   },
   "theme": {
     "toggle": "Temayı değiştir",
@@ -28,65 +32,80 @@
   },
   "lobby": {
     "eyebrow": "Ses ve titreşim yalıtımı",
+    "hero": {
+      "title": "Duyduğunuz sesin yolunu bulur, ölçer ve keseriz.",
+      "trustLabel": "Neden Revion",
+      "trust": {
+        "device": "1. sınıf ölçüm cihazları",
+        "lab": "TÜRKAK akreditasyonlu laboratuvar ortaklarıyla",
+        "location": "Merkez Karacabey, Bursa, hizmet Türkiye geneli"
+      }
+    },
+    "ctaPrimary": "Ücretsiz ön analiz",
+    "ctaSecondary": "WhatsApp’tan yazın",
+    "ctaNote": "Yükümlülük yok. Talebinizi inceliyor, size dönüyoruz.",
+    "signature": {
+      "badge": "Örnek şema",
+      "title": "Ses binada üç yoldan ilerler",
+      "hint": "Bir yola dokunun, ilgili çözüme gidin.",
+      "pathLink": "{n}. {path}: {door}",
+      "paths": {
+        "airborne": {
+          "title": "Havadan gelen ses",
+          "body": "Konuşma, müzik ve TV sesi duvarı titreştirerek yan daireye geçer."
+        },
+        "impact": {
+          "title": "Darbe sesi",
+          "body": "Ayak sesi doğrudan döşemeye çarpar ve alt kata iner."
+        },
+        "vibration": {
+          "title": "Yapısal titreşim",
+          "body": "Pompa ve makinelerin titreşimi yapı boyunca ilerler, başka katlarda ses olarak duyulur."
+        }
+      }
+    },
     "choose": "Size uygun kapıyı seçin",
     "enter": "İçeri girin",
-    "unsure": "Hangisi bana uygun, emin değilim",
-    "unsureHint": "Kısa rehberimizle sesin türünü ve kaynağını birlikte bulalım.",
-    "trust": {
-      "survey": "Yerinde keşif",
-      "clean": "Temiz ve planlı uygulama",
-      "engineering": "Yapıya uygun katman kurgusu"
-    },
-    "ctaPrimary": "Ücretsiz ön analiz başlat",
-    "ctaSecondary": "Bizi arayın",
-    "ctaNote": "Yükümlülük yok. Talebinizi inceliyor, size dönüyoruz.",
-    "map": {
-      "title": "Bina kesitinde çözümlerimiz",
-      "hint": "Bir noktaya dokunun, ilgili çözüme gidin.",
-      "points": {
-        "mechanical": "Makine daireleri ve tesisler",
-        "homeowners": "Daireler ve yaşam alanları",
-        "projects": "İnşaatı süren katlar",
-        "engineering": "Stüdyo ve ev sineması",
-        "commercial": "Restoran, ofis ve salonlar"
-      }
+    "doors": {
+      "homeowners": "Komşu, üst kat ya da dışarıdan gelen ses.",
+      "mechanical": "Makine sesi ve titreşimi binaya nasıl geçiyor?",
+      "projects": "En doğru ve ucuz yalıtım, bina yapılırken yapılır.",
+      "engineering": "Ses dışarı sızmasın, dışarıdan içeri girmesin.",
+      "commercial": "Mekânınızın hem komşuya hem kulağa iyi gelmesi."
     },
     "finder": {
       "title": "Doğru çözümü bulun",
-      "subtitle": "İki kısa soru; sizi doğru kapıya yönlendirelim.",
+      "subtitle": "Üç kısa soru; sizi doğru kapıya yönlendirelim. Cevaplarınız forma taşınır.",
       "where": "Sorun nerede?",
       "whereOptions": {
-        "homeowners": "Evimde / dairemde",
+        "homeowners": "Evimde",
         "mechanical": "Makine dairesi",
         "projects": "İnşaatı süren proje",
         "engineering": "Stüdyo / sinema",
         "commercial": "Ticari mekân"
       },
-      "what": "Ne tür bir ses?",
-      "whatOptions": {
-        "airborne": "Konuşma, müzik, TV",
-        "impact": "Ayak sesi, darbe, titreşim",
-        "machine": "Makine uğultusu",
-        "unsure": "Emin değilim"
-      },
-      "result": "Size önerilen çözüm",
-      "go": "Bu kapıdan girin",
-      "guide": "Ses türünü 1 dakikada ayırt edin",
-      "pick": "Önce sorunun nerede olduğunu seçin."
+      "what": "Ne tür ses?",
+      "building": "Yapınız hangisi?",
+      "result": "Size uygun kapı",
+      "go": "Girin",
+      "buildingSummary": "Yapınız için özet",
+      "pick": "Önce sorunun nerede olduğunu seçin.",
+      "noiseHelp": "Ses türünden emin değil misiniz? Havadan gelen ses ile darbe sesi farkını okuyun.",
+      "buildingHelp": "Hangi bilgileri göndermeniz yeterli?"
     },
-    "features": {
+    "process": {
       "title": "Nasıl çalışırız?",
       "survey": {
         "title": "Yerinde keşif ve ölçüm",
-        "body": "Sesin kaynağını ve yapıyı yerinde inceler, gerektiğinde dB ve titreşim ölçeriz."
+        "body": "Sesin kaynağını ve yapıyı yerinde inceler, gerektiğinde ölçüm yaparız."
       },
-      "engineering": {
+      "design": {
         "title": "Katman kurgusu ve hesap",
-        "body": "Katman ve izolatör seçimi yapıya ve kaynağa göre yapılır; gerektiğinde konusunda uzman mühendis desteğiyle."
+        "body": "Yapıya uygun katman kurgusu ve hesap, gerektiğinde konusunda uzman mühendis desteğiyle."
       },
-      "clean": {
+      "install": {
         "title": "Temiz ve planlı uygulama",
-        "body": "Eşyalar korunur, toz kontrol altında tutulur, iş planlanan günde biter."
+        "body": "Eşyalar korunur, toz kontrol altında tutulur, iş takvimi baştan planlanır."
       },
       "verify": {
         "title": "Sonucu doğrulama",
@@ -94,12 +113,37 @@
       }
     },
     "db": {
-      "title": "Desibel azaltımı ne anlama gelir?",
-      "body": "Kulak sesi logaritmik algılar: yaklaşık her 10 dB azaltım, sesi kabaca yarı yarıya daha sessiz duyulur hale getirir.",
-      "label": "{db} dB azaltım",
-      "perceived": "Algılanan ses yüksekliği yaklaşık %{pct} azalır",
-      "note": "Genel akustik bilgisidir; ulaşılabilecek sonuç yapıya ve kaynağa göre değişir."
-    }
+      "title": "Desibel ne anlatır?",
+      "body": "Yaklaşık 10 dB azalma (orta frekanslarda) sesin yaklaşık yarı kadar yüksek algılanması demektir. Gerçek sonuç yapıya ve kaynağa göre değişir.",
+      "help": "Desibel nedir?",
+      "before": "Önce",
+      "after": "Yaklaşık 10 dB azalma sonrası: yaklaşık yarı kadar yüksek algılanır",
+      "note": "Genel akustik bilgisidir, sonuç vaadi değildir."
+    },
+    "team": {
+      "title": "Ekibimiz ve çalışma şeklimiz",
+      "body": "Keşif, ölçüm ve uygulamayı kendimiz yürütüyoruz. Gerektiğinde konusunda uzman mühendislerle çalışıyoruz.",
+      "about": "Biz kimiz"
+    },
+    "knowledge": {
+      "title": "Bilgi Merkezi’nden",
+      "all": "Bilgi Merkezi’ne git",
+      "read": "Cevabı okuyun",
+      "cards": {
+        "massSpringMass": "Kütle-yay-kütle nedir?",
+        "floatingFloor": "Yüzer döşeme nedir?",
+        "airborneVsImpact": "Havadan gelen ses ile darbe sesi farkı",
+        "lightSteel": "Hafif çelik yapıda ses yalıtımı neden zordur?"
+      }
+    },
+    "areas": {
+      "title": "Hizmet bölgeleri",
+      "body": "Merkezimiz Karacabey, Bursa. Bursa ve çevre illerde düzenli çalışıyoruz. Türkiye genelinde de projeye göre yerinde keşif ve uygulamaya gidiyoruz.",
+      "outsideTitle": "Bölge dışı projeler",
+      "outsideBody": "Bursa dışı projelerde keşif ve ulaşım bedeli ile planlama, ön analizden sonra baştan açıklanır.",
+      "cta": "Ön analizle başlayın"
+    },
+    "faqAll": "Tüm soruları gör"
   },
   "door": {
     "problemsTitle": "Tanıdık geliyor mu?",
@@ -229,7 +273,10 @@
     "privacy": "KVKK & Gizlilik",
     "doors": "Çözümler",
     "company": "Kurumsal",
-    "builtFor": "Konut · Bina Mekanik · Stüdyo · Endüstriyel"
+    "explore": "Keşfedin",
+    "serviceAreas": "Hizmet bölgeleri",
+    "about": "Biz kimiz",
+    "centre": "Merkez Karacabey, Bursa · hizmet Türkiye geneli"
   },
   "whatsapp": {
     "label": "WhatsApp ile yazın",
