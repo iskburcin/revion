@@ -118,6 +118,7 @@ Status enum (draft, `TODO(client)` Q49): `new → contacted → survey_scheduled
 | `blog_posts` | `id`, `slug`, `door_id` (nullable = all), `author_display`, `status` (`draft/review/published`), `published_at`, `cover_media_id` | unique `(slug)`; `(status, published_at desc)` |
 | `media` | `id`, `bucket`, `object_key unique`, `mime`, `size_bytes`, `width`, `height`, `sha256` | public bucket, separate from lead buckets |
 | `form_definitions` | `id`, `door_id`, `version int`, `definition jsonb` (steps/fields/options validated by Zod), `is_active`, `published_at` | unique `(door_id, version)`; partial unique `(door_id) WHERE is_active`; rows are **immutable** once a lead references them |
+| `building_types` *(planned, Admin module)* | `id` (enum `concrete…prefab-panel`, unique), `slug unique`, `sort_order`, `icon`, `diagram_media_id`, `is_published`; localized `title`, `examples`, `problem`, `measurement_note`, `summary_problem`, `summary_approach`, `seo_title`, `seo_description`; arrays `solution_direction[]`, `watch_outs[]` (localized text); `related_doors` (door enum, hasMany) | shape = `buildingTypePageSchema` (ADR-0014); `id` never renamed (shared vocabulary, ADR-0013) |
 | `*_versions` | Payload version tables | history if Q57 = yes |
 
 **Translations strategy:** translatable fields live in per-collection `*_locales` tables (`<parent>_id`, `locale`,

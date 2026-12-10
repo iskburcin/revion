@@ -258,5 +258,39 @@
   },
   "faq": {
     "title": "Sıkça sorulan sorular"
+  },
+  "buildingTypes": {
+    "eyebrow": "Yapı tipine göre çözümler",
+    "backToIndex": "Tüm yapı tipleri",
+    "index": {
+      "title": "Yapı tipine göre çözümler",
+      "subtitle": "Aynı sorun (örneğin ayak sesi) yapı tipine göre farklı çözülür. Yapınızı seçin, sorunun nerede çıktığını ve çözüm yönünü görün.",
+      "seoDescription": "Betonarme, hafif çelik, çelik karkas, ahşap/CLT, yığma/gazbeton ve prefabrik yapılarda ses ve titreşim yalıtımı: sorun nerede çıkar, çözüm yönü ne olur?",
+      "listTitle": "Yapınız hangisi?",
+      "cardCta": "Ayrıntılar",
+      "unknownTitle": "Bilmiyorum",
+      "unknownCta": "Ön analizle başlayın"
+    },
+    "problemTitle": "Bu yapıda sorun nerede çıkar?",
+    "solutionTitle": "Çözüm yönü",
+    "watchOutsTitle": "Dikkat edilecekler",
+    "measurementTitle": "Ne zaman ölçüm gerekir?",
+    "measurementBody": "Yalıtım işinden önce ve sonra aynı noktalardan ölçüm alınarak sonuç karşılaştırılır. Çoğu yalıtım kararı için yerinde ölçüm yeterlidir. Resmî belge gereken durumlarda ölçüm, TÜRKAK akreditasyonlu laboratuvar ortaklarımızla yapılır.",
+    "approach": "Bu tür yapılarda proje bazlı hesapla ilerliyoruz.",
+    "disclaimer": "Bunlar genel akustik ve yapı fiziği prensipleridir, belirli bir projenin hesabı yerine geçmez.",
+    "exampleDiagram": "Örnek şema",
+    "doorsTitle": "Hangi mekân için?",
+    "othersTitle": "Diğer yapı tipleri",
+    "ctaTitle": "Yapınıza uygun çözümü birlikte bulalım",
+    "ctaBody": "Sorunu kısaca anlatın, isterseniz fotoğraf ekleyin. Talebinizi inceliyor, size dönüyoruz.",
+    "ctaButton": "Ücretsiz ön analiz",
+    "matrix": {
+      "title": "Yapı sisteminize göre yalıtım yaklaşımı",
+      "system": "Yapı sistemi",
+      "problem": "Sorun nerede",
+      "approach": "Çözüm yönü",
+      "more": "Ayrıntılar",
+      "note": "Genel prensiplerdir, belirli bir projenin hesabı yerine geçmez."
+    }
   }
 }

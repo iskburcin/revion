@@ -1,4 +1,13 @@
-import type { BlogPost, Door, DoorId, FormDefinition, Locale, SiteConfig } from '@revion/schemas';
+import type {
+  BlogPost,
+  BuildingTypePage,
+  Door,
+  DoorId,
+  FormDefinition,
+  KnownBuildingType,
+  Locale,
+  SiteConfig,
+} from '@revion/schemas';
 
 /**
  * ContentRepository port. Pages depend on this interface only.
@@ -15,4 +24,8 @@ export interface ContentRepository {
   getPost(locale: Locale, slug: string): BlogPost | undefined;
   /** Posts sharing a door with `post`, newest first. */
   relatedPosts(post: BlogPost, limit?: number): BlogPost[];
+  /** The six building-type pages (brief §6), in display order. */
+  listBuildingTypes(): BuildingTypePage[];
+  getBuildingTypeBySlug(slug: string): BuildingTypePage | undefined;
+  getBuildingType(id: KnownBuildingType): BuildingTypePage;
 }
