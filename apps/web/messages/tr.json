@@ -258,5 +258,30 @@
   },
   "faq": {
     "title": "Sıkça sorulan sorular"
+  },
+  "knowledge": {
+    "title": "Bilgi Merkezi",
+    "metaTitle": "Bilgi Merkezi: ses ve titreşim yalıtımı soruları",
+    "subtitle": "Ses yalıtımı, darbe sesi, titreşim ve ölçüm hakkında sık sorulan soruların kısa ve net cevapları.",
+    "updatedShort": "Son güncelleme:",
+    "searchLabel": "Sorularda ara",
+    "searchPlaceholder": "Örn. yüzer şap, takoz, ölçüm",
+    "filtersLabel": "Kategoriye göre filtrele",
+    "all": "Tümü",
+    "results": "{count, plural, =0 {Soru bulunamadı} other {# soru}}",
+    "resultsTitle": "Arama sonuçları",
+    "noResults": "Aradığınız soruyu bulamadık. Sorununuzu bize anlatın, ön analizde birlikte bakalım.",
+    "clear": "Aramayı temizle",
+    "shortAnswer": "Kısa cevap",
+    "related": "İlgili sorular",
+    "cta": "Sorunuz bu mu? Ücretsiz ön analiz",
+    "permalink": "Bu sorunun bağlantısı",
+    "bottomTitle": "Sorunuzu bulamadınız mı?",
+    "bottomBody": "Sorunun nerede ve ne zaman olduğunu kısaca anlatın, ücretsiz ön analizle değerlendirelim.",
+    "bottomButton": "Ücretsiz ön analiz",
+    "term": {
+      "open": "“{term}” nedir?",
+      "more": "Devamı →"
+    }
   }
 }

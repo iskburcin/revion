@@ -21,3 +21,5 @@ if (!window.matchMedia) {
 }
 URL.createObjectURL ??= () => 'blob:mock';
 URL.revokeObjectURL ??= () => {};
+// jsdom lacks scrollIntoView (Bilgi Merkezi anchors).
+Element.prototype.scrollIntoView ??= function scrollIntoView() {};

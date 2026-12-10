@@ -15,3 +15,4 @@ export { siteConfig } from './site';
 export { t } from './helpers';
 export { doorFaqs, generalFaqs } from './faqs';
 export { buildingTypeLabels, buildingTypeUnknownHint, noiseTypeLabels } from './taxonomy';
+export { glossaryTerms, knowledgeCategoryLabels, knowledgeQuestions } from './knowledge';

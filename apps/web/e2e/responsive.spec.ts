@@ -18,6 +18,7 @@ const PAGES = [
   'tr/ticari-mekanlar/',
   'tr/ticari-mekanlar/kesif/',
   'tr/on-analiz/',
+  'tr/bilgi-merkezi/',
   'tr/blog/',
   'tr/blog/celik-ve-betonarme-yapilarda-ses-yalitimi/',
   'tr/iletisim/',

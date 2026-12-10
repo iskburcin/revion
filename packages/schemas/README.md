@@ -10,6 +10,8 @@ Used by the web app today and by the Payload CMS / API in phase 2.
 | `blog.ts` | Blog post front-matter + body |
 | `site.ts` | Company/contact info, map location, social links (https only) |
 | `form-definition.ts` | Data-driven stepper forms: steps, fields (`choice`, `text`, `textarea`, `number`, `email`, `tel`, `files`, `consent`), inline guides, `pii` flag |
+| `taxonomy.ts` | Shared building-type and noise-type keys (ADR-0013) |
+| `knowledge.ts` | Bilgi Merkezi questions (`KnowledgeQuestion`), "?" glossary terms (`GlossaryTerm`, one sentence ≤ 25 words), `fullAnswer()`, `knowledgeIntegrityIssues()` (ADR-0014) |
 | `lead.ts` | `buildStepSchema()` / `buildLeadAnswersSchema()` turn a form definition into a Zod schema; `leadSubmissionSchema` envelope with honeypot |
 
 ## Principles

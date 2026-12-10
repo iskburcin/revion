@@ -1,10 +1,16 @@
+import type { Locale } from '@revion/schemas';
 import { Fragment, type ReactNode } from 'react';
+import { TermPopover } from '@/components/knowledge/term-popover';
+import { createGlossaryLinker } from '@/lib/knowledge/glossary-linker';
+import type { GlossaryLinking } from '@/lib/knowledge/terms';
 
 /**
  * Minimal, SAFE Markdown → React renderer for blog bodies.
  * Supports: ## / ### headings, paragraphs, - lists, 1. lists, > quotes,
  * **bold**, *italic* and [links](https://…). Raw HTML is never interpreted
  * (React escapes everything), and only http(s)/relative links are rendered.
+ * With `glossary`, the first occurrence of each "?" term in body text (not headings, links
+ * or emphasis) gets a `<TermPopover>` (brief v3 §7.2, ADR-0014).
  */
 
 export type Block =
@@ -59,7 +65,11 @@ export function parseBlocks(source: string): Block[] {
 const SAFE_HREF = /^(https?:\/\/|\/(?![/\\])|#)/i;
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
 
-export function renderInline(text: string): ReactNode[] {
+/** Turns a plain text run into nodes (identity unless glossary linking is on). */
+type TextRenderer = (text: string, key: number) => ReactNode;
+const plainText: TextRenderer = (text, key) => <Fragment key={key}>{text}</Fragment>;
+
+export function renderInline(text: string, renderText: TextRenderer = plainText): ReactNode[] {
   return text.split(INLINE).filter(Boolean).map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
     if (part.startsWith('*') && part.endsWith('*') && part.length > 2) return <em key={i}>{part.slice(1, -1)}</em>;
@@ -74,11 +84,38 @@ export function renderInline(text: string): ReactNode[] {
         </a>
       );
     }
-    return <Fragment key={i}>{part}</Fragment>;
+    return renderText(part, i);
   });
 }
 
-export function Markdown({ source }: { source: string }) {
+function glossaryRenderer(glossary: GlossaryLinking, locale: Locale): TextRenderer {
+  const link = createGlossaryLinker(glossary.matchers, locale);
+  return (text, key) => (
+    <Fragment key={key}>
+      {link(text).map((segment, j) => {
+        const term = segment.termId ? glossary.terms[segment.termId] : undefined;
+        return term ? (
+          <TermPopover key={j} term={term}>
+            {segment.text}
+          </TermPopover>
+        ) : (
+          <Fragment key={j}>{segment.text}</Fragment>
+        );
+      })}
+    </Fragment>
+  );
+}
+
+export function Markdown({
+  source,
+  glossary,
+  locale = 'tr',
+}: {
+  source: string;
+  glossary?: GlossaryLinking;
+  locale?: Locale;
+}) {
+  const body = glossary ? glossaryRenderer(glossary, locale) : plainText;
   return (
     <div className="prose-revion">
       {parseBlocks(source).map((block, i) => {
@@ -88,20 +125,20 @@ export function Markdown({ source }: { source: string }) {
           case 'h3':
             return <h3 key={i}>{renderInline(block.text)}</h3>;
           case 'quote':
-            return <blockquote key={i}>{renderInline(block.text)}</blockquote>;
+            return <blockquote key={i}>{renderInline(block.text, body)}</blockquote>;
           case 'ul':
           case 'ol': {
             const List = block.type;
             return (
               <List key={i}>
                 {block.items.map((item, j) => (
-                  <li key={j}>{renderInline(item)}</li>
+                  <li key={j}>{renderInline(item, body)}</li>
                 ))}
               </List>
             );
           }
           default:
-            return <p key={i}>{renderInline(block.text)}</p>;
+            return <p key={i}>{renderInline(block.text, body)}</p>;
         }
       })}
     </div>

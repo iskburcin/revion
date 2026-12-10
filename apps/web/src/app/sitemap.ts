@@ -7,7 +7,7 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const content = getContent();
-  const paths = ['', '/on-analiz', '/blog', '/iletisim', '/kvkk', ...content.listDoors().map((d) => `/${d.slug}`)];
+  const paths = ['', '/on-analiz', '/bilgi-merkezi', '/blog', '/iletisim', '/kvkk', ...content.listDoors().map((d) => `/${d.slug}`)];
   const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap[number] => ({
     url: absoluteUrl(`/tr${path}/`),
     ...(lastModified ? { lastModified } : {}),

@@ -10,6 +10,7 @@ import { buttonClasses } from '@/components/ui/button';
 import { Container } from '@/components/ui/layout';
 import { Link } from '@/i18n/navigation';
 import { getContent } from '@/lib/content/static-repository';
+import { glossaryLinking } from '@/lib/knowledge/terms';
 import { Markdown } from '@/lib/markdown';
 import { absoluteUrl } from '@/lib/paths';
 import { articleJsonLd, pageMetadata } from '@/lib/seo';
@@ -54,7 +55,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           {post.author} · <time dateTime={post.publishedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date(post.publishedAt))}</time> · {t('readingTime', { minutes: post.readingMinutes })}
         </p>
         <hr className="my-8 border-border" />
-        <Markdown source={post.body} />
+        <Markdown source={post.body} glossary={glossaryLinking(locale)} locale={locale} />
         <hr className="my-8 border-border" />
         <ShareButtons url={absoluteUrl(`/${locale}/blog/${post.slug}/`)} title={post.title} />
 
