@@ -24,6 +24,10 @@ export const KNOWN_BUILDING_TYPES = BUILDING_TYPES.filter(
   (id): id is Exclude<BuildingType, 'unknown'> => id !== 'unknown',
 );
 
+/** The six known systems: they get a page and door variant texts; "Bilmiyorum" gets a hint. */
+export const knownBuildingTypeSchema = buildingTypeSchema.exclude(['unknown']);
+export type KnownBuildingType = z.infer<typeof knownBuildingTypeSchema>;
+
 /** "Ne tür ses?" (brief §4.5): airborne, impact, machine hum/vibration, not sure. */
 export const NOISE_TYPES = ['airborne', 'impact', 'machine', 'unsure'] as const;
 export type NoiseType = (typeof NOISE_TYPES)[number];

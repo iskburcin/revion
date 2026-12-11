@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { doorIdSchema } from './door';
 import { localizedStringSchema } from './i18n';
-import { KNOWN_BUILDING_TYPES } from './taxonomy';
+import { knownBuildingTypeSchema } from './taxonomy';
 
 /**
  * Building-type pages (brief v3 §6, ADR-0014). Every known structural system has one
@@ -10,11 +10,6 @@ import { KNOWN_BUILDING_TYPES } from './taxonomy';
  * Copy comes from the brief only: no thicknesses, dB values or experience claims (S43).
  */
 
-/** The six systems that get a page ("unknown" has a hint instead). */
-export type KnownBuildingType = (typeof KNOWN_BUILDING_TYPES)[number];
-export const knownBuildingTypeSchema = z.enum(
-  KNOWN_BUILDING_TYPES as unknown as [KnownBuildingType, ...KnownBuildingType[]],
-);
 
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug must be kebab-case');
 

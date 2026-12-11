@@ -6,7 +6,8 @@ Used by the web app today and by the Payload CMS / API in phase 2.
 | Module | What it defines |
 |---|---|
 | `i18n.ts` | `LOCALES` (`tr` default, `en`), `LocalizedString`, `localize()` |
-| `door.ts` | The three lobby doors (`homeowners`, `projects`, `engineering`), solutions, packages, process steps |
+| `door.ts` | The five lobby doors and the 7-block door page (ADR-0017): scenario cards (`problems`), cause + example drawing, `approach`, door × building-type `variants` with `resolveDoorText()` fallback, solution layers with detail and "?" `terms`, promise box, FAQ with `knowledgeSlug`, `showPackages` / `buildingMatrix` flags |
+| `door-query.ts` | URL contract door page → form: `?senaryo=` / `?yapi=` (`DOOR_QUERY`, `parseDoorQuery`, `doorFormHref`); unknown values are dropped |
 | `blog.ts` | Blog post front-matter + body |
 | `site.ts` | Company/contact info, map location, social links (https only) |
 | `form-definition.ts` | Data-driven stepper forms: steps, fields (`choice`, `text`, `textarea`, `number`, `email`, `tel`, `files`, `consent`), inline guides, `pii` flag |

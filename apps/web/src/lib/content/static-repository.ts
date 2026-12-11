@@ -16,6 +16,8 @@ import {
 } from '@revion/schemas';
 import {
   buildingTypePages as rawBuildingTypes,
+  buildingTypeLabels,
+  buildingTypeUnknownHint,
   commercialForm,
   doors as rawDoors,
   engineeringForm,
@@ -27,7 +29,7 @@ import {
   siteConfig as rawSite,
 } from '@revion/content';
 import { createAppLogger } from '../logger';
-import type { ContentRepository } from './repository';
+import type { BuildingTypeVocabulary, ContentRepository } from './repository';
 
 const log = createAppLogger('content/static');
 
@@ -153,6 +155,10 @@ export class StaticContentRepository implements ContentRepository {
   listPosts(locale: Locale, filter: { door?: DoorId } = {}) {
     const { door } = filter;
     return door ? this.posts[locale].filter((p) => p.doors.includes(door)) : this.posts[locale];
+  }
+
+  getBuildingTypeVocabulary(): BuildingTypeVocabulary {
+    return { labels: buildingTypeLabels, unknownHint: buildingTypeUnknownHint };
   }
 
   getPost(locale: Locale, slug: string) {

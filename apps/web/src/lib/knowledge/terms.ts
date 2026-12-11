@@ -2,10 +2,10 @@ import { localize, type Locale } from '@revion/schemas';
 import type { TermMatcher } from './glossary-linker';
 import { getKnowledge, type KnowledgeRepository } from './repository';
 
-/** Locale-independent path of a question anchor; pass it to the i18n `Link`. */
-export function knowledgeHref(slug: string): string {
-  return `/bilgi-merkezi/#${slug}`;
-}
+import { knowledgeHref } from '../paths';
+
+/** Single source: `@/lib/paths` (re-exported for existing knowledge imports). */
+export { knowledgeHref };
 
 /** Plain, serialisable data the client `<TermPopover>` needs (resolved on the server). */
 export interface TermData {

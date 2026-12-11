@@ -1,13 +1,22 @@
 import type {
   BlogPost,
   BuildingTypePage,
+  BuildingType,
   Door,
   DoorId,
   FormDefinition,
   KnownBuildingType,
   Locale,
+  LocalizedString,
   SiteConfig,
 } from '@revion/schemas';
+
+/** Labels for the shared building-type vocabulary (ADR-0013). */
+export interface BuildingTypeVocabulary {
+  labels: Record<BuildingType, LocalizedString>;
+  /** Hint next to "Bilmiyorum" (brief §6). */
+  unknownHint: LocalizedString;
+}
 
 /**
  * ContentRepository port. Pages depend on this interface only.
@@ -28,4 +37,5 @@ export interface ContentRepository {
   listBuildingTypes(): BuildingTypePage[];
   getBuildingTypeBySlug(slug: string): BuildingTypePage | undefined;
   getBuildingType(id: KnownBuildingType): BuildingTypePage;
+  getBuildingTypeVocabulary(): BuildingTypeVocabulary;
 }

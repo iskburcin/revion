@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest';
+import {
+  DOOR_QUERY,
+  doorFormHref,
+  doorQueryString,
+  doorSchema,
+  parseDoorQuery,
+  resolveDoorText,
+  type DoorInput,
+} from '../src';
+
+const s = (text: string) => ({ tr: text, en: text });
+const card = (id: string) => ({ id, icon: 'box', title: s(id), summary: s(id) });
+
+const base: DoorInput = {
+  id: 'homeowners',
+  slug: 'ev-konut',
+  order: 0,
+  icon: 'home',
+  label: s('Ev'),
+  teaser: s('teaser'),
+  hero: { title: s('problem'), subtitle: s('sub') },
+  problems: [card('a'), card('b'), card('c')],
+  cause: { text: s('general cause'), diagram: 'floor-ceiling', parts: [{ label: s('1') }, { label: s('2') }] },
+  approach: s('general approach'),
+  variants: { concrete: { cause: s('concrete cause') }, 'light-steel': { approach: s('lgsf approach') } },
+  solutions: [card('w'), card('x'), card('y'), card('z')],
+  process: [{ title: s('t'), body: s('b') }],
+  promise: { will: [s('a'), s('b')], wont: [s('c'), s('d')] },
+  formId: 'homeowners-v1',
+};
+
+describe('door schema (brief §5 template, ADR-0014)', () => {
+  it('accepts a complete door and defaults the flags to hidden', () => {
+    const door = doorSchema.parse(base);
+    expect(door.showPackages).toBe(false);
+    expect(door.buildingMatrix).toBe(false);
+    expect(door.faqs).toEqual([]);
+    expect(door.solutions[0]?.terms).toEqual([]);
+  });
+
+  it('enforces 3–5 scenario cards and 4–6 solution layers', () => {
+    expect(doorSchema.safeParse({ ...base, problems: base.problems.slice(0, 2) }).success).toBe(false);
+    expect(doorSchema.safeParse({ ...base, solutions: base.solutions.slice(0, 3) }).success).toBe(false);
+    const seven = ['1', '2', '3', '4', '5', '6', '7'].map(card);
+    expect(doorSchema.safeParse({ ...base, solutions: seven }).success).toBe(false);
+  });
+
+  it('allows at most 4 door FAQs and rejects a variant for "unknown"', () => {
+    const faq = { question: s('q'), answer: s('a') };
+    expect(doorSchema.safeParse({ ...base, faqs: [faq, faq, faq, faq, faq] }).success).toBe(false);
+    expect(doorSchema.safeParse({ ...base, variants: { unknown: { cause: s('x') } } }).success).toBe(false);
+  });
+});
+
+describe('resolveDoorText (door × building type, S42)', () => {
+  const door = doorSchema.parse(base);
+
+  it('uses the variant where it exists and the general text otherwise', () => {
+    expect(resolveDoorText(door, 'concrete')).toEqual({ cause: s('concrete cause'), approach: s('general approach'), specific: true });
+    expect(resolveDoorText(door, 'light-steel').approach).toEqual(s('lgsf approach'));
+    expect(resolveDoorText(door, 'timber-clt')).toEqual({ cause: s('general cause'), approach: s('general approach'), specific: false });
+  });
+
+  it('treats "unknown" and no selection as general', () => {
+    expect(resolveDoorText(door, 'unknown').specific).toBe(false);
+    expect(resolveDoorText(door, null).cause).toEqual(s('general cause'));
+  });
+});
+
+describe('door query contract (?senaryo= / ?yapi=)', () => {
+  const ids = ['footsteps', 'neighbour-wall'];
+
+  it('reads valid values and drops anything else', () => {
+    expect(parseDoorQuery('?senaryo=footsteps&yapi=concrete', ids)).toEqual({ scenario: 'footsteps', building: 'concrete' });
+    expect(parseDoorQuery('?senaryo=<script>&yapi=castle', ids)).toEqual({});
+    expect(parseDoorQuery(new URLSearchParams({ yapi: 'unknown' }), ids)).toEqual({ building: 'unknown' });
+  });
+
+  it('builds the form link with the selection', () => {
+    expect(DOOR_QUERY).toEqual({ scenario: 'senaryo', building: 'yapi' });
+    expect(doorQueryString({})).toBe('');
+    expect(doorFormHref('ev-konut')).toBe('/ev-konut/kesif');
+    expect(doorFormHref('ev-konut', { scenario: 'footsteps', building: 'light-steel' })).toBe(
+      '/ev-konut/kesif?senaryo=footsteps&yapi=light-steel',
+    );
+  });
+});

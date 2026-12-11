@@ -8,6 +8,8 @@ const WIDTHS = [320, 375, 768, 1024, 1440] as const;
 const PAGES = [
   'tr/',
   'tr/ev-konut/',
+  'tr/ev-konut/?senaryo=footsteps&yapi=unknown',
+  'en/ev-konut/',
   'tr/insaat-projeler/',
   'tr/studyo-sinema/',
   'tr/ev-konut/kesif/',

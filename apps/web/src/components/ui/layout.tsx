@@ -24,7 +24,7 @@ export function Section({
 }) {
   const headingId = id ? `${id}-title` : undefined;
   return (
-    <section className={cn('py-14 sm:py-20', className)} aria-labelledby={headingId}>
+    <section id={id} className={cn('scroll-mt-20 py-14 sm:py-20', className)} aria-labelledby={headingId}>
       <Container>
         {eyebrow && <p className="mb-2 text-sm font-medium tracking-wide text-(--door,var(--accent)) uppercase">{eyebrow}</p>}
         {title && (

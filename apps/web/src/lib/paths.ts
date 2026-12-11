@@ -12,3 +12,11 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://iskburcin.
 export function absoluteUrl(path: string): string {
   return `${SITE_URL}${asset(path)}`;
 }
+
+/**
+ * Knowledge-centre address of an answer (brief §7.1: permanent `#anchor` per question).
+ * Locale-relative: pass it to the i18n `Link`.
+ */
+export function knowledgeHref(slug: string): string {
+  return `/bilgi-merkezi/#${slug}`;
+}
