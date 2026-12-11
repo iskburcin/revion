@@ -32,17 +32,17 @@ test.describe('lobby & navigation', () => {
 
   test('door pages show their FAQ and the other solutions', async ({ page }) => {
     await page.goto('tr/mekanik-endustriyel/');
-    const faq = page.locator('details').first();
+    const faq = page.locator('#sss details').first();
     await faq.locator('summary').click();
     await expect(faq).toHaveAttribute('open', '');
-    await expect(page.locator('#other-title')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Diğer çözümler' })).toBeVisible();
     const ldTypes = await page.$$eval('script[type="application/ld+json"]', (nodes) => nodes.map((n) => JSON.parse(n.textContent ?? '{}')['@type']));
     expect(ldTypes).toContain('FAQPage');
   });
 
   test('door page speaks to its own audience only', async ({ page }) => {
     await page.goto('tr/ev-konut/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('kaderiniz değil');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('üst kattan');
     await expect(page.getByText('sismik', { exact: false })).toHaveCount(0);
   });
 

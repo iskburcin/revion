@@ -15,3 +15,5 @@ export { siteConfig } from './site';
 export { t } from './helpers';
 export { doorFaqs, generalFaqs } from './faqs';
 export { buildingTypeLabels, buildingTypeUnknownHint, noiseTypeLabels } from './taxonomy';
+export { doorTerms, doorTermSlugs } from './door-terms';
+export { buildingMatrix, type BuildingMatrixRow } from './door-building-matrix';

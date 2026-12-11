@@ -112,7 +112,7 @@ Status enum (draft, `TODO(client)` Q49): `new → contacted → survey_scheduled
 
 | Table | Key columns | Indexes / notes |
 |---|---|---|
-| `doors` | `id`, `slug unique`, `sort_order`, `hero_media_id`, `is_published` | FK `hero_media_id → media` |
+| `doors` | `id`, `slug unique`, `sort_order`, `hero_media_id`, `is_published`; brief v3 template fields (ADR-0017): `cause` (text, term refs, `diagram` enum, numbered `parts`), `approach`, `variants` (per known building type: `cause?`, `approach?`), `solutions[].detail/terms`, `note`, `promise.will/wont`, `faqs[].knowledge_slug`, `show_packages`, `building_matrix` | FK `hero_media_id → media`; validated by `doorSchema` |
 | `service_categories` | `id`, `door_id`, `parent_id` (self), `slug`, `sort_order` | unique `(door_id, slug)`; `(parent_id)` |
 | `packages` | `id`, `door_id`, `slug`, `price_display_mode` (`hidden/from/exact`), `price_from numeric(12,2)`, `duration_days`, `warranty_months`, `is_published` | unique `(door_id, slug)`; pricing `TODO(client)` Q19–21 |
 | `blog_posts` | `id`, `slug`, `door_id` (nullable = all), `author_display`, `status` (`draft/review/published`), `published_at`, `cover_media_id` | unique `(slug)`; `(status, published_at desc)` |
