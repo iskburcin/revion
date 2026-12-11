@@ -5,7 +5,7 @@ import { resolveTerm } from '@/lib/knowledge/terms';
 import { TermPopover } from './term-popover';
 
 /**
- * Server-side `<Term>` for pages and server components (ADR-0014):
+ * Server-side `<Term>` for pages and server components (ADR-0015):
  *
  *   <Term id="kutle-yay-kutle" />                  → "kütle-yay-kütle ?"
  *   <Term id="yuzer-doseme">yüzer döşemeyi</Term>  → custom inflected text + "?"

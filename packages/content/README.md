@@ -8,8 +8,8 @@ Phase-1 site content as typed data: lobby doors, packages, stepper form definiti
 ## Building types (ADR-0014)
 `src/building-types.ts` holds the six building-type pages and their URL slugs (`buildingTypeSlugs`). Copy comes from brief §6 only: no thicknesses, dB values or experience claims. Where the brief has no text, leave the field empty and mark `TODO(client)`. A web unit test enforces this.
 
-## Knowledge centre (ADR-0014)
-**`knowledge/questions.ts` is the brief's §7.3 text verbatim.** Do not reword it: a checksum test fails on any change, and the client must approve every edit first (ADR-0014).
+## Knowledge centre (ADR-0015)
+**`knowledge/questions.ts` is the brief's §7.3 text verbatim.** Do not reword it: a checksum test fails on any change, and the client must approve every edit first (ADR-0015).
 
 Edit content here until the client takes over editing in the admin panel.
 

@@ -11,11 +11,11 @@ import {
   BuildingSelector,
   DoorFormLink,
   ScenarioCards,
-  StickyFormButton,
   VariantText,
 } from '@/components/door/door-interactive';
 import { TermLink } from '@/components/door/term-link';
 import { FaqList } from '@/components/faq/faq-list';
+import { MobileActionBar } from '@/components/layout/mobile-action-bar';
 import { buttonClasses } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Container, Section } from '@/components/ui/layout';
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 /**
- * Door page: one 7-block template for all five doors (brief §5, ADR-0014).
+ * Door page: one 7-block template for all five doors (brief §5, ADR-0017).
  * Everything audience-specific comes from content; scenario and building type live in
  * the URL (`?senaryo=`, `?yapi=`) and are handled by small client islands.
  */
@@ -259,7 +259,16 @@ export default async function DoorPage({ params }: { params: Params }) {
         </Section>
       )}
 
-      <StickyFormButton slug={door.slug} scenarioIds={scenarioIds} label={t('stickyButton')} hideWhileVisible="door-hero-cta" />
+      {/* The one sticky bar on phones; its main button carries the visitor's selection (brief §5, §12a). */}
+      <MobileActionBar
+        whatsapp={content.getSiteConfig().contact.whatsapp}
+        primary={
+          <DoorFormLink slug={door.slug} scenarioIds={scenarioIds} className={buttonClasses('door', 'md', 'min-w-0 flex-1 px-4')}>
+            <span className="truncate">{t('stickyButton')}</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </DoorFormLink>
+        }
+      />
     </div>
   );
 }

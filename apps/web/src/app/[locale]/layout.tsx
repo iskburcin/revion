@@ -73,7 +73,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
               {children}
             </main>
             <Footer site={site} doors={content.listDoors()} locale={locale} />
-            <MobileActionBar whatsapp={site.contact.whatsapp} />
+            <MobileActionBar whatsapp={site.contact.whatsapp} doorSlugs={content.listDoors().map((d) => d.slug)} />
             <WhatsAppButton number={site.contact.whatsapp} message={t('message')} label={t('label')} />
             <ServiceWorkerManager />
           </NextIntlClientProvider>

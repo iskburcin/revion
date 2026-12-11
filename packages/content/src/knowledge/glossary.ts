@@ -6,7 +6,7 @@ import { t } from '../helpers';
  * the §7.3 answer it links to (verbatim, or with only the connective "ise" dropped).
  * TODO(client S45): confirm the one-sentence definitions.
  * §7.2 also lists "Ln,w": §7.3 only defines L’nT,w (a different, field quantity), so no
- * "Ln,w" alias is added until the client supplies a definition (TODO(client), see ADR-0014).
+ * "Ln,w" alias is added until the client supplies a definition (TODO(client), see ADR-0015).
  */
 export const glossaryTerms: GlossaryTermInput[] = [
   {

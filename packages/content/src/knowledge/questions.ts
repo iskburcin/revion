@@ -4,7 +4,7 @@ import { t } from '../helpers';
 /**
  * Brief v3 §7.3 — every question and answer, Turkish text VERBATIM (never reword, never
  * change a number or standard). Each answer is split into `shortAnswer` + `details` only at
- * a sentence boundary (ADR-0014, TODO(client S45)). English is a faithful translation,
+ * a sentence boundary (ADR-0015, TODO(client S45)). English is a faithful translation,
  * hidden from the menu until parity (S48).
  *
  * Generated once from the brief's .docx; the TR text is guarded by a checksum test

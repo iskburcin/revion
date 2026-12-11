@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { localizedStringSchema, type LocalizedString } from './i18n';
 
 /**
- * Bilgi Merkezi (knowledge centre, brief v3 §7) and the "?" glossary (§7.2), ADR-0014.
+ * Bilgi Merkezi (knowledge centre, brief v3 §7) and the "?" glossary (§7.2), ADR-0015.
  * The website, the `<Term>` popover and (phase 2) the CMS collections share these shapes.
  */
 

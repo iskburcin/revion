@@ -13,7 +13,7 @@ Used by the web app today and by the Payload CMS / API in phase 2.
 | `form-definition.ts` | Data-driven stepper forms: steps, fields (`choice`, `text`, `textarea`, `number`, `email`, `tel`, `files`, `consent`), inline guides, `pii` flag |
 | `taxonomy.ts` | Shared vocabulary: `BUILDING_TYPES`, `NOISE_TYPES` (ADR-0013) |
 | `building-type-page.ts` | Building-type page content (brief §6): problem → solution direction → watch-outs → measurement, matrix summary, SEO; `KnownBuildingType` (ADR-0014) |
-| `knowledge.ts` | Bilgi Merkezi questions (`KnowledgeQuestion`), "?" glossary terms (`GlossaryTerm`, one sentence ≤ 25 words), `fullAnswer()`, `knowledgeIntegrityIssues()` (ADR-0014) |
+| `knowledge.ts` | Bilgi Merkezi questions (`KnowledgeQuestion`), "?" glossary terms (`GlossaryTerm`, one sentence ≤ 25 words), `fullAnswer()`, `knowledgeIntegrityIssues()` (ADR-0015) |
 | `lead.ts` | `buildStepSchema()` / `buildLeadAnswersSchema()` turn a form definition into a Zod schema; `leadSubmissionSchema` envelope with honeypot |
 
 ## Principles

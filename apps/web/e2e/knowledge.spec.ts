@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-/** Bilgi Merkezi + "?" terms (brief v3 §7, ADR-0014). Runs in the desktop and mobile projects. */
+/** Bilgi Merkezi + "?" terms (brief v3 §7, ADR-0015). Runs in the desktop and mobile projects. */
 test.describe('Bilgi Merkezi', () => {
   test('a permanent #anchor opens its answer', async ({ page }) => {
     await page.goto('tr/bilgi-merkezi/#kutle-yay-kutle');

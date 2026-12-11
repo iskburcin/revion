@@ -1,4 +1,4 @@
-# ADR-0014 — Knowledge centre (Bilgi Merkezi) and the "?" glossary
+# ADR-0015 — Knowledge centre (Bilgi Merkezi) and the "?" glossary
 
 - Status: accepted (2026-12-10)
 - Context: brief v3 §7 (and §1, §10, 13-E) asks for a question-and-answer page at `/bilgi-merkezi/` with permanent anchors, search, category filters, an accordion, FAQPage data, and small "?" buttons next to technical terms across the site. The §7.3 answers are client-approved technical text: they must not be reworded, and no number or standard may change. Other modules (lobby, door pages, building types, form) link to the answers and reuse the "?" button.

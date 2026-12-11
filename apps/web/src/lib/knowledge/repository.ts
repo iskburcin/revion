@@ -16,7 +16,7 @@ import { createAppLogger } from '../logger';
 const log = createAppLogger('knowledge/static');
 
 /**
- * KnowledgeRepository port (Bilgi Merkezi + "?" glossary, ADR-0014). Kept apart from the
+ * KnowledgeRepository port (Bilgi Merkezi + "?" glossary, ADR-0015). Kept apart from the
  * general ContentRepository (interface segregation): phase 2 swaps in a CMS-backed adapter
  * (collections `knowledge-questions`, `glossary-terms`) without touching page code.
  */

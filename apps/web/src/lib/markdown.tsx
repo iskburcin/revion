@@ -10,7 +10,7 @@ import type { GlossaryLinking } from '@/lib/knowledge/terms';
  * **bold**, *italic* and [links](https://…). Raw HTML is never interpreted
  * (React escapes everything), and only http(s)/relative links are rendered.
  * With `glossary`, the first occurrence of each "?" term in body text (not headings, links
- * or emphasis) gets a `<TermPopover>` (brief v3 §7.2, ADR-0014).
+ * or emphasis) gets a `<TermPopover>` (brief v3 §7.2, ADR-0015).
  */
 
 export type Block =

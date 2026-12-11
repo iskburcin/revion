@@ -1,4 +1,4 @@
-# ADR-0014 — Lobby and site shell after brief v3 (module M1)
+# ADR-0016 — Lobby and site shell after brief v3 (module M1)
 
 - Status: accepted (2026-12-10)
 - Partly supersedes: the lobby sections of [ADR-0008](0008-wide-layout-and-lobby-sections.md). The wide layout stays.

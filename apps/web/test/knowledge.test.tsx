@@ -49,7 +49,7 @@ describe('Bilgi Merkezi content (brief v3 §7.3)', () => {
     }
   });
 
-  it('keeps the Turkish text verbatim (checksum of the brief text, see ADR-0014)', () => {
+  it('keeps the Turkish text verbatim (checksum of the brief text, see ADR-0015)', () => {
     const text = knowledgeQuestions
       .map((q) => `${q.question.tr} ${q.shortAnswer.tr}${q.details ? ` ${q.details.tr}` : ''}`)
       .join('\n');

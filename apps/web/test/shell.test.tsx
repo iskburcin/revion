@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import messages from '../messages/tr.json';
 import { Header, PRIMARY_NAV } from '@/components/layout/header';
 import { LocaleSwitcher } from '@/components/layout/locale-switcher';
-import { isFormPage, MobileActionBar } from '@/components/layout/mobile-action-bar';
+import { isDoorPage, isFormPage, MobileActionBar } from '@/components/layout/mobile-action-bar';
 import { getContent } from '@/lib/content/static-repository';
 import { isEnglishVisible, visibleLocales } from '@/lib/site-flags';
 import { buildingTypeHref, doorHref, knowledgeHref, ROUTES, scenarioFor, whatsappHref } from '@/lib/site-links';
@@ -112,6 +112,16 @@ describe('<MobileActionBar>', () => {
     const bar = screen.getByTestId('mobile-action-bar');
     expect(within(bar).getByRole('link', { name: /ücretsiz ön analiz/i })).toHaveAttribute('href', '/on-analiz');
     expect(within(bar).getByRole('link', { name: /whatsapp/i }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\/905424565482\?text=/);
+  });
+
+  it('leaves door pages to their own door-aware bar (one bar per page)', () => {
+    expect(isDoorPage('/ev-konut/', ['ev-konut'])).toBe(true);
+    expect(isDoorPage('/ev-konut/kesif', ['ev-konut'])).toBe(false);
+    nav.pathname = '/ev-konut';
+    const { container } = wrap(<MobileActionBar whatsapp="905424565482" doorSlugs={['ev-konut']} />);
+    expect(container.querySelector('[data-testid="mobile-action-bar"]')).toBeNull();
+    wrap(<MobileActionBar whatsapp="905424565482" doorSlugs={['ev-konut']} primary={<a href="/ev-konut/kesif?senaryo=x">Kapı formu</a>} />);
+    expect(within(screen.getByTestId('mobile-action-bar')).getByRole('link', { name: 'Kapı formu' })).toBeInTheDocument();
   });
 
   it('keeps only WhatsApp on form pages', () => {

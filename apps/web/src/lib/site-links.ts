@@ -3,7 +3,7 @@ import { knownBuildingType, type BuildingType, type DoorId, type NoiseType } fro
 /**
  * Every internal route the site shell and the lobby link to, in one place, so the
  * modules that own those pages (building types, knowledge centre, trust pages) can
- * be wired in by changing a constant here (brief v3 §4.1, ADR-0014).
+ * be wired in by changing a constant here (brief v3 §4.1, ADR-0016).
  */
 export const ROUTES = {
   preAnalysis: '/on-analiz',

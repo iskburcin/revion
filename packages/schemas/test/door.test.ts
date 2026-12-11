@@ -30,7 +30,7 @@ const base: DoorInput = {
   formId: 'homeowners-v1',
 };
 
-describe('door schema (brief §5 template, ADR-0014)', () => {
+describe('door schema (brief §5 template, ADR-0017)', () => {
   it('accepts a complete door and defaults the flags to hidden', () => {
     const door = doorSchema.parse(base);
     expect(door.showPackages).toBe(false);

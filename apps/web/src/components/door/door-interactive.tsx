@@ -1,17 +1,16 @@
 'use client';
 
 import { BUILDING_TYPES, doorFormHref, type BuildingType } from '@revion/schemas';
-import { ArrowRight, Check, Info } from 'lucide-react';
+import { Check, Info } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useId, useState, type ReactNode } from 'react';
-import { buttonClasses } from '@/components/ui/button';
+import { useId, type ReactNode } from 'react';
 import { Icon } from '@/components/ui/icon';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { useDoorSelection } from './use-door-selection';
 
 /**
- * Client islands of the door page (ADR-0014). Server components pass already-localized
+ * Client islands of the door page (ADR-0017). Server components pass already-localized
  * strings, so these stay small and know nothing about content loading.
  */
 
@@ -176,42 +175,3 @@ export function DoorFormLink({
   );
 }
 
-/**
- * Brief §5 block 7 / §12a: small sticky "Ücretsiz ön analiz" button on phones. Leaves
- * the bottom-right corner to the WhatsApp button. Hidden while the element `hideWhileVisible`
- * (the hero call to action) is on screen, so the same button never shows twice.
- */
-export function StickyFormButton({
-  slug,
-  scenarioIds,
-  label,
-  hideWhileVisible,
-}: {
-  slug: string;
-  scenarioIds: string[];
-  label: string;
-  hideWhileVisible?: string;
-}) {
-  const [heroVisible, setHeroVisible] = useState(false);
-
-  useEffect(() => {
-    const target = hideWhileVisible ? document.getElementById(hideWhileVisible) : null;
-    if (!target || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) => setHeroVisible(Boolean(entry?.isIntersecting)));
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [hideWhileVisible]);
-
-  return (
-    <div
-      data-sticky-cta
-      hidden={heroVisible}
-      className="fixed right-[calc(max(1rem,env(safe-area-inset-right))+4.5rem)] bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-40 md:hidden"
-    >
-      <DoorFormLink slug={slug} scenarioIds={scenarioIds} className={buttonClasses('door', 'md', 'h-14 w-full shadow-card')}>
-        {label}
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </DoorFormLink>
-    </div>
-  );
-}

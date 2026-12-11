@@ -4,7 +4,7 @@ import { doorFaqs } from './faqs';
 import { t } from './helpers';
 
 /**
- * The five lobby doors (brief v3 §2, §5; ADR-0013) and their 7-block page (ADR-0014).
+ * The five lobby doors (brief v3 §2, §5; ADR-0013) and their 7-block page (ADR-0017).
  * Ids are stable keys: `engineering` is the Studio & Cinema door. Copy comes from brief
  * §5 and §6 only; no figures, thickness, dB values or experience claims (§1, §12, S43).
  * Door × building-type `variants` are drafts from §6 waiting for technical review:

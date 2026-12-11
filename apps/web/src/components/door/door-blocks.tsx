@@ -3,7 +3,7 @@ import { Check, ChevronDown, X } from 'lucide-react';
 import { Icon } from '@/components/ui/icon';
 import { TermLink } from './term-link';
 
-/** Server-rendered door page blocks (ADR-0014). No client JS: panels use <details>. */
+/** Server-rendered door page blocks (ADR-0017). No client JS: panels use <details>. */
 
 /** Block 5: solution layers; technical detail opens in a panel (brief §1, §5). */
 export function SolutionLayers({ items, locale, detailLabel }: { items: Door['solutions']; locale: Locale; detailLabel: string }) {

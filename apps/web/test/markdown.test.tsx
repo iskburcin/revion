@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Markdown, parseBlocks } from '@/lib/markdown';
 
-// The glossary "?" popover (ADR-0014) links through the i18n router.
+// The glossary "?" popover (ADR-0015) links through the i18n router.
 vi.mock('@/i18n/navigation', () => ({
   Link: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a>,
 }));

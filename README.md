@@ -6,7 +6,7 @@ Website for **Revion**, a company that does sound, impact and vibration isolatio
 > Forms work end-to-end in the browser: validation, drafts, files and an outbox. Nothing is sent to a server yet. The admin panel, database and real uploads arrive in phase 2.
 
 ## Features (phase 1)
-- **The lobby (brief v3).** One home screen with a signature sound-path diagram, five doors (Ev & Konut, Mekanik & Endüstriyel, İnşaat Aşaması & Projeler, Stüdyo & Sinema, Ticari & Büyük Mekânlar), a three-question solution finder, how we work, service areas and FAQ. Each door has its own tone and content (ADR-0013, ADR-0014).
+- **The lobby (brief v3).** One home screen with a signature sound-path diagram, five doors (Ev & Konut, Mekanik & Endüstriyel, İnşaat Aşaması & Projeler, Stüdyo & Sinema, Ticari & Büyük Mekânlar), a three-question solution finder, how we work, service areas and FAQ. Each door has its own tone and content (ADR-0013, ADR-0016).
 - **Guided stepper forms.** One per door, driven by data. They include inline guides (airborne vs impact noise, wall type, dB measurement), "Emin değilim" options and links to related blog posts.
 - **Offline-first.** Drafts and attached files survive a refresh or a lost connection (IndexedDB). A service worker precaches the whole site, and the site is an installable PWA.
 - **File infrastructure.** Per-door upload policies. A file is accepted only if its extension, MIME type and magic bytes all agree. Object keys are random UUIDs, never the user's file name. Phase 2 adds presigned uploads to MinIO in Türkiye, with a quarantine → scan → clean pipeline.

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-/** Brief §5: the 7-block door template (ADR-0014). Runs in the desktop and mobile projects. */
+/** Brief §5: the 7-block door template (ADR-0017). Runs in the desktop and mobile projects. */
 test.describe('door page template', () => {
   test('scenario and building type travel to the form and swap the texts', async ({ page }) => {
     await page.goto('tr/ev-konut/');
@@ -47,20 +47,19 @@ test.describe('door page template', () => {
   test('the construction door shows the building-type matrix', async ({ page, isMobile }) => {
     await page.goto('tr/insaat-projeler/');
     await expect(page.getByRole('heading', { name: 'Yapı sisteminize göre yalıtım yaklaşımı' })).toBeVisible();
-    if (isMobile) await expect(page.getByRole('list', { name: 'Yapı sisteminize göre yalıtım yaklaşımı' })).toBeVisible();
-    else await expect(page.getByRole('table')).toBeVisible();
-    await expect(page.locator('tr[data-building], li[data-building]').filter({ visible: true })).toHaveCount(6);
+    // M3's BuildingTypeMatrix: stacked cards on phones, a table from md up.
+    const matrix = page.getByTestId('building-type-matrix');
+    if (!isMobile) await expect(matrix.getByRole('table')).toBeVisible();
+    await expect(matrix.locator('[data-building-type]:visible')).toHaveCount(6);
   });
 
-  test('phones get a sticky pre-analysis button that keeps the selection', async ({ page, isMobile }) => {
+  test('phones get one sticky bar whose button keeps the selection', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile only');
     await page.goto('tr/mekanik-endustriyel/?senaryo=generator');
-    const sticky = page.locator('[data-sticky-cta] a');
-    // Hidden while the hero button is on screen, shown once it scrolls away.
-    await expect(sticky).toBeHidden();
-    await page.locator('#neden').scrollIntoViewIfNeeded();
+    await expect(page.getByTestId('mobile-action-bar')).toHaveCount(1);
+    const sticky = page.getByTestId('mobile-action-bar').getByRole('link').first();
     await expect(sticky).toBeVisible();
-    await expect(sticky).toHaveAttribute('href', /senaryo=generator$/);
+    await expect(sticky).toHaveAttribute('href', /mekanik-endustriyel\/kesif\/?\?senaryo=generator$/);
     const box = await sticky.boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
   });

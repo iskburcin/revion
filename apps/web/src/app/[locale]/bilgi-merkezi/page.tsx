@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return pageMetadata({ locale, path: '/bilgi-merkezi', title: t('metaTitle'), description: t('subtitle') });
 }
 
-/** Bilgi Merkezi (brief v3 §7, ADR-0014). Static: all answers are in the HTML; search runs in the browser. */
+/** Bilgi Merkezi (brief v3 §7, ADR-0015). Static: all answers are in the HTML; search runs in the browser. */
 export default async function KnowledgePage({ params }: { params: Params }) {
   const { locale } = await params;
   setRequestLocale(locale);
