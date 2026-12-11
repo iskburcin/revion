@@ -292,5 +292,30 @@
       "more": "Details",
       "note": "General principles; they do not replace the calculation for a specific project."
     }
+  },
+  "knowledge": {
+    "title": "Knowledge Centre",
+    "metaTitle": "Knowledge Centre: sound and vibration insulation questions",
+    "subtitle": "Short, clear answers to frequently asked questions about sound insulation, impact sound, vibration and measurement.",
+    "updatedShort": "Last updated:",
+    "searchLabel": "Search the questions",
+    "searchPlaceholder": "e.g. floating screed, mount, measurement",
+    "filtersLabel": "Filter by category",
+    "all": "All",
+    "results": "{count, plural, =0 {No questions found} one {# question} other {# questions}}",
+    "resultsTitle": "Search results",
+    "noResults": "We could not find that question. Tell us about your problem and we will look at it together in the pre-analysis.",
+    "clear": "Clear search",
+    "shortAnswer": "Short answer",
+    "related": "Related questions",
+    "cta": "Is this your question? Free pre-analysis",
+    "permalink": "Link to this question",
+    "bottomTitle": "Did not find your question?",
+    "bottomBody": "Briefly describe where and when the problem happens, and we will assess it with a free pre-analysis.",
+    "bottomButton": "Free pre-analysis",
+    "term": {
+      "open": "What is “{term}”?",
+      "more": "Read more →"
+    }
   }
 }

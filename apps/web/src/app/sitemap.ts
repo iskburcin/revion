@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '',
     '/on-analiz',
+    '/bilgi-merkezi',
     '/blog',
     '/iletisim',
     '/kvkk',

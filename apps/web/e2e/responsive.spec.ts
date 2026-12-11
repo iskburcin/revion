@@ -26,6 +26,7 @@ const PAGES = [
   'tr/yapi-tipleri/yigma-gazbeton/',
   'tr/yapi-tipleri/prefabrik-panel/',
   'en/yapi-tipleri/hafif-celik/',
+  'tr/bilgi-merkezi/',
   'tr/blog/',
   'tr/blog/celik-ve-betonarme-yapilarda-ses-yalitimi/',
   'tr/iletisim/',

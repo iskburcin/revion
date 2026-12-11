@@ -8,3 +8,4 @@ export * from './api';
 export * from './content-model';
 export * from './taxonomy';
 export * from './building-type-page';
+export * from './knowledge';

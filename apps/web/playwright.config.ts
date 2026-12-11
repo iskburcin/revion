@@ -4,7 +4,9 @@ import { defineConfig, devices } from '@playwright/test';
  * E2E/smoke tests run against the real static export (`pnpm build` first),
  * served the same way GitHub Pages serves it (base path /revion).
  */
-const PORT = 4174;
+// Override with E2E_PORT when several worktrees run e2e at once: with reuseExistingServer a
+// shared port silently tests another checkout's build.
+const PORT = Number(process.env.E2E_PORT ?? 4174);
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '/revion';
 
 export default defineConfig({
