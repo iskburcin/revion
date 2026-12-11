@@ -258,5 +258,39 @@
   },
   "faq": {
     "title": "Frequently asked questions"
+  },
+  "buildingTypes": {
+    "eyebrow": "Solutions by building type",
+    "backToIndex": "All building types",
+    "index": {
+      "title": "Solutions by building type",
+      "subtitle": "The same problem (footsteps, for example) is solved differently depending on the building type. Pick your structure to see where the problem appears and the solution direction.",
+      "seoDescription": "Sound and vibration insulation in reinforced concrete, light steel, steel frame, timber/CLT, masonry/AAC and prefab buildings: where the problem appears and the solution direction.",
+      "listTitle": "Which is your building?",
+      "cardCta": "Details",
+      "unknownTitle": "I don’t know",
+      "unknownCta": "Start with a pre-analysis"
+    },
+    "problemTitle": "Where does the problem appear in this structure?",
+    "solutionTitle": "Solution direction",
+    "watchOutsTitle": "What to watch out for",
+    "measurementTitle": "When is measurement needed?",
+    "measurementBody": "Measurements are taken at the same points before and after the insulation work, and the results are compared. For most insulation decisions an on-site measurement is enough. Where an official document is required, the measurement is carried out with our TÜRKAK-accredited laboratory partners.",
+    "approach": "For this type of structure we work with a project-specific calculation.",
+    "disclaimer": "These are general principles of acoustics and building physics; they do not replace the calculation for a specific project.",
+    "exampleDiagram": "Example diagram",
+    "doorsTitle": "For which kind of space?",
+    "othersTitle": "Other building types",
+    "ctaTitle": "Let’s find the right solution for your building",
+    "ctaBody": "Describe the problem briefly and add photos if you like. We review your request and get back to you.",
+    "ctaButton": "Free pre-analysis",
+    "matrix": {
+      "title": "Insulation approach by structural system",
+      "system": "Structural system",
+      "problem": "Where the problem is",
+      "approach": "Solution direction",
+      "more": "Details",
+      "note": "General principles; they do not replace the calculation for a specific project."
+    }
   }
 }

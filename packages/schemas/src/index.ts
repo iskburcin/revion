@@ -7,3 +7,4 @@ export * from './lead';
 export * from './api';
 export * from './content-model';
 export * from './taxonomy';
+export * from './building-type-page';
