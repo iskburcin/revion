@@ -208,7 +208,7 @@
     "files": {
       "drop": "Dosyaları buraya sürükleyin veya seçin",
       "choose": "Dosya seç",
-      "limits": "En fazla {count} dosya · dosya başına {size}",
+      "limits": "En fazla {count} dosya · dosya başına {size} · video en fazla {video} dk, ses en fazla {audio} sn",
       "remove": "{name} dosyasını kaldır",
       "preview": "Önizleme",
       "rejected": {
@@ -218,7 +218,8 @@
         "empty_file": "Dosya boş",
         "extension_not_allowed": "Bu dosya türü kabul edilmiyor",
         "content_not_allowed": "Dosya içeriği tanınmadı",
-        "type_mismatch": "Dosya uzantısı içeriğiyle uyuşmuyor"
+        "type_mismatch": "Dosya uzantısı içeriğiyle uyuşmuyor",
+        "too_long": "Kayıt çok uzun"
       }
     },
     "success": {
@@ -228,7 +229,14 @@
       "next": "Talebiniz henüz bize ulaşmadı. Hemen görüşmek için bizi arayın veya WhatsApp’tan yazın.",
       "newRequest": "Yeni talep oluştur",
       "sentTitle": "Talebiniz alındı",
-      "sentNext": "Ekibimiz bilgileri inceleyip en kısa sürede size dönüş yapacak."
+      "sentNext": "Talebinizi inceliyor, size dönüyoruz.",
+      "nextTitle": "Şimdi ne olacak?",
+      "steps": {
+        "review": "Talebinizi ve eklediğiniz dosyaları inceleriz.",
+        "contact": "Sizi tercih ettiğiniz kanaldan ararız ya da yazarız.",
+        "measure": "Gerekirse yerinde ölçüm planlarız; koşulları önceden bildiririz."
+      },
+      "screenOnly": "Bu onay yalnızca bu ekranda gösterilir; size otomatik e-posta ya da SMS gönderilmez. Referans numaranızı not edebilirsiniz."
     },
     "errors": {
       "lead_invalid": "Bazı alanlar eksik veya hatalı. Lütfen kontrol edin.",
@@ -243,10 +251,34 @@
   },
   "preAnalysis": {
     "title": "Ücretsiz ön analiz",
-    "subtitle": "Birkaç kısa soruyla sorununuzu anlatın, isterseniz fotoğraf veya ses kaydı ekleyin. Talebinizi inceliyor, size dönüyoruz.",
-    "where": "Sorun nerede?",
-    "note": "Yükümlülük yok. Formu doldurmak yerine yazmayı tercih ederseniz:",
-    "whatsapp": "WhatsApp’tan yazın"
+    "subtitle": "Üç kısa adımda sorununuzu anlatın, isterseniz fotoğraf, video ya da ses kaydı ekleyin. Talebinizi inceliyor, size dönüyoruz.",
+    "where": "Mekân tipi: sorun nerede?",
+    "note": "Yükümlülük yok, sabit fiyat verilmez. Yalnızca ad, telefon ve il/ilçe zorunlu.",
+    "whatsapp": "WhatsApp’tan yazın",
+    "whereHint": "Seçiminize göre sorular size uygun gelir. Sonra değiştirebilirsiniz.",
+    "space": "Mekân",
+    "change": "Değiştir",
+    "funnel": {
+      "title": "Nasıl ilerliyoruz?",
+      "intro": "Ölçerek başlıyoruz. Ön analiz ücretsizdir; yerinde ölçümün koşulları ön analizden sonra bildirilir.",
+      "online": {
+        "title": "Ücretsiz ön analiz (online)",
+        "body": "Form ve fotoğraf/ses kaydınıza göre kısa bir değerlendirme ve yönlendirme. Sabit fiyat verilmez."
+      },
+      "measurement": {
+        "title": "Yerinde ölçüm ve teşhis raporu (ücretli)",
+        "body": "1. sınıf cihazlarla ölçüm, sesin yolunun belirlenmesi ve katman önerisi. Uygulama yaptırırsanız ölçüm bedeli teklife mahsup edilir."
+      },
+      "offer": {
+        "title": "Teklif ve uygulama",
+        "body": "Ölçüme göre katman kurgusu, yazılı teklif ve uygulama."
+      },
+      "verify": {
+        "title": "Sonuç doğrulama",
+        "body": "Gerekirse uygulama sonrası ölçüm."
+      },
+      "travel": "Bursa dışındaki keşiflerde ulaşım bedeli, ön analizden sonra ve tekliften önce yazılı olarak bildirilir."
+    }
   },
   "validation": {
     "required": "Bu alan zorunlu",

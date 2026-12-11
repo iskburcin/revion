@@ -8,6 +8,12 @@ import { localizedStringSchema } from './i18n';
  */
 
 const idSchema = z.string().regex(/^[a-zA-Z][a-zA-Z0-9_]*$/, 'field ids must be identifiers');
+/**
+ * Choice values may also contain `-` so the shared vocabulary keys (`light-steel`,
+ * door scenario ids such as `neighbour-wall`) can be used as they are (ADR-0018).
+ */
+export const OPTION_VALUE_RE = /^[a-zA-Z][a-zA-Z0-9_-]*$/;
+const optionValueSchema = z.string().regex(OPTION_VALUE_RE, 'option values must be keys');
 
 /** Inline guidance shown under a field / option ("how do I tell?"). */
 export const guideSchema = z.object({
@@ -19,7 +25,7 @@ export const guideSchema = z.object({
 export type Guide = z.infer<typeof guideSchema>;
 
 export const choiceOptionSchema = z.object({
-  value: idSchema,
+  value: optionValueSchema,
   label: localizedStringSchema,
   hint: localizedStringSchema.optional(),
   icon: z.string().optional(),
@@ -34,6 +40,12 @@ const baseField = {
   required: z.boolean().default(false),
   /** Personal data: never persisted in drafts on shared origins, always redacted in logs. */
   pii: z.boolean().default(false),
+  /**
+   * Show (and validate) the field only when an earlier choice field of the same step has
+   * this value, e.g. the e-mail field only when the preferred channel is e-mail (S26).
+   * A hidden field's value is dropped on submit.
+   */
+  showIf: z.object({ field: idSchema, equals: optionValueSchema }).optional(),
 };
 
 export const choiceFieldSchema = z.object({
@@ -111,6 +123,15 @@ export const formDefinitionSchema = z
       if (steps.has(step.id))
         ctx.addIssue({ code: 'custom', message: `duplicate step id "${step.id}"` });
       steps.add(step.id);
+      step.fields.forEach((field, index) => {
+        if (!field.showIf) return;
+        const { field: ref, equals } = field.showIf;
+        const source = step.fields.slice(0, index).find((f) => f.id === ref);
+        if (source?.type !== 'choice' || source.showIf || !source.options.some((o) => o.value === equals))
+          ctx.addIssue({ code: 'custom', message: `"${field.id}" showIf must name an earlier, unconditional choice of the same step and one of its values` });
+        if (field.required && field.type === 'consent')
+          ctx.addIssue({ code: 'custom', message: `"${field.id}": a required consent cannot be conditional` });
+      });
       for (const field of step.fields) {
         if (seen.has(field.id)) {
           ctx.addIssue({ code: 'custom', message: `duplicate field id "${field.id}"` });

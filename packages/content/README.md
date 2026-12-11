@@ -19,3 +19,10 @@ Edit content here until the client takes over editing in the admin panel.
 - `showPackages` stays `false` until client question S23 is answered.
 - `faqs.ts`: door FAQs are verbatim brief §7.3 answers, linked to the knowledge centre with `knowledgeSlug`.
 - `door-terms.ts`: the knowledge-centre slugs used by the door pages. Rename a slug here only.
+
+## Pre-analysis form (ADR-0018)
+- `forms/pre-analysis.ts`: the shared 3-step form (brief §8). `preAnalysisForm()` builds one definition per door. Only the scenario options (the door's `problems`) and the upload policy differ.
+- Step 1 field ids (`scenario`, `noiseType`, `buildingType`) are the pre-fill contract with `?senaryo=&ses=&yapi=` (`PRE_ANALYSIS_FIELDS` in `@revion/schemas`).
+- Only name, phone, city and KVKK consent are required (S29). The e-mail field is shown only for the e-mail channel (`showIf`, S26).
+- `forms/shared.ts`: guides, including the optional sound-meter tip (v1 Q42).
+- Change a question: edit the factory and bump `VERSION`, so old drafts are discarded and the CMS stores the new definition version with each lead.

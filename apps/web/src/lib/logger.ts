@@ -16,7 +16,7 @@ const transports = [createConsoleTransport(), diagnostics];
  * Form fields that may carry personal data but are not in the default PII list.
  * A unit test asserts that every form field flagged `pii` is covered.
  */
-export const APP_REDACT_KEYS = ['details', 'answers', 'payload', 'city', 'company', 'attachments'] as const;
+export const APP_REDACT_KEYS = ['details', 'description', 'floor', 'floorType', 'answers', 'payload', 'city', 'company', 'attachments'] as const;
 
 /** Factory used by every module in apps/web: one logger per module. */
 export function createAppLogger(module: string): Logger {

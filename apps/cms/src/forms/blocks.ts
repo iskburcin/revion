@@ -1,4 +1,5 @@
 import type { Block, Field } from 'payload';
+import { OPTION_VALUE_RE } from '@revion/schemas';
 import { UPLOAD_POLICIES } from '@revion/storage';
 
 /**
@@ -12,6 +13,11 @@ const identValidate = (value: unknown) =>
   typeof value === 'string' && IDENT.test(value)
     ? true
     : 'Harfle başlayan, yalnızca harf/rakam/_ içeren bir anahtar girin (ör. noiseType).';
+/** Option values may also use `-` (shared vocabulary keys such as light-steel, ADR-0018). */
+const optionValueValidate = (value: unknown) =>
+  typeof value === 'string' && OPTION_VALUE_RE.test(value)
+    ? true
+    : 'Harfle başlayan, yalnızca harf/rakam/_/- içeren bir değer girin (ör. light-steel).';
 
 export const keyField = (label = { tr: 'Anahtar', en: 'Key' }): Field => ({
   name: 'key',
@@ -147,7 +153,7 @@ export const FORM_BLOCKS: Block[] = [
                 name: 'value',
                 type: 'text',
                 required: true,
-                validate: identValidate,
+                validate: optionValueValidate,
                 label: { tr: 'Değer (anahtar)', en: 'Value' },
                 admin: { width: '30%' },
               },

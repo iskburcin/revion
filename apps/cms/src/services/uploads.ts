@@ -31,6 +31,8 @@ export interface UploadRecord {
 /** Port: upload bookkeeping (Payload `lead-files` collection). */
 export interface UploadStore {
   countPendingForDraft(draftId: string): Promise<number>;
+  /** Sum of `declaredSize` of the draft's unclaimed uploads (policy total, ADR-0018). */
+  declaredBytesForDraft(draftId: string): Promise<number>;
   create(record: Omit<UploadRecord, 'id' | 'scanStatus'> & { policyId: string }): Promise<{ id: string }>;
   find(id: string): Promise<UploadRecord | null>;
   update(id: string, patch: Partial<Pick<UploadRecord, 'scanStatus' | 'objectKey'>> & { sizeBytes?: number; sha256?: string; scannedAt?: string }): Promise<void>;
@@ -71,6 +73,10 @@ export class UploadService {
     if (!FILE_KINDS[kind].mimeTypes.includes(request.type)) throw new HttpError(415, 'type_mismatch');
     if ((await store.countPendingForDraft(request.draftId)) >= MAX_PENDING_PER_DRAFT) {
       throw new HttpError(429, 'too_many_uploads');
+    }
+    // 10 × 200 MB per draft (S30): the client picks draft ids, so the total is enforced here too.
+    if ((await store.declaredBytesForDraft(request.draftId)) + request.size > policy.maxTotalBytes) {
+      throw new HttpError(413, 'total_too_large');
     }
 
     const now = (this.deps.now ?? (() => new Date()))();

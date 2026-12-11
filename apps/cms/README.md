@@ -20,7 +20,8 @@ src/
   fields/                shared field factories; encryptedText / encryptedJson (AES-256-GCM)
   hooks/audit.ts         append-only audit trail (field names only)
   endpoints/public.ts    /api/lead-intake, /api/uploads/presign|complete, /api/health
-  services/              LeadIntakeService, UploadService, ScanService (ports)
+  services/              LeadIntakeService, UploadService, ScanService (ports); LeadNotifier port with
+                         LoggingLeadNotifier only (no notification channel yet, S24 / ADR-0018)
     adapters.ts          Payload / S3 / SMTP adapters
     container.ts         composition root
   lib/                   crypto, http (CSRF/CORS/errors), rate-limit, clamav client, logger

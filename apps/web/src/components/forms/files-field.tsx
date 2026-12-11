@@ -108,7 +108,14 @@ export function FilesField({
             e.target.value = '';
           }}
         />
-        <p className="text-xs text-muted">{t('limits', { count: policy.maxFiles, size: formatBytes(policy.maxFileBytes, locale) })}</p>
+        <p className="text-xs text-muted">
+          {t('limits', {
+            count: policy.maxFiles,
+            size: formatBytes(policy.maxFileBytes, locale),
+            video: Math.round((policy.maxDurationSeconds?.video ?? 0) / 60),
+            audio: policy.maxDurationSeconds?.audio ?? 0,
+          })}
+        </p>
       </div>
 
       {rejected.length > 0 && (

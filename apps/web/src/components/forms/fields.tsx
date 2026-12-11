@@ -64,6 +64,10 @@ export function ChoiceField({ field, formId, value, error, onChange }: FieldProp
                 value={option.value}
                 checked={isOn}
                 onChange={() => toggle(option.value)}
+                // One-tap optional questions: tapping the chosen answer again clears it.
+                onClick={() => {
+                  if (!field.multiple && !field.required && isOn) onChange(undefined);
+                }}
                 className="sr-only"
               />
               {option.icon && <Icon name={option.icon} className="mt-0.5 h-5 w-5 shrink-0 text-(--door)" />}

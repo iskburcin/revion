@@ -5,6 +5,7 @@ import {
   doorQueryString,
   doorSchema,
   parseDoorQuery,
+  preAnalysisPrefill,
   resolveDoorText,
   type DoorInput,
 } from '../src';
@@ -90,5 +91,20 @@ describe('door query contract (?senaryo= / ?yapi= / ?ses=)', () => {
     expect(doorFormHref('ev-konut', { scenario: 'footsteps', building: 'light-steel' })).toBe(
       '/ev-konut/kesif?senaryo=footsteps&yapi=light-steel',
     );
+  });
+});
+
+describe('pre-analysis pre-fill', () => {
+  it('maps the door selection onto the step-1 fields', () => {
+    expect(preAnalysisPrefill({ scenario: 'footsteps', building: 'light-steel', noise: 'impact' })).toEqual({
+      scenario: 'footsteps',
+      buildingType: 'light-steel',
+      noiseType: 'impact',
+    });
+  });
+
+  it('treats "Bilmiyorum" (yapi=unknown) as no answer', () => {
+    expect(preAnalysisPrefill({ building: 'unknown' })).toEqual({});
+    expect(preAnalysisPrefill({})).toEqual({});
   });
 });

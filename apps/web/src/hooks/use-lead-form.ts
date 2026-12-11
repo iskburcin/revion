@@ -7,12 +7,14 @@ import {
   InMemoryStorageProvider,
   sanitizeFileName,
   validateFiles,
+  type DurationProbe,
   type RejectedFile,
   type StoredObjectMeta,
 } from '@revion/storage';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SubmitLeadResult } from '@/lib/leads/lead-service';
 import { createAppLogger } from '@/lib/logger';
+import { probeMediaDuration } from '@/lib/media-duration';
 import { getDb, isIndexedDbAvailable, purgeStaleLocalData } from '@/lib/offline/db';
 import { createDraftRecord, restoreDraft } from '@/lib/offline/draft-store';
 import { currentPolicy, type PersistencePolicy } from '@/lib/offline/persistence-policy';
@@ -28,6 +30,10 @@ export interface UseLeadFormOptions {
   readonly locale: Locale;
   readonly services?: ClientServices;
   readonly policy?: PersistencePolicy;
+  /** Answers pre-filled from the URL (door selection); they win over a restored draft. */
+  readonly initialAnswers?: Readonly<Record<string, unknown>>;
+  /** Reads recording lengths for the upload policy (injectable for tests). */
+  readonly probeDuration?: DurationProbe<File>;
 }
 
 /**
@@ -35,7 +41,14 @@ export interface UseLeadFormOptions {
  * answers, step navigation with per-step validation, draft persistence
  * (refresh/offline safe), file attachments and submission.
  */
-export function useLeadForm({ form, locale, services: injected, policy: injectedPolicy }: UseLeadFormOptions) {
+export function useLeadForm({
+  form,
+  locale,
+  services: injected,
+  policy: injectedPolicy,
+  initialAnswers,
+  probeDuration = probeMediaDuration,
+}: UseLeadFormOptions) {
   const services = injected ?? getClientServices();
   const policy = useMemo(() => injectedPolicy ?? currentPolicy(), [injectedPolicy]);
   const log = useMemo(
@@ -64,6 +77,8 @@ export function useLeadForm({ form, locale, services: injected, policy: injected
   const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // One idempotency key per submission attempt series; renewed after success/reset.
   const clientFormId = useRef<string>(createCorrelationId());
+  // Keyed on content, not identity: callers may pass a fresh object on every render.
+  const prefillKey = JSON.stringify(initialAnswers ?? {});
 
   // Restore draft + files once.
   useEffect(() => {
@@ -85,6 +100,12 @@ export function useLeadForm({ form, locale, services: injected, policy: injected
           setFiles(storedFiles);
           setRestored(Boolean(draft) || storedFiles.length > 0);
         }
+        const prefill = JSON.parse(prefillKey) as Record<string, unknown>;
+        if (!cancelled && Object.keys(prefill).length > 0) {
+          setAnswers((prev) => ({ ...prev, ...prefill }));
+          // Field ids only: the values are validated content keys, but keep logs minimal.
+          log.info('answers pre-filled', { fields: Object.keys(prefill) });
+        }
       } catch (err) {
         log.error('draft restore failed', { err });
       } finally {
@@ -94,7 +115,7 @@ export function useLeadForm({ form, locale, services: injected, policy: injected
     return () => {
       cancelled = true;
     };
-  }, [form, policy.draftsEnabled, policy.ttlDays, services, fileStore, log]);
+  }, [form, policy.draftsEnabled, policy.ttlDays, services, fileStore, log, prefillKey]);
 
   const persist = useCallback(
     (nextAnswers: Record<string, unknown>, nextStep: number) => {
@@ -181,7 +202,7 @@ export function useLeadForm({ form, locale, services: injected, policy: injected
     async (policyId: string, picked: File[]) => {
       const uploadPolicy = getUploadPolicy(policyId);
       const existing = { count: files.length, bytes: files.reduce((sum, f) => sum + f.size, 0) };
-      const validation = await validateFiles(picked, uploadPolicy, { existing, logger: log });
+      const validation = await validateFiles(picked, uploadPolicy, { existing, logger: log, probeDuration });
       setRejected(validation.rejected);
       const stored: StoredObjectMeta[] = [];
       for (const { file, kind } of validation.accepted) {
@@ -206,7 +227,7 @@ export function useLeadForm({ form, locale, services: injected, policy: injected
         return rest;
       });
     },
-    [files, form.id, log, fileStore, step.fields],
+    [files, form.id, log, fileStore, step.fields, probeDuration],
   );
 
   const removeFile = useCallback(

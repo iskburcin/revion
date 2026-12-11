@@ -1,11 +1,11 @@
-import type { FileKindId } from './file-kinds';
+import type { FileCategory, FileKindId } from './file-kinds';
 
 const MB = 1024 * 1024;
 
 /**
- * Upload limits per form/door. Limits follow docs/architecture/data-model.md
- * (browser side: 10 files, 50 MB per file, 150 MB per draft).
- * Phase 2 enforces the same policy server-side when issuing presigned URLs.
+ * Upload limits per form/door. Client default S30 (2026-12-11, ADR-0018): at most
+ * 10 files, 200 MB per file, video ≤ 2 min, audio ≤ 60 s.
+ * Phase 2 enforces the count/size policy server-side when issuing presigned URLs.
  */
 export interface UploadPolicy {
   readonly id: string;
@@ -13,51 +13,51 @@ export interface UploadPolicy {
   readonly maxFiles: number;
   readonly maxFileBytes: number;
   readonly maxTotalBytes: number;
+  /** Longest accepted recording per category, in seconds (checked when the duration can be read). */
+  readonly maxDurationSeconds?: Partial<Record<FileCategory, number>>;
 }
 
 const IMAGES: readonly FileKindId[] = ['jpeg', 'png', 'webp', 'heic'];
 const MEDIA: readonly FileKindId[] = ['mp4', 'mov', 'm4a', 'mp3', 'wav'];
+
+/** S30 limits shared by every door (DRY). */
+const LIMITS = {
+  maxFiles: 10,
+  maxFileBytes: 200 * MB,
+  maxTotalBytes: 10 * 200 * MB,
+  maxDurationSeconds: { video: 120, audio: 60 },
+} as const;
 
 export const UPLOAD_POLICIES = {
   /** Homeowners: photos, short videos and sound recordings of the noise. */
   homeowners: {
     id: 'homeowners',
     allowedKinds: [...IMAGES, ...MEDIA],
-    maxFiles: 10,
-    maxFileBytes: 50 * MB,
-    maxTotalBytes: 150 * MB,
+    ...LIMITS,
   },
   /** Mechanical & industrial: photos/videos/recordings of the machine, measurement PDFs. */
   mechanical: {
     id: 'mechanical',
     allowedKinds: [...IMAGES, 'pdf', ...MEDIA],
-    maxFiles: 10,
-    maxFileBytes: 50 * MB,
-    maxTotalBytes: 150 * MB,
+    ...LIMITS,
   },
   /** Contractors/architects: plus project PDFs and DWG drawings. */
   projects: {
     id: 'projects',
     allowedKinds: [...IMAGES, 'pdf', 'dwg', 'mp4', 'mov'],
-    maxFiles: 10,
-    maxFileBytes: 50 * MB,
-    maxTotalBytes: 150 * MB,
+    ...LIMITS,
   },
   /** Studio & cinema: measurement reports, drawings, recordings. */
   engineering: {
     id: 'engineering',
     allowedKinds: [...IMAGES, 'pdf', 'dwg', ...MEDIA],
-    maxFiles: 10,
-    maxFileBytes: 50 * MB,
-    maxTotalBytes: 150 * MB,
+    ...LIMITS,
   },
   /** Commercial & large venues: photos, plans (PDF/DWG), videos and recordings. */
   commercial: {
     id: 'commercial',
     allowedKinds: [...IMAGES, 'pdf', 'dwg', ...MEDIA],
-    maxFiles: 10,
-    maxFileBytes: 50 * MB,
-    maxTotalBytes: 150 * MB,
+    ...LIMITS,
   },
 } as const satisfies Record<string, UploadPolicy>;
 
