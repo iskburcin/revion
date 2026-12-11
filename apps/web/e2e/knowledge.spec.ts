@@ -70,11 +70,14 @@ test.describe('"?" term popover in blog posts', () => {
     const box = await button.boundingBox();
     expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    // Worst case: the term sits on the last line of the screen (regression: panel opened below the fold).
+    await button.evaluate((el) => el.scrollIntoView({ block: 'end' }));
     await button.click();
     const panel = page.locator(`[id="${await button.getAttribute('aria-controls')}"]`);
     const rect = await panel.boundingBox();
     expect(rect!.x).toBeGreaterThanOrEqual(0);
     expect(rect!.x + rect!.width).toBeLessThanOrEqual(320);
+    expect(rect!.y + rect!.height, 'panel stays clear of the fixed WhatsApp button').toBeLessThanOrEqual(700 - 80);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     await panel.getByRole('link', { name: 'Devamı →' }).click();
     await expect(page).toHaveURL(/\/bilgi-merkezi\/#[a-z0-9-]+$/);

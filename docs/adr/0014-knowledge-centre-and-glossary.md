@@ -61,7 +61,8 @@ The five §7.1 filters, plus a sixth one for "Süreç ve fiyat", which none of t
   - Esc closes the panel and returns focus to the button;
   - a tap/click outside or focus leaving the panel closes it;
   - the hit area is 44×44 px, with negative margins so the line height stays the same;
-  - the panel is kept inside the viewport by setting `left`. A transform would still count as page overflow.
+  - the panel is kept inside the viewport by setting `left`. A transform would still count as page overflow;
+  - a panel that would open below the fold, or under the fixed WhatsApp button, is scrolled into view with a bottom scroll margin (found in the 320 px screenshot review).
 - `Term` (server) resolves the term by id. An unknown id fails the build.
 - Client components get resolved data from `resolveTerm(id, locale)` and render `TermPopover`.
 - `createGlossaryLinker()` links the **first** occurrence of each term per document:
@@ -134,3 +135,6 @@ Low and info items were fixed:
 - A test proves that unsafe slugs (`javascript:`, quotes, `#`, `../`) are rejected.
 
 The phase-2 CMS adapter must parse with the same schemas.
+
+## Testing note
+`apps/web/playwright.config.ts` now reads `E2E_PORT` (default 4174). With `reuseExistingServer`, two worktrees that run e2e on the same port silently test each other's build. That is what turned the first M4 run red. Parallel module sessions should run `E2E_PORT=<free port> pnpm --filter @revion/web test:e2e`.

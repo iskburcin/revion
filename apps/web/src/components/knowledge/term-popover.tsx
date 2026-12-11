@@ -7,6 +7,8 @@ import type { TermData } from '@/lib/knowledge/terms';
 import { cn } from '@/lib/utils';
 
 const VIEWPORT_MARGIN = 8;
+/** Height kept free at the bottom for the fixed WhatsApp / CTA buttons (matches scroll-mb-24). */
+const FLOATING_BUTTONS = 96;
 
 /**
  * "?" button next to a term (brief v3 §7.2): opens a one-sentence explanation with
@@ -42,6 +44,11 @@ export function TermPopover({ term, children, className }: { term: TermData; chi
     if (rect.right > width - VIEWPORT_MARGIN) shift = width - VIEWPORT_MARGIN - rect.right;
     if (rect.left + shift < VIEWPORT_MARGIN) shift = VIEWPORT_MARGIN - rect.left;
     if (shift) panel.style.left = `${Math.round(shift)}px`;
+    // Below the fold (term near the bottom of a phone screen): bring it up, clear of the
+    // fixed WhatsApp / CTA buttons (scroll-mb on the panel). No-op when already visible.
+    if (panel.getBoundingClientRect().bottom > window.innerHeight - FLOATING_BUTTONS) {
+      panel.scrollIntoView({ block: 'nearest' });
+    }
   }, [open]);
 
   // Click/tap outside closes (touch included via pointer events).
@@ -93,7 +100,7 @@ export function TermPopover({ term, children, className }: { term: TermData; chi
           ref={panelRef}
           id={panelId}
           hidden={!open}
-          className="absolute top-full left-0 z-50 mt-1 block w-[min(18rem,calc(100vw-1rem))] rounded-2xl border border-border bg-surface p-4 text-left text-sm leading-relaxed font-normal text-ink normal-case shadow-card"
+          className="absolute top-full left-0 z-50 mt-1 block scroll-mb-24 w-[min(18rem,calc(100vw-1rem))] rounded-2xl border border-border bg-surface p-4 text-left text-sm leading-relaxed font-normal text-ink normal-case shadow-card"
         >
           <span className="block font-semibold break-words">{term.label}</span>
           <span className="mt-1 block break-words text-muted">{term.definition}</span>
