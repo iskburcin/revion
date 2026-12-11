@@ -130,15 +130,15 @@ Adding a locale = new rows, no schema change. RTL (Q15) is a presentation concer
 
 ## 3. KVKK retention
 
-All defaults are proposals: **TODO(client/lawyer)** — confirm with the KVKK text (Q46, Q64–66). Purge = hard delete in
+The client confirmed 6 months / 2 years (v1 Q46, 2026-12-11). **TODO(lawyer)**: confirm with the KVKK text (Q64–66). Purge = hard delete in
 DB **and** object storage; backups age out per §4 (documented in the privacy notice).
 
 | Data | Retention (default) | Purge mechanism |
 |---|---|---|
 | Browser draft + draft files (IndexedDB) | 30 days after last edit | client purge sweep; "clear my data" |
 | Phase-1 outbox (device only) | 30 days | client purge sweep |
-| Lead, status `lost` / `spam` / never contacted | 6 months after `closed_at` (spam: 30 days) — TODO(client/lawyer) | nightly job: `DELETE FROM leads WHERE purge_after < now()` (cascades answers, files, history) |
-| Lead, status `won` | 2 years after `closed_at`; longer only if invoicing law requires (then move to accounting system) — TODO(client/lawyer) | same job; `purge_after` set on status change |
+| Lead, status `lost` / `spam` / never contacted | 6 months after `closed_at` (spam: 30 days) | nightly job: `DELETE FROM leads WHERE purge_after < now()` (cascades answers, files, history) |
+| Lead, status `won` | 2 years after `closed_at`; longer only if invoicing law requires (then move to accounting system) | same job; `purge_after` set on status change |
 | Lead files (objects) | same as parent lead; `infected` files deleted immediately | job deletes object first, then row; bucket lifecycle rule as safety net (max age 2y + 30d) |
 | Unscanned / orphan uploads (presigned but no lead) | 24 hours | bucket lifecycle rule on `incoming/` prefix |
 | Marketing consent | until withdrawn; withdrawal logged | admin action / unsubscribe link; İYS sync if Q65 = yes |

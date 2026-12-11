@@ -21,7 +21,8 @@ import type { ObjectStorage, UploadRecord, UploadStore } from './uploads';
 
 /** Adapters binding the service ports to Payload (Postgres) and S3 (MinIO). */
 
-const LEAD_RETENTION_DAYS = 180; // TODO(client/lawyer): data-model.md §3
+/** New and lost leads: 6 months (client answer v1 Q46, 2026-12-11; lawyer to confirm). Won leads get 2 years when the status changes (M6). */
+const LEAD_RETENTION_DAYS = 180;
 
 export class PayloadLeadStore implements LeadStore {
   constructor(private readonly payload: Payload) {}
