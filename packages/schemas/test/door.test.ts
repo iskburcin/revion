@@ -68,7 +68,7 @@ describe('resolveDoorText (door × building type, S42)', () => {
   });
 });
 
-describe('door query contract (?senaryo= / ?yapi=)', () => {
+describe('door query contract (?senaryo= / ?yapi= / ?ses=)', () => {
   const ids = ['footsteps', 'neighbour-wall'];
 
   it('reads valid values and drops anything else', () => {
@@ -77,8 +77,14 @@ describe('door query contract (?senaryo= / ?yapi=)', () => {
     expect(parseDoorQuery(new URLSearchParams({ yapi: 'unknown' }), ids)).toEqual({ building: 'unknown' });
   });
 
+  it('carries the lobby noise answer (?ses=) and drops unknown noise values', () => {
+    expect(parseDoorQuery('?ses=impact', ids)).toEqual({ noise: 'impact' });
+    expect(parseDoorQuery('?ses=loud', ids)).toEqual({});
+    expect(doorFormHref('ev-konut', { scenario: 'footsteps', noise: 'impact' })).toBe('/ev-konut/kesif?senaryo=footsteps&ses=impact');
+  });
+
   it('builds the form link with the selection', () => {
-    expect(DOOR_QUERY).toEqual({ scenario: 'senaryo', building: 'yapi' });
+    expect(DOOR_QUERY).toEqual({ scenario: 'senaryo', building: 'yapi', noise: 'ses' });
     expect(doorQueryString({})).toBe('');
     expect(doorFormHref('ev-konut')).toBe('/ev-konut/kesif');
     expect(doorFormHref('ev-konut', { scenario: 'footsteps', building: 'light-steel' })).toBe(
