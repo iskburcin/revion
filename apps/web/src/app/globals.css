@@ -25,6 +25,10 @@
   --door-projects: var(--accent);
   --door-engineering: var(--accent);
   --door-commercial: var(--accent);
+  /* Signature image: one colour per sound path (graphics contrast >= 3:1 on surface). */
+  --path-airborne: #2856c7;
+  --path-impact: #8a5d1c;
+  --path-vibration: #c0263f;
   --shadow: 0 1px 2px rgb(20 20 20 / 0.04), 0 8px 24px rgb(20 20 20 / 0.06);
 }
 
@@ -45,6 +49,9 @@
   --door-projects: var(--accent);
   --door-engineering: var(--accent);
   --door-commercial: var(--accent);
+  --path-airborne: #8fb0ff;
+  --path-impact: #d9a85c;
+  --path-vibration: #ff7d93;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
@@ -164,7 +171,21 @@
   font-weight: 650;
 }
 
+/* Signature image (brief v3 §4.3a): dashes travel along each sound path. */
+@keyframes sound-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.sound-path {
+  stroke-dasharray: 10 4;
+  animation: sound-flow 1.4s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .sound-path {
+    animation: none;
+  }
   *,
   *::before,
   *::after {

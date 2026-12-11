@@ -63,6 +63,22 @@ test.describe('responsive layout', () => {
     await expect(page.locator('#mobile-nav').getByRole('link', { name: 'İletişim' })).toBeVisible();
   });
 
+  test('the sticky bottom bar never covers the last footer line or the stepper', async ({ page }) => {
+    for (const width of [320, 375, 768]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('tr/');
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const bar = await page.getByTestId('mobile-action-bar').boundingBox();
+      const rights = await page.getByText('Tüm hakları saklıdır.').boundingBox();
+      expect((rights?.y ?? 0) + (rights?.height ?? 0), `footer hidden under the bar at ${width}px`).toBeLessThanOrEqual(bar?.y ?? 0);
+    }
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('tr/ev-konut/kesif/');
+    const next = page.getByRole('button', { name: 'Devam' });
+    await next.scrollIntoViewIfNeeded();
+    await next.click({ trial: true });
+  });
+
   test('stepper actions stay tappable (≥ 44 px) on small screens', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('tr/ev-konut/kesif/');

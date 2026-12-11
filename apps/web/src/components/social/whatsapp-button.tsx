@@ -1,16 +1,19 @@
 import { MessageCircle } from 'lucide-react';
+import { whatsappHref } from '@/lib/site-links';
 
-/** Floating WhatsApp click-to-chat link (no widget script, nothing loads until clicked). */
+/**
+ * Floating WhatsApp click-to-chat link from `lg` (no widget script, nothing loads
+ * until clicked). Below `lg` the sticky bottom bar carries WhatsApp instead.
+ */
 export function WhatsAppButton({ number, message, label }: { number: string; message: string; label: string }) {
-  const href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   return (
     <a
-      href={href}
+      href={whatsappHref(number, message)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
       title={label}
-      className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-ink shadow-card transition hover:scale-105 sm:right-6 sm:bottom-6"
+      className="fixed right-6 bottom-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-ink shadow-card transition hover:scale-105 lg:inline-flex"
     >
       <MessageCircle className="h-7 w-7" aria-hidden="true" />
     </a>

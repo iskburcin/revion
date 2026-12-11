@@ -137,8 +137,10 @@ describe('layout controls', () => {
     expect(document.documentElement).not.toHaveClass('dark');
   });
 
-  it('links to the same page in every locale and marks the current one', () => {
+  it('links to the same page in every locale and marks the current one (EN flag on)', () => {
+    vi.stubEnv('NEXT_PUBLIC_SHOW_EN', 'true');
     wrap(<LocaleSwitcher />);
+    vi.unstubAllEnvs();
     expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en/blog');
     expect(screen.getByRole('link', { name: 'Türkçe' })).toHaveAttribute('aria-current', 'true');
   });

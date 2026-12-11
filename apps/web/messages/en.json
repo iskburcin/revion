@@ -13,7 +13,11 @@
     "close": "Close",
     "primary": "Main menu",
     "solutions": "Solutions",
-    "allSolutions": "All solutions"
+    "homeLabel": "Revion home",
+    "buildingTypes": "By building type",
+    "howWeWork": "How we work",
+    "knowledge": "Knowledge Centre",
+    "whatsappShort": "WhatsApp"
   },
   "theme": {
     "toggle": "Toggle theme",
@@ -28,78 +32,118 @@
   },
   "lobby": {
     "eyebrow": "Sound and vibration insulation",
+    "hero": {
+      "title": "We find the path of the noise you hear, measure it and cut it off.",
+      "trustLabel": "Why Revion",
+      "trust": {
+        "device": "Class 1 measuring instruments",
+        "lab": "With TÜRKAK-accredited laboratory partners",
+        "location": "Based in Karacabey, Bursa, serving all of Türkiye"
+      }
+    },
+    "ctaPrimary": "Free assessment",
+    "ctaSecondary": "Message us on WhatsApp",
+    "ctaNote": "No obligation. We review your request and get back to you.",
+    "signature": {
+      "badge": "Example diagram",
+      "title": "Sound travels through a building in three ways",
+      "hint": "Tap a path to see the matching solution.",
+      "pathLink": "{n}. {path}: {door}",
+      "paths": {
+        "airborne": {
+          "title": "Airborne sound",
+          "body": "Speech, music and TV make the wall vibrate and pass into the flat next door."
+        },
+        "impact": {
+          "title": "Impact sound",
+          "body": "Footsteps strike the floor directly and travel to the flat below."
+        },
+        "vibration": {
+          "title": "Structural vibration",
+          "body": "Vibration from pumps and machines travels through the structure and is heard as noise on other floors."
+        }
+      }
+    },
     "choose": "Choose the door that fits you",
     "enter": "Step inside",
-    "unsure": "I'm not sure which one fits me",
-    "unsureHint": "Our short guide helps you find the type and source of the noise.",
-    "trust": {
-      "survey": "On-site survey",
-      "clean": "Clean, planned installation",
-      "engineering": "Build-ups matched to your structure"
-    },
-    "ctaPrimary": "Start a free assessment",
-    "ctaSecondary": "Call us",
-    "ctaNote": "No obligation. We review your request and get back to you.",
-    "map": {
-      "title": "Our solutions across a building",
-      "hint": "Tap a point to open the matching solution.",
-      "points": {
-        "mechanical": "Plant rooms and facilities",
-        "homeowners": "Flats and living spaces",
-        "projects": "Floors under construction",
-        "engineering": "Studios and home cinemas",
-        "commercial": "Restaurants, offices and halls"
-      }
+    "doors": {
+      "homeowners": "Noise from neighbours, upstairs or outside.",
+      "mechanical": "How do machine noise and vibration get into the building?",
+      "projects": "The best and cheapest insulation is built in while the building goes up.",
+      "engineering": "Keep sound from leaking out, and noise from getting in.",
+      "commercial": "A venue that sounds good to the neighbours and to the ear."
     },
     "finder": {
       "title": "Find the right solution",
-      "subtitle": "Two quick questions and we point you to the right door.",
+      "subtitle": "Three short questions and we point you to the right door. Your answers go with you to the form.",
       "where": "Where is the problem?",
       "whereOptions": {
-        "homeowners": "In my home / flat",
+        "homeowners": "At home",
         "mechanical": "Plant room",
-        "projects": "Project under construction",
+        "projects": "Building under construction",
         "engineering": "Studio / cinema",
         "commercial": "Commercial venue"
       },
       "what": "What kind of noise?",
-      "whatOptions": {
-        "airborne": "Voices, music, TV",
-        "impact": "Footsteps, impacts, vibration",
-        "machine": "Machine hum",
-        "unsure": "I'm not sure"
-      },
-      "result": "Recommended solution",
-      "go": "Enter this door",
-      "guide": "Tell noise types apart in one minute",
-      "pick": "First choose where the problem is."
+      "building": "What is your building?",
+      "result": "Your door",
+      "go": "Go",
+      "buildingSummary": "Summary for your building",
+      "pick": "First choose where the problem is.",
+      "noiseHelp": "Not sure about the noise type? Read the difference between airborne and impact sound.",
+      "buildingHelp": "What information is enough to send?"
     },
-    "features": {
+    "process": {
       "title": "How we work",
       "survey": {
         "title": "On-site survey and measurement",
-        "body": "We inspect the source and the structure on site and measure dB and vibration when needed."
+        "body": "We examine the source and the building on site and measure where needed."
       },
-      "engineering": {
-        "title": "Layer build-up and calculation",
-        "body": "Layers and isolators are chosen for the structure and the source, with specialist engineering support where needed."
+      "design": {
+        "title": "Layer design and calculation",
+        "body": "A build-up and calculation suited to the building, with specialist engineers where needed."
       },
-      "clean": {
+      "install": {
         "title": "Clean, planned installation",
-        "body": "Belongings are protected, dust is controlled and the job ends on the planned day."
+        "body": "Belongings are protected, dust is kept under control and the schedule is planned up front."
       },
       "verify": {
         "title": "Verifying the result",
-        "body": "After installation we review the result together, with measurement when needed."
+        "body": "We check the result together after installation, with a measurement where needed."
       }
     },
     "db": {
-      "title": "What does a decibel reduction mean?",
-      "body": "Hearing is logarithmic: roughly every 10 dB of reduction makes a sound seem about half as loud.",
-      "label": "{db} dB reduction",
-      "perceived": "Perceived loudness drops by about {pct}%",
-      "note": "General acoustics knowledge; the achievable result depends on the building and the source."
-    }
+      "title": "What does a decibel tell you?",
+      "body": "A reduction of roughly 10 dB (at mid frequencies) means the sound is perceived as roughly half as loud. The real result depends on the building and the source.",
+      "help": "What is a decibel?",
+      "before": "Before",
+      "after": "After a reduction of roughly 10 dB: perceived as roughly half as loud",
+      "note": "General acoustics knowledge, not a promised result."
+    },
+    "team": {
+      "title": "Our team and how we work",
+      "body": "We carry out the survey, measurement and installation ourselves. Where needed, we work with specialist engineers.",
+      "about": "About us"
+    },
+    "knowledge": {
+      "title": "From the Knowledge Centre",
+      "all": "Go to the Knowledge Centre",
+      "read": "Read the answer",
+      "cards": {
+        "massSpringMass": "What is mass-spring-mass?",
+        "floatingFloor": "What is a floating floor?",
+        "airborneVsImpact": "Airborne sound vs. impact sound",
+        "lightSteel": "Why is sound insulation harder in light steel buildings?"
+      }
+    },
+    "areas": {
+      "title": "Service areas",
+      "body": "We are based in Karacabey, Bursa. We work regularly in Bursa and the surrounding provinces, and travel across Türkiye for on-site surveys and installation, depending on the project.",
+      "outsideTitle": "Projects outside the region",
+      "outsideBody": "For projects outside Bursa, survey and travel costs and the schedule are explained up front, after the free assessment.",
+      "cta": "Start with a free assessment"
+    },
+    "faqAll": "See all questions"
   },
   "door": {
     "scenariosTitle": "Which one sounds like you?",
@@ -250,7 +294,10 @@
     "privacy": "Privacy notice",
     "doors": "Solutions",
     "company": "Company",
-    "builtFor": "Homes · Building Services · Studios · Industry"
+    "explore": "Explore",
+    "serviceAreas": "Service areas",
+    "about": "About us",
+    "centre": "Based in Karacabey, Bursa · serving all of Türkiye"
   },
   "whatsapp": {
     "label": "Message us on WhatsApp",

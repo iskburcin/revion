@@ -1,6 +1,6 @@
 # ADR-0008: Wide layout and lobby sections adapted from industry references
 
-- Status: accepted (2026-12-01)
+- Status: accepted (2026-12-01); lobby sections partly superseded by [ADR-0014](0014-lobby-brief-v3.md) (2026-12-10): the hotspot cross-section became the sound-path diagram, the dB slider became a static decibel box, the finder has three questions.
 
 ## Context
 The owner asked for two things: use the side space on large screens instead of a narrow centred column, and adopt features that leading noise and vibration control sites offer and we don't. Pages reviewed:
