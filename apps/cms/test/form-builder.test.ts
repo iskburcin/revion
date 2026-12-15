@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { engineeringForm, homeownersForm, mechanicalForm, projectsForm } from '@revion/content';
-import { formDefinitionSchema } from '@revion/schemas';
+import { preAnalysisForms } from '@revion/content';
+import { buildLeadAnswersSchema, formDefinitionSchema, type FormDefinition } from '@revion/schemas';
+import { withContentConditions } from '../src/forms/content-conditions';
 import { sameJson } from '../src/lib/stable-json';
 import {
   builderDataForLocale,
@@ -11,9 +12,37 @@ import {
   type FormBuilderDoc,
 } from '../src/forms/to-form-definition';
 
-const forms = [homeownersForm, mechanicalForm, projectsForm, engineeringForm].map((f) =>
-  formDefinitionSchema.parse(f),
-);
+const forms = preAnalysisForms.map((f) => formDefinitionSchema.parse(f));
+
+/**
+ * TODO(M6): the builder has no block setting for `showIf` yet (ADR-0018), so the CMS copy
+ * shows the e-mail field always (still optional). The website renders the content-package
+ * form, which keeps the condition. Remove this once the builder carries `showIf`.
+ */
+const withoutShowIf = (form: FormDefinition): FormDefinition => ({
+  ...form,
+  steps: form.steps.map((step) => ({
+    ...step,
+    fields: step.fields.map(({ showIf: _showIf, ...field }) => field as typeof step.fields[number]),
+  })),
+});
+
+describe('showIf overlay for builder-stored forms (ADR-0018) — regression', () => {
+  it('restores the e-mail condition, so lead intake drops a hidden e-mail', () => {
+    const compiled = toFormDefinition(fromFormDefinition(forms[0]!));
+    expect(compiled.ok).toBe(true);
+    if (!compiled.ok) return;
+    const stored = compiled.value;
+    const answers = { fullName: 'A', phone: '0532 123 45 67', city: 'Bursa', kvkkConsent: true, channel: 'phone', email: 'x@example.com' };
+    expect(buildLeadAnswersSchema(stored).parse(answers)).toHaveProperty('email');
+    expect(buildLeadAnswersSchema(withContentConditions(stored)).parse(answers)).not.toHaveProperty('email');
+  });
+
+  it('leaves other forms and other versions alone', () => {
+    const other = { ...forms[0]!, version: 99 };
+    expect(withContentConditions(other)).toBe(other);
+  });
+});
 
 describe('form builder mapping (golden)', () => {
   it.each(forms.map((f) => [f.id, f] as const))(
@@ -21,7 +50,7 @@ describe('form builder mapping (golden)', () => {
     (_id, form) => {
       const compiled = toFormDefinition(fromFormDefinition(form));
       expect(compiled.ok).toBe(true);
-      if (compiled.ok) expect(sameJson(compiled.value, stripBlogSlugs(form))).toBe(true);
+      if (compiled.ok) expect(sameJson(compiled.value, stripBlogSlugs(withoutShowIf(form)))).toBe(true);
     },
   );
 

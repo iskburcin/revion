@@ -10,14 +10,16 @@ import type { Payload } from 'payload';
 import type { FormDefinition } from '@revion/schemas';
 import type { FileKindId } from '@revion/storage';
 import type { Env } from '../env';
-import type { LeadNotifier, LeadStore, NewLead } from './lead-intake';
+import { withContentConditions } from '../forms/content-conditions';
+import type { LeadStore, NewLead } from './lead-intake';
+import type { LeadNotifier } from './lead-notifier';
 import {
   inviteEmail,
   type InviteDirectory,
   type InvitedUser,
   type InviteMailer,
 } from './invitations';
-import type { ObjectStorage, UploadRecord, UploadStore } from './uploads';
+import { MAX_PENDING_PER_DRAFT, type ObjectStorage, type UploadRecord, type UploadStore } from './uploads';
 
 /** Adapters binding the service ports to Payload (Postgres) and S3 (MinIO). */
 
@@ -35,7 +37,7 @@ export class PayloadLeadStore implements LeadStore {
       overrideAccess: true,
     });
     const doc = docs[0] as { id: string | number; definition: FormDefinition } | undefined;
-    return doc ? { id: doc.id, definition: doc.definition } : null;
+    return doc ? { id: doc.id, definition: withContentConditions(doc.definition) } : null;
   }
 
   async findReferenceByClientFormId(clientFormId: string) {
@@ -119,6 +121,17 @@ export class PayloadUploadStore implements UploadStore {
       overrideAccess: true,
     });
     return totalDocs;
+  }
+
+  async declaredBytesForDraft(draftId: string) {
+    const { docs } = await this.payload.find({
+      collection: 'lead-files',
+      where: { and: [{ draftId: { equals: draftId } }, { lead: { exists: false } }] },
+      limit: MAX_PENDING_PER_DRAFT,
+      depth: 0,
+      overrideAccess: true,
+    });
+    return docs.reduce((sum, doc) => sum + Number((doc as { declaredSize?: number }).declaredSize ?? 0), 0);
   }
 
   async create(record: Parameters<UploadStore['create']>[0]) {
@@ -219,6 +232,7 @@ export class S3ObjectStorage implements ObjectStorage {
 }
 
 /** Staff e-mail: reference + door only (no PII in mailboxes or SMTP logs). */
+/** E-mail adapter, not wired until M6 turns notifications on (S24, ADR-0018). */
 export class EmailLeadNotifier implements LeadNotifier {
   constructor(
     private readonly payload: Payload,

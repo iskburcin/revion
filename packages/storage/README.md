@@ -6,8 +6,8 @@ File infrastructure for Revion: **what** may be uploaded, **how** it is validate
 | Module | Responsibility |
 |---|---|
 | `file-kinds.ts` | Registry of accepted kinds (JPEG, PNG, WebP, HEIC, PDF, MP4, MOV, M4A, MP3, WAV, DWG): MIME types, extensions, magic-byte matcher, previewability. SVG/HTML/Office/archives are rejected by design. |
-| `policy.ts` | `UploadPolicy` per door (count, per-file and total limits, allowed kinds), `acceptAttribute()` for `<input type=file>` |
-| `validate.ts` | `validateFiles()` — limits first, then extension ⇄ magic bytes ⇄ declared MIME must agree. Typed rejection codes (translated in the UI). Logs without file names. |
+| `policy.ts` | `UploadPolicy` per door (count, per-file and total limits, allowed kinds, `maxDurationSeconds` for video/audio), `acceptAttribute()` for `<input type=file>`. Client default S30 (ADR-0018): 10 files, 200 MB each, video ≤ 2 min, audio ≤ 60 s |
+| `validate.ts` | `validateFiles()` — limits first, then extension ⇄ magic bytes ⇄ declared MIME must agree, then recording length through the optional `probeDuration` port (`too_long`; unreadable durations pass). Typed rejection codes (translated in the UI). Logs without file names. |
 | `object-key.ts` | `createObjectKey()` → `quarantine/2026/11/<uuid>.jpg` (never the user's file name); `sanitizeFileName()` for display |
 | `provider.ts` | `StorageProvider` port + `StorageError` |
 | `adapters/memory.ts` | In-memory provider (tests, IndexedDB fallback) |

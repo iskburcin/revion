@@ -33,7 +33,7 @@ const wrap = (ui: ReactNode) =>
   );
 
 describe('<FilesField>', () => {
-  const field = getContent().getForm('homeowners-v1').steps.find((s) => s.id === 'evidence')!.fields[0] as Extract<ReturnType<ReturnType<typeof getContent>['getForm']>['steps'][number]['fields'][number], { type: 'files' }>;
+  const field = getContent().getForm('homeowners-v1').steps.find((s) => s.id === 'details')!.fields.find((f) => f.type === 'files')! as Extract<ReturnType<ReturnType<typeof getContent>['getForm']>['steps'][number]['fields'][number], { type: 'files' }>;
   const files = [
     { key: 'k1', owner: 'f', name: 'oda.png', type: 'image/png', size: 2048, kind: 'png', createdAt: '' },
     { key: 'k2', owner: 'f', name: 'kayit.m4a', type: 'audio/mp4', size: 4096, kind: 'm4a', createdAt: '' },
@@ -45,7 +45,7 @@ describe('<FilesField>', () => {
     const view = wrap(
       <FilesField field={field} formId="f" files={files} rejected={[]} onAdd={vi.fn()} onRemove={onRemove} loadBlob={loadBlob} />,
     );
-    expect(screen.getByText('En fazla 10 dosya · dosya başına 50 MB')).toBeInTheDocument();
+    expect(screen.getByText('En fazla 10 dosya · dosya başına 200 MB · video en fazla 2 dk, ses en fazla 60 sn')).toBeInTheDocument();
     expect(screen.getByText('oda.png')).toBeInTheDocument();
     await waitFor(() => expect(loadBlob).toHaveBeenCalledWith('k1'));
     expect(loadBlob).not.toHaveBeenCalledWith('k2'); // audio is not previewable

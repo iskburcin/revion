@@ -9,10 +9,11 @@ import {
   type LeadIntakeResponse,
 } from '@revion/schemas';
 import { HttpError } from '../lib/http';
+import type { LeadNotifier } from './lead-notifier';
 
 /** Contact fields promoted to their own (encrypted) columns. */
 const CONTACT_FIELDS = ['fullName', 'phone', 'email'] as const;
-/** Non-PII answers promoted to filterable columns. */
+/** Non-PII answers promoted to filterable columns (`preferredTime`: v1 forms only). */
 const COLUMN_FIELDS = ['company', 'city', 'preferredTime'] as const;
 
 export interface ActiveForm {
@@ -50,10 +51,7 @@ export interface LeadStore {
   claimUploads(uploadIds: readonly string[], leadId: string | number, draftId: string): Promise<number>;
 }
 
-/** Port: staff notification (e-mail; never contains PII — only reference + door). */
-export interface LeadNotifier {
-  leadReceived(info: { reference: string; door: string }): Promise<void>;
-}
+export type { LeadNotifier } from './lead-notifier';
 
 export interface LeadIntakeDeps {
   readonly store: LeadStore;

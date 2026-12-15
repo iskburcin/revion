@@ -1,6 +1,7 @@
 import type { IDBPDatabase } from 'idb';
 import {
   buildFieldSchema,
+  isFieldVisible,
   piiFieldIds,
   type FormDefinition,
 } from '@revion/schemas';
@@ -70,9 +71,10 @@ export function stripForPersistence(
   answers: Record<string, unknown>,
   policy: PersistencePolicy,
 ): Record<string, unknown> {
-  if (policy.persistPii) return { ...answers };
-  const pii = new Set(piiFieldIds(form));
-  return Object.fromEntries(Object.entries(answers).filter(([key]) => !pii.has(key)));
+  // A hidden conditional field (e.g. e-mail after switching channel) is never kept (ADR-0018).
+  const hidden = new Set(form.steps.flatMap((s) => s.fields.filter((f) => !isFieldVisible(f, answers)).map((f) => f.id)));
+  const pii = policy.persistPii ? new Set<string>() : new Set(piiFieldIds(form));
+  return Object.fromEntries(Object.entries(answers).filter(([key]) => !pii.has(key) && !hidden.has(key)));
 }
 
 /**

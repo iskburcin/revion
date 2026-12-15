@@ -102,17 +102,55 @@ export function buildFieldSchema(field: FieldDefinition): z.ZodType {
   }
 }
 
-export function buildStepSchema(step: StepDefinition) {
+/** Whether a field is shown for these answers (`showIf`, see form-definition.ts). */
+export function isFieldVisible(field: FieldDefinition, answers: Record<string, unknown>): boolean {
+  if (!field.showIf) return true;
+  const value = answers[field.showIf.field];
+  return Array.isArray(value) ? value.includes(field.showIf.equals) : value === field.showIf.equals;
+}
+
+/**
+ * Object schema for a list of fields. Conditional fields are validated only while
+ * visible; a hidden field's value is dropped, so it is never stored or sent.
+ * `showIf` always points inside the same step, so step and whole-form schemas agree.
+ */
+function buildFieldsSchema(fields: readonly FieldDefinition[]): z.ZodType<Record<string, unknown>> {
   const shape: Record<string, z.ZodType> = {};
-  for (const field of step.fields) shape[field.id] = buildFieldSchema(field);
-  return z.object(shape);
+  const conditional = fields.filter((f) => f.showIf);
+  for (const field of fields) shape[field.id] = field.showIf ? z.unknown().optional() : buildFieldSchema(field);
+  const base = z.object(shape);
+  if (conditional.length === 0) return base;
+  const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
+  return base
+    .superRefine(
+      (value, ctx) => {
+        for (const field of conditional) {
+          if (!isFieldVisible(field, value)) continue;
+          const parsed = buildFieldSchema(field).safeParse(value[field.id]);
+          for (const issue of parsed.error?.issues ?? [])
+            ctx.addIssue({ code: 'custom', message: issue.message, path: [field.id, ...issue.path] });
+        }
+      },
+      // Also run when other fields already failed, so every error shows at once.
+      { when: ({ value }) => isRecord(value) },
+    )
+    .transform((value) => {
+      const out: Record<string, unknown> = { ...value };
+      for (const field of conditional) {
+        const parsed = isFieldVisible(field, value) ? buildFieldSchema(field).safeParse(value[field.id]) : null;
+        if (parsed?.success && parsed.data !== undefined) out[field.id] = parsed.data;
+        else delete out[field.id];
+      }
+      return out;
+    });
+}
+
+export function buildStepSchema(step: StepDefinition) {
+  return buildFieldsSchema(step.fields);
 }
 
 export function buildLeadAnswersSchema(form: FormDefinition) {
-  return form.steps.reduce(
-    (acc, step) => acc.extend(buildStepSchema(step).shape),
-    z.object({}) as z.ZodObject<Record<string, z.ZodType>>,
-  );
+  return buildFieldsSchema(form.steps.flatMap((step) => step.fields));
 }
 
 export type LeadAnswers = Record<string, unknown>;

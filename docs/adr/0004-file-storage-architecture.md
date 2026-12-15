@@ -6,7 +6,7 @@
 Leads include photos, videos, sound recordings of the noise, PDFs and DWG drawings. Volume is low now (50–100 forms/month) but will grow; files are the largest data by far. Scalability and safety of uploads are key requirements.
 
 ## Decision
-1. **Policy as code** (`@revion/storage/policy.ts`): per-door allowed kinds and limits (10 files, 50 MB/file, 150 MB/draft in the browser). The same policy is enforced by the API when issuing upload URLs.
+1. **Policy as code** (`@revion/storage/policy.ts`): per-door allowed kinds and limits (originally 10 files, 50 MB/file, 150 MB/draft in the browser; since ADR-0018: 10 files, 200 MB/file, video ≤ 2 min, audio ≤ 60 s). The same policy is enforced by the API when issuing upload URLs.
 2. **Defence in depth on type**: extension ⇄ declared MIME ⇄ magic bytes must agree. SVG, HTML, Office and archives are never accepted.
 3. **Never trust names**: object keys are `quarantine/yyyy/mm/<uuid>.<ext>`; original names are sanitised and kept only as metadata.
 4. **Ports & adapters**: `StorageProvider` port; adapters: IndexedDB (phase 1 drafts), in-memory (tests), S3-compatible MinIO via `PresignedUploadClient` (phase 2).

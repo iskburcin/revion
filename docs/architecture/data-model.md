@@ -39,8 +39,8 @@ Field notes:
 | Limit | Default | Behaviour when exceeded |
 |---|---|---|
 | Files per draft | 10 | Reject add, translated message |
-| Bytes per file kept in IndexedDB | 50 MB | File accepted for the session but **not persisted**; user told to re-select after refresh |
-| Total blob bytes per draft | 150 MB | Same as above for the overflowing file |
+| Bytes per file kept in IndexedDB | 200 MB (ADR-0018) | File accepted for the session but **not persisted**; user told to re-select after refresh |
+| Total blob bytes per draft | 2 GB (10 × 200 MB, ADR-0018) | Same as above for the overflowing file |
 | Total blob bytes for whole DB | 300 MB | Refuse new blobs; offer "clear old drafts" |
 | `answers` serialized size | 64 KB | Reject write, log `warn` (no PII) |
 | Draft write debounce | 500 ms | — |

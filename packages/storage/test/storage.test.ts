@@ -137,10 +137,45 @@ describe('validateFiles', () => {
   });
 });
 
+describe('recording length (S30: video ≤ 2 min, audio ≤ 60 s)', () => {
+  const media: UploadPolicy = { ...policy, maxFiles: 5, maxTotalBytes: 10_000, allowedKinds: ['mp4', 'm4a', 'jpeg'], maxDurationSeconds: { video: 120, audio: 60 } };
+
+  it('rejects recordings longer than the policy allows', async () => {
+    const probe = vi.fn(async (_file: unknown, category: string) => (category === 'video' ? 121 : 61));
+    const result = await validateFiles(
+      [fakeFile('a.mp4', 'video/mp4', SIGNATURES.mp4), fakeFile('b.m4a', 'audio/mp4', SIGNATURES.m4a)],
+      media,
+      { probeDuration: probe },
+    );
+    expect(result.rejected.map((r) => r.code)).toEqual(['too_long', 'too_long']);
+  });
+
+  it('accepts recordings within the limit, unreadable durations and non-media files', async () => {
+    const probe = vi.fn(async (file: { name: string }) => (file.name === 'a.mp4' ? 120.3 : null));
+    const result = await validateFiles(
+      [fakeFile('a.mp4', 'video/mp4', SIGNATURES.mp4), fakeFile('b.m4a', 'audio/mp4', SIGNATURES.m4a), fakeFile('c.jpg', 'image/jpeg', SIGNATURES.jpeg)],
+      media,
+      { probeDuration: probe },
+    );
+    expect(result.accepted).toHaveLength(3);
+    expect(probe).toHaveBeenCalledTimes(2);
+  });
+
+  it('treats a failing probe as unreadable', async () => {
+    const result = await validateFiles([fakeFile('a.mp4', 'video/mp4', SIGNATURES.mp4)], media, {
+      probeDuration: () => Promise.reject(new Error('decode')),
+    });
+    expect(result.accepted).toHaveLength(1);
+  });
+});
+
 describe('policies & keys', () => {
   it('looks up policies and builds accept attributes', () => {
     expect(getUploadPolicy('homeowners').maxFiles).toBe(10);
     expect(() => getUploadPolicy('nope')).toThrow('Unknown upload policy');
+    for (const door of Object.values(UPLOAD_POLICIES)) {
+      expect(door).toMatchObject({ maxFiles: 10, maxFileBytes: 200 * 1024 * 1024, maxDurationSeconds: { video: 120, audio: 60 } });
+    }
     expect(acceptAttribute(policy, FILE_KINDS)).toBe('.jpg,.jpeg,.png,.pdf');
   });
 

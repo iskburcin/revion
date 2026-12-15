@@ -1,5 +1,5 @@
 import type { Logger } from '@revion/logger';
-import { extensionOf, FILE_KINDS, SNIFF_BYTES, sniffKind, type FileKindId } from './file-kinds';
+import { extensionOf, FILE_KINDS, SNIFF_BYTES, sniffKind, type FileCategory, type FileKindId } from './file-kinds';
 import type { UploadPolicy } from './policy';
 
 /** Minimal Blob/File shape so validation works in browsers, Node and tests. */
@@ -17,7 +17,8 @@ export type RejectionCode =
   | 'empty_file'
   | 'extension_not_allowed'
   | 'content_not_allowed'
-  | 'type_mismatch';
+  | 'type_mismatch'
+  | 'too_long';
 
 export interface AcceptedFile<F extends FileLike = FileLike> {
   readonly file: F;
@@ -34,10 +35,18 @@ export interface ValidationResult<F extends FileLike = FileLike> {
   readonly rejected: RejectedFile<F>[];
 }
 
-export interface ValidateOptions {
+/** Port: reads a recording's duration in seconds; null when it cannot be read. */
+export type DurationProbe<F extends FileLike = FileLike> = (file: F, category: FileCategory) => Promise<number | null>;
+
+export interface ValidateOptions<F extends FileLike = FileLike> {
   /** Files already attached to the draft (count & bytes). */
   readonly existing?: { count: number; bytes: number };
   readonly logger?: Logger;
+  /**
+   * Checks `policy.maxDurationSeconds` (browser: media metadata). Without a probe, or
+   * when the duration cannot be read, the file is accepted: the limit is guidance.
+   */
+  readonly probeDuration?: DurationProbe<F>;
 }
 
 /**
@@ -48,7 +57,7 @@ export interface ValidateOptions {
 export async function validateFiles<F extends FileLike>(
   files: readonly F[],
   policy: UploadPolicy,
-  options: ValidateOptions = {},
+  options: ValidateOptions<F> = {},
 ): Promise<ValidationResult<F>> {
   const accepted: AcceptedFile<F>[] = [];
   const rejected: RejectedFile<F>[] = [];
@@ -56,7 +65,7 @@ export async function validateFiles<F extends FileLike>(
   let bytes = options.existing?.bytes ?? 0;
 
   for (const file of files) {
-    const code = await checkFile(file, policy, count, bytes);
+    const code = await checkFile(file, policy, count, bytes, options.probeDuration);
     if (typeof code === 'string') {
       rejected.push({ file, code });
       options.logger?.warn('file rejected', { code, size: file.size, ext: extensionOf(file.name) });
@@ -75,11 +84,12 @@ export async function validateFiles<F extends FileLike>(
   return { accepted, rejected };
 }
 
-async function checkFile(
-  file: FileLike,
+async function checkFile<F extends FileLike>(
+  file: F,
   policy: UploadPolicy,
   count: number,
   bytes: number,
+  probeDuration?: DurationProbe<F>,
 ): Promise<RejectionCode | { kind: FileKindId }> {
   if (count >= policy.maxFiles) return 'too_many_files';
   if (file.size === 0) return 'empty_file';
@@ -99,6 +109,14 @@ async function checkFile(
   // An empty declared type is only accepted for kinds that list '' (DWG, HEIC).
   const mimeOk = FILE_KINDS[kind].mimeTypes.includes(declared);
   if (!mimeOk) return 'type_mismatch';
+
+  const category = FILE_KINDS[kind].category;
+  const maxSeconds = policy.maxDurationSeconds?.[category];
+  if (maxSeconds !== undefined && probeDuration) {
+    const seconds = await probeDuration(file, category).catch(() => null);
+    // Half a second of tolerance: recorders round the length they display.
+    if (seconds !== null && seconds > maxSeconds + 0.5) return 'too_long';
+  }
 
   return { kind };
 }

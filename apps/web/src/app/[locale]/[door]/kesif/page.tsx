@@ -3,7 +3,8 @@ import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { LeadStepper } from '@/components/forms/lead-stepper';
+import { PreAnalysisFunnel } from '@/components/forms/pre-analysis-funnel';
+import { PreAnalysisSection } from '@/components/forms/pre-analysis-section';
 import { Container } from '@/components/ui/layout';
 import { Link } from '@/i18n/navigation';
 import { getContent } from '@/lib/content/static-repository';
@@ -33,7 +34,6 @@ export default async function LeadFormPage({ params }: { params: Params }) {
   const content = getContent();
   const door = content.getDoorBySlug(slug);
   if (!door) notFound();
-  const form = content.getForm(door.formId);
   const t = await getTranslations('form');
 
   return (
@@ -44,7 +44,9 @@ export default async function LeadFormPage({ params }: { params: Params }) {
           {localize(door.label, locale)}
         </Link>
         <h1 className="mb-8 font-display text-3xl sm:text-4xl">{t('title')}</h1>
-        <LeadStepper form={form} />
+        {/* Same shared form as /on-analiz; the door is fixed, ?senaryo=&yapi=&ses= pre-fill step 1 (ADR-0018). */}
+        <PreAnalysisSection locale={locale} fixedDoor={door.id} />
+        <PreAnalysisFunnel />
       </Container>
     </div>
   );

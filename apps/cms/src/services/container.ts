@@ -6,7 +6,6 @@ import { createCmsLogger } from '../lib/logger';
 import { InMemoryRateLimiter, type RateLimiter } from '../lib/rate-limit';
 import {
   EmailInviteMailer,
-  EmailLeadNotifier,
   PayloadInviteDirectory,
   PayloadLeadStore,
   PayloadUploadStore,
@@ -14,6 +13,7 @@ import {
 } from './adapters';
 import { InvitationService } from './invitations';
 import { LeadIntakeService } from './lead-intake';
+import { LoggingLeadNotifier } from './lead-notifier';
 import { ScanService, type ImageSanitizer } from './scan';
 import { UploadService, type ObjectStorage } from './uploads';
 
@@ -48,7 +48,8 @@ export function getServices(payload: Payload): Services {
   services = {
     leads: new LeadIntakeService({
       store: new PayloadLeadStore(payload),
-      notifier: new EmailLeadNotifier(payload, env.LEAD_NOTIFY_TO, env.SERVER_URL),
+      // S24: no notification channel yet; M6 swaps in EmailLeadNotifier (ADR-0018).
+      notifier: new LoggingLeadNotifier(createCmsLogger('lead-notifier')),
       logger: createCmsLogger('lead-intake'),
     }),
     uploads: new UploadService({

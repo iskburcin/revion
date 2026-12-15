@@ -33,6 +33,28 @@ describe('StaticContentRepository', () => {
     for (const door of content.listDoors()) expect(() => getUploadPolicy(door.id)).not.toThrow();
   });
 
+  it('gives every door the shared 3-step pre-analysis form (brief §8, S26–S29)', () => {
+    for (const door of content.listDoors()) {
+      const form = content.getForm(door.formId);
+      expect(form.steps.map((s) => s.id)).toEqual(['situation', 'details', 'contact']);
+      const fields = form.steps.flatMap((s) => s.fields);
+      // S29: only name, phone, city and KVKK consent are required.
+      expect(fields.filter((f) => f.required).map((f) => f.id)).toEqual(['fullName', 'phone', 'city', 'kvkkConsent']);
+      // Step 1 offers exactly the door's scenarios (ids from `?senaryo=`) plus "something else".
+      const scenario = fields.find((f) => f.id === 'scenario');
+      expect(scenario?.type === 'choice' && scenario.options.map((o) => o.value)).toEqual([...door.problems.map((p) => p.id), 'other']);
+      // S26/S27/S28: channels, e-mail only for e-mail, urgency.
+      const channel = fields.find((f) => f.id === 'channel');
+      expect(channel?.type === 'choice' && channel.options.map((o) => o.value)).toEqual(['phone', 'whatsapp', 'email']);
+      expect(fields.find((f) => f.id === 'email')?.showIf).toEqual({ field: 'channel', equals: 'email' });
+      const urgency = fields.find((f) => f.id === 'urgency');
+      expect(urgency?.type === 'choice' && urgency.options.map((o) => o.value)).toEqual(['this-week', 'this-month', 'no-rush']);
+      // Files use the door's upload policy (S30).
+      const files = fields.find((f) => f.type === 'files');
+      expect(files?.type === 'files' && files.policyId).toBe(door.id);
+    }
+  });
+
   it('labels every building and noise type in both locales', () => {
     for (const id of BUILDING_TYPES) expect(buildingTypeLabels[id].tr && buildingTypeLabels[id].en).toBeTruthy();
     for (const id of NOISE_TYPES) expect(noiseTypeLabels[id].tr && noiseTypeLabels[id].en).toBeTruthy();

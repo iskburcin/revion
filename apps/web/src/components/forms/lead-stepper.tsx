@@ -1,9 +1,9 @@
 'use client';
 
-import { localize, type FieldDefinition, type FormDefinition, type Locale } from '@revion/schemas';
+import { isFieldVisible, localize, type FieldDefinition, type FormDefinition, type Locale } from '@revion/schemas';
 import { ArrowLeft, ArrowRight, Check, CircleCheck, Cloud, CloudOff, History, Loader2, ShieldCheck } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { submitErrorKey } from '@/lib/leads/errors';
@@ -101,18 +101,45 @@ function RenderField({ field, formId, state }: { field: FieldDefinition; formId:
   }
 }
 
-function SuccessPanel({ reference, status, onNew }: { reference: string; status: 'queued' | 'sent'; onNew: () => void }) {
+function SuccessPanel({
+  reference,
+  status,
+  onNew,
+  extra,
+}: {
+  reference: string;
+  status: 'queued' | 'sent';
+  onNew: () => void;
+  extra?: ReactNode;
+}) {
   const t = useTranslations('form.success');
   const sent = status === 'sent';
+  // Brief §8 "Şimdi ne olacak?"; no response-time promise (S7) and no automatic e-mail/SMS (S26).
+  const steps = [t('steps.review'), t('steps.contact'), t('steps.measure')];
   return (
-    <div role="status" className="rounded-3xl border border-border bg-surface p-8 text-center shadow-card">
+    <div role="status" data-testid="lead-success" className="rounded-3xl border border-border bg-surface p-6 text-center shadow-card sm:p-8">
       <CircleCheck className="mx-auto h-14 w-14 text-success" aria-hidden="true" />
-      <h2 className="mt-4 font-display text-3xl">{sent ? t('sentTitle') : t('title')}</h2>
-      <p className="mt-3 font-mono text-lg">{t('reference', { reference })}</p>
+      <h2 className="mt-4 font-display text-3xl break-words">{sent ? t('sentTitle') : t('title')}</h2>
+      <p className="mt-3 font-mono text-lg break-all">{t('reference', { reference })}</p>
       <p className="mt-3 text-muted">{sent ? t('sentNext') : t('next')}</p>
       {!sent && (
         <p className="mx-auto mt-6 max-w-lg rounded-xl border border-dashed border-accent bg-surface-2 p-4 text-sm">{t('demoNotice')}</p>
       )}
+      <div className="mx-auto mt-8 max-w-lg text-left">
+        <h3 className="font-semibold">{t('nextTitle')}</h3>
+        <ol className="mt-3 space-y-2">
+          {steps.map((step, index) => (
+            <li key={step} className="flex gap-3 text-sm sm:text-base">
+              <span aria-hidden="true" className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xs font-semibold text-(--door)">
+                {index + 1}
+              </span>
+              <span className="break-words">{step}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 text-xs text-muted">{t('screenOnly')}</p>
+      </div>
+      {extra && <div className="mx-auto mt-6 max-w-lg text-left">{extra}</div>}
       <Button variant="secondary" className="mt-6" onClick={onNew}>
         {t('newRequest')}
       </Button>
@@ -125,13 +152,19 @@ export interface LeadStepperProps {
   /** Injection points for tests (DIP). */
   services?: ClientServices;
   policy?: PersistencePolicy;
+  /** Answers pre-filled from the URL (see `preAnalysisPrefill`). */
+  initialAnswers?: Readonly<Record<string, unknown>>;
+  /** Extra content on the confirmation screen (WhatsApp, related question). */
+  successExtra?: ReactNode;
+  /** Shown above the step progress (e.g. the chosen door on /on-analiz). */
+  header?: ReactNode;
 }
 
 /** Data-driven, accessible multi-step lead form. */
-export function LeadStepper({ form, services, policy }: LeadStepperProps) {
+export function LeadStepper({ form, services, policy, initialAnswers, successExtra, header }: LeadStepperProps) {
   const t = useTranslations('form');
   const locale = useLocale() as Locale;
-  const state = useLeadForm({ form, locale, services, policy });
+  const state = useLeadForm({ form, locale, services, policy, initialAnswers });
   const [honeypot, setHoneypot] = useState('');
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
@@ -155,7 +188,9 @@ export function LeadStepper({ form, services, policy }: LeadStepperProps) {
   }
 
   if (state.result) {
-    return <SuccessPanel reference={state.result.reference} status={state.result.status} onNew={() => void state.reset()} />;
+    return (
+      <SuccessPanel reference={state.result.reference} status={state.result.status} onNew={() => void state.reset()} extra={successExtra} />
+    );
   }
 
   const onSubmit = (event: FormEvent) => {
@@ -191,6 +226,8 @@ export function LeadStepper({ form, services, policy }: LeadStepperProps) {
         </p>
       )}
 
+      {header}
+
       <StepProgress form={form} current={state.stepIndex} onJump={state.goTo} />
 
       <form noValidate onSubmit={onSubmit} className="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
@@ -200,9 +237,11 @@ export function LeadStepper({ form, services, policy }: LeadStepperProps) {
         {state.step.description && <p className="mt-2 text-muted">{localize(state.step.description, locale)}</p>}
 
         <div className="mt-8 space-y-8">
-          {state.step.fields.map((field) => (
-            <RenderField key={field.id} field={field} formId={form.id} state={state} />
-          ))}
+          {state.step.fields
+            .filter((field) => isFieldVisible(field, state.answers))
+            .map((field) => (
+              <RenderField key={field.id} field={field} formId={form.id} state={state} />
+            ))}
         </div>
 
         {/* Honeypot: hidden from humans and assistive tech, bots fill it. */}
@@ -221,7 +260,7 @@ export function LeadStepper({ form, services, policy }: LeadStepperProps) {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
           <SaveIndicator status={state.saveStatus} />
-          <div className="flex gap-3">
+          <div className="flex w-full flex-col-reverse gap-3 min-[400px]:w-auto min-[400px]:flex-row">
             {state.stepIndex > 0 && (
               <Button variant="secondary" onClick={state.back}>
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />

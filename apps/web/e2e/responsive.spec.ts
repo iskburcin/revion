@@ -20,6 +20,8 @@ const PAGES = [
   'tr/ticari-mekanlar/',
   'tr/ticari-mekanlar/kesif/',
   'tr/on-analiz/',
+  'tr/on-analiz/?kapi=ev-konut&senaryo=footsteps&yapi=light-steel',
+  'en/on-analiz/?kapi=ev-konut',
   'tr/yapi-tipleri/',
   'tr/yapi-tipleri/betonarme/',
   'tr/yapi-tipleri/hafif-celik/',
@@ -84,7 +86,7 @@ test.describe('responsive layout', () => {
     await page.goto('tr/ev-konut/kesif/');
     const box = await page.getByRole('button', { name: 'Devam' }).boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
-    const option = await page.getByText('Yatak odası').locator('xpath=ancestor::label').boundingBox();
+    const option = await page.getByText('Betonarme', { exact: true }).locator('xpath=ancestor::label').boundingBox();
     expect(option?.height ?? 0).toBeGreaterThanOrEqual(44);
   });
 });

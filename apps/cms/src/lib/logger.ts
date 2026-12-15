@@ -4,6 +4,10 @@ import { createLogger, type Logger } from '@revion/logger';
 export const CMS_REDACT_KEYS = [
   'fullName',
   'details',
+  // Pre-analysis free text (ADR-0018).
+  'description',
+  'floor',
+  'floorType',
   'contact',
   'privateAnswers',
   'company',

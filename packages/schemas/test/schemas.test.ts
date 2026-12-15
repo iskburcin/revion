@@ -6,6 +6,7 @@ import {
   buildLeadAnswersSchema,
   buildStepSchema,
   formDefinitionSchema,
+  isFieldVisible,
   isLocale,
   leadSubmissionSchema,
   localize,
@@ -148,17 +149,99 @@ describe('buildStepSchema', () => {
 describe('buildLeadAnswersSchema', () => {
   it('merges every step', () => {
     const schema = buildLeadAnswersSchema(form);
-    expect(Object.keys(schema.shape)).toEqual([
-      'noiseType',
-      'rooms',
-      'area',
-      'details',
-      'fullName',
-      'phone',
-      'email',
-      'photos',
-      'kvkk',
-    ]);
+    expect(Object.keys(issuesOf(schema.safeParse({})))).toEqual(['noiseType', 'rooms', 'fullName', 'phone', 'kvkk']);
+  });
+
+  it('strips answers for unknown fields', () => {
+    const result = buildLeadAnswersSchema(form).safeParse({
+      noiseType: 'impact',
+      rooms: ['bedroom'],
+      fullName: 'A',
+      phone: '+90 532 123 45 67',
+      kvkk: true,
+      injected: 'x',
+    });
+    expect(result.success).toBe(true);
+    expect(result.data).not.toHaveProperty('injected');
+  });
+});
+
+describe('conditional fields (showIf)', () => {
+  const channelForm = formDefinitionSchema.parse({
+    id: 'channel-form',
+    door: 'homeowners',
+    version: 1,
+    steps: [
+      {
+        id: 'contact',
+        title: t('Contact'),
+        fields: [
+          {
+            id: 'channel',
+            type: 'choice',
+            label: t('Channel'),
+            options: [
+              { value: 'phone', label: t('Phone') },
+              { value: 'e-mail', label: t('E-mail') },
+            ],
+          },
+          { id: 'email', type: 'email', label: t('E-mail'), pii: true, required: true, showIf: { field: 'channel', equals: 'e-mail' } },
+        ],
+      },
+    ],
+  });
+  const schema = buildStepSchema(channelForm.steps[0]!);
+  const emailField = channelForm.steps[0]!.fields[1]!;
+
+  it('accepts option values with hyphens (shared vocabulary keys)', () => {
+    expect(channelForm.steps[0]!.fields[0]).toMatchObject({ options: [{ value: 'phone' }, { value: 'e-mail' }] });
+  });
+
+  it('tells whether a field is visible', () => {
+    expect(isFieldVisible(emailField, {})).toBe(false);
+    expect(isFieldVisible(emailField, { channel: 'phone' })).toBe(false);
+    expect(isFieldVisible(emailField, { channel: 'e-mail' })).toBe(true);
+    expect(isFieldVisible(emailField, { channel: ['phone', 'e-mail'] })).toBe(true);
+  });
+
+  it('validates the field only while it is visible', () => {
+    expect(schema.safeParse({ channel: 'phone' }).success).toBe(true);
+    expect(issuesOf(schema.safeParse({ channel: 'e-mail' }))).toEqual({ email: VALIDATION.required });
+    expect(issuesOf(schema.safeParse({ channel: 'e-mail', email: 'nope' }))).toEqual({ email: VALIDATION.email });
+    expect(schema.safeParse({ channel: 'e-mail', email: 'a@b.co' }).data).toEqual({ channel: 'e-mail', email: 'a@b.co' });
+  });
+
+  it('drops a hidden field value so it is never stored — regression', () => {
+    expect(schema.safeParse({ channel: 'phone', email: 'old@b.co' }).data).toEqual({ channel: 'phone' });
+  });
+
+  it('rejects a showIf that does not point at an earlier choice of the same step', () => {
+    const bad = (showIf: { field: string; equals: string }) =>
+      formDefinitionSchema.safeParse({
+        ...channelForm,
+        steps: [{ ...channelForm.steps[0], fields: [channelForm.steps[0]!.fields[0], { ...emailField, showIf }] }],
+      }).success;
+    expect(bad({ field: 'channel', equals: 'fax' })).toBe(false);
+    expect(bad({ field: 'missing', equals: 'phone' })).toBe(false);
+    expect(bad({ field: 'channel', equals: 'phone' })).toBe(true);
+  });
+
+  it('rejects a showIf whose source is itself conditional', () => {
+    const [channel] = channelForm.steps[0]!.fields;
+    const result = formDefinitionSchema.safeParse({
+      ...channelForm,
+      steps: [
+        {
+          ...channelForm.steps[0],
+          fields: [
+            channel,
+            { ...channel, id: 'sub', showIf: { field: 'channel', equals: 'phone' } },
+            { ...emailField, showIf: { field: 'sub', equals: 'phone' } },
+          ],
+        },
+      ],
+    });
+    expect(result.success).toBe(false);
   });
 });
 
@@ -253,5 +336,30 @@ describe('resolveRefs (curated references, 08 §8.5)', () => {
     expect(TR_PROVINCE_OPTIONS).toHaveLength(81);
     expect(TR_PROVINCE_OPTIONS[33]).toEqual({ value: 'tr-34', label: 'İstanbul' });
     expect(TR_PROVINCE_OPTIONS[5]).toEqual({ value: 'tr-06', label: 'Ankara' });
+  });
+});
+
+describe('conditional fields alongside other errors — regression', () => {
+  it('reports a visible conditional error together with required errors', () => {
+    const form2 = formDefinitionSchema.parse({
+      id: 'f2',
+      door: 'homeowners',
+      version: 1,
+      steps: [
+        {
+          id: 's',
+          title: t('S'),
+          fields: [
+            { id: 'name', type: 'text', label: t('Name'), required: true, pii: true },
+            { id: 'channel', type: 'choice', label: t('C'), options: [{ value: 'phone', label: t('P') }, { value: 'email', label: t('E') }] },
+            { id: 'email', type: 'email', label: t('E'), pii: true, showIf: { field: 'channel', equals: 'email' } },
+          ],
+        },
+      ],
+    });
+    expect(issuesOf(buildStepSchema(form2.steps[0]!).safeParse({ name: '', channel: 'email', email: 'x' }))).toEqual({
+      name: VALIDATION.required,
+      email: VALIDATION.email,
+    });
   });
 });

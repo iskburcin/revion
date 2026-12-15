@@ -14,14 +14,10 @@ import { fromFormDefinition } from '../forms/to-form-definition';
 import { saveBuilderDoc } from '../forms/persist';
 // Phase-1 content (packages/content) seeds a fresh environment.
 import {
+  preAnalysisForms,
   doors,
-  commercialForm,
-  engineeringForm,
-  homeownersForm,
-  mechanicalForm,
   postsEn,
   postsTr,
-  projectsForm,
   siteConfig,
 } from '@revion/content';
 
@@ -81,7 +77,7 @@ async function seedForms(payload: Payload) {
   const postIdBySlug = new Map(
     posts.docs.map((p) => [(p as { slug: string }).slug, (p as { id: string | number }).id]),
   );
-  for (const raw of [homeownersForm, mechanicalForm, projectsForm, engineeringForm, commercialForm]) {
+  for (const raw of preAnalysisForms) {
     const definition = formDefinitionSchema.parse(raw);
     const { docs } = await payload.find({
       collection: 'form-definitions',

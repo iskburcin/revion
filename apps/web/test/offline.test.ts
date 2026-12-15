@@ -44,17 +44,22 @@ describe('persistence policy', () => {
 });
 
 describe('draft helpers', () => {
-  const answers = { rooms: ['bedroom'], fullName: 'Ayşe', phone: '05321234567', details: 'secret' };
+  const answers = { direction: ['above'], fullName: 'Ayşe', phone: '05321234567', description: 'secret' };
 
   it('strips PII fields when the policy forbids persisting them', () => {
-    expect(stripForPersistence(form, answers, shared)).toEqual({ rooms: ['bedroom'] });
+    expect(stripForPersistence(form, answers, shared)).toEqual({ direction: ['above'] });
     expect(stripForPersistence(form, answers, full)).toEqual(answers);
+  });
+
+  it('never keeps a hidden conditional field in the draft — regression', () => {
+    expect(stripForPersistence(form, { channel: 'phone', email: 'a@b.co' }, full)).toEqual({ channel: 'phone' });
+    expect(stripForPersistence(form, { channel: 'email', email: 'a@b.co' }, full)).toEqual({ channel: 'email', email: 'a@b.co' });
   });
 
   it('drops unknown fields and invalid values on restore', () => {
     expect(
-      sanitizeRestoredAnswers(form, { rooms: ['bedroom', 'hacked'], noiseType: 'impact', injected: '<script>', roomArea: 20 }),
-    ).toEqual({ noiseType: 'impact', roomArea: 20 });
+      sanitizeRestoredAnswers(form, { direction: ['above', 'hacked'], noiseType: 'impact', injected: '<script>', area: 20 }),
+    ).toEqual({ noiseType: 'impact', area: 20 });
   });
 
   it('creates records with schema version and expiry', () => {

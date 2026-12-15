@@ -208,7 +208,7 @@
     "files": {
       "drop": "Drag files here or choose them",
       "choose": "Choose files",
-      "limits": "Up to {count} files · {size} each",
+      "limits": "Up to {count} files · {size} each · video up to {video} min, audio up to {audio} s",
       "remove": "Remove {name}",
       "preview": "Preview",
       "rejected": {
@@ -218,7 +218,8 @@
         "empty_file": "File is empty",
         "extension_not_allowed": "This file type is not accepted",
         "content_not_allowed": "File content not recognised",
-        "type_mismatch": "File extension does not match its content"
+        "type_mismatch": "File extension does not match its content",
+        "too_long": "Recording is too long"
       }
     },
     "success": {
@@ -228,7 +229,14 @@
       "next": "Your request has not reached us yet. Call us or message us on WhatsApp to talk right away.",
       "newRequest": "Create a new request",
       "sentTitle": "Request received",
-      "sentNext": "Our team will review the details and get back to you shortly."
+      "sentNext": "We are reviewing your request and will get back to you.",
+      "nextTitle": "What happens next?",
+      "steps": {
+        "review": "We review your request and any files you added.",
+        "contact": "We call or message you on the channel you chose.",
+        "measure": "If needed, we plan an on-site measurement and tell you the terms first."
+      },
+      "screenOnly": "This confirmation is only shown on this screen; no automatic e-mail or SMS is sent. You may want to note your reference number."
     },
     "errors": {
       "lead_invalid": "Some fields are missing or invalid. Please check them.",
@@ -243,10 +251,34 @@
   },
   "preAnalysis": {
     "title": "Free initial assessment",
-    "subtitle": "Describe the problem with a few short questions and add a photo or recording if you like. We review your request and get back to you.",
-    "where": "Where is the problem?",
-    "note": "No obligation. If you would rather write to us than fill in the form:",
-    "whatsapp": "Message us on WhatsApp"
+    "subtitle": "Describe the problem in three short steps and add a photo, video or sound recording if you like. We review your request and get back to you.",
+    "where": "Type of space: where is the problem?",
+    "note": "No obligation and no fixed prices. Only name, phone and city are required.",
+    "whatsapp": "Message us on WhatsApp",
+    "whereHint": "The questions adapt to your choice. You can change it later.",
+    "space": "Space",
+    "change": "Change",
+    "funnel": {
+      "title": "How we proceed",
+      "intro": "We start by measuring. The pre-analysis is free; the terms of the on-site measurement are shared after the pre-analysis.",
+      "online": {
+        "title": "Free online pre-analysis",
+        "body": "A short assessment and guidance based on the form and your photos or recordings. No fixed prices."
+      },
+      "measurement": {
+        "title": "On-site measurement and diagnosis report (paid)",
+        "body": "Measurement with class 1 instruments, finding the sound path and a layer proposal. If you go ahead with the work, the measurement fee is credited against the offer."
+      },
+      "offer": {
+        "title": "Offer and installation",
+        "body": "A layer build-up based on the measurement, a written offer and the installation."
+      },
+      "verify": {
+        "title": "Verification",
+        "body": "A measurement after installation, if needed."
+      },
+      "travel": "For surveys outside Bursa, the travel cost is shared in writing after the pre-analysis and before the offer."
+    }
   },
   "validation": {
     "required": "This field is required",
