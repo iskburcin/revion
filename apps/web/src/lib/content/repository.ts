@@ -1,5 +1,9 @@
 import type {
   BlogPost,
+  CaseScenario,
+  ContentFlagReader,
+  LegalPage,
+  LegalPageSlug,
   BuildingTypePage,
   BuildingType,
   Door,
@@ -25,8 +29,19 @@ export interface BuildingTypeVocabulary {
  */
 export interface ContentRepository {
   getSiteConfig(): SiteConfig;
+  /** Owner-switched flags (payment badges, installments, accredited partner); all off by default. */
+  getContentFlags(): ContentFlagReader;
   listDoors(): Door[];
   getDoorBySlug(slug: string): Door | undefined;
+  /** Current door for a retired door slug (ADR-0021), for the redirect pages. */
+  getDoorRedirect(legacySlug: string): Door | undefined;
+  /** Retired door slugs that get a redirect page. */
+  listLegacyDoorSlugs(): string[];
+  /** Corporate and legal pages in footer order (drafts until lawyer approval). */
+  listLegalPages(): LegalPage[];
+  getLegalPage(slug: LegalPageSlug): LegalPage | undefined;
+  /** Case cards (illustrative scenarios and, later, permitted real cases), in display order. */
+  listCaseScenarios(filter?: { door?: DoorId }): CaseScenario[];
   getDoor(id: DoorId): Door;
   getForm(id: string): FormDefinition;
   listPosts(locale: Locale, filter?: { door?: DoorId }): BlogPost[];

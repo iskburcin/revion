@@ -85,6 +85,16 @@ describe('brand guard (ZARF Akustik)', () => {
     expect(en).not.toMatch(/\bengineer(s|ing)?\b/i);
   });
 
+  it('names no accreditation body outside the content flag (brand doc §3, ADR-0021)', () => {
+    // ZARF is not accredited; a partner lab is shown only via `trust.turkakPartner` once verified.
+    // The knowledge centre may state the neutral fact of who accredits labs in Türkiye.
+    const NEUTRAL_FACT = /akreditasyonu TÜRKAK verir|accreditation is granted by TÜRKAK/g;
+    const hits = scan(
+      (line, file) => file !== 'packages/schemas/src/content-flags.ts' && /T[ÜU]RKAK|Türkak/.test(line.replace(NEUTRAL_FACT, '')),
+    );
+    expect(hits).toEqual([]);
+  });
+
   it('makes no absolute performance promises', () => {
     expect(scan((line) => ABSOLUTE_CLAIM.test(line) && !NEGATION.test(line))).toEqual([]);
   });

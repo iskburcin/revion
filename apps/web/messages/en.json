@@ -37,7 +37,7 @@
       "trustLabel": "Why ZARF Akustik",
       "trust": {
         "device": "Class 1 measuring instruments",
-        "lab": "With TÜRKAK-accredited laboratory partners",
+        "lab": "With accredited measurement bodies where needed",
         "location": "Based in Karacabey, Bursa, serving all of Türkiye"
       }
     },
@@ -67,22 +67,18 @@
     "choose": "Choose the door that fits you",
     "enter": "Step inside",
     "doors": {
-      "homeowners": "Noise from neighbours, upstairs or outside.",
       "mechanical": "How do machine noise and vibration get into the building?",
-      "projects": "The best and cheapest insulation is built in while the building goes up.",
-      "engineering": "Keep sound from leaking out, and noise from getting in.",
-      "commercial": "A venue that sounds good to the neighbours and to the ear."
+      "building": "Noise from neighbours, upstairs or outside.",
+      "commercial": "A space that suits both the neighbours and the ear."
     },
     "finder": {
       "title": "Find the right solution",
       "subtitle": "Three short questions and we point you to the right door. Your answers go with you to the form.",
       "where": "Where is the problem?",
       "whereOptions": {
-        "homeowners": "At home",
-        "mechanical": "Plant room",
-        "projects": "Building under construction",
-        "engineering": "Studio / cinema",
-        "commercial": "Commercial venue"
+        "mechanical": "Plant room / facility",
+        "building": "At home or in my building",
+        "commercial": "Business, studio, cinema room"
       },
       "what": "What kind of noise?",
       "building": "What is your building?",
@@ -146,6 +142,8 @@
     "faqAll": "See all questions"
   },
   "door": {
+    "movedTitle": "This page has moved",
+    "movedBody": "What you are looking for is now on the “{door}” page. Taking you there.",
     "scenariosTitle": "Which one sounds like you?",
     "scenarioHint": "Pick the situation closest to yours. Your choice is carried over to the assessment form.",
     "scenarioChosen": "Your choice: {scenario}. It will be carried over to the assessment form.",
@@ -329,7 +327,9 @@
     "explore": "Explore",
     "serviceAreas": "Service areas",
     "about": "About us",
-    "centre": "Based in Karacabey, Bursa · serving all of Türkiye"
+    "centre": "Based in Karacabey, Bursa · serving all of Türkiye",
+    "paymentLink": "Secure payment link for approved projects",
+    "installments": "Credit card instalments available"
   },
   "whatsapp": {
     "label": "Message us on WhatsApp",
@@ -375,7 +375,7 @@
     "solutionTitle": "Solution direction",
     "watchOutsTitle": "What to watch out for",
     "measurementTitle": "When is measurement needed?",
-    "measurementBody": "Measurements are taken at the same points before and after the insulation work, and the results are compared. For most insulation decisions an on-site measurement is enough. Where an official document is required, the measurement is carried out with our TÜRKAK-accredited laboratory partners.",
+    "measurementBody": "Measurements are taken at the same points before and after the insulation work, and the results are compared. For most insulation decisions an on-site measurement is enough. Where an official document is required, the measurement is carried out with accredited measurement bodies.",
     "approach": "For this type of structure we work with a project-specific calculation.",
     "disclaimer": "These are general principles of acoustics and building physics; they do not replace the calculation for a specific project.",
     "exampleDiagram": "Example diagram",

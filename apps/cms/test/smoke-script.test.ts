@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { homeownersForm } from '@zarf/content';
+import { buildingForm } from '@zarf/content';
 import { buildLeadAnswersSchema, formDefinitionSchema } from '@zarf/schemas';
 import { describe, expect, it } from 'vitest';
 
@@ -24,8 +24,8 @@ function smokeSubmission(): { formId: string; formVersion: number; answers: Reco
 }
 
 describe('API smoke script', () => {
-  it('submits the current homeowners form with answers the server accepts', () => {
-    const form = formDefinitionSchema.parse(homeownersForm);
+  it('submits the current building form with answers the server accepts', () => {
+    const form = formDefinitionSchema.parse(buildingForm);
     const { formId, formVersion, answers } = smokeSubmission();
     expect(formId).toBe(form.id);
     expect(formVersion).toBe(form.version);

@@ -1,6 +1,14 @@
 import {
   blogPostSchema,
   buildingTypePageSchema,
+  caseScenarioSchema,
+  contentFlagsSchema,
+  legalPageSchema,
+  readContentFlags,
+  type CaseScenario,
+  type ContentFlagReader,
+  type LegalPage,
+  type LegalPageSlug,
   KNOWN_BUILDING_TYPES,
   doorSchema,
   formDefinitionSchema,
@@ -18,14 +26,14 @@ import {
   buildingTypePages as rawBuildingTypes,
   buildingTypeLabels,
   buildingTypeUnknownHint,
-  commercialForm,
+  caseScenarios as rawCases,
+  contentFlags as rawFlags,
   doors as rawDoors,
-  engineeringForm,
-  homeownersForm,
-  mechanicalForm,
+  legacyDoorSlugs as rawLegacySlugs,
+  legalPages as rawLegalPages,
   postsEn,
   postsTr,
-  projectsForm,
+  preAnalysisForms,
   siteConfig as rawSite,
 } from '@zarf/content';
 import { createAppLogger } from '../logger';
@@ -57,14 +65,23 @@ export interface StaticContentSources {
   readonly forms: readonly unknown[];
   readonly posts: Readonly<Record<Locale, readonly unknown[]>>;
   readonly buildingTypes: readonly unknown[];
+  readonly flags?: unknown;
+  /** Retired door slug → current door slug. */
+  readonly legacyDoorSlugs?: Readonly<Record<string, string>>;
+  readonly legalPages?: readonly unknown[];
+  readonly cases?: readonly unknown[];
 }
 
 export const defaultSources: StaticContentSources = {
   site: rawSite,
   doors: rawDoors,
-  forms: [homeownersForm, mechanicalForm, projectsForm, engineeringForm, commercialForm],
+  forms: preAnalysisForms,
   posts: { tr: postsTr, en: postsEn },
   buildingTypes: rawBuildingTypes,
+  flags: rawFlags,
+  legacyDoorSlugs: rawLegacySlugs,
+  legalPages: rawLegalPages,
+  cases: rawCases,
 };
 
 export class StaticContentRepository implements ContentRepository {
@@ -73,6 +90,10 @@ export class StaticContentRepository implements ContentRepository {
   private readonly forms: Map<string, FormDefinition>;
   private readonly posts: Record<Locale, BlogPost[]>;
   private readonly buildingTypes: BuildingTypePage[];
+  private readonly flags: ContentFlagReader;
+  private readonly legacyDoorSlugs: Readonly<Record<string, string>>;
+  private readonly legalPages: LegalPage[];
+  private readonly cases: CaseScenario[];
 
   constructor(sources: StaticContentSources = defaultSources) {
     this.site = parse<SiteConfig>(siteConfigSchema, sources.site, 'site');
@@ -92,6 +113,14 @@ export class StaticContentRepository implements ContentRepository {
     this.posts = { tr: toPosts('tr'), en: toPosts('en') };
     this.buildingTypes = sources.buildingTypes
       .map((b, i) => parse<BuildingTypePage>(buildingTypePageSchema, b, `buildingTypes[${i}]`))
+      .sort((a, b) => a.order - b.order);
+    this.flags = readContentFlags(parse(contentFlagsSchema, sources.flags ?? {}, 'flags'));
+    this.legacyDoorSlugs = sources.legacyDoorSlugs ?? {};
+    this.legalPages = (sources.legalPages ?? [])
+      .map((p, i) => parse<LegalPage>(legalPageSchema, p, `legalPages[${i}]`))
+      .sort((a, b) => a.order - b.order);
+    this.cases = (sources.cases ?? [])
+      .map((c, i) => parse<CaseScenario>(caseScenarioSchema, c, `cases[${i}]`))
       .sort((a, b) => a.order - b.order);
     this.assertIntegrity();
     log.debug('content loaded', {
@@ -126,10 +155,45 @@ export class StaticContentRepository implements ContentRepository {
       const missing = page.relatedDoors.find((d) => !doorIds.has(d));
       if (missing) fail(`building type "${page.id}" links to unknown door "${missing}"`);
     }
+    const doorSlugs = new Set(this.doors.map((d) => d.slug));
+    for (const [legacy, target] of Object.entries(this.legacyDoorSlugs)) {
+      // Keys become static path segments: same kebab-case rule as door slugs (security review).
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(legacy)) fail(`retired door slug "${legacy}" is not kebab-case`);
+      if (doorSlugs.has(legacy)) fail(`retired door slug "${legacy}" is used by a current door`);
+      if (!doorSlugs.has(target)) fail(`retired door slug "${legacy}" points to unknown door "${target}"`);
+    }
+    if (new Set(this.legalPages.map((p) => p.slug)).size !== this.legalPages.length) fail('duplicate legal page slug');
+    if (new Set(this.cases.map((c) => c.slug)).size !== this.cases.length) fail('duplicate case slug');
   }
 
   getSiteConfig() {
     return this.site;
+  }
+
+  getContentFlags() {
+    return this.flags;
+  }
+
+  getDoorRedirect(legacySlug: string) {
+    // Own keys only: "toString" and friends are not retired doors.
+    const target = Object.hasOwn(this.legacyDoorSlugs, legacySlug) ? this.legacyDoorSlugs[legacySlug] : undefined;
+    return target ? this.getDoorBySlug(target) : undefined;
+  }
+
+  listLegacyDoorSlugs() {
+    return Object.keys(this.legacyDoorSlugs);
+  }
+
+  listLegalPages() {
+    return this.legalPages;
+  }
+
+  getLegalPage(slug: LegalPageSlug) {
+    return this.legalPages.find((p) => p.slug === slug);
+  }
+
+  listCaseScenarios(filter: { door?: DoorId } = {}) {
+    return filter.door ? this.cases.filter((c) => c.door === filter.door) : this.cases;
   }
 
   listDoors() {

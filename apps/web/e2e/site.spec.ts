@@ -2,13 +2,13 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('lobby & navigation', () => {
-  test('root redirects to the Turkish lobby with the brief v3 hero and five doors', async ({ page }) => {
+  test('root redirects to the Turkish lobby with the brief v3 hero and three doors', async ({ page }) => {
     await page.goto('./');
     await expect(page).toHaveURL(/\/tr\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Duyduğunuz sesin yolunu bulur, ölçer ve keseriz.');
     await expect(page.getByText('Lüks görünen değil, duyulmayandır.')).toBeVisible();
     await expect(page.getByText('Yükümlülük yok. Talebinizi inceliyor, size dönüyoruz.')).toBeVisible();
-    await expect(page.locator('#kapilar li')).toHaveCount(5);
+    await expect(page.locator('#kapilar li')).toHaveCount(3);
     await expect(page.getByText('Örnek şema')).toBeVisible();
     for (const id of ['nasil-calisiriz', 'hizmet-bolgeleri', 'dogru-cozum']) await expect(page.locator(`#${id}`)).toHaveCount(1);
   });
@@ -28,21 +28,21 @@ test.describe('lobby & navigation', () => {
     await page.goto('tr/');
     await page.getByRole('button', { name: 'Çözümler' }).click();
     const menu = page.locator('#solutions-menu');
-    await expect(menu.getByRole('link')).toHaveCount(5);
-    await menu.getByRole('link', { name: /Mekanik & Endüstriyel/ }).click();
+    await expect(menu.getByRole('link')).toHaveCount(3);
+    await menu.getByRole('link', { name: /Mekanik ve Endüstriyel/ }).click();
     await expect(page).toHaveURL(/\/tr\/mekanik-endustriyel\/$/);
   });
 
   test('signature sound paths and the solution finder route to doors with the answers', async ({ page }) => {
     await page.goto('tr/');
-    await page.getByRole('link', { name: '2. Darbe sesi: Ev & Konut' }).click();
-    await expect(page).toHaveURL(/ev-konut\/\?senaryo=footsteps&ses=impact$/);
+    await page.getByRole('link', { name: '2. Darbe sesi: Yapı Akustiği ve Ses Yalıtımı' }).click();
+    await expect(page).toHaveURL(/yapi-akustigi\/\?senaryo=footsteps&ses=impact$/);
     await page.goto('tr/');
-    await page.getByRole('button', { name: 'İnşaatı süren proje' }).click();
+    await page.getByRole('button', { name: 'Evimde ya da binamda' }).click();
     await page.getByRole('button', { name: /Konuşma, müzik, TV/ }).click();
     await page.getByRole('button', { name: /Hafif çelik/ }).click();
     await page.getByRole('link', { name: 'Girin', exact: true }).click();
-    await expect(page).toHaveURL(/insaat-projeler\/\?ses=airborne&yapi=light-steel$/);
+    await expect(page).toHaveURL(/yapi-akustigi\/\?senaryo=neighbour-wall&ses=airborne&yapi=light-steel$/);
   });
 
   test('door pages show their FAQ and the other solutions', async ({ page }) => {
@@ -56,7 +56,7 @@ test.describe('lobby & navigation', () => {
   });
 
   test('door page speaks to its own audience only', async ({ page }) => {
-    await page.goto('tr/ev-konut/');
+    await page.goto('tr/yapi-akustigi/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('üst kattan');
     await expect(page.getByText('sismik', { exact: false })).toHaveCount(0);
   });
@@ -109,7 +109,7 @@ test.describe('mobile action bar (brief §12a)', () => {
     await expect(bar.getByRole('link', { name: /WhatsApp/ })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
     const box = await bar.getByRole('link', { name: /Ücretsiz ön analiz/ }).boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
-    await page.goto('tr/ev-konut/kesif/');
+    await page.goto('tr/yapi-akustigi/kesif/');
     await expect(bar.getByRole('link', { name: /Ücretsiz ön analiz/ })).toHaveCount(0);
   });
 
@@ -122,7 +122,7 @@ test.describe('mobile action bar (brief §12a)', () => {
 
 test.describe('lead form', () => {
   test('advances through the optional steps and keeps the draft after a reload', async ({ page }) => {
-    await page.goto('tr/ev-konut/kesif/');
+    await page.goto('tr/yapi-akustigi/kesif/');
     await expect(page.getByRole('heading', { name: 'Sorun nerede, nasıl bir ses?' })).toBeVisible();
     await page.getByText('Betonarme', { exact: true }).click();
     await page.getByRole('button', { name: 'Devam' }).click();
@@ -137,7 +137,7 @@ test.describe('lead form', () => {
   });
 
   test('accepts a real image and rejects a disguised file', async ({ page }) => {
-    await page.goto('tr/ev-konut/kesif/');
+    await page.goto('tr/yapi-akustigi/kesif/');
     // Jump to the details step (files) through a stored draft.
     await page.evaluate(async () => {
       const req = indexedDB.open('zarf', 1);
@@ -151,7 +151,7 @@ test.describe('lead form', () => {
         req.onsuccess = resolve;
       });
       const tx = req.result.transaction('drafts', 'readwrite');
-      tx.objectStore('drafts').put({ formId: 'homeowners-v1', door: 'homeowners', stepIndex: 1, answers: {}, schemaVersion: 2, updatedAt: '', expiresAt: '2999-01-01T00:00:00.000Z' });
+      tx.objectStore('drafts').put({ formId: 'building-v1', door: 'building', stepIndex: 1, answers: {}, schemaVersion: 2, updatedAt: '', expiresAt: '2999-01-01T00:00:00.000Z' });
       await new Promise((resolve) => (tx.oncomplete = resolve));
       req.result.close();
     });
@@ -174,7 +174,7 @@ test.describe('lead form', () => {
 
 
 test.describe('accessibility', () => {
-  for (const path of ['tr/', 'tr/ev-konut/', 'tr/ev-konut/kesif/', 'en/blog/', 'tr/iletisim/']) {
+  for (const path of ['tr/', 'tr/yapi-akustigi/', 'tr/yapi-akustigi/kesif/', 'en/blog/', 'tr/iletisim/']) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();

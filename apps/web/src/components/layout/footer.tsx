@@ -1,7 +1,8 @@
-import { localize, type Door, type Locale, type SiteConfig } from '@zarf/schemas';
+import { DEFAULT_CONTENT_FLAGS, localize, readContentFlags, type ContentFlagReader, type Door, type Locale, type SiteConfig } from '@zarf/schemas';
 import { MapPin, MessageCircle, Phone, Mail } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Logo } from '@/components/brand/logo';
+import { PaymentBadges } from '@/components/layout/payment-badges';
 import { SocialLinks } from '@/components/social/social-links';
 import { Container } from '@/components/ui/layout';
 import { Link } from '@/i18n/navigation';
@@ -12,7 +13,18 @@ import { ROUTES, whatsappHref } from '@/lib/site-links';
  * centre and service area, KVKK, the real social accounts only. "Hizmet bölgeleri"
  * lives here rather than in the top menu (client question S38 default).
  */
-export async function Footer({ site, doors, locale }: { site: SiteConfig; doors: Door[]; locale: Locale }) {
+export async function Footer({
+  site,
+  doors,
+  locale,
+  flags = readContentFlags(DEFAULT_CONTENT_FLAGS),
+}: {
+  site: SiteConfig;
+  doors: Door[];
+  locale: Locale;
+  /** Content flags (payment badge slot, off by default). */
+  flags?: ContentFlagReader;
+}) {
   const t = await getTranslations({ locale, namespace: 'footer' });
   const nav = await getTranslations({ locale, namespace: 'nav' });
   const wa = await getTranslations({ locale, namespace: 'whatsapp' });
@@ -108,6 +120,7 @@ export async function Footer({ site, doors, locale }: { site: SiteConfig; doors:
       <div className="border-t border-border">
         <Container className="py-5 text-xs text-muted">
           © {year} {site.name}. {t('rights')}
+          <PaymentBadges flags={flags} />
         </Container>
       </div>
     </footer>

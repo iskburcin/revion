@@ -7,6 +7,7 @@ import { useCallback, useMemo, useState, useSyncExternalStore, type ReactNode } 
 import { Icon } from '@/components/ui/icon';
 import { createAppLogger } from '@/lib/logger';
 import { LeadStepper } from './lead-stepper';
+import { doorTheme } from '@/lib/door-theme';
 
 const log = createAppLogger('pre-analysis');
 
@@ -95,7 +96,7 @@ export function PreAnalysisForm({ doors, forms, fixedDoor, successExtra }: PreAn
         <p className="mb-4 text-sm text-muted">{t('whereHint')}</p>
         <ul className="grid gap-3 sm:grid-cols-2">
           {doors.map((option) => (
-            <li key={option.id} data-door={option.id}>
+            <li key={option.id} {...doorTheme(option.id)}>
               <button
                 type="button"
                 onClick={() => choose(option)}
@@ -133,7 +134,7 @@ export function PreAnalysisForm({ doors, forms, fixedDoor, successExtra }: PreAn
   );
 
   return (
-    <div data-door={door.id}>
+    <div {...doorTheme(door.id)}>
       <LeadStepper key={door.id} form={forms[door.id]} initialAnswers={prefill} successExtra={successExtra} header={header} />
     </div>
   );

@@ -11,6 +11,8 @@ import { AuditLogs } from './collections/AuditLogs';
 import { BlogPosts } from './collections/BlogPosts';
 import { Doors } from './collections/Doors';
 import { Categories } from './collections/Categories';
+import { Cases } from './collections/Cases';
+import { LegalPages } from './collections/LegalPages';
 import { Projects } from './collections/Projects';
 import { FormDefinitions } from './collections/FormDefinitions';
 import { LeadFiles } from './collections/LeadFiles';
@@ -73,6 +75,8 @@ export default buildConfig({
     Categories,
     BlogPosts,
     Projects,
+    Cases,
+    LegalPages,
     Media,
     FormDefinitions,
     Leads,

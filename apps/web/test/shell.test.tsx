@@ -41,16 +41,16 @@ beforeEach(() => {
 
 describe('site links', () => {
   it('builds door links with the lobby answers (?senaryo=&ses=&yapi=)', () => {
-    expect(doorHref({ slug: 'ev-konut' })).toBe('/ev-konut/');
-    expect(doorHref({ slug: 'ev-konut', scenario: 'footsteps', noise: 'impact', building: 'concrete' })).toBe(
-      '/ev-konut/?senaryo=footsteps&ses=impact&yapi=concrete',
+    expect(doorHref({ slug: 'yapi-akustigi' })).toBe('/yapi-akustigi/');
+    expect(doorHref({ slug: 'yapi-akustigi', scenario: 'footsteps', noise: 'impact', building: 'concrete' })).toBe(
+      '/yapi-akustigi/?senaryo=footsteps&ses=impact&yapi=concrete',
     );
-    expect(doorHref({ slug: 'ev-konut', noise: 'unsure', building: 'unknown' })).toBe('/ev-konut/');
+    expect(doorHref({ slug: 'yapi-akustigi', noise: 'unsure', building: 'unknown' })).toBe('/yapi-akustigi/');
   });
 
   it('maps only certain scenarios and links knowledge anchors', () => {
-    expect(scenarioFor('homeowners', 'airborne')).toBe('neighbour-wall');
-    expect(scenarioFor('homeowners', 'machine')).toBeNull();
+    expect(scenarioFor('building', 'airborne')).toBe('neighbour-wall');
+    expect(scenarioFor('building', 'machine')).toBeNull();
     expect(scenarioFor('commercial', 'impact')).toBeNull();
     expect(knowledgeHref('massSpringMass')).toBe('/bilgi-merkezi/#kutle-yay-kutle');
     expect(buildingTypeHref('unknown')).toBe('/yapi-tipleri/');
@@ -89,17 +89,17 @@ describe('<Header>', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Çözümler' }));
     const menu = document.getElementById('solutions-menu')!;
-    expect(within(menu).getAllByRole('link')).toHaveLength(5);
+    expect(within(menu).getAllByRole('link')).toHaveLength(3);
     await userEvent.keyboard('{Escape}');
     expect(document.getElementById('solutions-menu')).toBeNull();
   });
 
-  it('opens a mobile drawer with the CTA, the five doors and the menu', async () => {
+  it('opens a mobile drawer with the CTA, the three doors and the menu', async () => {
     wrap(<Header solutions={solutions} />);
     await userEvent.click(screen.getByRole('button', { name: 'Menü' }));
     const drawer = document.getElementById('mobile-nav')!;
     expect(within(drawer).getByRole('link', { name: /ücretsiz ön analiz/i })).toBeInTheDocument();
-    expect(within(drawer).getByRole('link', { name: 'Stüdyo & Sinema' })).toHaveAttribute('href', '/studyo-sinema');
+    expect(within(drawer).getByRole('link', { name: 'Ticari ve Özel Mekân Akustiği' })).toHaveAttribute('href', '/ticari-ozel-mekan');
     expect(within(drawer).getByRole('link', { name: 'Bilgi Merkezi' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Kapat' }));
     expect(document.getElementById('mobile-nav')).toBeNull();
@@ -115,20 +115,20 @@ describe('<MobileActionBar>', () => {
   });
 
   it('leaves door pages to their own door-aware bar (one bar per page)', () => {
-    expect(isDoorPage('/ev-konut/', ['ev-konut'])).toBe(true);
-    expect(isDoorPage('/ev-konut/kesif', ['ev-konut'])).toBe(false);
-    nav.pathname = '/ev-konut';
-    const { container } = wrap(<MobileActionBar whatsapp="905424565482" doorSlugs={['ev-konut']} />);
+    expect(isDoorPage('/yapi-akustigi/', ['yapi-akustigi'])).toBe(true);
+    expect(isDoorPage('/yapi-akustigi/kesif', ['yapi-akustigi'])).toBe(false);
+    nav.pathname = '/yapi-akustigi';
+    const { container } = wrap(<MobileActionBar whatsapp="905424565482" doorSlugs={['yapi-akustigi']} />);
     expect(container.querySelector('[data-testid="mobile-action-bar"]')).toBeNull();
-    wrap(<MobileActionBar whatsapp="905424565482" doorSlugs={['ev-konut']} primary={<a href="/ev-konut/kesif?senaryo=x">Kapı formu</a>} />);
+    wrap(<MobileActionBar whatsapp="905424565482" doorSlugs={['yapi-akustigi']} primary={<a href="/yapi-akustigi/kesif?senaryo=x">Kapı formu</a>} />);
     expect(within(screen.getByTestId('mobile-action-bar')).getByRole('link', { name: 'Kapı formu' })).toBeInTheDocument();
   });
 
   it('keeps only WhatsApp on form pages', () => {
     expect(isFormPage('/on-analiz/')).toBe(true);
-    expect(isFormPage('/ev-konut/kesif')).toBe(true);
-    expect(isFormPage('/ev-konut')).toBe(false);
-    nav.pathname = '/ev-konut/kesif';
+    expect(isFormPage('/yapi-akustigi/kesif')).toBe(true);
+    expect(isFormPage('/yapi-akustigi')).toBe(false);
+    nav.pathname = '/yapi-akustigi/kesif';
     wrap(<MobileActionBar whatsapp="905424565482" />);
     const bar = screen.getByTestId('mobile-action-bar');
     expect(within(bar).queryByRole('link', { name: /ön analiz/i })).toBeNull();

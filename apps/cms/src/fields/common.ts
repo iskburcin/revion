@@ -1,5 +1,5 @@
 import type { Field } from 'payload';
-import { DOOR_IDS } from '@zarf/schemas';
+import { DOOR_IDS, type DoorId } from '@zarf/schemas';
 
 /** Reusable field definitions (DRY across collections). */
 
@@ -13,9 +13,16 @@ export const slugField = (name = 'slug'): Field => ({
   validate: (value: unknown) =>
     typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)
       ? true
-      : 'Küçük harf, rakam ve tire kullanın (ör. ev-konut)',
+      : 'Küçük harf, rakam ve tire kullanın (ör. yapi-akustigi)',
   admin: { position: 'sidebar' },
 });
+
+/** Admin labels of the three service doors (ADR-0021). */
+export const DOOR_LABELS: Record<DoorId, { tr: string; en: string }> = {
+  mechanical: { tr: 'Mekanik ve Endüstriyel Akustik', en: 'Mechanical and Industrial Acoustics' },
+  building: { tr: 'Yapı Akustiği ve Ses Yalıtımı', en: 'Building Acoustics and Sound Insulation' },
+  commercial: { tr: 'Ticari ve Özel Mekân Akustiği', en: 'Commercial and Special-Space Acoustics' },
+};
 
 export const doorSelect = (name = 'door', hasMany = false): Field => ({
   name,
@@ -25,13 +32,7 @@ export const doorSelect = (name = 'door', hasMany = false): Field => ({
   label: { tr: 'Kapı (hedef kitle)', en: 'Door (audience)' },
   options: DOOR_IDS.map((id) => ({
     value: id,
-    label: {
-      homeowners: { tr: 'Ev & Konut', en: 'Home & Residential' },
-      mechanical: { tr: 'Mekanik & Endüstriyel', en: 'Mechanical & Industrial' },
-      projects: { tr: 'İnşaat Aşaması & Projeler', en: 'Construction Stage & Projects' },
-      engineering: { tr: 'Stüdyo & Sinema', en: 'Studio & Cinema' },
-      commercial: { tr: 'Ticari & Büyük Mekânlar', en: 'Commercial & Large Venues' },
-    }[id],
+    label: DOOR_LABELS[id],
   })),
 });
 

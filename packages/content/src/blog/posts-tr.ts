@@ -10,7 +10,7 @@ export const postsTr: PostInput[] = [
     title: 'Darbe sesi mi, hava doğuşlu ses mi? 1 dakikada ayırt edin',
     excerpt:
       'Doğru çözümün ilk adımı, sesin türünü bilmek. Komşu TV’si ile üst kat ayak sesi neden aynı yöntemle çözülmez?',
-    doors: ['homeowners', 'projects'],
+    doors: ['building'],
     category: 'Rehber',
     tags: ['darbe sesi', 'hava doğuşlu ses'],
     publishedAt: '2026-11-20',
@@ -39,7 +39,7 @@ Emin değilseniz sorun değil: keşif formunda **"Emin değilim"** seçeneğini 
     title: 'Duvarınızın tipini nasıl anlarsınız? Basit ipuçları',
     excerpt:
       'Betonarme, tuğla, gazbeton ya da alçıpan… Duvar tipini bilmek, hangi sistemin uygun olduğunu belirler.',
-    doors: ['homeowners'],
+    doors: ['building'],
     category: 'Rehber',
     tags: ['duvar', 'alçıpan', 'betonarme'],
     publishedAt: '2026-11-18',
@@ -70,7 +70,7 @@ Hafif duvarlarda ses **boşlukta rezonansa** girer ve farklı bir çözüm gerek
     title: 'Apartmanda asansör ve hidrofor gürültüsü: Nedenleri ve çözümleri',
     excerpt:
       'Gece duyulan uğultu, tık sesleri ve titreşim çoğunlukla bina makinelerinden gelir. Çözüm, makineyi yapıdan ayırmaktır.',
-    doors: ['homeowners', 'mechanical'],
+    doors: ['building', 'mechanical'],
     category: 'Bina Mekanik Sistemleri',
     tags: ['asansör', 'hidrofor', 'titreşim'],
     publishedAt: '2026-11-15',
@@ -99,7 +99,7 @@ Bu işler genellikle **site yönetimi** ile birlikte planlanır. Ortak alan soru
     title: 'Çelik ve betonarme yapılarda ses yalıtımı neden farklı tasarlanır?',
     excerpt:
       'Kütle yasası, kütle-yay-kütle prensibi ve hafif çelik yapıların akustik zorlukları: müteahhit ve mimarlar için özet.',
-    doors: ['projects', 'engineering'],
+    doors: ['building', 'commercial'],
     category: 'Teknik',
     tags: ['hafif çelik', 'betonarme', 'kütle-yay-kütle'],
     publishedAt: '2026-11-10',
@@ -131,7 +131,7 @@ Akustik detaylar tasarım aşamasında çözülürse ek maliyet, inşaat sonras�
     title: 'Endüstriyel gürültü: Ses basınç seviyesini düşürmenin yolları',
     excerpt:
       'Fabrika ve jeneratör odalarında dB(A) seviyesini düşürmek için kaynak–yol–alıcı yaklaşımı ve ölçümün önemi.',
-    doors: ['engineering', 'mechanical'],
+    doors: ['commercial', 'mechanical'],
     category: 'Endüstriyel',
     tags: ['dB(A)', 'jeneratör', 'fabrika'],
     publishedAt: '2026-11-05',

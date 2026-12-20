@@ -3,14 +3,39 @@ import { localizedStringSchema, type LocalizedString } from './i18n';
 import { knownBuildingTypeSchema, type BuildingType } from './taxonomy';
 
 /**
- * The five "lobby doors" (customer types, brief v3 axis 1). Each door has its own tone,
- * content and form. IDs are stable keys; slugs are what appears in the URL.
- * Lobby order (ADR-0013): home, mechanical & industrial, construction & projects,
- * studio & cinema (`engineering`, kept for data compatibility), commercial & large venues.
+ * The three service doors (ZARF Akustik brand doc §5.2, ADR-0021). Each door has its own
+ * tone, content and form. IDs are stable keys; slugs are what appears in the URL.
+ * Order: mechanical & industrial (first, most prominent), building acoustics, commercial
+ * & special spaces.
  */
-export const DOOR_IDS = ['homeowners', 'mechanical', 'projects', 'engineering', 'commercial'] as const;
+export const DOOR_IDS = ['mechanical', 'building', 'commercial'] as const;
 export type DoorId = (typeof DOOR_IDS)[number];
 export const doorIdSchema = z.enum(DOOR_IDS);
+
+/**
+ * Door ids of the earlier five-door lobby (ADR-0013), retired in Z2 (ADR-0021).
+ * `homeowners` + `projects` became `building`; `engineering` (studio & cinema) joined
+ * `commercial`. `mechanical` and `commercial` kept their ids.
+ */
+export const LEGACY_DOOR_IDS = ['homeowners', 'projects', 'engineering'] as const;
+export type LegacyDoorId = (typeof LEGACY_DOOR_IDS)[number];
+
+/** Where each retired door went. The CMS migration applies the same map to stored rows. */
+export const LEGACY_DOOR_MAP: Readonly<Record<LegacyDoorId, DoorId>> = {
+  homeowners: 'building',
+  projects: 'building',
+  engineering: 'commercial',
+};
+
+/**
+ * Current door for a current or retired id (e.g. an old offline draft or link);
+ * `null` for anything else. Never widens `doorIdSchema`: callers decide to map.
+ */
+export function resolveDoorId(value: unknown): DoorId | null {
+  if (typeof value !== 'string') return null;
+  if ((DOOR_IDS as readonly string[]).includes(value)) return value as DoorId;
+  return Object.hasOwn(LEGACY_DOOR_MAP, value) ? LEGACY_DOOR_MAP[value as LegacyDoorId] : null;
+}
 
 const slugSchema = z
   .string()
@@ -92,10 +117,15 @@ export const doorSchema = z.object({
   /** Short label on the lobby card. */
   label: localizedStringSchema,
   teaser: localizedStringSchema,
+  /**
+   * Service scope: the sub-items of the door (brand doc §5.2), e.g. "Hidrofor ve pompa
+   * odaları". Shown on the home page service list and the door page.
+   */
+  scope: z.array(localizedStringSchema).min(3).max(8),
   /** Block 1 (brief §5): `title` is the problem the visitor lives with, not a product name. */
   hero: z.object({ title: localizedStringSchema, subtitle: localizedStringSchema }),
-  /** Block 2: scenario cards (brief §5: 3–4; the İnşaat door lists 5). Ids go into `?senaryo=`. */
-  problems: z.array(solutionSchema).min(3).max(5),
+  /** Block 2: scenario cards (3–6; merged doors list more). Ids go into `?senaryo=`. */
+  problems: z.array(solutionSchema).min(3).max(6),
   /** Block 4: "Neden oluyor?" (2–3 sentences), its "?" links and the example drawing. */
   cause: z.object({
     text: localizedStringSchema,
@@ -111,7 +141,7 @@ export const doorSchema = z.object({
   solutions: z.array(solutionSchema).min(4).max(6),
   /** Scope note shown under the layers (e.g. studio: room acoustics with partners). */
   note: localizedStringSchema.optional(),
-  /** İnşaat door: show the building-type matrix (data owned by the building-types module). */
+  /** Building-acoustics door: show the building-type matrix (data owned by the building-types module). */
   buildingMatrix: z.boolean().default(false),
   packages: z.array(packageSchema).default([]),
   /** Packages stay in the data but are hidden until the client decides (S23). */

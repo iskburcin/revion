@@ -20,7 +20,7 @@ const t = (s: string) => ({ tr: s, en: s });
 
 const form: FormDefinition = formDefinitionSchema.parse({
   id: 'test-form',
-  door: 'homeowners',
+  door: 'building',
   version: 1,
   steps: [
     {
@@ -60,7 +60,7 @@ const form: FormDefinition = formDefinitionSchema.parse({
         { id: 'fullName', type: 'text', label: t('Name'), required: true, pii: true },
         { id: 'phone', type: 'tel', label: t('Phone'), required: true, pii: true },
         { id: 'email', type: 'email', label: t('E-mail'), pii: true },
-        { id: 'photos', type: 'files', label: t('Photos'), policyId: 'homeowners' },
+        { id: 'photos', type: 'files', label: t('Photos'), policyId: 'building' },
         { id: 'kvkk', type: 'consent', label: t('KVKK'), required: true, documentHref: '/kvkk' },
       ],
     },
@@ -169,7 +169,7 @@ describe('buildLeadAnswersSchema', () => {
 describe('conditional fields (showIf)', () => {
   const channelForm = formDefinitionSchema.parse({
     id: 'channel-form',
-    door: 'homeowners',
+    door: 'building',
     version: 1,
     steps: [
       {
@@ -250,7 +250,7 @@ describe('lead submission envelope', () => {
     const base = {
       formId: 'f',
       formVersion: 1,
-      door: 'homeowners',
+      door: 'building',
       locale: 'tr',
       answers: {},
       submittedAt: '2026-11-27T10:00:00Z',
@@ -270,7 +270,7 @@ describe('content schemas', () => {
       title: 'T',
       excerpt: 'E',
       body: 'B',
-      doors: ['homeowners'],
+      doors: ['building'],
       category: 'rehber',
       publishedAt: '2026-11-01',
       readingMinutes: 4,
@@ -283,6 +283,9 @@ describe('content schemas', () => {
     const site = {
       name: 'ZARF Akustik',
       legalName: 'ZARF Akustik',
+      activity: t('a'),
+      activityShort: t('a'),
+      company: { taxOffice: 'Karacabey' },
       slogan: t('s'),
       heroSubtitle: t('h'),
       disclaimer: t('x'),
@@ -343,7 +346,7 @@ describe('conditional fields alongside other errors — regression', () => {
   it('reports a visible conditional error together with required errors', () => {
     const form2 = formDefinitionSchema.parse({
       id: 'f2',
-      door: 'homeowners',
+      door: 'building',
       version: 1,
       steps: [
         {

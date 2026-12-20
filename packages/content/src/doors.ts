@@ -4,11 +4,12 @@ import { doorFaqs } from './faqs';
 import { t } from './helpers';
 
 /**
- * The five lobby doors (brief v3 §2, §5; ADR-0013) and their 7-block page (ADR-0017).
- * Ids are stable keys: `engineering` is the Studio & Cinema door. Copy comes from brief
- * §5 and §6 only; no figures, thickness, dB values or experience claims (§1, §12, S43).
- * Door × building-type `variants` are drafts from §6 waiting for technical review:
- * TODO(client S42). Phase 2: "Doors" collection in the CMS.
+ * The three service doors (ZARF Akustik brand doc §5.2, ADR-0021) on the 7-block page
+ * (ADR-0017; the per-door redesign is Z4). Copy follows the brand rules (§3): no
+ * figures, thickness, dB values, guarantees or experience claims. Content of the retired
+ * doors was merged: Ev & Konut + İnşaat & Projeler → `building`, Stüdyo & Sinema +
+ * Ticari → `commercial` (old URLs redirect, see `legacyDoorSlugs`).
+ * Door × building-type `variants` are drafts waiting for technical review: TODO(abi).
  */
 
 /** Brief §4.6: the four process steps, same titles on every door. */
@@ -47,183 +48,24 @@ const standardPromise = {
 
 const doorList: DoorInput[] = [
   {
-    id: 'homeowners',
-    slug: 'ev-konut',
-    order: 0,
-    icon: 'home',
-    label: t('Ev & Konut', 'Home & Residential'),
-    teaser: t(
-      'Komşu, üst kat ya da dışarıdan gelen ses: tavan ve döşeme katman kurgusu, duvarda kütle ve ayrık katman, ses köprülerinin tespiti.',
-      'Noise from neighbours, upstairs or outside: ceiling and floor build-ups, mass and decoupled layers on walls, finding sound bridges.',
-    ),
-    hero: {
-      title: t('Komşudan, üst kattan ya da dışarıdan gelen ses mi?', 'Noise from the neighbours, upstairs or outside?'),
-      subtitle: t(
-        'Sesin nereden ve nasıl geldiğini birlikte bulalım. Yapınıza uygun katmanlarla, evinizi koruyarak çözelim.',
-        'Let’s find out together where the noise comes from and how. Then we solve it with layers that suit your building, while protecting your home.',
-      ),
-    },
-    problems: [
-      { id: 'footsteps', icon: 'footprints', title: t('Üst kat ayak sesi', 'Footsteps from upstairs'), summary: t('Topuk sesi, sandalye çekme, düşen eşya.', 'Heels, dragging chairs, dropped objects.') },
-      { id: 'neighbour-wall', icon: 'brick-wall', title: t('Komşu duvarından konuşma, müzik, TV', 'Voices, music or TV through the party wall'), summary: t('Komşunun sesi duvardan geçiyor.', 'The neighbour’s sound comes through the wall.') },
-      { id: 'under-floor', icon: 'square-stack', title: t('Zemin ve parke altı', 'Under the floor and parquet'), summary: t('Sizin adımlarınız alt kata gidiyor ya da zemin ses yapıyor.', 'Your footsteps reach downstairs, or the floor itself is noisy.') },
-      { id: 'lift-plumbing', icon: 'droplets', title: t('Asansör ve tesisat sesi', 'Lift and plumbing noise'), summary: t('Asansör, gider borusu ve su tesisatından gelen ses.', 'Noise from the lift, drain pipes and water lines.') },
-    ],
-    cause: {
-      text: t(
-        'Ayak sesi ve düşen eşya doğrudan yapıya çarpar, yapı titreşir ve ses alt kata yayılır: buna darbe sesi denir. Konuşma, müzik ve TV ise havada yayılır, duvarı titreştirerek geçer. Ses çoğu zaman sert bir bağlantı ya da küçük bir sızıntıyla yalıtımı atlayarak gelir.',
-        'Footsteps and dropped objects hit the structure directly; it vibrates and the sound spreads downstairs. This is impact noise. Speech, music and TV travel through the air and pass by making the wall vibrate. Often the sound skips the insulation through a rigid connection or a small leak.',
-      ),
-      terms: [term.airborneImpact, term.soundBridge],
-      diagram: 'floor-ceiling',
-      parts: [
-        { label: t('Darbe sesi döşemeye geçer', 'Impact noise enters the slab'), term: term.airborneImpact },
-        { label: t('Yüzer şap', 'Floating screed'), term: term.floatingFloor },
-        { label: t('Kenar bandı', 'Edge strip'), term: term.edgeStrip },
-        { label: t('Elastik askılı tavan', 'Resiliently hung ceiling') },
-        { label: t('Duvarda ayrık katman', 'Decoupled wall layer'), term: term.massSpringMass },
-      ],
-    },
-    approach: t(
-      'Önce sesin türünü ve yolunu buluruz. Darbe sesine tavan ve döşeme katman kurgusu (yüzer şap, elastik askılı tavan), komşu duvarına kütle ve ayrık katman uygularız. Ses köprülerini keşifte tespit ederiz.',
-      'First we find the type and path of the noise. For impact noise we use ceiling and floor build-ups (floating screed, resiliently hung ceiling); for the party wall, mass and a decoupled layer. We find sound bridges during the survey.',
-    ),
-    variants: {
-      concrete: {
-        cause: t(
-          'Betonarme kütleli olduğu için havadan gelen sesi iyi tutar. Ama yapı sert olduğu için ayak sesi ve titreşim döşeme ve duvarlardan kolayca yayılır. Tesisat, priz kutuları ve kapı/pencere de sesi geçirir.',
-          'Concrete has a lot of mass, so it holds back airborne sound well. But the structure is stiff, so footsteps and vibration spread easily through floors and walls. Services, socket boxes and doors/windows also let sound through.',
-        ),
-        approach: t(
-          'Ayak sesine yüzer şap ve darbe yalıtım katmanı ya da alt katta elastik askılı tavan uygularız. Kenar bantları ve tesisat geçişlerinin yalıtımıyla ses köprülerini keseriz. Şap duvara temas ederse yüzer sistemin faydası azalır.',
-          'For footsteps we use a floating screed with an impact layer, or a resiliently hung ceiling below. Edge strips and insulated service penetrations cut the sound bridges. If the screed touches the wall, the floating system loses its benefit.',
-        ),
-      },
-      'light-steel': {
-        cause: t(
-          'Hafif çelikte duvar ve döşemenin kütlesi az olduğu için özellikle bas sesler ve ayak sesi kolay geçer.',
-          'In light steel, walls and floors have little mass, so bass sounds and footsteps in particular pass easily.',
-        ),
-        approach: t(
-          'Çok katlı kaplamayla kütle ekler, profilleri ayrıştırır, boşluğu mineral yünle doldurur ve hafif yüzer döşeme kurarız. Eklenen ağırlık için taşıyıcı sistem kontrolü gerekir. Bu kontrol gerektiğinde statik hesap yetkinliği olan bir uzmanla birlikte yürütülür.',
-          'We add mass with multi-layer boarding, decouple the studs, fill the cavity with mineral wool and lay a lightweight floating floor. The added weight needs a check of the structure, carried out where needed with a specialist who does structural calculations.',
-        ),
-      },
-      'timber-clt': {
-        cause: t('Ahşap ve CLT hafif yapıya benzer: düşük frekanslı darbe sesi, yani ayak sesi kritiktir.', 'Timber and CLT behave like lightweight construction: low-frequency impact noise, i.e. footsteps, is critical.'),
-        approach: t(
-          'Kütle ve elastik ayrışmayı birlikte kullanırız: yüzer döşeme ve ayrık tavan. Nem ve hareket payı gibi ahşaba özgü konuları detaylarda göz önünde bulundururuz.',
-          'We combine mass and resilient decoupling: a floating floor and a decoupled ceiling. Timber-specific issues such as moisture and movement allowance are taken into account in the details.',
-        ),
-      },
-      'masonry-aac': {
-        cause: t(
-          'Duvardan geçen ses malzemeye ve derz/ek yerlerine bağlıdır. Gazbeton hafif olduğu için tek başına yüksek yalıtım sağlamaz.',
-          'Sound through the wall depends on the material and on its joints. AAC is light, so on its own it does not insulate highly.',
-        ),
-        approach: t('Ek yerlerini kapatır, ek kütle katmanı ve ayrık iskeletli kaplama ekleriz.', 'We seal the joints and add a mass layer and a lining on a separate frame.'),
-      },
-    },
-    solutions: [
-      {
-        id: 'floating-screed',
-        icon: 'layers',
-        title: t('Yüzer şap', 'Floating screed'),
-        summary: t('Ayak sesini kaynağında, döşemede keser.', 'Stops footsteps at the source, in the floor.'),
-        detail: t(
-          'Taşıyıcı döşemenin üzerine darbe yalıtım levhası, ayırıcı örtü ve şap serilir. Kenar bandı şabın duvara değmesini engeller. Ses üst kattan geliyorsa en etkili yer üst katın zeminidir.',
-          'An impact insulation board, a separating sheet and screed are laid on the structural slab. An edge strip keeps the screed off the walls. If the noise comes from upstairs, the most effective place is the upstairs floor.',
-        ),
-        terms: [term.floatingFloor, term.edgeStrip],
-      },
-      {
-        id: 'resilient-ceiling',
-        icon: 'panel-top',
-        title: t('Elastik askılı tavan', 'Resiliently hung ceiling'),
-        summary: t('Üst kat sesine karşı, sizin tavanınızdan uygulanır.', 'Installed on your own ceiling, against noise from upstairs.'),
-        detail: t(
-          'Mevcut tavana elastik askılarla bağlanan ek bir tavan ve boşlukta emici dolgu. Ne kadar yer kaplayacağı tavan yüksekliğine göre keşifte belirlenir.',
-          'An extra ceiling attached to the existing one with resilient hangers, with absorbent infill in the cavity. How much height it takes is decided during the survey, based on the ceiling height.',
-        ),
-        terms: [term.massSpringMass],
-      },
-      {
-        id: 'decoupled-wall',
-        icon: 'brick-wall',
-        title: t('Duvarda kütle ve ayrık katman', 'Mass and a decoupled layer on the wall'),
-        summary: t('Komşu duvarının önüne, mevcut duvara sert bağlanmayan ağır bir katman.', 'A heavy layer in front of the party wall, not rigidly fixed to it.'),
-        detail: t(
-          'İki ağır katman arasında boşluk ve mineral yün: kütle-yay-kütle. Katmanlar vida ya da profille sert bağlanırsa avantaj kaybolur.',
-          'A cavity with mineral wool between two heavy layers: mass-spring-mass. If the layers are rigidly joined by screws or studs, the advantage is lost.',
-        ),
-        terms: [term.massSpringMass, term.soundBridge],
-      },
-      {
-        id: 'sound-bridges',
-        icon: 'activity',
-        title: t('Ses köprülerinin tespiti', 'Finding sound bridges'),
-        summary: t('Karşılıklı priz kutuları, yalıtımsız boru geçişi, duvara değen şap.', 'Back-to-back sockets, uninsulated pipe penetrations, screed touching the wall.'),
-        detail: t(
-          'Küçük bir ses köprüsü bile pahalı bir yalıtımın etkisini ciddi biçimde azaltabilir. Bu yüzden keşifte önce bunları ararız.',
-          'Even a small sound bridge can seriously reduce the effect of expensive insulation. That is why we look for them first during the survey.',
-        ),
-        terms: [term.soundBridge],
-      },
-      {
-        id: 'services',
-        icon: 'droplets',
-        title: t('Tesisat geçişleri', 'Service penetrations'),
-        summary: t('Boru ve gider geçişlerinin yalıtımı, askılarda elastik bağlantı.', 'Insulated pipe and drain penetrations, resilient connections on hangers.'),
-      },
-    ],
-    // Hidden until the client decides (S23); kept so the decision is a one-line change.
-    showPackages: false,
-    packages: [
-      {
-        id: 'economic',
-        name: t('Ekonomik Paket', 'Essential Package'),
-        summary: t('Tek duvar veya tavan için hızlı ve bütçe dostu çözüm.', 'A fast, budget-friendly fix for one wall or ceiling.'),
-        durationDays: { min: 1, max: 2 },
-        features: [
-          t('Ücretsiz ön değerlendirme', 'Free initial assessment'),
-          t('Tek yüzey uygulaması', 'One surface treated'),
-          t('Toz kontrollü, temiz çalışma', 'Dust-controlled, clean work'),
-        ],
-        highlighted: false,
-      },
-      {
-        id: 'optimum',
-        name: t('Optimum Paket', 'Optimum Package'),
-        summary: t('Odanın tamamı için duvar + tavan birlikte, en dengeli sonuç.', 'Walls and ceiling together for the whole room — the best balance.'),
-        durationDays: { min: 3, max: 5 },
-        features: [
-          t('Yerinde keşif ve ölçüm', 'On-site survey and measurement'),
-          t('Duvar + tavan sistemi', 'Wall + ceiling system'),
-          t('Elektrik/priz uyarlamaları dahil', 'Socket and switch adjustments included'),
-          t('İş sonu temizlik', 'Final clean-up'),
-        ],
-        highlighted: true,
-      },
-    ],
-    process: [
-      { title: step.survey, body: t('Evinize gelir, sesin türünü ve yolunu yerinde inceler, ölçeriz.', 'We visit your home and inspect and measure the type and path of the noise.') },
-      { title: step.design, body: t('Yapınıza ve oda ölçülerinize uygun katmanları, gereken en az kalınlıkla seçeriz.', 'We choose layers for your building and room size, with the least thickness needed.') },
-      { title: step.install, body: t('Eşyalarınızı koruyarak, planlanan günlerde temiz çalışırız.', 'We protect your belongings and work cleanly on the planned days.') },
-      { title: step.verify, body: t('İş sonunda sonucu birlikte kontrol eder, gerektiğinde ölçeriz.', 'At the end we check the result together and measure where needed.') },
-    ],
-    promise: standardPromise,
-    formId: 'homeowners-v1',
-  },
-  {
     id: 'mechanical',
     slug: 'mekanik-endustriyel',
-    order: 1,
+    order: 0,
     icon: 'cog',
-    label: t('Mekanik & Endüstriyel', 'Mechanical & Industrial'),
+    label: t('Mekanik ve Endüstriyel Akustik', 'Mechanical and Industrial Acoustics'),
     teaser: t(
-      'Makine sesi ve titreşimi binaya nasıl geçiyor? Elastomerik ve yaylı takoz, atalet tabanı, esnek bağlantılar, boru ve kanal askıları.',
-      'How do machine noise and vibration get into the building? Elastomeric and spring mounts, inertia bases, flexible connections, pipe and duct hangers.',
+      'Pompa, jeneratör, chiller ve üretim ekipmanının ses ve titreşimini kaynağında ve iletim yolunda ele alan izolasyon sistemleri.',
+      'Isolation systems that deal with the noise and vibration of pumps, generators, chillers and production equipment at the source and along the transmission path.',
     ),
+    scope: [
+      t('Hidrofor ve pompa odaları', 'Booster pump and pump rooms'),
+      t('Jeneratör, kompresör ve chiller', 'Generators, compressors and chillers'),
+      t('Ekipman titreşim izolasyonu', 'Equipment vibration isolation'),
+      t('Atalet kaidesi ve yaylı izolatörler', 'Inertia bases and spring isolators'),
+      t('Boru ve tesisat titreşimi, endüstriyel boru ceketleme', 'Pipe and services vibration, industrial pipe lagging'),
+      t('Akustik kabin ve susturucular', 'Acoustic enclosures and silencers'),
+      t('Havalandırma gürültüsü', 'Ventilation noise'),
+    ],
     hero: {
       title: t('Makine sesi ve titreşimi binaya nasıl geçiyor?', 'How do machine noise and vibration get into the building?'),
       subtitle: t(
@@ -232,10 +74,12 @@ const doorList: DoorInput[] = [
       ),
     },
     problems: [
-      { id: 'booster-pump', icon: 'droplets', title: t('Hidrofor', 'Booster pump'), summary: t('Pompa devreye girip çıkarken yapıya geçen tık ve uğultu.', 'Knocks and hum passed into the structure when the pump cycles.') },
-      { id: 'generator', icon: 'zap', title: t('Jeneratör', 'Generator'), summary: t('Gövde, egzoz ve havalandırmadan gelen ses ve titreşim.', 'Noise and vibration from the casing, exhaust and ventilation.') },
+      { id: 'booster-pump', icon: 'droplets', title: t('Hidrofor ve pompa odası', 'Booster pump and pump room'), summary: t('Pompa devreye girip çıkarken yapıya geçen tık ve uğultu.', 'Knocks and hum passed into the structure when the pump cycles.') },
+      { id: 'generator', icon: 'zap', title: t('Jeneratör ve kompresör', 'Generator and compressor'), summary: t('Gövde, egzoz ve havalandırmadan gelen ses ve titreşim.', 'Noise and vibration from the casing, exhaust and ventilation.') },
       { id: 'chiller', icon: 'fan', title: t('Chiller ve klima santrali', 'Chiller and air handling unit'), summary: t('Çatı ve teras ekipmanlarının sürekli uğultusu ve titreşimi.', 'Constant hum and vibration from roof and terrace plant.') },
-      { id: 'production-machine', icon: 'factory', title: t('Üretim makinesi', 'Production machine'), summary: t('Pres, kompresör, fan ve pompaların yapıya aktardığı titreşim.', 'Vibration passed into the building by presses, compressors, fans and pumps.') },
+      { id: 'production-machine', icon: 'factory', title: t('Üretim makinesi', 'Production machine'), summary: t('Pres, fan ve pompaların yapıya aktardığı titreşim.', 'Vibration passed into the building by presses, fans and pumps.') },
+      { id: 'pipe-noise', icon: 'cylinder', title: t('Boru ve tesisat sesi', 'Pipe and services noise'), summary: t('Endüstriyel hatlarda borudan yayılan ses ve askılardan yapıya geçen titreşim.', 'Noise radiated by industrial pipework and vibration passed into the structure through hangers.') },
+      { id: 'ventilation', icon: 'wind', title: t('Havalandırma gürültüsü', 'Ventilation noise'), summary: t('Fan, kanal ve menfezlerden gelen sürekli uğultu.', 'Constant hum from fans, ducts and grilles.') },
     ],
     cause: {
       text: t(
@@ -252,8 +96,8 @@ const doorList: DoorInput[] = [
       ],
     },
     approach: t(
-      'Kaynağı yapıdan ayırırız: elastomerik ya da yaylı takoz, atalet kasnağı/taban, esnek bağlantılar, boru ve kanal askıları. Takoz seçimini makinenin ağırlığına ve devrine göre hesaplarız.',
-      'We separate the source from the structure: elastomeric or spring mounts, an inertia base, flexible connections, pipe and duct hangers. Mounts are selected by calculation from the machine’s weight and speed.',
+      'Kaynağı yapıdan ayırırız: elastomerik ya da yaylı takoz, atalet kaidesi, esnek bağlantılar, boru ve kanal askıları. Gerektiğinde kaynağı akustik kabinle çevreler, boruları ceketler, havalandırmaya susturucu ekleriz. Takoz seçimini makinenin ağırlığına ve devrine göre hesaplarız.',
+      'We separate the source from the structure: elastomeric or spring mounts, an inertia base, flexible connections, pipe and duct hangers. Where needed we enclose the source, lag the pipes and add silencers to the ventilation. Mounts are selected by calculation from the machine’s weight and speed.',
     ),
     variants: {
       concrete: {
@@ -323,6 +167,28 @@ const doorList: DoorInput[] = [
         detail: t('Titreşim borular boyunca uzağa taşınabilir. Askı ve geçiş noktaları bu yüzden yalıtılır.', 'Vibration can travel far along pipes. That is why hangers and penetrations are insulated.'),
         terms: [term.structureBorne],
       },
+      {
+        id: 'pipe-lagging',
+        icon: 'cylinder',
+        title: t('Endüstriyel boru ceketleme', 'Industrial pipe lagging'),
+        summary: t('Borudan yayılan sesi, boruyu saran yutucu ve kütleli katmanlarla azaltır.', 'Reduces the noise radiated by a pipe with absorbent and heavy layers wrapped around it.'),
+        detail: t(
+          'Ceket katmanları boru çapına, sıcaklığa ve ortam koşullarına göre seçilir. Askı ve geçişler ayrıca ele alınmazsa titreşim yapıya bu yollardan geçmeye devam eder.',
+          'The lagging layers are chosen for the pipe diameter, temperature and conditions. Unless hangers and penetrations are treated too, vibration keeps reaching the structure through them.',
+        ),
+        terms: [term.structureBorne],
+      },
+      {
+        id: 'enclosures',
+        icon: 'box',
+        title: t('Akustik kabin ve susturucu', 'Acoustic enclosure and silencer'),
+        summary: t('Kaynağı çevreleyen kabin; havalandırma ve egzozda susturucu.', 'An enclosure around the source; silencers on ventilation and exhaust.'),
+        detail: t(
+          'Kabin, ekipmanın soğuması ve bakımı için havalandırma ve erişim payıyla tasarlanır. Havalandırma açıklıkları susturucusuz bırakılırsa ses oradan çıkar.',
+          'The enclosure is designed with ventilation and access for cooling and maintenance. If its ventilation openings have no silencers, the noise escapes through them.',
+        ),
+        terms: [term.weakLinks],
+      },
     ],
     note: t(
       'Takoz seçimi makine ağırlığı ve devrine göre hesaplanır. Bu yüzden burada rakam vermiyoruz.',
@@ -347,65 +213,92 @@ const doorList: DoorInput[] = [
     formId: 'mechanical-v1',
   },
   {
-    id: 'projects',
-    slug: 'insaat-projeler',
-    order: 2,
+    id: 'building',
+    slug: 'yapi-akustigi',
+    order: 1,
     icon: 'building-2',
-    label: t('İnşaat Aşaması & Projeler', 'Construction Stage & Projects'),
+    label: t('Yapı Akustiği ve Ses Yalıtımı', 'Building Acoustics and Sound Insulation'),
     teaser: t(
-      'En doğru ve ucuz yalıtım, bina yapılırken yapılır. Taşıyıcı sisteme göre katman seçimi, ses köprülerini önceden engelleme, şartname desteği, uygulama kontrolü.',
-      'The right and cheapest insulation is built in during construction. Layers chosen for the structural system, sound bridges prevented up front, specification support, site checks.',
+      'Komşudan, üst kattan ya da dışarıdan gelen ses: duvar, tavan ve döşeme sistemleri, ses köprülerinin tespiti; inşaat aşamasında doğru detay.',
+      'Noise from neighbours, upstairs or outside: wall, ceiling and floor systems, finding sound bridges; the right details during construction.',
     ),
+    scope: [
+      t('Hava doğuşlu ses yalıtımı', 'Airborne sound insulation'),
+      t('Duvar ve tavan sistemleri', 'Wall and ceiling systems'),
+      t('Darbe sesi ve yüzer döşeme', 'Impact sound and floating floors'),
+      t('Hafif ve ağır çelik yapı detayları', 'Light and heavy steel construction details'),
+      t('Ses köprüleri', 'Sound bridges'),
+      t('Yapısal titreşim yolları', 'Structure-borne vibration paths'),
+    ],
     hero: {
-      title: t('En doğru ve ucuz yalıtım, bina yapılırken yapılır.', 'The right and cheapest insulation is built in during construction.'),
+      title: t('Komşudan, üst kattan ya da dışarıdan gelen ses mi?', 'Noise from the neighbours, upstairs or outside?'),
       subtitle: t(
-        'Taşıyıcı sisteme göre katman seçimi, ses köprülerini baştan engelleyen detaylar, şartname desteği ve uygulama kontrolü.',
-        'Layers chosen for your structural system, details that prevent sound bridges from the start, specification support and site checks.',
+        'Sesin nereden ve nasıl geldiğini birlikte bulalım. Mevcut binada ya da inşaat aşamasında, yapınıza uygun katmanlarla çözelim.',
+        'Let’s find out together where the noise comes from and how. Then we solve it with layers that suit your building, in an existing building or during construction.',
       ),
     },
     problems: [
-      { id: 'concrete-project', icon: 'square-stack', title: t('Betonarme proje', 'Reinforced concrete project'), summary: t('Darbe sesi, yan yollar ve tesisat sesi.', 'Impact noise, flanking paths and services noise.') },
-      { id: 'lgsf-project', icon: 'construction', title: t('Hafif çelik proje', 'Light steel (LGSF) project'), summary: t('Az kütle: düşük frekanslı ses ve darbe sesi.', 'Low mass: low-frequency and impact noise.') },
-      { id: 'steel-frame-project', icon: 'building-2', title: t('Çelik karkas proje', 'Steel frame project'), summary: t('Ses ve titreşim çelik elemanlarla uzağa taşınır.', 'Sound and vibration travel far through steel members.') },
-      { id: 'consulting', icon: 'ruler', title: t('Mimar ve müteahhit danışmanlığı', 'Advice for architects and contractors'), summary: t('Detay, şartname ve uygulama kontrolü.', 'Details, specifications and site checks.') },
-      { id: 'new-flat-owner', icon: 'home', title: t('Yeni daire alan ev sahibi', 'Buying a new flat'), summary: t('Daire bitmeden yalıtımı konuşmak için doğru zaman.', 'The right time to talk insulation is before the flat is finished.') },
+      { id: 'footsteps', icon: 'footprints', title: t('Üst kat ayak sesi', 'Footsteps from upstairs'), summary: t('Topuk sesi, sandalye çekme, düşen eşya.', 'Heels, dragging chairs, dropped objects.') },
+      { id: 'neighbour-wall', icon: 'brick-wall', title: t('Komşu duvarından konuşma, müzik, TV', 'Voices, music or TV through the party wall'), summary: t('Komşunun sesi duvardan geçiyor.', 'The neighbour’s sound comes through the wall.') },
+      { id: 'under-floor', icon: 'square-stack', title: t('Zemin ve parke altı', 'Under the floor and parquet'), summary: t('Sizin adımlarınız alt kata gidiyor ya da zemin ses yapıyor.', 'Your footsteps reach downstairs, or the floor itself is noisy.') },
+      { id: 'lift-plumbing', icon: 'droplets', title: t('Asansör ve tesisat sesi', 'Lift and plumbing noise'), summary: t('Asansör, gider borusu ve su tesisatından gelen ses.', 'Noise from the lift, drain pipes and water lines.') },
+      { id: 'steel-structure', icon: 'construction', title: t('Hafif ve ağır çelik yapı', 'Light and heavy steel buildings'), summary: t('Az kütle: düşük frekanslı ses ve darbe sesi kolay geçer.', 'Low mass: low-frequency and impact noise pass easily.') },
+      { id: 'new-build', icon: 'ruler', title: t('İnşaatı süren proje', 'Building under construction'), summary: t('Detay, teknik şartname ve uygulama kontrolü için doğru zaman.', 'The right time for details, specifications and site checks.') },
     ],
     cause: {
       text: t(
-        'Ses köprülerinin çoğu inşaat sırasında oluşur: duvara değen şap, sert bağlanan bir profil, yalıtımsız bir boru geçişi. Bina bittikten sonra bunları düzeltmek söküm gerektirir ve odadan yer kaybettirir. Hangi katmanın doğru olduğu da taşıyıcı sisteme göre değişir.',
-        'Most sound bridges are created during construction: screed touching a wall, a rigidly fixed stud, an uninsulated pipe penetration. Fixing them after completion means taking things apart and losing room space. Which layers are right also depends on the structural system.',
+        'Ayak sesi ve düşen eşya doğrudan yapıya çarpar, yapı titreşir ve ses alt kata yayılır: buna darbe sesi denir. Konuşma, müzik ve TV ise havada yayılır, duvarı titreştirerek geçer. Ses çoğu zaman sert bir bağlantı ya da küçük bir sızıntıyla yalıtımı atlayarak gelir.',
+        'Footsteps and dropped objects hit the structure directly; it vibrates and the sound spreads downstairs. This is impact noise. Speech, music and TV travel through the air and pass by making the wall vibrate. Often the sound skips the insulation through a rigid connection or a small leak.',
       ),
-      terms: [term.soundBridge, term.massSpringMass],
-      diagram: 'build-stage',
+      terms: [term.airborneImpact, term.soundBridge],
+      diagram: 'floor-ceiling',
       parts: [
-        { label: t('Taşıyıcı sistem', 'Structural system') },
-        { label: t('Yüzer şap ve kenar bandı', 'Floating screed and edge strip'), term: term.edgeStrip },
-        { label: t('Ses köprüsü riski', 'Sound bridge risk'), term: term.soundBridge },
-        { label: t('Ayrık bölme duvar', 'Decoupled partition'), term: term.massSpringMass },
+        { label: t('Darbe sesi döşemeye geçer', 'Impact noise enters the slab'), term: term.airborneImpact },
+        { label: t('Yüzer şap', 'Floating screed'), term: term.floatingFloor },
+        { label: t('Kenar bandı', 'Edge strip'), term: term.edgeStrip },
+        { label: t('Elastik askılı tavan', 'Resiliently hung ceiling') },
+        { label: t('Duvarda ayrık katman', 'Decoupled wall layer'), term: term.massSpringMass },
       ],
     },
     approach: t(
-      'Taşıyıcı sisteme göre katman seçeriz, ses köprülerini detayda önceden engelleriz, şartname hazırlığına destek verir ve uygulamayı sahada kontrol ederiz.',
-      'We choose layers for the structural system, prevent sound bridges in the details, support the specification and check the work on site.',
+      'Önce sesin türünü ve yolunu buluruz. Darbe sesine tavan ve döşeme katman kurgusu (yüzer şap, elastik askılı tavan), komşu duvarına kütle ve ayrık katman uygularız. Katmanları taşıyıcı sisteme göre seçer, ses köprülerini keşifte ya da inşaat aşamasında detayda önleriz.',
+      'First we find the type and path of the noise. For impact noise we use ceiling and floor build-ups (floating screed, resiliently hung ceiling); for the party wall, mass and a decoupled layer. We choose layers for the structural system and prevent sound bridges during the survey or, in a new building, in the details.',
     ),
     // The matrix below summarises all six types; these texts swap the cause/approach blocks.
     variants: {
       concrete: {
         cause: t(
-          'Betonarme kütle fazla olduğu için havadan gelen sesi iyi tutar. Ana sorunlar darbe sesi, yapı üzerinden yayılan ses (yan yollar) ve tesisat sesidir.',
-          'Concrete has plenty of mass, so it holds back airborne sound well. The main issues are impact noise, sound travelling through the structure (flanking paths) and services noise.',
+          'Betonarme kütleli olduğu için havadan gelen sesi iyi tutar. Ama yapı sert olduğu için ayak sesi ve titreşim döşeme ve duvarlardan kolayca yayılır. Tesisat, priz kutuları ve kapı/pencere de sesi geçirir.',
+          'Concrete has a lot of mass, so it holds back airborne sound well. But the structure is stiff, so footsteps and vibration spread easily through floors and walls. Services, socket boxes and doors/windows also let sound through.',
         ),
         approach: t(
-          'Yüzer şap, darbe yalıtım katmanı, elastik tavan askısı, ses köprülerinin kesilmesi, kenar bantları, tesisat geçişlerinin yalıtımı. Şap duvara temas ederse yüzer sistemin faydası azalır.',
-          'Floating screed, an impact layer, resilient ceiling hangers, cutting sound bridges, edge strips, insulated service penetrations. If the screed touches the wall, the floating system loses its benefit.',
+          'Ayak sesine yüzer şap ve darbe yalıtım katmanı ya da alt katta elastik askılı tavan uygularız. Kenar bantları ve tesisat geçişlerinin yalıtımıyla ses köprülerini keseriz. Şap duvara temas ederse yüzer sistemin faydası azalır.',
+          'For footsteps we use a floating screed with an impact layer, or a resiliently hung ceiling below. Edge strips and insulated service penetrations cut the sound bridges. If the screed touches the wall, the floating system loses its benefit.',
         ),
       },
       'light-steel': {
-        cause: t('Kütle az olduğu için özellikle düşük frekanslı sesler ve darbe sesi zor tutulur.', 'Low mass makes low-frequency sound and impact noise in particular hard to hold back.'),
-        approach: t(
-          'Çok katlı kaplama ile kütle artırma, profillerin ayrıştırılması, boşlukta mineral yün, elastik bağlantılar, hafif yüzer döşeme sistemleri. Katman sayısı arttıkça ağırlık taşıyıcıya yük bindirir; bu kontrol gerektiğinde statik hesap yetkinliği olan bir uzmanla birlikte yürütülür.',
-          'Adding mass with multi-layer boarding, decoupled studs, mineral wool in the cavity, resilient connections, lightweight floating floors. More layers add load on the structure; that check is carried out where needed with a specialist who does structural calculations.',
+        cause: t(
+          'Hafif çelikte duvar ve döşemenin kütlesi az olduğu için özellikle bas sesler ve ayak sesi kolay geçer.',
+          'In light steel, walls and floors have little mass, so bass sounds and footsteps in particular pass easily.',
         ),
+        approach: t(
+          'Çok katlı kaplamayla kütle ekler, profilleri ayrıştırır, boşluğu mineral yünle doldurur ve hafif yüzer döşeme kurarız. Eklenen ağırlık için taşıyıcı sistem kontrolü gerekir. Bu kontrol gerektiğinde statik hesap yetkinliği olan bir uzmanla birlikte yürütülür.',
+          'We add mass with multi-layer boarding, decouple the studs, fill the cavity with mineral wool and lay a lightweight floating floor. The added weight needs a check of the structure, carried out where needed with a specialist who does structural calculations.',
+        ),
+      },
+      'timber-clt': {
+        cause: t('Ahşap ve CLT hafif yapıya benzer: düşük frekanslı darbe sesi, yani ayak sesi kritiktir.', 'Timber and CLT behave like lightweight construction: low-frequency impact noise, i.e. footsteps, is critical.'),
+        approach: t(
+          'Kütle ve elastik ayrışmayı birlikte kullanırız: yüzer döşeme ve ayrık tavan. Nem ve hareket payı gibi ahşaba özgü konuları detaylarda göz önünde bulundururuz.',
+          'We combine mass and resilient decoupling: a floating floor and a decoupled ceiling. Timber-specific issues such as moisture and movement allowance are taken into account in the details.',
+        ),
+      },
+      'masonry-aac': {
+        cause: t(
+          'Duvardan geçen ses malzemeye ve derz/ek yerlerine bağlıdır. Gazbeton hafif olduğu için tek başına yüksek yalıtım sağlamaz.',
+          'Sound through the wall depends on the material and on its joints. AAC is light, so on its own it does not insulate highly.',
+        ),
+        approach: t('Ek yerlerini kapatır, ek kütle katmanı ve ayrık iskeletli kaplama ekleriz.', 'We seal the joints and add a mass layer and a lining on a separate frame.'),
       },
       'steel-frame': {
         cause: t('Ses ve titreşim çelik elemanlar üzerinden uzağa taşınır.', 'Sound and vibration travel far through the steel members.'),
@@ -414,26 +307,52 @@ const doorList: DoorInput[] = [
           'Resilient bearings and mounts, floating floors, resiliently hung ceilings, decoupled connection points. Machine and equipment vibration requires a natural frequency calculation.',
         ),
       },
-      'timber-clt': {
-        cause: t('Hafif yapıya benzer: düşük frekanslı darbe sesi kritiktir.', 'Similar to lightweight construction: low-frequency impact noise is critical.'),
-        approach: t(
-          'Kütle ve elastik ayrışmanın birlikte kullanılması, yüzer döşeme, ayrık tavan. Nem ve hareket payı gibi ahşaba özgü konular detaylarda göz önünde bulundurulur.',
-          'Mass and resilient decoupling together, floating floors, decoupled ceilings. Timber-specific issues such as moisture and movement allowance are taken into account in the details.',
-        ),
-      },
-      'masonry-aac': {
-        cause: t(
-          'Ses geçirgenliği malzemeye ve derz/ek yerlerine bağlıdır. Gazbeton hafif olduğu için tek başına yüksek yalıtım sağlamaz.',
-          'Sound transmission depends on the material and its joints. AAC is light, so on its own it does not insulate highly.',
-        ),
-        approach: t('Ek yerlerinin kapatılması, ek kütle katmanı, ayrık iskeletli kaplama.', 'Sealing joints, an added mass layer, linings on a separate frame.'),
-      },
-      'prefab-panel': {
-        cause: t('Sorun çoğunlukla panel birleşimleri ve makine titreşimidir.', 'The issues are mostly panel joints and machine vibration.'),
-        approach: t('Birleşim detayları, makine izolasyonu, ek kütle.', 'Joint details, machine isolation, added mass.'),
-      },
     },
     solutions: [
+      {
+        id: 'floating-screed',
+        icon: 'layers',
+        title: t('Yüzer şap', 'Floating screed'),
+        summary: t('Ayak sesini kaynağında, döşemede keser.', 'Stops footsteps at the source, in the floor.'),
+        detail: t(
+          'Taşıyıcı döşemenin üzerine darbe yalıtım levhası, ayırıcı örtü ve şap serilir. Kenar bandı şabın duvara değmesini engeller. Ses üst kattan geliyorsa en etkili yer üst katın zeminidir.',
+          'An impact insulation board, a separating sheet and screed are laid on the structural slab. An edge strip keeps the screed off the walls. If the noise comes from upstairs, the most effective place is the upstairs floor.',
+        ),
+        terms: [term.floatingFloor, term.edgeStrip],
+      },
+      {
+        id: 'resilient-ceiling',
+        icon: 'panel-top',
+        title: t('Elastik askılı tavan', 'Resiliently hung ceiling'),
+        summary: t('Üst kat sesine karşı, sizin tavanınızdan uygulanır.', 'Installed on your own ceiling, against noise from upstairs.'),
+        detail: t(
+          'Mevcut tavana elastik askılarla bağlanan ek bir tavan ve boşlukta emici dolgu. Ne kadar yer kaplayacağı tavan yüksekliğine göre keşifte belirlenir.',
+          'An extra ceiling attached to the existing one with resilient hangers, with absorbent infill in the cavity. How much height it takes is decided during the survey, based on the ceiling height.',
+        ),
+        terms: [term.massSpringMass],
+      },
+      {
+        id: 'decoupled-wall',
+        icon: 'brick-wall',
+        title: t('Duvarda kütle ve ayrık katman', 'Mass and a decoupled layer on the wall'),
+        summary: t('Komşu duvarının önüne, mevcut duvara sert bağlanmayan ağır bir katman.', 'A heavy layer in front of the party wall, not rigidly fixed to it.'),
+        detail: t(
+          'İki ağır katman arasında boşluk ve mineral yün: kütle-yay-kütle. Katmanlar vida ya da profille sert bağlanırsa avantaj kaybolur.',
+          'A cavity with mineral wool between two heavy layers: mass-spring-mass. If the layers are rigidly joined by screws or studs, the advantage is lost.',
+        ),
+        terms: [term.massSpringMass, term.soundBridge],
+      },
+      {
+        id: 'sound-bridges',
+        icon: 'activity',
+        title: t('Ses köprülerinin tespiti', 'Finding sound bridges'),
+        summary: t('Karşılıklı priz kutuları, yalıtımsız boru geçişi, duvara değen şap.', 'Back-to-back sockets, uninsulated pipe penetrations, screed touching the wall.'),
+        detail: t(
+          'Küçük bir ses köprüsü bile pahalı bir yalıtımın etkisini ciddi biçimde azaltabilir. Bu yüzden keşifte önce bunları ararız.',
+          'Even a small sound bridge can seriously reduce the effect of expensive insulation. That is why we look for them first during the survey.',
+        ),
+        terms: [term.soundBridge],
+      },
       {
         id: 'system-layers',
         icon: 'layers',
@@ -446,20 +365,9 @@ const doorList: DoorInput[] = [
         terms: [term.massSpringMass, term.lightSteel],
       },
       {
-        id: 'prevent-bridges',
-        icon: 'activity',
-        title: t('Ses köprülerini önceden engelleme', 'Preventing sound bridges up front'),
-        summary: t('Kenar bandı, ayrık bağlantılar ve tesisat geçişleri çizim aşamasında çözülür.', 'Edge strips, decoupled connections and service penetrations are solved at drawing stage.'),
-        detail: t(
-          'Duvara değen şap ya da sert bağlanan bir profil, bina bittikten sonra düzeltilmesi zor ses köprüleridir.',
-          'Screed touching a wall or a rigidly fixed stud are sound bridges that are hard to fix once the building is finished.',
-        ),
-        terms: [term.soundBridge, term.edgeStrip],
-      },
-      {
         id: 'specification',
         icon: 'ruler',
-        title: t('Şartname desteği', 'Specification support'),
+        title: t('Teknik şartname ve mahal listesi', 'Technical specification and room schedule'),
         summary: t('Yalıtım detaylarının şartnameye ve uygulama çizimlerine doğru girmesi.', 'Getting the insulation details right in the specification and working drawings.'),
         detail: t(
           'Binaların Gürültüye Karşı Korunması Hakkında Yönetmelik, bina işlevine göre sınır değerler belirler. Güncel yönetmelik metni esas alınır.',
@@ -467,56 +375,58 @@ const doorList: DoorInput[] = [
         ),
         terms: [term.regulation],
       },
-      {
-        id: 'site-check',
-        icon: 'construction',
-        title: t('Uygulama kontrolü', 'Site checks'),
-        summary: t('Kritik detayları sahada, üstü kapanmadan kontrol ederiz.', 'We check critical details on site before they are covered up.'),
-        detail: t(
-          'Yüzer şap, kenar bandı ve tesisat geçişleri kaplama yapıldıktan sonra görünmez. Kontrol bu yüzden üstü kapanmadan yapılır.',
-          'Floating screed, edge strips and service penetrations are invisible once finishes go on. That is why they are checked before they are covered.',
-        ),
-      },
     ],
     buildingMatrix: true,
+    // Hidden until the client decides (S23); kept so the decision is a one-line change.
+    showPackages: false,
     packages: [],
     process: [
-      { title: t('Proje incelemesi', 'Project review'), body: t('Mimari ve statik projeyi inceler, kritik detayları çıkarırız.', 'We review the architectural and structural drawings and flag critical details.') },
-      { title: step.design, body: t('Taşıyıcı sisteme uygun katmanları ve detayları öneririz.', 'We propose layers and details that suit the structural system.') },
-      { title: step.install, body: t('Uygulamayı iş programınıza göre planlarız.', 'We plan the installation around your programme.') },
-      { title: step.verify, body: t('Kritik detayları üstü kapanmadan kontrol eder, gerektiğinde ölçeriz.', 'We check critical details before they are covered and measure where needed.') },
+      { title: step.survey, body: t('Binayı ya da projeyi inceler, sesin türünü ve yolunu yerinde ölçeriz.', 'We review the building or the drawings and measure the type and path of the noise on site.') },
+      { title: step.design, body: t('Taşıyıcı sisteme ve oda ölçülerine uygun katmanları, gereken en az kalınlıkla seçeriz.', 'We choose layers for the structural system and room size, with the least thickness needed.') },
+      { title: step.install, body: t('Eşyalarınızı ya da iş programınızı gözeterek, planlanan günlerde temiz çalışırız.', 'We work cleanly on the planned days, around your belongings or your programme.') },
+      { title: step.verify, body: t('Kritik detayları üstü kapanmadan kontrol eder, iş sonunda gerektiğinde ölçeriz.', 'We check critical details before they are covered and measure at the end where needed.') },
     ],
     promise: standardPromise,
-    formId: 'projects-v1',
+    formId: 'building-v1',
   },
   {
-    id: 'engineering',
-    slug: 'studyo-sinema',
-    order: 3,
-    icon: 'audio-waveform',
-    label: t('Stüdyo & Sinema', 'Studio & Cinema'),
+    id: 'commercial',
+    slug: 'ticari-ozel-mekan',
+    order: 2,
+    icon: 'store',
+    label: t('Ticari ve Özel Mekân Akustiği', 'Commercial and Special-Space Acoustics'),
     teaser: t(
-      'Ses dışarı sızmasın, dışarıdan içeri girmesin: oda içinde oda, yüzer döşeme, çift kabuk, kapı ve havalandırma detayları.',
-      'Keep sound in and noise out: room-in-room, floating floors, double shells, door and ventilation details.',
+      'Restoran, ofis, spor salonu, stüdyo ve ev sineması: komşuya geçen sesin kontrolü ve mekân içi yankı, tek planda.',
+      'Restaurants, offices, gyms, studios and home cinemas: controlling the sound that reaches the neighbours, and the reverberation inside, in one plan.',
     ),
+    scope: [
+      t('Restoran, kafe ve ticari mekânlar', 'Restaurants, cafés and commercial spaces'),
+      t('Ofis ve toplantı odaları', 'Offices and meeting rooms'),
+      t('Spor salonları', 'Gyms'),
+      t('Müzik stüdyoları', 'Music studios'),
+      t('Ev sineması', 'Home cinema'),
+      t('Yankı (çınlama) kontrolü', 'Reverberation control'),
+      t('Oda akustiği ve oda içinde oda (box-in-box)', 'Room acoustics and room-in-room (box-in-box)'),
+    ],
     hero: {
-      title: t('Ses dışarı sızmasın, dışarıdan içeri girmesin.', 'Keep your sound in and the outside noise out.'),
-      // Brief §5.4 scope note. TODO(client S15): confirm the single-contract partner model.
+      title: t('Mekânınız hem komşuya hem kulağa iyi gelsin.', 'Make your space easy on the neighbours and on the ear.'),
       subtitle: t(
-        'Yalıtım bizim işimiz. Oda içi akustik kalitesi (yankı, ses dengesi) için uzman ortaklarımızla tek sözleşme içinde çözüm sunuyoruz.',
-        'Insulation is our job. For in-room acoustics (reverberation, tonal balance) we work with specialist partners under a single contract.',
+        'Sesin dışarı sızmasını ve dışarıdan içeri girmesini kontrol eden yalıtım ile mekân içi akustiği birlikte kurguluyoruz.',
+        'We plan the insulation that keeps sound in and noise out together with the acoustics inside the space.',
       ),
     },
     problems: [
-      { id: 'home-cinema', icon: 'audio-waveform', title: t('Ev sineması', 'Home cinema'), summary: t('Bas ve yüksek ses komşuya ve diğer odalara gitmesin.', 'Keep bass and volume away from neighbours and other rooms.') },
+      { id: 'restaurant-bar', icon: 'utensils', title: t('Restoran, kafe, bar', 'Restaurant, café, bar'), summary: t('Müzik ve kalabalık sesi komşuya gidiyor, içeride konuşma zorlaşıyor.', 'Music and crowd noise reach the neighbours, and conversation gets hard inside.') },
+      { id: 'office-meeting', icon: 'briefcase', title: t('Ofis ve toplantı odası', 'Office and meeting room'), summary: t('Konuşmalar yan odadan duyuluyor, gizlilik kalmıyor.', 'Conversations are heard next door, so privacy is lost.') },
+      { id: 'gym', icon: 'dumbbell', title: t('Spor salonu', 'Gym'), summary: t('Düşen ağırlıklar ve müzik alt kata ve komşuya geçiyor.', 'Dropped weights and music reach the floor below and the neighbours.') },
       { id: 'recording-studio', icon: 'mic', title: t('Müzik ve kayıt stüdyosu', 'Music and recording studio'), summary: t('Dışarıdan ses girmesin, içeriden sızmasın.', 'No noise in, no sound out.') },
-      { id: 'rehearsal-room', icon: 'drum', title: t('Prova odası', 'Rehearsal room'), summary: t('Davul ve amfi sesi yapı boyunca yayılıyor.', 'Drums and amps travel through the building.') },
-      { id: 'podcast-room', icon: 'radio', title: t('Podcast ve yayın odası', 'Podcast and broadcast room'), summary: t('Kayıtta dış ses ve yankı istenmez.', 'No outside noise or echo in the recording.') },
+      { id: 'home-cinema', icon: 'audio-waveform', title: t('Ev sineması', 'Home cinema'), summary: t('Bas ve yüksek ses komşuya ve diğer odalara gitmesin.', 'Keep bass and volume away from neighbours and other rooms.') },
+      { id: 'hall', icon: 'theater', title: t('Salon ve çok amaçlı mekân', 'Hall and multi-purpose space'), summary: t('Büyük hacimde hem yalıtım hem anlaşılırlık önemli.', 'Large rooms need both insulation and speech clarity.') },
     ],
     cause: {
       text: t(
-        'Müzik, davul ve sinema sesi yüksek ve bas ağırlıklıdır. Bas sesler yapıyı daha kolay titreştirir ve düşük frekansta yalıtım daha azdır. Ses en kolay da kapı, havalandırma ve sert bağlantılardan sızar.',
-        'Music, drums and cinema sound are loud and bass-heavy. Bass makes the structure vibrate more easily, and insulation is lower at low frequencies. Sound escapes most easily through doors, ventilation and rigid connections.',
+        'Müzik, davul, spor ekipmanı ve sinema sesi yüksek ve bas ağırlıklıdır. Bas sesler yapıyı daha kolay titreştirir ve düşük frekansta yalıtım daha azdır. Ses en kolay da kapı, havalandırma ve sert bağlantılardan sızar.',
+        'Music, drums, gym equipment and cinema sound are loud and bass-heavy. Bass makes the structure vibrate more easily, and insulation is lower at low frequencies. Sound escapes most easily through doors, ventilation and rigid connections.',
       ),
       terms: [term.lowFrequency, term.weakLinks],
       diagram: 'room-in-room',
@@ -529,138 +439,8 @@ const doorList: DoorInput[] = [
       ],
     },
     approach: t(
-      'Oda içinde oda kurarız: yüzer döşeme, birbirine değmeyen çift kabuk, kapı ve havalandırma detayları. Katmanları yapıya ve hedefe göre seçeriz.',
-      'We build a room within the room: a floating floor, a double shell whose layers never touch, door and ventilation details. Layers are chosen for the building and the target.',
-    ),
-    variants: {
-      concrete: {
-        cause: t(
-          'Betonarme havadan gelen sesi iyi tutar. Ama bas ve davul yapıyı titreştirir; sert yapı bu titreşimi diğer katlara taşır.',
-          'Concrete holds back airborne sound well. But bass and drums make the structure vibrate, and the stiff structure carries that vibration to other floors.',
-        ),
-        approach: t(
-          'İç kabuğu ve yüzer döşemeyi ana yapıdan elastik mesnetlerle ayırırız. Kenar bantları ve tesisat geçişleriyle ses köprülerini keseriz.',
-          'We separate the inner shell and floating floor from the main structure on resilient bearings. Edge strips and insulated service penetrations cut the sound bridges.',
-        ),
-      },
-      'light-steel': {
-        cause: t('Hafif çelikte kütle az olduğu için bas ve darbe sesi kolay geçer. Bu zorluk hafif yapılarda daha belirgindir.', 'Light steel has little mass, so bass and impact noise pass easily. The difficulty is more pronounced in lightweight buildings.'),
-        approach: t(
-          'Çok katlı kaplama ve ayrık iskeletle kütle ve ayrışmayı birlikte kurarız. Eklenen ağırlık için taşıyıcı sistem kontrolü gerekir.',
-          'We build mass and decoupling together with multi-layer boarding and a separate frame. The added weight needs a check of the structure.',
-        ),
-      },
-      'timber-clt': {
-        cause: t('Ahşap ve CLT hafif yapıya benzer: düşük frekanslı ses ve darbe kritiktir.', 'Timber and CLT behave like lightweight construction: low-frequency sound and impact are critical.'),
-        approach: t('Kütle ve elastik ayrışmayı birlikte kullanırız: yüzer döşeme ve ayrık tavan.', 'We combine mass and resilient decoupling: a floating floor and a decoupled ceiling.'),
-      },
-      'masonry-aac': {
-        cause: t('Duvardan geçen ses malzemeye ve ek yerlerine bağlıdır. Gazbeton tek başına yüksek yalıtım sağlamaz.', 'Sound through the wall depends on the material and its joints. AAC alone does not insulate highly.'),
-        approach: t('Ek yerlerini kapatır, iç kabuğu ayrık iskeletle kurarız.', 'We seal the joints and build the inner shell on a separate frame.'),
-      },
-    },
-    solutions: [
-      {
-        id: 'room-in-room',
-        icon: 'box',
-        title: t('Oda içinde oda', 'Room-in-room'),
-        summary: t('Ana yapıdan ayrık, elastik mesnetli iç kabuk.', 'An inner shell decoupled from the main structure on resilient bearings.'),
-        detail: t(
-          'Duvarı, tavanı ve döşemesi ana yapıya sert bağlanmayan ikinci bir oda. Ne kadar yer kaplayacağı keşifte belirlenir.',
-          'A second room whose walls, ceiling and floor are not rigidly connected to the main structure. How much space it takes is decided during the survey.',
-        ),
-        terms: [term.massSpringMass, term.lowFrequency],
-      },
-      {
-        id: 'floating-floor',
-        icon: 'layers',
-        title: t('Yüzer döşeme', 'Floating floor'),
-        summary: t('Zemini yapıdan elastik katmanla ayıran döşeme.', 'A floor separated from the structure by a resilient layer.'),
-        detail: t(
-          'Üst katman taşıyıcıdan ve duvarlardan mekanik olarak ayrılır. Kenarlarda duvarlarla temas olmaması (kenar bandı) çok önemlidir.',
-          'The top layer is mechanically separated from the structure and the walls. No contact with the walls at the edges (edge strip) is essential.',
-        ),
-        terms: [term.floatingFloor, term.edgeStrip],
-      },
-      {
-        id: 'double-shell',
-        icon: 'square-stack',
-        title: t('Çift kabuk', 'Double shell'),
-        summary: t('Duvar ve tavanda birbirine değmeyen iki ayrı katman.', 'Two separate layers on walls and ceiling that never touch.'),
-        detail: t(
-          'İki katman sert bir bağlantıyla birleşirse ses oradan geçer ve avantaj kaybolur.',
-          'If the two layers are joined by a rigid connection, sound passes through it and the advantage is lost.',
-        ),
-        terms: [term.massSpringMass, term.soundBridge],
-      },
-      {
-        id: 'doors-ventilation',
-        icon: 'wind',
-        title: t('Kapı ve havalandırma detayları', 'Door and ventilation details'),
-        summary: t('Ses en kolay sızıntıdan geçer: kapı, menfez ve kanal detayları.', 'Sound escapes through leaks first: door, vent and duct details.'),
-        detail: t(
-          'Kapı altındaki boşluk ya da bir menfez gibi küçük açıklıklar bile yalıtımı belirgin biçimde düşürür. Sızdırmazlık, yalıtım kadar önemlidir.',
-          'Even small openings such as the gap under a door or a vent noticeably reduce insulation. Airtightness matters as much as insulation.',
-        ),
-        terms: [term.weakLinks],
-      },
-    ],
-    // Brief §5.4. TODO(client S15): confirm the single-contract partner model.
-    note: t(
-      'Yalıtım bizim işimiz. Oda içi akustik kalitesi (yankı, ses dengesi) için uzman ortaklarımızla tek sözleşme içinde çözüm sunuyoruz.',
-      'Insulation is our job. For in-room acoustic quality (reverberation, tonal balance) we offer a solution with specialist partners under a single contract.',
-    ),
-    packages: [],
-    process: [
-      { title: step.survey, body: t('Odayı, yapıyı ve sesin yolunu yerinde inceler, ölçeriz.', 'We inspect and measure the room, the structure and the sound path on site.') },
-      { title: step.design, body: t('Yapıya ve hedefe uygun katmanları seçeriz.', 'We choose layers for the structure and the target.') },
-      { title: step.install, body: t('Kapı ve havalandırma detayları dahil uygularız.', 'We install everything, door and ventilation details included.') },
-      { title: step.verify, body: t('Uygulama sonrası kontrol eder, gerektiğinde ölçeriz.', 'We check after installation and measure where needed.') },
-    ],
-    promise: standardPromise,
-    formId: 'engineering-v1',
-  },
-  {
-    id: 'commercial',
-    slug: 'ticari-mekanlar',
-    order: 4,
-    icon: 'store',
-    label: t('Ticari & Büyük Mekânlar', 'Commercial & Large Venues'),
-    teaser: t(
-      'Mekânınızın hem komşuya hem kulağa iyi gelmesi: yalıtım bizim işimiz, mekân akustiği uzman ortaklarımızla. Tek sözleşme, tek muhatap.',
-      'A venue that suits both the neighbours and the ear: insulation is our job, room acoustics with specialist partners. One contract, one contact.',
-    ),
-    hero: {
-      title: t('Mekânınız hem komşuya hem kulağa iyi gelsin.', 'Make your venue easy on the neighbours and on the ear.'),
-      // Brief §2. TODO(client S15): confirm the single-contract partner model.
-      subtitle: t(
-        'Yalıtımı kendimiz yapıyoruz. Mekân akustiği tasarımını uzman ortaklarımızla, tek sözleşme ve tek muhatapla yürütüyoruz.',
-        'We do the insulation ourselves. Room acoustic design is delivered with specialist partners, under one contract and one point of contact.',
-      ),
-    },
-    problems: [
-      { id: 'restaurant-bar', icon: 'utensils', title: t('Restoran, kafe, bar', 'Restaurant, café, bar'), summary: t('Müzik ve kalabalık sesi komşuya gidiyor, içeride konuşma zorlaşıyor.', 'Music and crowd noise reach the neighbours, and conversation gets hard inside.') },
-      { id: 'office-meeting', icon: 'briefcase', title: t('Ofis ve toplantı odası', 'Office and meeting room'), summary: t('Konuşmalar yan odadan duyuluyor, gizlilik kalmıyor.', 'Conversations are heard next door, so privacy is lost.') },
-      { id: 'hall', icon: 'theater', title: t('Konferans, kültür merkezi, salon', 'Conference, cultural centre, hall'), summary: t('Büyük hacimde hem yalıtım hem anlaşılırlık önemli.', 'Large rooms need both insulation and speech clarity.') },
-      { id: 'hotel-hospital', icon: 'bed', title: t('Otel ve hastane', 'Hotel and hospital'), summary: t('Odalar arası ses ve tesisat sesi dinlenmeyi bozuyor.', 'Room-to-room and services noise disturbs rest.') },
-    ],
-    cause: {
-      text: t(
-        'Müzik ve kalabalık sesi havadan, ekipman titreşimi yapı üzerinden komşuya geçer. İçeride ise sert yüzeyler yankı yapar ve konuşmayı zorlaştırır. Bu ikincisi yalıtım değil, mekân akustiği konusudur.',
-        'Music and crowd noise reach the neighbours through the air, equipment vibration through the structure. Inside, hard surfaces cause reverberation and make conversation difficult. That second issue is room acoustics, not insulation.',
-      ),
-      terms: [term.insulationVsAbsorption, term.airborneImpact],
-      diagram: 'venue',
-      parts: [
-        { label: t('Müzik ve kalabalık sesi komşuya', 'Music and crowd noise to the neighbours'), term: term.airborneImpact },
-        { label: t('Duvar ve tavan yalıtımı', 'Wall and ceiling insulation'), term: term.massSpringMass },
-        { label: t('Ekipman takozu', 'Equipment mounts'), term: term.mount },
-        { label: t('İçeride yankı: mekân akustiği', 'Reverberation inside: room acoustics'), term: term.insulationVsAbsorption },
-      ],
-    },
-    approach: t(
-      'Yalıtımı (duvar, döşeme, tavan katmanları ve ekipman izolasyonu) kendimiz yaparız. Mekân akustiğini uzman ortaklarımızla, tek sözleşme ve tek muhatapla yürütürüz.',
-      'We do the insulation ourselves (wall, floor and ceiling layers and equipment isolation). Room acoustics is delivered with specialist partners, under one contract and one point of contact.',
+      'Yalıtımı (duvar, döşeme, tavan katmanları, oda içinde oda, ekipman izolasyonu) ve mekân içi yankı kontrolünü tek planda ele alırız. Katmanları yapıya ve mekânın kullanımına göre seçeriz.',
+      'We handle insulation (wall, floor and ceiling layers, room-in-room, equipment isolation) and reverberation control inside the space in one plan. Layers are chosen for the building and how the space is used.',
     ),
     variants: {
       concrete: {
@@ -690,6 +470,17 @@ const doorList: DoorInput[] = [
     },
     solutions: [
       {
+        id: 'room-in-room',
+        icon: 'box',
+        title: t('Oda içinde oda', 'Room-in-room'),
+        summary: t('Ana yapıdan ayrık, elastik mesnetli iç kabuk.', 'An inner shell decoupled from the main structure on resilient bearings.'),
+        detail: t(
+          'Duvarı, tavanı ve döşemesi ana yapıya sert bağlanmayan ikinci bir oda. Ne kadar yer kaplayacağı keşifte belirlenir.',
+          'A second room whose walls, ceiling and floor are not rigidly connected to the main structure. How much space it takes is decided during the survey.',
+        ),
+        terms: [term.massSpringMass, term.lowFrequency],
+      },
+      {
         id: 'walls-ceilings',
         icon: 'brick-wall',
         title: t('Duvar ve tavanda ayrık katman', 'Decoupled wall and ceiling layers'),
@@ -708,6 +499,17 @@ const doorList: DoorInput[] = [
         terms: [term.floatingFloor],
       },
       {
+        id: 'doors-ventilation',
+        icon: 'wind',
+        title: t('Kapı ve havalandırma detayları', 'Door and ventilation details'),
+        summary: t('Ses en kolay sızıntıdan geçer: kapı, menfez ve kanal detayları.', 'Sound escapes through leaks first: door, vent and duct details.'),
+        detail: t(
+          'Kapı altındaki boşluk ya da bir menfez gibi küçük açıklıklar bile yalıtımı belirgin biçimde düşürür. Sızdırmazlık, yalıtım kadar önemlidir.',
+          'Even small openings such as the gap under a door or a vent noticeably reduce insulation. Airtightness matters as much as insulation.',
+        ),
+        terms: [term.weakLinks],
+      },
+      {
         id: 'machinery',
         icon: 'fan',
         title: t('Ekipman titreşimi', 'Equipment vibration'),
@@ -719,19 +521,24 @@ const doorList: DoorInput[] = [
         id: 'room-acoustics',
         icon: 'audio-waveform',
         title: t('Mekân akustiği', 'Room acoustics'),
-        summary: t('Yankı ve anlaşılırlık için uzman ortaklarımızla, tek sözleşme içinde.', 'Reverberation and clarity with specialist partners, within one contract.'),
+        summary: t('Yankı kontrolü ve konuşma anlaşılırlığı için emici ve dağıtıcı yüzeyler.', 'Absorbent and diffusing surfaces for reverberation control and speech clarity.'),
         detail: t(
-          'Yankı, yalıtımla değil emici yüzeylerle azaltılır. Bu tasarımı uzman ortaklarımızla, tek sözleşme ve tek muhatapla yürütürüz.',
-          'Reverberation is reduced with absorbent surfaces, not with insulation. This design is delivered with specialist partners, under one contract and one point of contact.',
+          'Yankı, yalıtımla değil emici yüzeylerle azaltılır. Akustik sünger gibi malzemeler oda içi yansımayı kontrol eder; komşuya karşı ses yalıtımı yerine geçmez.',
+          'Reverberation is reduced with absorbent surfaces, not with insulation. Materials such as acoustic foam control in-room reflections; they do not replace sound insulation against a neighbour.',
         ),
         terms: [term.insulationVsAbsorption],
       },
     ],
+    // TODO(abi S15): confirm which in-room acoustic designs are done with partners.
+    note: t(
+      'Oda içi akustik tasarımında (yankı, ses dengesi) gerektiğinde uzman çözüm ortaklarımızla birlikte çalışırız.',
+      'For in-room acoustic design (reverberation, tonal balance) we work with specialist partners where needed.',
+    ),
     packages: [],
     process: [
-      { title: step.survey, body: t('Mekânı, komşu sınırlarını ve ses kaynaklarını inceler, ölçeriz.', 'We inspect and measure the venue, its neighbours and the noise sources.') },
-      { title: step.design, body: t('Yalıtımı ve gerekiyorsa mekân akustiğini tek planda kurgularız.', 'Insulation and, if needed, room acoustics in one plan.') },
-      { title: step.install, body: t('İşletmenizin çalışma düzenine göre planlarız.', 'Scheduled around your business hours.') },
+      { title: step.survey, body: t('Mekânı, komşu sınırlarını ve ses kaynaklarını inceler, ölçeriz.', 'We inspect and measure the space, its neighbours and the noise sources.') },
+      { title: step.design, body: t('Yalıtımı ve mekân akustiğini tek planda kurgularız.', 'Insulation and room acoustics in one plan.') },
+      { title: step.install, body: t('Kapı ve havalandırma detayları dahil, işletmenizin çalışma düzenine göre uygularız.', 'We install everything, door and ventilation details included, around your opening hours.') },
       { title: step.verify, body: t('Uygulama sonrası kontrol eder, gerektiğinde ölçeriz.', 'We check after installation and measure where needed.') },
     ],
     promise: standardPromise,
@@ -740,3 +547,15 @@ const doorList: DoorInput[] = [
 ];
 
 export const doors: DoorInput[] = doorList.map((door) => ({ ...door, faqs: doorFaqs[door.id] }));
+
+/**
+ * Retired door URLs (five-door lobby, ADR-0013) → current door slug. The web build
+ * renders a redirect page for each (meta refresh + canonical + noindex), also for
+ * `<old>/kesif/` (ADR-0021).
+ */
+export const legacyDoorSlugs: Readonly<Record<string, string>> = {
+  'ev-konut': 'yapi-akustigi',
+  'insaat-projeler': 'yapi-akustigi',
+  'studyo-sinema': 'ticari-ozel-mekan',
+  'ticari-mekanlar': 'ticari-ozel-mekan',
+};

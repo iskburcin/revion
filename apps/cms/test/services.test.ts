@@ -1,14 +1,14 @@
 import { createLogger, createMemoryTransport } from '@zarf/logger';
 import { formDefinitionSchema } from '@zarf/schemas';
 import { describe, expect, it, vi } from 'vitest';
-import { homeownersForm } from '@zarf/content';
+import { buildingForm } from '@zarf/content';
 import { LeadIntakeService, type LeadStore, type NewLead } from '../src/services/lead-intake';
 import { LoggingLeadNotifier } from '../src/services/lead-notifier';
 import { ScanService } from '../src/services/scan';
 import { UploadService, type ObjectStorage, type UploadRecord, type UploadStore } from '../src/services/uploads';
 import type { VirusScanner } from '../src/lib/clamav';
 
-const form = formDefinitionSchema.parse(homeownersForm);
+const form = formDefinitionSchema.parse(buildingForm);
 const memory = createMemoryTransport();
 const logger = createLogger({ module: 'test', level: 'debug', transports: [memory] });
 
@@ -29,13 +29,13 @@ const validAnswers = {
 };
 const request = (answers: Record<string, unknown> = validAnswers, extra: Record<string, unknown> = {}) => ({
   clientFormId: '7f0c3f43-9a70-4e5a-9d4c-0b3a3f1e9a11',
-  submission: { formId: 'homeowners-v1', formVersion: 2, door: 'homeowners', locale: 'tr', answers, submittedAt: '2026-11-28T10:00:00Z', website: '', ...extra },
+  submission: { formId: 'building-v1', formVersion: 2, door: 'building', locale: 'tr', answers, submittedAt: '2026-11-28T10:00:00Z', website: '', ...extra },
 });
 
 function fakeLeadStore(overrides: Partial<LeadStore> = {}) {
   const created: NewLead[] = [];
   const store: LeadStore = {
-    findActiveForm: vi.fn(async (key) => (key === 'homeowners-v1' ? { id: 11, definition: form } : null)),
+    findActiveForm: vi.fn(async (key) => (key === 'building-v1' ? { id: 11, definition: form } : null)),
     findReferenceByClientFormId: vi.fn(async () => null),
     createLead: vi.fn(async (lead) => {
       created.push(lead);
@@ -52,9 +52,9 @@ describe('LoggingLeadNotifier (S24: no notification channel yet)', () => {
   it('logs the reference and door only, never contact data', async () => {
     const transport = createMemoryTransport();
     const log = createLogger({ module: 'notifier', level: 'debug', transports: [transport] });
-    await new LoggingLeadNotifier(log).leadReceived({ reference: 'RV-261211-ABCD', door: 'homeowners' });
+    await new LoggingLeadNotifier(log).leadReceived({ reference: 'RV-261211-ABCD', door: 'building' });
     const entry = transport.records.at(-1)!;
-    expect(entry).toMatchObject({ level: 'info', context: { reference: 'RV-261211-ABCD', door: 'homeowners' } });
+    expect(entry).toMatchObject({ level: 'info', context: { reference: 'RV-261211-ABCD', door: 'building' } });
     expect(JSON.stringify(transport.records)).not.toMatch(/phone|fullName|email/);
   });
 });
@@ -78,12 +78,12 @@ describe('LeadIntakeService', () => {
 
     expect(result).toEqual({ reference: 'RV-261128-ABCD', status: 'received', created: true });
     const lead = created[0]!;
-    expect(lead).toMatchObject({ fullName: 'Ayşe Yılmaz', phone: '0532 123 45 67', email: 'ayse@example.com', city: 'İstanbul', door: 'homeowners', formDefinition: 11, schemaVersion: 2, consentKvkkAt: '2026-11-28T10:00:00.000Z' });
+    expect(lead).toMatchObject({ fullName: 'Ayşe Yılmaz', phone: '0532 123 45 67', email: 'ayse@example.com', city: 'İstanbul', door: 'building', formDefinition: 11, schemaVersion: 2, consentKvkkAt: '2026-11-28T10:00:00.000Z' });
     expect(lead.answers).toEqual({ scenario: 'footsteps', noiseType: 'impact', buildingType: 'light-steel', direction: ['above'], channel: 'email', urgency: 'this-month' });
     expect(lead.privateAnswers).toEqual({ description: 'Gece 2’de başlıyor' });
     expect(store.claimUploads).toHaveBeenCalledWith(['up-1'], 99, '7f0c3f43-9a70-4e5a-9d4c-0b3a3f1e9a11');
     // Notification carries no PII.
-    expect(notify).toHaveBeenCalledWith({ reference: 'RV-261128-ABCD', door: 'homeowners' });
+    expect(notify).toHaveBeenCalledWith({ reference: 'RV-261128-ABCD', door: 'building' });
     expect(JSON.stringify(memory.records)).not.toContain('Ayşe');
   });
 
@@ -173,7 +173,7 @@ function fakeUploads(initial: UploadRecord[] = []) {
 }
 
 describe('UploadService', () => {
-  const presignBody = { policyId: 'homeowners', kind: 'png', size: 2048, type: 'image/png', draftId: '7f0c3f43-9a70-4e5a-9d4c-0b3a3f1e9a11' };
+  const presignBody = { policyId: 'building', kind: 'png', size: 2048, type: 'image/png', draftId: '7f0c3f43-9a70-4e5a-9d4c-0b3a3f1e9a11' };
 
   it('issues a policy-constrained presigned POST into quarantine', async () => {
     const { store, storage, records } = fakeUploads();
@@ -188,7 +188,8 @@ describe('UploadService', () => {
   it('rejects disallowed kinds, sizes, MIME mismatches and floods', async () => {
     const { store, storage } = fakeUploads();
     const service = new UploadService({ storage, store, bucket: 'b', logger, enqueueScan: vi.fn() });
-    await expect(service.presign({ ...presignBody, kind: 'dwg', type: '' })).rejects.toMatchObject({ status: 415 });
+    // Mechanical has no DWG in its policy (the building and commercial policies accept drawings).
+    await expect(service.presign({ ...presignBody, policyId: 'mechanical', kind: 'dwg', type: '' })).rejects.toMatchObject({ status: 415 });
     await expect(service.presign({ ...presignBody, size: 201 * 1024 * 1024 })).rejects.toMatchObject({ status: 413 });
     await expect(service.presign({ ...presignBody, type: 'text/html' })).rejects.toMatchObject({ code: 'type_mismatch' });
     await expect(service.presign({ ...presignBody, policyId: 'nope' })).rejects.toMatchObject({ code: 'unknown_policy' });

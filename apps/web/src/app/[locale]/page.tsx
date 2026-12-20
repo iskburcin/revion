@@ -14,6 +14,7 @@ import { Link } from '@/i18n/navigation';
 import { getContent } from '@/lib/content/static-repository';
 import { localBusinessJsonLd } from '@/lib/seo';
 import { knowledgeHref, ROUTES, whatsappHref, type KnowledgeKey } from '@/lib/site-links';
+import { doorTheme } from '@/lib/door-theme';
 
 const PROCESS = [
   { key: 'survey', icon: ClipboardCheck },
@@ -92,7 +93,7 @@ export default async function LobbyPage({ params }: { params: Promise<{ locale: 
           <h2 id="doors-title" className={sectionTitle}>{t('choose')}</h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
             {doors.map((door) => (
-              <li key={door.id} data-door={door.id}>
+              <li key={door.id} {...doorTheme(door.id)}>
                 <Link
                   href={`/${door.slug}`}
                   className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface p-6 shadow-card transition hover:-translate-y-1 hover:border-(--door) motion-reduce:hover:translate-y-0"

@@ -57,7 +57,7 @@ describe('<PreAnalysisForm> (shared form, both entry points)', () => {
   });
 
   it('opens the door named in ?kapi= and pre-fills step 1 from ?senaryo=&yapi=&ses=', async () => {
-    window.history.replaceState(null, '', `/?kapi=${content.getDoor('homeowners').slug}&senaryo=footsteps&yapi=light-steel&ses=impact`);
+    window.history.replaceState(null, '', `/?kapi=${content.getDoor('building').slug}&senaryo=footsteps&yapi=light-steel&ses=impact`);
     renderForm();
     await waitFor(() => expect(screen.getByRole('radio', { name: /üst kat ayak sesi/i })).toBeChecked());
     expect(screen.getByRole('radio', { name: /hafif çelik/i })).toBeChecked();
@@ -66,7 +66,7 @@ describe('<PreAnalysisForm> (shared form, both entry points)', () => {
 
   it('on a door page (/<door>/kesif) fixes the door and drops unknown query values', async () => {
     window.history.replaceState(null, '', '/?senaryo=<script>&yapi=unknown');
-    renderForm('homeowners');
+    renderForm('building');
     await screen.findByRole('heading', { name: 'Sorun nerede, nasıl bir ses?' });
     expect(screen.queryByTestId('door-picker')).toBeNull();
     expect(screen.queryByTestId('chosen-door')).toBeNull();

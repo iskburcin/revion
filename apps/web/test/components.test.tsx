@@ -33,7 +33,7 @@ const wrap = (ui: ReactNode) =>
   );
 
 describe('<FilesField>', () => {
-  const field = getContent().getForm('homeowners-v1').steps.find((s) => s.id === 'details')!.fields.find((f) => f.type === 'files')! as Extract<ReturnType<ReturnType<typeof getContent>['getForm']>['steps'][number]['fields'][number], { type: 'files' }>;
+  const field = getContent().getForm('building-v1').steps.find((s) => s.id === 'details')!.fields.find((f) => f.type === 'files')! as Extract<ReturnType<ReturnType<typeof getContent>['getForm']>['steps'][number]['fields'][number], { type: 'files' }>;
   const files = [
     { key: 'k1', owner: 'f', name: 'oda.png', type: 'image/png', size: 2048, kind: 'png', createdAt: '' },
     { key: 'k2', owner: 'f', name: 'kayit.m4a', type: 'audio/mp4', size: 4096, kind: 'm4a', createdAt: '' },

@@ -21,8 +21,8 @@ export interface SoundPathDef {
 }
 
 export const SOUND_PATHS: readonly SoundPathDef[] = [
-  { id: 'airborne', door: 'homeowners', scenario: 'neighbour-wall', noise: 'airborne', badge: { x: 37, y: 29 } },
-  { id: 'impact', door: 'homeowners', scenario: 'footsteps', noise: 'impact', badge: { x: 81, y: 52 } },
+  { id: 'airborne', door: 'building', scenario: 'neighbour-wall', noise: 'airborne', badge: { x: 37, y: 29 } },
+  { id: 'impact', door: 'building', scenario: 'footsteps', noise: 'impact', badge: { x: 81, y: 52 } },
   { id: 'vibration', door: 'mechanical', scenario: 'booster-pump', noise: 'machine', badge: { x: 37, y: 76 } },
 ];
 

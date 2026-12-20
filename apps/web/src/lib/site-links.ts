@@ -43,7 +43,7 @@ export function knowledgeHref(key: KnowledgeKey): string {
  * one-to-one to a noise type). Anything else is left for the visitor to pick.
  */
 const SCENARIOS: Partial<Record<DoorId, Partial<Record<NoiseType, string>>>> = {
-  homeowners: { impact: 'footsteps', airborne: 'neighbour-wall' },
+  building: { impact: 'footsteps', airborne: 'neighbour-wall' },
 };
 
 export function scenarioFor(door: DoorId, noise: NoiseType | null): string | null {

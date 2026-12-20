@@ -28,7 +28,7 @@ const wrap = (ui: ReactNode) =>
 
 const content = getContent();
 const doors = content.listDoors();
-const home = content.getDoor('homeowners');
+const home = content.getDoor('building');
 const scenarioIds = home.problems.map((p) => p.id);
 
 afterEach(() => window.history.replaceState(null, '', '/'));
@@ -44,7 +44,7 @@ describe('door content (brief §5 template)', () => {
   it('gives every door the 7-block data within the brief limits', () => {
     for (const door of doors) {
       expect(door.problems.length, door.id).toBeGreaterThanOrEqual(3);
-      expect(door.problems.length, door.id).toBeLessThanOrEqual(5);
+      expect(door.problems.length, door.id).toBeLessThanOrEqual(6);
       expect(door.solutions.length, door.id).toBeGreaterThanOrEqual(4);
       expect(door.solutions.length, door.id).toBeLessThanOrEqual(6);
       expect(door.faqs.length, door.id).toBeGreaterThanOrEqual(3);
@@ -73,8 +73,8 @@ describe('door content (brief §5 template)', () => {
     for (const door of doors) expect(door.showPackages, door.id).toBe(false);
   });
 
-  it('shows the building-type matrix on the İnşaat door only, with all six types', () => {
-    expect(doors.filter((d) => d.buildingMatrix).map((d) => d.id)).toEqual(['projects']);
+  it('shows the building-type matrix on the building-acoustics door only, with all six types', () => {
+    expect(doors.filter((d) => d.buildingMatrix).map((d) => d.id)).toEqual(['building']);
     expect(content.listBuildingTypes().map((t) => t.id)).toEqual([...KNOWN_BUILDING_TYPES]);
   });
 
@@ -96,7 +96,7 @@ describe('door content (brief §5 template)', () => {
   });
 
   it('no longer claims measurement reports (regression, S17)', () => {
-    const studio = JSON.stringify(content.getDoor('engineering').faqs);
+    const studio = JSON.stringify(content.getDoor('commercial').faqs);
     expect(studio).not.toMatch(/raporla/i);
   });
 
@@ -124,13 +124,13 @@ describe('door page islands', () => {
         </DoorFormLink>
       </>,
     );
-    expect(screen.getByRole('link', { name: 'form' })).toHaveAttribute('href', '/ev-konut/kesif');
+    expect(screen.getByRole('link', { name: 'form' })).toHaveAttribute('href', '/yapi-akustigi/kesif');
     const card = screen.getByRole('button', { name: /Üst kat ayak sesi/ });
     await user.click(card);
     expect(card).toHaveAttribute('aria-pressed', 'true');
     expect(window.location.search).toBe('?senaryo=footsteps');
     expect(screen.getByRole('status')).toHaveTextContent('Seçiminiz: Üst kat ayak sesi');
-    expect(screen.getByRole('link', { name: 'form' })).toHaveAttribute('href', '/ev-konut/kesif?senaryo=footsteps');
+    expect(screen.getByRole('link', { name: 'form' })).toHaveAttribute('href', '/yapi-akustigi/kesif?senaryo=footsteps');
     // Clicking again clears the choice.
     await user.click(card);
     expect(window.location.search).toBe('');
@@ -172,7 +172,7 @@ describe('door page islands', () => {
         form
       </DoorFormLink>,
     );
-    expect(screen.getByRole('link', { name: 'form' })).toHaveAttribute('href', '/ev-konut/kesif?senaryo=neighbour-wall');
+    expect(screen.getByRole('link', { name: 'form' })).toHaveAttribute('href', '/yapi-akustigi/kesif?senaryo=neighbour-wall');
   });
 
   it('drops invalid values from the URL on the next change and keeps unrelated params (security review)', async () => {

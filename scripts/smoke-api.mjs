@@ -26,7 +26,7 @@ const post = async (path, body, h = headers) => {
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
 
 const clientFormId = randomUUID();
-const presign = await post('/uploads/presign', { policyId: 'homeowners', kind: 'png', size: png.length, type: 'image/png', draftId: clientFormId });
+const presign = await post('/uploads/presign', { policyId: 'building', kind: 'png', size: png.length, type: 'image/png', draftId: clientFormId });
 check('presign returns a quarantine upload', presign.status === 201 && presign.body.fields?.key?.startsWith('quarantine/'), `status ${presign.status}`);
 
 const form = new FormData();
@@ -39,9 +39,9 @@ const complete = await post('/uploads/complete', { uploadId: presign.body.upload
 check('complete queues the virus scan', complete.status === 200 && complete.body.status === 'pending', JSON.stringify(complete.body));
 
 const submission = {
-  formId: 'homeowners-v1',
+  formId: 'building-v1',
   formVersion: 2,
-  door: 'homeowners',
+  door: 'building',
   locale: 'tr',
   submittedAt: new Date().toISOString(),
   website: '',
@@ -78,14 +78,14 @@ const spam = await post('/lead-intake', { submission: { ...submission, website: 
 check('honeypot rejected', spam.status === 400);
 
 // Someone else's upload id must not be claimable from another draft (file hijacking).
-const victim = await post('/uploads/presign', { policyId: 'homeowners', kind: 'png', size: png.length, type: 'image/png', draftId: randomUUID() });
+const victim = await post('/uploads/presign', { policyId: 'building', kind: 'png', size: png.length, type: 'image/png', draftId: randomUUID() });
 const hijack = await post('/lead-intake', {
   clientFormId: randomUUID(),
   submission: { ...submission, answers: { ...submission.answers, attachments: [{ id: victim.body.uploadId, name: 'x.png', size: png.length, type: 'image/png', kind: 'png' }] } },
 });
 check('foreign upload ids are refused', hijack.status === 422 && hijack.body.error === 'invalid_uploads', JSON.stringify(hijack.body));
 
-const html = await post('/uploads/presign', { policyId: 'homeowners', kind: 'png', size: 10, type: 'text/html', draftId: clientFormId });
+const html = await post('/uploads/presign', { policyId: 'building', kind: 'png', size: 10, type: 'text/html', draftId: clientFormId });
 check('MIME mismatch rejected at presign', html.status === 415);
 
 // The scan job runs every minute (Payload jobs autoRun); poll the scan result via the

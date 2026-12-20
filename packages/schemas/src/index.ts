@@ -11,3 +11,6 @@ export * from './taxonomy';
 export * from './building-type-page';
 export * from './knowledge';
 export * from './pre-analysis';
+export * from './content-flags';
+export * from './legal-page';
+export * from './case-scenario';

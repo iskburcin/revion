@@ -5,16 +5,17 @@
  */
 export { postsEn } from './blog/posts-en';
 export { postsTr } from './blog/posts-tr';
-export { doors } from './doors';
+export { doors, legacyDoorSlugs } from './doors';
 export {
+  buildingForm,
   commercialForm,
-  engineeringForm,
-  homeownersForm,
   mechanicalForm,
   preAnalysisForm,
   preAnalysisForms,
-  projectsForm,
 } from './forms/pre-analysis';
+export { contentFlags } from './flags';
+export { legalPages } from './legal-pages';
+export { caseScenarios } from './cases';
 export { brandIcon, brandWordmark } from './brand';
 export { siteConfig } from './site';
 export { t } from './helpers';

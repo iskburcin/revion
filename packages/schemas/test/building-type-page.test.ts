@@ -12,7 +12,7 @@ const valid = {
   problem: l('Kütle az.'),
   solutionDirection: [l('Profillerin ayrıştırılması')],
   summary: { problem: l('Az kütle'), approach: l('Ayrıştırma') },
-  relatedDoors: ['homeowners'],
+  relatedDoors: ['building'],
   seo: { title: l('Başlık'), description: l('Açıklama') },
 };
 

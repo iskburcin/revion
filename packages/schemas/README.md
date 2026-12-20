@@ -6,10 +6,13 @@ Used by the web app today and by the Payload CMS / API in phase 2.
 | Module | What it defines |
 |---|---|
 | `i18n.ts` | `LOCALES` (`tr` default, `en`), `LocalizedString`, `localize()` |
-| `door.ts` | The five lobby doors and the 7-block door page (ADR-0017): scenario cards (`problems`), cause + example drawing, `approach`, door × building-type `variants` with `resolveDoorText()` fallback, solution layers with detail and "?" `terms`, promise box, FAQ with `knowledgeSlug`, `showPackages` / `buildingMatrix` flags |
+| `door.ts` | The three service doors (`DOOR_IDS`, ADR-0021) with `scope`, the retired ids (`LEGACY_DOOR_MAP`, `resolveDoorId()`) and the 7-block door page (ADR-0017): scenario cards (`problems`), cause + example drawing, `approach`, door × building-type `variants` with `resolveDoorText()` fallback, solution layers with detail and "?" `terms`, promise box, FAQ with `knowledgeSlug`, `showPackages` / `buildingMatrix` flags |
 | `door-query.ts` | URL contract door page → form: `?senaryo=` / `?yapi=` / `?ses=` (`DOOR_QUERY`, `parseDoorQuery`, `doorFormHref`); unknown values are dropped |
 | `blog.ts` | Blog post front-matter + body |
-| `site.ts` | Company/contact info, map location, social links (https only) |
+| `site.ts` | Company identity (activity line, tax office, optional 10-digit VKN — TCKN rejected for KVKK — and domain), slogan placements (`sloganAllowed()`), contact, map location, social links (https only) |
+| `content-flags.ts` | Owner-switched flags: payment badges, instalments, verified accredited partner; `readContentFlags()` accessor, all off by default (ADR-0021) |
+| `legal-page.ts` | Corporate/legal pages: 9 slugs, version, effective date, Markdown body, `draft`/`lawyer-approved` (approval needs a date and no `TODO(hukuk)`) |
+| `case-scenario.ts` | Case cards problem → application → result; `illustrative` vs `real` (real needs recorded permission) |
 | `form-definition.ts` | Data-driven stepper forms: steps, fields (`choice`, `text`, `textarea`, `number`, `email`, `tel`, `files`, `consent`), inline guides, `pii` flag |
 | `taxonomy.ts` | Shared vocabulary: `BUILDING_TYPES`, `NOISE_TYPES` (ADR-0013) |
 | `building-type-page.ts` | Building-type page content (brief §6): problem → solution direction → watch-outs → measurement, matrix summary, SEO; `KnownBuildingType` (ADR-0014) |

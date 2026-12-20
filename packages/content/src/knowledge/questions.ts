@@ -429,8 +429,8 @@ export const knowledgeQuestions: KnowledgeQuestion[] = [
       "For airborne sound, a controlled test sound is played through a loudspeaker in one room, and the sound level is measured both in this room and in the adjacent room.",
     ),
     details: t(
-      "İki seviye arasındaki fark, alıcı odanın yankı süresine göre düzeltilir. Darbe sesi için standart bir darbe makinesi üst katta çalıştırılır, alt katta ses seviyesi ölçülür ve yine yankı süresine göre düzeltilir. Sahada bu ölçümler TS EN ISO 16283-1 (havadan gelen ses) ve TS EN ISO 16283-2 (darbe sesi) standartlarına göre yapılır. Sonuçlar TS EN ISO 717-1 ve 717-2’ye göre tek sayıya çevrilir. Yalıtım işinden önce ve sonra aynı noktalardan ölçüm alınarak sonuç karşılaştırılır. Yerinde ölçümlerimizi 1. sınıf ses ölçüm cihazlarıyla yapıyoruz. Resmî belge gereken durumlarda ölçüm, TÜRKAK akreditasyonlu laboratuvar ortaklarımızla yapılır.",
-      "The difference between the two levels is corrected for the reverberation time of the receiving room. For impact sound, a standard tapping machine is run on the floor above, the sound level is measured on the floor below, and again corrected for reverberation time. On site, these measurements are carried out according to TS EN ISO 16283-1 (airborne sound) and TS EN ISO 16283-2 (impact sound). The results are converted into a single number according to TS EN ISO 717-1 and 717-2. The result is compared by measuring at the same points before and after the insulation work. We carry out our on-site measurements with class 1 sound measuring instruments. Where an official document is required, the measurement is carried out with our TÜRKAK-accredited laboratory partners.",
+      "İki seviye arasındaki fark, alıcı odanın yankı süresine göre düzeltilir. Darbe sesi için standart bir darbe makinesi üst katta çalıştırılır, alt katta ses seviyesi ölçülür ve yine yankı süresine göre düzeltilir. Sahada bu ölçümler TS EN ISO 16283-1 (havadan gelen ses) ve TS EN ISO 16283-2 (darbe sesi) standartlarına göre yapılır. Sonuçlar TS EN ISO 717-1 ve 717-2’ye göre tek sayıya çevrilir. Yalıtım işinden önce ve sonra aynı noktalardan ölçüm alınarak sonuç karşılaştırılır. Yerinde ölçümlerimizi 1. sınıf ses ölçüm cihazlarıyla yapıyoruz. Resmî belge gereken durumlarda ölçüm, akredite ölçüm kuruluşlarıyla yapılır.",
+      "The difference between the two levels is corrected for the reverberation time of the receiving room. For impact sound, a standard tapping machine is run on the floor above, the sound level is measured on the floor below, and again corrected for reverberation time. On site, these measurements are carried out according to TS EN ISO 16283-1 (airborne sound) and TS EN ISO 16283-2 (impact sound). The results are converted into a single number according to TS EN ISO 717-1 and 717-2. The result is compared by measuring at the same points before and after the insulation work. We carry out our on-site measurements with class 1 sound measuring instruments. Where an official document is required, the measurement is carried out with accredited measurement bodies.",
     ),
     related: ["rw-dntw-lntw-gostergeler", "yanki-suresi", "olcum-cihazlari"],
     updatedAt: UPDATED_AT,
@@ -459,8 +459,8 @@ export const knowledgeQuestions: KnowledgeQuestion[] = [
       "An accredited measurement is one where the competence of the laboratory performing it is certified by an independent body.",
     ),
     details: t(
-      "Türkiye’de akreditasyonu TÜRKAK verir, deney ve ölçüm laboratuvarları için temel standart TS EN ISO/IEC 17025’tir. Hukuki uyuşmazlık, yönetmelik ya da şartname gereği resmî belge gereken durumlarda istenir. Çoğu yalıtım kararı için yerinde ölçüm yeterlidir. Akredite ölçüm gerekiyorsa TÜRKAK akreditasyonlu laboratuvar ortaklarımızla ölçümü birlikte planlarız.",
-      "In Türkiye, accreditation is granted by TÜRKAK; the basic standard for testing and measurement laboratories is TS EN ISO/IEC 17025. It is required when an official document is needed because of a legal dispute, a regulation or a specification. For most insulation decisions, an on-site measurement is enough. If an accredited measurement is needed, we plan it together with our TÜRKAK-accredited laboratory partners.",
+      "Türkiye’de akreditasyonu TÜRKAK verir, deney ve ölçüm laboratuvarları için temel standart TS EN ISO/IEC 17025’tir. Hukuki uyuşmazlık, yönetmelik ya da şartname gereği resmî belge gereken durumlarda istenir. Çoğu yalıtım kararı için yerinde ölçüm yeterlidir. Akredite ölçüm gerekiyorsa akredite ölçüm kuruluşlarıyla ölçümü birlikte planlarız.",
+      "In Türkiye, accreditation is granted by TÜRKAK; the basic standard for testing and measurement laboratories is TS EN ISO/IEC 17025. It is required when an official document is needed because of a legal dispute, a regulation or a specification. For most insulation decisions, an on-site measurement is enough. If an accredited measurement is needed, we plan it together with accredited measurement bodies.",
     ),
     related: ["olcum-cihazlari", "ses-olcumu-nasil-yapilir", "ses-yalitimi-yonetmeligi"],
     updatedAt: UPDATED_AT,
@@ -474,8 +474,8 @@ export const knowledgeQuestions: KnowledgeQuestion[] = [
       "We carry out our on-site measurements with class 1 sound level meters.",
     ),
     details: t(
-      "1. sınıf, IEC 61672-1 sınıflandırmasında doğruluk ve frekans aralığı toleransları daha sıkı olan cihaz sınıfıdır ve bina akustiği ölçümlerinde kullanılır. Resmî belge gereken durumlarda ölçüm, TÜRKAK akreditasyonlu laboratuvar ortaklarımızla yapılır.",
-      "Class 1 is the instrument class in the IEC 61672-1 classification with tighter tolerances for accuracy and frequency range, and it is used for building acoustics measurements. Where an official document is required, the measurement is carried out with our TÜRKAK-accredited laboratory partners.",
+      "1. sınıf, IEC 61672-1 sınıflandırmasında doğruluk ve frekans aralığı toleransları daha sıkı olan cihaz sınıfıdır ve bina akustiği ölçümlerinde kullanılır. Resmî belge gereken durumlarda ölçüm, akredite ölçüm kuruluşlarıyla yapılır.",
+      "Class 1 is the instrument class in the IEC 61672-1 classification with tighter tolerances for accuracy and frequency range, and it is used for building acoustics measurements. Where an official document is required, the measurement is carried out with accredited measurement bodies.",
     ),
     related: ["ses-olcumu-nasil-yapilir", "akredite-olcum", "desibel-nedir"],
     updatedAt: UPDATED_AT,
