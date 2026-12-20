@@ -40,22 +40,25 @@ check('complete queues the virus scan', complete.status === 200 && complete.body
 
 const submission = {
   formId: 'homeowners-v1',
-  formVersion: 1,
+  formVersion: 2,
   door: 'homeowners',
   locale: 'tr',
   submittedAt: new Date().toISOString(),
   website: '',
+  // Shared pre-analysis form v2 (ADR-0018): field ids from @revion/content forms/pre-analysis.ts.
   answers: {
-    rooms: ['bedroom'],
-    source: ['ceiling'],
+    scenario: 'footsteps',
     noiseType: 'impact',
-    wallType: 'solid',
-    details: 'Smoke test — gece ayak sesi',
+    buildingType: 'concrete',
+    description: 'Smoke test — gece ayak sesi',
+    whenHeard: 'night',
     attachments: [{ id: presign.body.uploadId, name: 'oda.png', size: png.length, type: 'image/png', kind: 'png' }],
     fullName: 'Smoke Test',
     phone: '0532 000 00 00',
+    channel: 'email',
     email: 'smoke@example.com',
-    city: 'İstanbul',
+    city: 'Bursa / Karacabey',
+    urgency: 'this-month',
     kvkkConsent: true,
   },
 };
