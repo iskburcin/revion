@@ -26,3 +26,12 @@ Edit content here until the client takes over editing in the admin panel.
 - Only name, phone, city and KVKK consent are required (S29). The e-mail field is shown only for the e-mail channel (`showIf`, S26).
 - `forms/shared.ts`: guides, including the optional sound-meter tip (v1 Q42).
 - Change a question: edit the factory and bump `VERSION`, so old drafts are discarded and the CMS stores the new definition version with each lead.
+
+## Brand system (ADR-0020)
+`src/brand.ts` is the **logo vector master** and the brand colours, imported as `@zarf/content/brand`:
+- `brandWordmark` (geometry), `brandIcon`, `brandColors`;
+- the SVG builders `wordmarkSvg`, `wordmarkMarkup` and `iconSvg`.
+
+The website logo, the admin logo and the static files in `apps/web/public` (`brand/*.svg`, `icon*.svg`, `og-image.*`) are all drawn from it.
+
+After any change, run `pnpm --filter @zarf/web brand:assets` and commit the outputs. A drift test fails otherwise. Keep the file dependency-free and free of non-erasable TypeScript (no enums or namespaces), because the asset script imports it with Node's type stripping.

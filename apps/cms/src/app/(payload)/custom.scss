@@ -1,64 +1,64 @@
 /*
- * ZARF Akustik admin theme (ADR-0009): Payload's admin, dressed in the website's
- * design language — warm ivory/graphite neutrals, one amber/copper accent,
- * Inter for UI text, Fraunces for headings. Fonts are self-hosted (KVKK).
+ * ZARF Akustik admin theme (ADR-0009, brand system ADR-0020): Payload's admin,
+ * dressed in the website's design language — anthracite/paper neutrals
+ * (--color-base-*), one bordeaux accent (Payload's --color-success-* scale is
+ * its accent: buttons, focus, toggles), Inter for UI text and headings (its
+ * optical-size axis gives the display cut). Fonts are self-hosted (KVKK).
+ * Keep the anchors in sync with @zarf/content/brand `brandColors`.
  */
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/fraunces';
-@import '@fontsource/anton';
+@import '@fontsource-variable/inter/opsz.css';
 
 :root {
   --color-base-0: rgb(255, 255, 255);
-  --color-base-50: rgb(246, 244, 239);
-  --color-base-100: rgb(239, 236, 228);
-  --color-base-150: rgb(226, 221, 209);
-  --color-base-200: rgb(212, 207, 195);
-  --color-base-250: rgb(199, 193, 180);
-  --color-base-300: rgb(185, 179, 166);
-  --color-base-350: rgb(170, 165, 152);
-  --color-base-400: rgb(156, 150, 139);
-  --color-base-450: rgb(142, 136, 126);
-  --color-base-500: rgb(127, 122, 112);
-  --color-base-550: rgb(113, 112, 109);
-  --color-base-600: rgb(99, 101, 106);
-  --color-base-650: rgb(85, 91, 103);
-  --color-base-700: rgb(62, 68, 78);
-  --color-base-750: rgb(39, 44, 52);
-  --color-base-800: rgb(27, 31, 38);
-  --color-base-850: rgb(20, 23, 28);
-  --color-base-900: rgb(12, 14, 17);
-  --color-base-950: rgb(8, 10, 12);
-  --color-base-1000: rgb(5, 6, 7);
-  --color-success-0: rgb(255, 253, 248);
-  --color-success-50: rgb(253, 247, 236);
-  --color-success-100: rgb(248, 236, 214);
-  --color-success-150: rgb(244, 226, 191);
-  --color-success-200: rgb(239, 216, 173);
-  --color-success-250: rgb(235, 206, 156);
-  --color-success-300: rgb(230, 196, 138);
-  --color-success-350: rgb(224, 182, 115);
-  --color-success-400: rgb(217, 168, 92);
-  --color-success-450: rgb(201, 151, 72);
-  --color-success-500: rgb(185, 134, 52);
-  --color-success-550: rgb(162, 114, 40);
-  --color-success-600: rgb(138, 93, 28);
-  --color-success-650: rgb(125, 84, 25);
-  --color-success-700: rgb(112, 74, 22);
-  --color-success-750: rgb(99, 65, 20);
-  --color-success-800: rgb(86, 56, 17);
-  --color-success-850: rgb(69, 45, 15);
-  --color-success-900: rgb(53, 34, 12);
-  --color-success-950: rgb(36, 23, 10);
-  --color-success-1000: rgb(18, 11, 4);
+  --color-base-50: rgb(244, 242, 237);
+  --color-base-100: rgb(235, 232, 225);
+  --color-base-150: rgb(217, 213, 204);
+  --color-base-200: rgb(205, 201, 192);
+  --color-base-250: rgb(193, 189, 181);
+  --color-base-300: rgb(181, 177, 169);
+  --color-base-350: rgb(169, 166, 158);
+  --color-base-400: rgb(157, 154, 146);
+  --color-base-450: rgb(145, 142, 135);
+  --color-base-500: rgb(133, 130, 123);
+  --color-base-550: rgb(117, 115, 113);
+  --color-base-600: rgb(102, 101, 102);
+  --color-base-650: rgb(86, 86, 92);
+  --color-base-700: rgb(68, 68, 73);
+  --color-base-750: rgb(49, 49, 54);
+  --color-base-800: rgb(35, 35, 39);
+  --color-base-850: rgb(25, 25, 28);
+  --color-base-900: rgb(17, 17, 19);
+  --color-base-950: rgb(11, 11, 12);
+  --color-base-1000: rgb(5, 5, 6);
+  --color-success-0: rgb(255, 250, 251);
+  --color-success-50: rgb(251, 238, 240);
+  --color-success-100: rgb(247, 225, 229);
+  --color-success-150: rgb(244, 210, 216);
+  --color-success-200: rgb(240, 195, 203);
+  --color-success-250: rgb(238, 174, 186);
+  --color-success-300: rgb(235, 154, 168);
+  --color-success-350: rgb(236, 132, 149);
+  --color-success-400: rgb(236, 111, 130);
+  --color-success-450: rgb(210, 84, 104);
+  --color-success-500: rgb(184, 56, 77);
+  --color-success-550: rgb(163, 42, 62);
+  --color-success-600: rgb(142, 27, 46);
+  --color-success-650: rgb(129, 24, 41);
+  --color-success-700: rgb(116, 21, 36);
+  --color-success-750: rgb(103, 18, 32);
+  --color-success-800: rgb(90, 16, 28);
+  --color-success-850: rgb(76, 14, 24);
+  --color-success-900: rgb(61, 11, 19);
+  --color-success-950: rgb(44, 8, 14);
+  --color-success-1000: rgb(26, 4, 8);
   --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --rv-font-display: 'Fraunces Variable', Georgia, serif;
+  --rv-font-display: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Bordeaux (light) / crimson (dark), as the website's --accent. */
   --rv-accent: var(--color-success-600);
-  --rv-font-wordmark: 'Anton', Impact, 'Arial Black', sans-serif;
-  --rv-pulse: #f8395b;
   --rv-accent-ink: #ffffff;
   --rv-radius: 14px;
   --rv-radius-lg: 22px;
-  --rv-shadow: 0 1px 2px rgb(20 20 20 / 0.04), 0 8px 24px rgb(20 20 20 / 0.06);
+  --rv-shadow: 0 1px 2px rgb(25 25 27 / 0.04), 0 8px 24px rgb(25 25 27 / 0.06);
   --style-radius-s: 8px;
   --style-radius-m: 12px;
   --style-radius-l: 18px;
@@ -66,7 +66,7 @@
 
 html[data-theme='dark'] {
   --rv-accent: var(--color-success-400);
-  --rv-accent-ink: #14110a;
+  --rv-accent-ink: #111113;
   --rv-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
@@ -79,8 +79,9 @@ h3,
 .list-header h1,
 .collection-list__title {
   font-family: var(--rv-font-display);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  font-optical-sizing: auto;
 }
 
 /* ---------- Navigation ---------- */

@@ -122,11 +122,11 @@ export function inviteEmail(input: { link: string; inviterName: string; expiresA
   );
   const subject = 'ZARF Akustik yönetim paneline davet edildiniz';
   const text = `Merhaba,\n\n${input.inviterName} sizi ZARF Akustik yönetim paneline davet etti.\n\nŞifrenizi belirlemek için bağlantı (tek kullanımlık, ${until} tarihine kadar geçerli):\n${input.link}\n\nBu daveti beklemiyorsanız e-postayı yok sayabilirsiniz.`;
-  const html = `<div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:auto;color:#15171b">
+  const html = `<div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:auto;color:#19191b">
 <h1 style="font-family:Georgia,serif;font-weight:500">ZARF Akustik yönetim paneline davet</h1>
 <p><strong>${escapeHtml(input.inviterName)}</strong> sizi ZARF Akustik yönetim paneline davet etti.</p>
-<p><a href="${escapeHtml(input.link)}" style="display:inline-block;background:#8a5d1c;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none">Şifremi belirle</a></p>
-<p style="color:#555b67;font-size:13px">Bağlantı tek kullanımlıktır ve ${until} tarihine kadar geçerlidir. Bu daveti beklemiyorsanız e-postayı yok sayabilirsiniz.</p>
+<p><a href="${escapeHtml(input.link)}" style="display:inline-block;background:#8e1b2e;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none">Şifremi belirle</a></p>
+<p style="color:#56565c;font-size:13px">Bağlantı tek kullanımlıktır ve ${until} tarihine kadar geçerlidir. Bu daveti beklemiyorsanız e-postayı yok sayabilirsiniz.</p>
 </div>`;
   return { subject, text, html };
 }
