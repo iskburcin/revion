@@ -14,7 +14,7 @@ const script = readFileSync(resolve(__dirname, '../../../scripts/smoke-api.mjs')
 function smokeSubmission(): { formId: string; formVersion: number; answers: Record<string, unknown> } {
   const formId = /formId: '([^']+)'/.exec(script)?.[1] ?? '';
   const formVersion = Number(/formVersion: (\d+)/.exec(script)?.[1]);
-  const block = /answers: \{([\s\S]*?)\n  \},\n\};/.exec(script)?.[1] ?? '';
+  const block = /answers: \{([\s\S]*?)\n {2}\},\n\};/.exec(script)?.[1] ?? '';
   const answers: Record<string, unknown> = {};
   for (const [, key, raw] of block.matchAll(/^\s{4}(\w+): (.+),$/gm)) {
     if (key === 'attachments') continue; // needs a live upload id
