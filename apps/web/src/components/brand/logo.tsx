@@ -1,31 +1,32 @@
-import { brandWordmark as w } from '@zarf/content';
+import { brandWordmark as w } from '@zarf/content/brand';
 import { cn } from '@/lib/utils';
 
 /**
- * ZARF Akustik wordmark (interim Z0 mark, geometry in @zarf/content `brandWordmark`):
- * geometric "ZARF" (A without a crossbar) over letter-spaced "AKUSTİK" between thin rules.
- * Drawn with currentColor so it follows the theme's text colour.
+ * ZARF Akustik wordmark, drawn from the vector master in @zarf/content/brand
+ * (ADR-0020): filled "ZARF" (A without a crossbar) over letter-spaced "AKUSTİK"
+ * between thin rules. "ZARF" follows the theme's ink and the sub-line the
+ * theme's accent (bordeaux on light, crimson on dark); `tone="mono"` draws
+ * everything in currentColor (e.g. on a coloured band).
  */
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, tone = 'brand' }: { className?: string; tone?: 'brand' | 'mono' }) {
   return (
     <span className={cn('inline-flex items-center text-ink', className)} role="img" aria-label="ZARF Akustik">
-      <svg viewBox={w.viewBox} className="h-10 w-auto shrink-0" aria-hidden="true" focusable="false">
-        <path d={w.letters} fill="none" stroke="currentColor" strokeWidth={w.stroke} strokeLinejoin="bevel" />
-        {w.rules.map(([x1, y1, x2, y2]) => (
-          <line key={x1} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth={w.ruleStroke} />
-        ))}
-        <text
-          x={w.subline.x}
-          y={w.subline.y}
-          textAnchor="middle"
-          textLength={w.subline.length}
-          lengthAdjust="spacing"
-          fontSize={w.subline.size}
-          fontFamily="var(--font-inter), ui-sans-serif, system-ui, sans-serif"
-          fill="currentColor"
+      <svg viewBox={w.viewBox} className="h-9 w-auto shrink-0 sm:h-10" aria-hidden="true" focusable="false">
+        <path d={w.letters} fill="currentColor" />
+        <g
+          fill="none"
+          stroke={tone === 'mono' ? 'currentColor' : 'var(--accent)'}
+          strokeWidth={w.subline.stroke}
+          strokeLinecap="butt"
+          strokeLinejoin="miter"
         >
-          {w.subline.text}
-        </text>
+          {w.subline.glyphs.map((g) => (
+            <path key={g.x} transform={g.transform} d={g.d} />
+          ))}
+          {w.rules.map(([x1, y1, x2]) => (
+            <path key={x1} d={`M${x1} ${y1}H${x2}`} strokeWidth={w.ruleStroke} />
+          ))}
+        </g>
       </svg>
     </span>
   );

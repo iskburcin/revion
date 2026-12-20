@@ -4,22 +4,26 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design tokens. Every colour used in components comes from here, so both
- * themes stay consistent and WCAG AA contrast is checked in one place.
+ * Design tokens (Z1 brand system, ADR-0020). Every colour used in components
+ * comes from here, so both themes stay consistent and WCAG 2.2 AA contrast is
+ * checked in one place (apps/web/test/palette.test.ts). Brand colours mirror
+ * @zarf/content/brand `brandColors`: anthracite ink on off-white paper, one
+ * bordeaux accent (crimson on dark).
  */
 :root {
-  --bg: #f6f4ef;
+  --bg: #f4f2ed; /* paper */
   --surface: #ffffff;
-  --surface-2: #efece4;
-  --ink: #15171b;
-  --muted: #555b67;
-  --border: #e2ddd1;
-  --accent: #8a5d1c;
+  --surface-2: #ebe8e1;
+  --ink: #19191b; /* anthracite */
+  --muted: #56565c;
+  --border: #d9d5cc; /* decorative dividers and card edges */
+  --border-strong: #85827b; /* form control boundaries (>= 3:1) */
+  --accent: #8e1b2e; /* bordeaux */
   --accent-ink: #ffffff;
-  --focus: #2856c7;
+  --focus: #19191b; /* ink: distinct from the bordeaux selected state */
   --danger: #b42318;
-  --success: #1f7a4d;
-  /* Client decision: a single warm amber/copper accent for every door. */
+  --success: #1b6e45;
+  /* Doors share the single bordeaux accent (Z2/Z3 reduce doors to three). */
   --door-homeowners: var(--accent);
   --door-mechanical: var(--accent);
   --door-projects: var(--accent);
@@ -27,21 +31,22 @@
   --door-commercial: var(--accent);
   /* Signature image: one colour per sound path (graphics contrast >= 3:1 on surface). */
   --path-airborne: #2856c7;
-  --path-impact: #8a5d1c;
-  --path-vibration: #c0263f;
-  --shadow: 0 1px 2px rgb(20 20 20 / 0.04), 0 8px 24px rgb(20 20 20 / 0.06);
+  --path-impact: var(--accent);
+  --path-vibration: #0f766e;
+  --shadow: 0 1px 2px rgb(25 25 27 / 0.04), 0 8px 24px rgb(25 25 27 / 0.06);
 }
 
 .dark {
-  --bg: #0c0e11;
-  --surface: #14171c;
-  --surface-2: #1b1f26;
-  --ink: #ecebe6;
-  --muted: #a1a7b2;
-  --border: #272c34;
-  --accent: #d9a85c;
-  --accent-ink: #14110a;
-  --focus: #8fb0ff;
+  --bg: #111113; /* night */
+  --surface: #19191c;
+  --surface-2: #232327;
+  --ink: #f1eee7;
+  --muted: #a9a7a1;
+  --border: #313136;
+  --border-strong: #7a7880;
+  --accent: #ec6f82; /* crimson */
+  --accent-ink: #111113;
+  --focus: #f1eee7;
   --danger: #ff8a7a;
   --success: #5fd09a;
   --door-homeowners: var(--accent);
@@ -50,8 +55,8 @@
   --door-engineering: var(--accent);
   --door-commercial: var(--accent);
   --path-airborne: #8fb0ff;
-  --path-impact: #d9a85c;
-  --path-vibration: #ff7d93;
+  --path-impact: var(--accent);
+  --path-vibration: #4fd1c5;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
@@ -62,6 +67,7 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-focus: var(--focus);
@@ -72,12 +78,9 @@
   --color-door-projects: var(--door-projects);
   --color-door-engineering: var(--door-engineering);
   --color-door-commercial: var(--door-commercial);
+  /* One Swiss grotesk family: Inter, whose optical-size axis gives headings its display cut. */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-  --font-wordmark: var(--font-anton), Impact, 'Arial Black', sans-serif;
-  /* Official logo colours (client logo): the pulse stays red in both themes. */
-  --color-brand-pulse: #f8395b;
-  --color-brand-navy: #0c1830;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --shadow-card: var(--shadow);
 }
 
@@ -93,7 +96,17 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
+  }
+  /*
+   * Display type (Swiss hierarchy): semibold, tight tracking, the large optical
+   * size. Explicit `font-*` / `tracking-*` utilities still win (utilities layer).
+   */
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    font-optical-sizing: auto;
   }
   :focus-visible {
     outline: 2px solid var(--focus);
@@ -129,6 +142,8 @@
 }
 .prose-zarf h2 {
   font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   font-size: 1.6rem;
   margin: 2.2rem 0 0.8rem;
   line-height: 1.25;
@@ -160,7 +175,7 @@
   color: var(--muted);
   margin: 1.4rem 0;
   background: var(--surface-2);
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 4px 4px 0;
 }
 .prose-zarf a {
   color: var(--accent);

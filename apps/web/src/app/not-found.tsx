@@ -4,7 +4,7 @@ import { asset } from '@/lib/paths';
 export default function NotFound() {
   return (
     <html lang="tr">
-      <body style={{ fontFamily: 'system-ui, sans-serif', display: 'grid', placeItems: 'center', minHeight: '100vh', margin: 0, background: '#f6f4ef', color: '#15171b' }}>
+      <body style={{ fontFamily: 'system-ui, sans-serif', display: 'grid', placeItems: 'center', minHeight: '100vh', margin: 0, background: '#f4f2ed', color: '#19191b' }}>
         <main style={{ textAlign: 'center', padding: 24 }}>
           <h1 style={{ fontSize: 28 }}>Sayfa bulunamadı · Page not found</h1>
           <p>

@@ -1,6 +1,6 @@
 import { isLocale, localize, type Locale } from '@zarf/schemas';
 import type { Metadata, Viewport } from 'next';
-import { Anton, Fraunces, Inter } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
@@ -16,11 +16,9 @@ import { getContent } from '@/lib/content/static-repository';
 import { asset } from '@/lib/paths';
 import { pageMetadata } from '@/lib/seo';
 
-// Fonts are downloaded at build time and self-hosted (no runtime Google requests).
-const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap' });
-const fraunces = Fraunces({ subsets: ['latin', 'latin-ext'], variable: '--font-fraunces', display: 'swap' });
-// Logo wordmark only (heavy condensed, matches the official ZARF Akustik logo).
-const anton = Anton({ weight: '400', subsets: ['latin', 'latin-ext'], variable: '--font-anton', display: 'swap' });
+// One family (ADR-0020), downloaded at build time and self-hosted (no runtime
+// Google requests). The optical-size axis gives headings Inter's display cut.
+const inter = Inter({ subsets: ['latin', 'latin-ext'], axes: ['opsz'], variable: '--font-inter', display: 'swap' });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -28,8 +26,9 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f4ef' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c0e11' },
+    // Paper / night backgrounds (globals.css --bg, @zarf/content/brand brandColors).
+    { media: '(prefers-color-scheme: light)', color: '#f4f2ed' },
+    { media: '(prefers-color-scheme: dark)', color: '#111113' },
   ],
 };
 
@@ -56,7 +55,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = await getTranslations({ locale, namespace: 'whatsapp' });
 
   return (
-    <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${fraunces.variable} ${anton.variable}`}>
+    <html lang={locale} suppressHydrationWarning className={inter.variable}>
       <body className="min-h-screen antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider locale={locale} messages={messages}>

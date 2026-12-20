@@ -165,7 +165,7 @@ export function KnowledgeCenter({ items, categories }: { items: readonly Knowled
               placeholder={t('searchPlaceholder')}
               autoComplete="off"
               maxLength={100}
-              className="h-12 w-full rounded-full border border-border bg-bg pr-12 pl-12 text-base outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+              className="h-12 w-full rounded-full border border-border-strong bg-bg pr-12 pl-12 text-base outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
             />
             {query && (
               <button

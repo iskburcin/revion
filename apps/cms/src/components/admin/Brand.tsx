@@ -1,27 +1,20 @@
 /**
  * ZARF Akustik brand marks for the admin (login screen + navigation).
- * Same geometry as the website logo (@zarf/content `brandWordmark` / `brandIcon`).
+ * Same vector master as the website logo (@zarf/content/brand, ADR-0020).
  */
-import { brandIcon as icon, brandWordmark as w } from '@zarf/content';
+import { brandIcon as icon, brandWordmark as w } from '@zarf/content/brand';
 
 const Wordmark = ({ height }: { height: number }) => (
   <svg height={height} viewBox={w.viewBox} aria-hidden="true" style={{ flexShrink: 0 }}>
-    <path d={w.letters} fill="none" stroke="currentColor" strokeWidth={w.stroke} strokeLinejoin="bevel" />
-    {w.rules.map(([x1, y1, x2, y2]) => (
-      <line key={x1} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth={w.ruleStroke} />
-    ))}
-    <text
-      x={w.subline.x}
-      y={w.subline.y}
-      textAnchor="middle"
-      textLength={w.subline.length}
-      lengthAdjust="spacing"
-      fontSize={w.subline.size}
-      fontFamily="var(--font-body)"
-      fill="currentColor"
-    >
-      {w.subline.text}
-    </text>
+    <path d={w.letters} fill="currentColor" />
+    <g fill="none" stroke="var(--rv-accent)" strokeWidth={w.subline.stroke} strokeLinecap="butt" strokeLinejoin="miter">
+      {w.subline.glyphs.map((g) => (
+        <path key={g.x} transform={g.transform} d={g.d} />
+      ))}
+      {w.rules.map(([x1, y1, x2]) => (
+        <path key={x1} d={`M${x1} ${y1}H${x2}`} strokeWidth={w.ruleStroke} />
+      ))}
+    </g>
   </svg>
 );
 
@@ -55,11 +48,12 @@ export function Logo() {
 
 /** Small mark in the navigation (same as the favicon). */
 export function Icon() {
+  const x = (icon.size - 32 * icon.scale) / 2;
+  const y = (icon.size - 40 * icon.scale) / 2;
   return (
-    <svg width={28} height={28} viewBox={icon.viewBox} aria-label="ZARF Akustik">
-      <rect width="512" height="512" rx="96" fill={icon.background} />
-      <path d={icon.z} fill="none" stroke={icon.ink} strokeWidth={icon.zStroke} strokeLinejoin="bevel" />
-      <path d={icon.rule} fill="none" stroke={icon.accent} strokeWidth={icon.ruleStroke} />
+    <svg width={28} height={28} viewBox={icon.viewBox} role="img" aria-label="ZARF Akustik">
+      <rect width={icon.size} height={icon.size} rx={icon.radius} fill={icon.background} />
+      <path transform={`translate(${x} ${y}) scale(${icon.scale})`} d={icon.z} fill={icon.ink} />
     </svg>
   );
 }

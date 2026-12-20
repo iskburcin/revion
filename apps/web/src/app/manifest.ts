@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { brandColors } from '@zarf/content/brand';
 import { asset } from '@/lib/paths';
 
 export const dynamic = 'force-static';
@@ -12,8 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: asset('/tr/'),
     scope: asset('/'),
     display: 'standalone',
-    background_color: '#f6f4ef',
-    theme_color: '#15171b',
+    background_color: brandColors.paper,
+    theme_color: brandColors.anthracite,
     lang: 'tr',
     icons: [
       { src: asset('/icon.svg'), sizes: 'any', type: 'image/svg+xml', purpose: 'any' },

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "sideEffects": false,
-  "exports": { ".": "./src/index.ts" },
+  "exports": { ".": "./src/index.ts", "./brand": "./src/brand.ts" },
   "scripts": {
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"

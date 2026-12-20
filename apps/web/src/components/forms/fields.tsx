@@ -20,8 +20,8 @@ interface FieldProps<F extends FieldDefinition> {
 
 const inputClass = (error?: string) =>
   cn(
-    'w-full rounded-xl border bg-surface px-4 py-3 text-base text-ink placeholder:text-muted/70 transition focus:border-(--door) focus:outline-none',
-    error ? 'border-danger' : 'border-border',
+    'w-full rounded-xl border bg-surface px-4 py-3 text-base text-ink placeholder:text-muted transition focus:border-(--door)',
+    error ? 'border-danger' : 'border-border-strong',
   );
 
 const describedBy = (formId: string, field: FieldDefinition) => {
@@ -80,7 +80,7 @@ export function ChoiceField({ field, formId, value, error, onChange }: FieldProp
                 className={cn(
                   'mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center border transition',
                   field.multiple ? 'rounded-md' : 'rounded-full',
-                  isOn ? 'border-(--door) bg-(--door) text-white dark:text-bg' : 'border-border',
+                  isOn ? 'border-(--door) bg-(--door) text-white dark:text-bg' : 'border-border-strong',
                 )}
               >
                 {isOn && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
