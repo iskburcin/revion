@@ -1,4 +1,4 @@
-import type { TermRef } from '@revion/schemas';
+import type { TermRef } from '@zarf/schemas';
 import { t } from './helpers';
 
 /**

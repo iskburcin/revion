@@ -10,7 +10,7 @@ import {
   type FormDefinitionInput,
   type LocalizedString,
   type UrgencyLevel,
-} from '@revion/schemas';
+} from '@zarf/schemas';
 import { doors } from '../doors';
 import { t } from '../helpers';
 import { buildingTypeLabels, buildingTypeUnknownHint, noiseTypeLabels } from '../taxonomy';
@@ -222,7 +222,7 @@ function contactStep(withCompany: boolean) {
 interface PreAnalysisOptions {
   readonly id: string;
   readonly door: DoorId;
-  /** Upload policy in `@revion/storage` (file kinds per door). */
+  /** Upload policy in `@zarf/storage` (file kinds per door). */
   readonly policyId: string;
   /** Business doors ask for an optional company name. */
   readonly company?: boolean;

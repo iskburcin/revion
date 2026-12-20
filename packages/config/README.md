@@ -1,4 +1,4 @@
-# @revion/config
+# @zarf/config
 
 Shared TypeScript presets for every workspace package.
 

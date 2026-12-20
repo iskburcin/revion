@@ -1,5 +1,5 @@
-import { buildingTypeLabels, buildingTypeUnknownHint, noiseTypeLabels } from '@revion/content';
-import { BUILDING_TYPES, NOISE_TYPES, localize } from '@revion/schemas';
+import { buildingTypeLabels, buildingTypeUnknownHint, noiseTypeLabels } from '@zarf/content';
+import { BUILDING_TYPES, NOISE_TYPES, localize } from '@zarf/schemas';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
@@ -99,13 +99,13 @@ describe('signature image (brief §4.3a)', () => {
 });
 
 describe('lobby copy (brief §1, §4)', () => {
-  it('uses the brief hero and team language, no "mühendislerimiz"', () => {
+  it('uses the brief hero and team language, no "mühendis" forms (ZARF brand §3)', () => {
     expect(messages.lobby.hero.title).toBe('Duyduğunuz sesin yolunu bulur, ölçer ve keseriz.');
     expect(messages.lobby.team.body).toBe(
-      'Keşif, ölçüm ve uygulamayı kendimiz yürütüyoruz. Gerektiğinde konusunda uzman mühendislerle çalışıyoruz.',
+      'Keşif, ölçüm ve uygulamayı kendimiz yürütüyoruz. Gerektiğinde konusunda uzman çözüm ortaklarıyla çalışıyoruz.',
     );
     const all = JSON.stringify(messages.lobby).toLocaleLowerCase('tr');
-    for (const banned of ['mühendislerimiz', 'mühendis onaylı', 'garantili', 'sıfır ses', '%100']) expect(all).not.toContain(banned);
+    for (const banned of ['mühendis', 'garantili', 'sıfır ses', '%100']) expect(all).not.toContain(banned);
   });
 
   it('has a problem sentence for every door', () => {

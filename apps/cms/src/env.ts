@@ -13,7 +13,7 @@ const hex32 = z.string().regex(/^[0-9a-f]{64}$/i, 'must be 32 bytes as 64 hex ch
 export const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PAYLOAD_SECRET: devDefault(z.string().min(32), 'dev-only-payload-secret-change-me-0123456789'),
-  DATABASE_URL: devDefault(z.string().startsWith('postgres'), 'postgres://revion:revion_dev_password@localhost:5432/revion'),
+  DATABASE_URL: devDefault(z.string().startsWith('postgres'), 'postgres://zarf:zarf_dev_password@localhost:5432/zarf'),
   SERVER_URL: z.url().default('http://localhost:3501'),
   /** Comma-separated origins allowed to call the public API (the website). */
   ALLOWED_ORIGINS: z.string().default('http://localhost:3500'),
@@ -22,10 +22,10 @@ export const envSchema = z.object({
   /** Endpoint the BROWSER uses for presigned uploads (may differ from the internal one in Docker). */
   S3_PUBLIC_ENDPOINT: z.url().default('http://localhost:9000'),
   S3_REGION: z.string().default('tr-ist-1'),
-  S3_ACCESS_KEY: devDefault(z.string().min(3), 'revion'),
-  S3_SECRET_KEY: devDefault(z.string().min(8), 'revion_dev_minio'),
-  S3_PUBLIC_BUCKET: z.string().default('revion-public'),
-  S3_PRIVATE_BUCKET: z.string().default('revion-private'),
+  S3_ACCESS_KEY: devDefault(z.string().min(3), 'zarf'),
+  S3_SECRET_KEY: devDefault(z.string().min(8), 'zarf_dev_minio'),
+  S3_PUBLIC_BUCKET: z.string().default('zarf-public'),
+  S3_PRIVATE_BUCKET: z.string().default('zarf-private'),
 
   /** AES-256-GCM key for lead PII columns. */
   LEAD_ENCRYPTION_KEY: devDefault(hex32, '0'.repeat(64)),
@@ -34,8 +34,8 @@ export const envSchema = z.object({
 
   SMTP_HOST: z.string().default('localhost'),
   SMTP_PORT: z.coerce.number().int().default(1026),
-  SMTP_FROM: z.email().default('noreply@revion.local'),
-  LEAD_NOTIFY_TO: z.email().default('leads@revion.local'),
+  SMTP_FROM: z.email().default('noreply@zarf.local'),
+  LEAD_NOTIFY_TO: z.email().default('leads@zarf.local'),
 
   CLAMAV_HOST: z.string().default('localhost'),
   CLAMAV_PORT: z.coerce.number().int().default(3310),

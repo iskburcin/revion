@@ -1,4 +1,4 @@
-import { localize, type DiagramPart, type DoorDiagram, type Locale } from '@revion/schemas';
+import { localize, type DiagramPart, type DoorDiagram, type Locale } from '@zarf/schemas';
 import type { ReactNode } from 'react';
 import { TermLink } from './term-link';
 

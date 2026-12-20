@@ -1,8 +1,8 @@
-import { StorageError } from '@revion/storage';
+import { StorageError } from '@zarf/storage';
 import { describe, expect, it, vi } from 'vitest';
 import { getContent } from '@/lib/content/static-repository';
 import { mapsDirectionsUrl, mapsEmbedUrl } from '@/lib/maps';
-import { openRevionDb } from '@/lib/offline/db';
+import { openZarfDb } from '@/lib/offline/db';
 import { IndexedDbStorageProvider } from '@/lib/offline/indexeddb-storage-provider';
 import { currentPolicy, writeOptOut } from '@/lib/offline/persistence-policy';
 import { absoluteUrl, asset } from '@/lib/paths';
@@ -100,14 +100,14 @@ describe('IndexedDbStorageProvider errors', () => {
   const meta = { key: 'k', owner: 'o', name: 'a.jpg', type: 'image/jpeg', size: 1, kind: 'jpeg' };
 
   it('maps QuotaExceededError to quota_exceeded', async () => {
-    const db = await openRevionDb('revion-quota-test');
+    const db = await openZarfDb('zarf-quota-test');
     vi.spyOn(db, 'put').mockRejectedValueOnce(new DOMException('full', 'QuotaExceededError'));
     const provider = new IndexedDbStorageProvider(async () => db);
     await expect(provider.put(meta, new Blob(['a']))).rejects.toMatchObject({ code: 'quota_exceeded' });
   });
 
   it('maps other failures to unavailable', async () => {
-    const db = await openRevionDb('revion-quota-test-2');
+    const db = await openZarfDb('zarf-quota-test-2');
     vi.spyOn(db, 'put').mockRejectedValueOnce(new Error('boom'));
     const provider = new IndexedDbStorageProvider(async () => db);
     const error = await provider.put(meta, new Blob(['a'])).catch((e: unknown) => e);

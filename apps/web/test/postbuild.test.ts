@@ -29,13 +29,13 @@ describe('postbuild CSP', () => {
 
 describe('postbuild service-worker manifest', () => {
   it('maps files to URL paths under the base path', () => {
-    expect(toUrlPath('/out', '/out/tr/index.html', '/revion')).toBe('/revion/tr/');
+    expect(toUrlPath('/out', '/out/tr/index.html', '/zarf-akustik')).toBe('/zarf-akustik/tr/');
     expect(toUrlPath('/out', '/out/_next/static/a.js', '')).toBe('/_next/static/a.js');
   });
 
   it('excludes maps, the worker itself and RSC payloads', () => {
-    expect(shouldPrecache('/revion/sw.js')).toBe(false);
-    expect(shouldPrecache('/revion/sw-manifest.js')).toBe(false);
+    expect(shouldPrecache('/zarf-akustik/sw.js')).toBe(false);
+    expect(shouldPrecache('/zarf-akustik/sw-manifest.js')).toBe(false);
     expect(shouldPrecache('/a.js.map')).toBe(false);
     expect(shouldPrecache('/tr/index.txt')).toBe(false);
     expect(shouldPrecache('/tr/')).toBe(true);

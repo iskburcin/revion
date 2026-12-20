@@ -1,6 +1,6 @@
 'use client';
 
-import { InMemoryStorageProvider, type StorageProvider } from '@revion/storage';
+import { InMemoryStorageProvider, type StorageProvider } from '@zarf/storage';
 import { HttpLeadService } from './leads/http-lead-service';
 import { buildSubmission, createReference, OutboxLeadService, type LeadService } from './leads/lead-service';
 import { createAppLogger } from './logger';

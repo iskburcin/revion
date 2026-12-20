@@ -2,7 +2,7 @@ import type { AdminViewServerProps } from 'payload';
 import { hasRole, type Role } from '../../access/roles';
 
 /**
- * Revion dashboard (replaces Payload's default collection grid).
+ * ZARF Akustik dashboard (replaces Payload's default collection grid).
  * Role-aware: every query runs with the signed-in user's access rules
  * (overrideAccess: false), so nobody sees counts or items they may not read.
  * Shows lead references only — never names, phones or e-mails.
@@ -162,7 +162,7 @@ export async function Dashboard(props: AdminViewServerProps) {
     <div className="rv-page">
       <header className="rv-hero">
         <div>
-          <p className="rv-eyebrow">Revion yönetim paneli</p>
+          <p className="rv-eyebrow">ZARF Akustik yönetim paneli</p>
           <h1 className="rv-title">
             {greeting}
             {user?.displayName ? `, ${user.displayName}` : ''}

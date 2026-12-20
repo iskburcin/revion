@@ -1,7 +1,7 @@
 'use client';
 
-import { createCorrelationId } from '@revion/logger';
-import { buildStepSchema, type FormDefinition, type Locale } from '@revion/schemas';
+import { createCorrelationId } from '@zarf/logger';
+import { buildStepSchema, type FormDefinition, type Locale } from '@zarf/schemas';
 import {
   getUploadPolicy,
   InMemoryStorageProvider,
@@ -10,7 +10,7 @@ import {
   type DurationProbe,
   type RejectedFile,
   type StoredObjectMeta,
-} from '@revion/storage';
+} from '@zarf/storage';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SubmitLeadResult } from '@/lib/leads/lead-service';
 import { createAppLogger } from '@/lib/logger';

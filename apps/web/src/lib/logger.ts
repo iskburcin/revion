@@ -3,7 +3,7 @@ import {
   createLogger,
   createMemoryTransport,
   type Logger,
-} from '@revion/logger';
+} from '@zarf/logger';
 
 /**
  * App-wide log sink. The memory transport keeps the last records for the

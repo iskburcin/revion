@@ -1,6 +1,6 @@
 'use client';
 
-import { localize, type FieldDefinition, type Locale } from '@revion/schemas';
+import { localize, type FieldDefinition, type Locale } from '@zarf/schemas';
 import { Check } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui/icon';

@@ -3,7 +3,7 @@ import { z } from 'zod';
 /**
  * Shared vocabulary for brief v3 axis 2 (building type) and the noise type question.
  * Lobby finder, door pages, building-type pages, the pre-analysis form and the CMS all
- * use these keys (ADR-0013). Labels live in `@revion/content` (content is data).
+ * use these keys (ADR-0013). Labels live in `@zarf/content` (content is data).
  */
 
 /** Structural systems (brief §2, §6). `unknown` = "Bilmiyorum": the form treats it as empty. */

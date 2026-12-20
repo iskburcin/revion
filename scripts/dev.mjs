@@ -20,9 +20,9 @@ const compose = ['compose', '-f', join(root, 'infra', 'docker-compose.yml')];
 const CORE = ['postgres', 'redis', 'minio', 'mailpit'];
 const isWin = process.platform === 'win32';
 
-const log = (msg) => console.log(`\x1b[36m[revion]\x1b[0m ${msg}`);
+const log = (msg) => console.log(`\x1b[36m[zarf]\x1b[0m ${msg}`);
 const fail = (msg) => {
-  console.error(`\x1b[31m[revion]\x1b[0m ${msg}`);
+  console.error(`\x1b[31m[zarf]\x1b[0m ${msg}`);
   process.exit(1);
 };
 
@@ -62,7 +62,7 @@ function infraUp() {
 
 function runApps() {
   log('Starting web (http://localhost:3500/tr/) and admin (http://localhost:3501/admin) …');
-  const child = spawn('pnpm', ['turbo', 'run', 'dev', '--filter=@revion/web', '--filter=@revion/cms'], {
+  const child = spawn('pnpm', ['turbo', 'run', 'dev', '--filter=@zarf/web', '--filter=@zarf/cms'], {
     stdio: 'inherit',
     cwd: root,
     shell: isWin,

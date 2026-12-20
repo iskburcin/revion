@@ -1,4 +1,4 @@
-import { LOCALES, localize, type BuildingType, type BuildingTypePage, type Locale } from '@revion/schemas';
+import { LOCALES, localize, type BuildingType, type BuildingTypePage, type Locale } from '@zarf/schemas';
 import type { ContentRepository } from './content/repository';
 
 /**

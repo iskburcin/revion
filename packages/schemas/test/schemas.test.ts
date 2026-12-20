@@ -281,8 +281,8 @@ describe('content schemas', () => {
 
   it('requires https social links', () => {
     const site = {
-      name: 'Revion',
-      legalName: 'Revion',
+      name: 'ZARF Akustik',
+      legalName: 'ZARF Akustik',
       slogan: t('s'),
       heroSubtitle: t('h'),
       disclaimer: t('x'),

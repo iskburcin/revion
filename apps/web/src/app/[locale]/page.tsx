@@ -1,5 +1,5 @@
-import { buildingTypeLabels, buildingTypeUnknownHint, noiseTypeLabels } from '@revion/content';
-import { BUILDING_TYPES, NOISE_TYPES, localize, type BuildingType, type Locale, type NoiseType } from '@revion/schemas';
+import { buildingTypeLabels, buildingTypeUnknownHint, noiseTypeLabels } from '@zarf/content';
+import { BUILDING_TYPES, NOISE_TYPES, localize, type BuildingType, type Locale, type NoiseType } from '@zarf/schemas';
 import { ArrowRight, BookOpen, Check, ClipboardCheck, Hammer, Layers, MapPin, MessageCircle, ShieldCheck, Users } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { FaqList } from '@/components/faq/faq-list';

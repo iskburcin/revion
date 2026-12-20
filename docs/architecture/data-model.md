@@ -8,7 +8,7 @@ Open business inputs are marked `TODO(client)` / `TODO(client/lawyer)` and map t
 
 ## 1. Phase 1 — client-side IndexedDB
 
-Database **`revion`**, version **1**. Accessed only through `packages/storage` (`IndexedDbStorageProvider`) and the
+Database **`zarf`**, version **1** (until ADR-0019 it was named `revion`; that database is deleted on first load by `legacy-cleanup.ts`). Accessed only through `packages/storage` (`IndexedDbStorageProvider`) and the
 draft/outbox repositories; no component touches IndexedDB directly. All data stays on the visitor's device.
 
 ### 1.1 Object stores

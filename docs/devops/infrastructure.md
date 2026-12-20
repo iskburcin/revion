@@ -1,12 +1,12 @@
 # Infrastructure & Deployment
 
 Status: design proposal (DevOps), 2026-11-27. The owner's answers are recorded in the private engineer questionnaire (`docs/private/questions/`, not in git).
-Owner inputs: public repo `iskburcin/revion`, no domain yet, Cloudflare DNS later, no staging (local → prod),
+Owner inputs: public repo `iskburcin/zarf-akustik`, no domain yet, Cloudflare DNS later, no staging (local → prod),
 ~50-100 forms/month at first and growing within 5-6 months. KVKK: personal data must stay in Turkey (ADR-0003, still to be written).
 
 ## 1. Phase 1: static export on GitHub Pages
 
-**URL:** `https://iskburcin.github.io/revion/` until a domain is bought.
+**URL:** `https://iskburcin.github.io/zarf-akustik/` until a domain is bought.
 
 **Workflow** (`.github/workflows/deploy-pages.yml`, triggered by a push to `main` and `workflow_dispatch`):
 - `permissions: { contents: read, pages: write, id-token: write }`, plus `concurrency: { group: pages, cancel-in-progress: false }`.
@@ -16,14 +16,14 @@ Owner inputs: public repo `iskburcin/revion`, no domain yet, Cloudflare DNS late
 - Job `deploy`: `environment: github-pages`, `actions/deploy-pages`. Repo setting: Pages → Source = "GitHub Actions".
 - The same CI jobs, without deploy, run on every PR (`ci.yml`). Deploy requires a green build in the same run.
 
-**Base path handling.** There is one variable, `NEXT_PUBLIC_BASE_PATH` (`/revion` on github.io, empty on a custom domain):
+**Base path handling.** There is one variable, `NEXT_PUBLIC_BASE_PATH` (`/zarf` on github.io, empty on a custom domain):
 - `next.config`: `output: 'export'`, `basePath` and `assetPrefix` from the variable, `trailingSlash: true` (Pages serves `dir/index.html`), `images.unoptimized: true`.
 - Everything that builds URLs by hand must prefix it: the service worker registration path and its `scope`, the SW precache manifest,
   the web manifest `start_url`/`scope`/icons, OG image URLs, `sitemap.xml`, `robots.txt`, canonical and `hreflang` links, and the offline fallback.
 - Add `out/.nojekyll` so `_next/` is served, and `404.html` for unknown routes. The locale root `/` redirects to `/tr/` with a static meta-refresh page (there is no middleware).
 - The workflow sets the variable from a repo **variable** (`vars.BASE_PATH`), so the domain switch is a settings change, not a code change.
 
-**Custom domain later** (for example `revion.com.tr`):
+**Custom domain later** (for example `zarfakustik.com`):
 1. Verify the domain in GitHub account settings → Pages (prevents subdomain takeover).
 2. Add `apps/web/public/CNAME` containing the domain (it ships in `out/`). Set `vars.BASE_PATH` to empty.
 3. Cloudflare DNS: `www` CNAME → `iskburcin.github.io`. Apex: a CNAME (Cloudflare flattens it) or A records 185.199.108-111.153.
@@ -97,17 +97,17 @@ I will set up SPF, DKIM and DMARC (`p=none` → `quarantine`). KVKK: all of thes
 | Service | Image | Notes |
 |---|---|---|
 | caddy | `caddy:2` | TLS (Let's Encrypt), reverse proxy, security headers, rate limits. The only service publishing 80/443. |
-| cms | `ghcr.io/iskburcin/revion-cms:<sha>` | Payload API + admin, `/api/health`, non-root, read-only rootfs. |
-| worker | `ghcr.io/iskburcin/revion-worker:<sha>` | Quarantine → scan → clean pipeline, BullMQ consumer. |
+| cms | `ghcr.io/iskburcin/zarf-akustik-cms:<sha>` | Payload API + admin, `/api/health`, non-root, read-only rootfs. |
+| worker | `ghcr.io/iskburcin/zarf-akustik-worker:<sha>` | Quarantine → scan → clean pipeline, BullMQ consumer. |
 | postgres | `postgres:16` (pinned minor) | Volume on NVMe, not exposed, `pg_isready` healthcheck. |
 | redis | `redis:7` | Queue + rate-limit store, AOF on, password, internal network only. |
-| minio | `minio/minio` (pinned tag) | Buckets `revion-private` (quarantine/clean) and `revion-public`. Lifecycle rules. |
+| minio | `minio/minio` (pinned tag) | Buckets `zarf-private` (quarantine/clean) and `zarf-public`. Lifecycle rules. |
 | clamav | `clamav/clamav` (pinned) | `clamd` on an internal port, freshclam updates. |
 | backup | small cron image (pg_dump + restic) | Nightly encrypted backups to the second Turkish location. |
 | uptime-kuma *(optional)* | `louislam/uptime-kuma` | Internal checks and Telegram alerts. |
 
 Networks: `edge` (caddy only) and `internal` (all services). Every service has a healthcheck and `restart: unless-stopped`,
-plus logging driver `json-file` with `max-size: 10m, max-file: 5`. Secrets live in `/opt/revion/.env` (mode 0600, never in the repo).
+plus logging driver `json-file` with `max-size: 10m, max-file: 5`. Secrets live in `/opt/zarf-akustik/.env` (mode 0600, never in the repo).
 Local dev uses `infra/compose.dev.yml` with the same services plus Mailpit, so phase 2 dev needs no cloud.
 
 ## 4. CI/CD stages
@@ -121,7 +121,7 @@ Local dev uses `infra/compose.dev.yml` with the same services plus Mailpit, so p
 4. Minimal workflow `permissions`, actions pinned by SHA, an SSH key scoped to the deploy user (`command=`-restricted if feasible), and the server host key pinned in `known_hosts`.
 
 ## 5. Observability
-- Logs: pino JSON to stdout with `requestId`/`correlationId` and PII redaction (`@revion/logger`) → Docker json-file with rotation. Later, Loki + Grafana on the same server if RAM allows. **App logs are kept 30 days.** The audit log lives in Postgres (retention per the KVKK consultant, proposed 2 years).
+- Logs: pino JSON to stdout with `requestId`/`correlationId` and PII redaction (`@zarf/logger`) → Docker json-file with rotation. Later, Loki + Grafana on the same server if RAM allows. **App logs are kept 30 days.** The audit log lives in Postgres (retention per the KVKK consultant, proposed 2 years).
 - Errors: SaaS Sentry stores data abroad, and stack traces or breadcrumbs can carry personal data. Prefer self-hosted **GlitchTip** on the Turkish server when it is needed. Until then, rely on error-level logs and alerts.
   Frontend errors can go to `POST /api/client-logs` (redacted, rate-limited).
 - Uptime: an external free monitor (e.g. UptimeRobot or Better Stack) pings `https://api.<domain>/api/health` and `www`. The pings carry no personal data. Alerts go to Telegram/e-mail.
@@ -130,7 +130,7 @@ Local dev uses `infra/compose.dev.yml` with the same services plus Mailpit, so p
 ## 6. Backups & disaster recovery
 - Postgres: nightly `pg_dump -Fc` → restic (encrypted, key held offline by the owner) → **second Turkish location**. Backups contain personal data, so the off-site copy must stay in Turkey too.
   Retention: 7 daily, 4 weekly, 6 monthly. Add WAL archiving (pgBackRest) later if a recovery point objective (RPO) under 24 h is needed.
-- MinIO: nightly `mc mirror` of `revion-private/clean` and `revion-public` to the same off-site target. Lifecycle rules delete expired leads' files.
+- MinIO: nightly `mc mirror` of `zarf-private/clean` and `zarf-public` to the same off-site target. Lifecycle rules delete expired leads' files.
 - Provider snapshots weekly, as a fast host-level rollback (not a replacement for off-site backups).
 - **Monthly restore test** into a throwaway container, logged in `docs/devops/restore-log.md`. Targets: RPO 24 h, recovery time objective (RTO) 4 h.
 - Restic keys, the `.env` copy and the runbook live in the owner's password manager (Bitwarden or similar) with 2FA.

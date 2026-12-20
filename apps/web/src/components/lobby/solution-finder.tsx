@@ -1,6 +1,6 @@
 'use client';
 
-import { BUILDING_TYPES, DOOR_IDS, NOISE_TYPES, type BuildingType, type DoorId, type NoiseType } from '@revion/schemas';
+import { BUILDING_TYPES, DOOR_IDS, NOISE_TYPES, type BuildingType, type DoorId, type NoiseType } from '@zarf/schemas';
 import { ArrowRight, Lightbulb } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';

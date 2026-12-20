@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, LOCALES, type Locale } from '@revion/schemas';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '@zarf/schemas';
 
 /**
  * Build-time feature flags (public: they are baked into the static export).

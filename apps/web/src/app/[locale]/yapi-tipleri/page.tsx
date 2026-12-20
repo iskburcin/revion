@@ -1,5 +1,5 @@
-import { buildingTypeLabels, buildingTypeUnknownHint } from '@revion/content';
-import { localize, type Locale } from '@revion/schemas';
+import { buildingTypeLabels, buildingTypeUnknownHint } from '@zarf/content';
+import { localize, type Locale } from '@zarf/schemas';
 import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';

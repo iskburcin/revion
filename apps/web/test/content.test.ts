@@ -1,7 +1,7 @@
-import { DEFAULT_REDACT_KEYS } from '@revion/logger';
-import { buildingTypeLabels, noiseTypeLabels } from '@revion/content';
-import { BUILDING_TYPES, NOISE_TYPES, piiFieldIds } from '@revion/schemas';
-import { getUploadPolicy } from '@revion/storage';
+import { DEFAULT_REDACT_KEYS } from '@zarf/logger';
+import { buildingTypeLabels, noiseTypeLabels } from '@zarf/content';
+import { BUILDING_TYPES, NOISE_TYPES, piiFieldIds } from '@zarf/schemas';
+import { getUploadPolicy } from '@zarf/storage';
 import { describe, expect, it } from 'vitest';
 import {
   ContentValidationError,

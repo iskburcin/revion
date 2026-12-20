@@ -1,4 +1,4 @@
-import type { GlossaryTermInput } from '@revion/schemas';
+import type { GlossaryTermInput } from '@zarf/schemas';
 import { t } from '../helpers';
 
 /**

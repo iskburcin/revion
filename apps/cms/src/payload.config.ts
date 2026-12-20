@@ -35,10 +35,10 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     meta: {
-      titleSuffix: '· Revion Yönetim',
+      titleSuffix: '· ZARF Akustik Yönetim',
       icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
     },
-    // Revion design (ADR-0009): brand marks, own dashboard, theme in custom.scss.
+    // ZARF Akustik design (ADR-0009): brand marks, own dashboard, theme in custom.scss.
     components: {
       graphics: {
         Logo: '/components/admin/Brand#Logo',
@@ -89,7 +89,7 @@ export default buildConfig({
   graphQL: { disable: true },
   db: postgresAdapter({
     pool: { connectionString: env.DATABASE_URL },
-    // Dev: schema auto-push. Production: versioned migrations (`pnpm --filter @revion/cms migrate`).
+    // Dev: schema auto-push. Production: versioned migrations (`pnpm --filter @zarf/cms migrate`).
     push: env.NODE_ENV !== 'production',
     migrationDir: path.resolve(dirname, 'migrations'),
     // Production containers apply pending migrations on boot (forward-only, data-model.md).
@@ -97,7 +97,7 @@ export default buildConfig({
   }),
   email: nodemailerAdapter({
     defaultFromAddress: env.SMTP_FROM,
-    defaultFromName: 'Revion',
+    defaultFromName: 'ZARF Akustik',
     transportOptions: { host: env.SMTP_HOST, port: env.SMTP_PORT, secure: false },
   }),
   plugins: [

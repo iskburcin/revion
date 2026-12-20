@@ -1,4 +1,4 @@
-import type { SocialPlatform } from '@revion/schemas';
+import type { SocialPlatform } from '@zarf/schemas';
 import { MessageCircle, Music2 } from 'lucide-react';
 
 /**

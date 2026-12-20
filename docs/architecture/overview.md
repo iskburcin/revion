@@ -13,7 +13,7 @@
                     │   public/sw.js = service worker (precache + offline fallback)                           │
                     └────────────────────────────────────────────────────────────────────────────────────────┘
                            ▲ imports                     ▲                       ▲
-              @revion/schemas (Zod)          @revion/storage            @revion/logger
+              @zarf/schemas (Zod)          @zarf/storage            @zarf/logger
               content + form + lead          policies, magic bytes,     structured logs,
               validation (shared w/ API)     ports, presigned client    PII redaction
 ```

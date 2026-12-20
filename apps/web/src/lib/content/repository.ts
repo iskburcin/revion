@@ -9,7 +9,7 @@ import type {
   Locale,
   LocalizedString,
   SiteConfig,
-} from '@revion/schemas';
+} from '@zarf/schemas';
 
 /** Labels for the shared building-type vocabulary (ADR-0013). */
 export interface BuildingTypeVocabulary {

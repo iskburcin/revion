@@ -1,6 +1,6 @@
 'use client';
 
-import { parseDoorQuery, preAnalysisPrefill, type DoorId, type FormDefinition } from '@revion/schemas';
+import { parseDoorQuery, preAnalysisPrefill, type DoorId, type FormDefinition } from '@zarf/schemas';
 import { ArrowRight, Pencil } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
@@ -22,7 +22,7 @@ export interface PreAnalysisDoor {
   readonly scenarioIds: readonly string[];
 }
 
-const CHANGE_EVENT = 'revion:pre-analysis-door';
+const CHANGE_EVENT = 'zarf:pre-analysis-door';
 
 function subscribe(onChange: () => void) {
   window.addEventListener('popstate', onChange);

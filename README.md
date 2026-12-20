@@ -1,8 +1,8 @@
-# Revion
+# ZARF Akustik
 
-Website for **Revion**, a company that does sound, impact and vibration isolation for homes, building mechanical rooms, studios and industrial facilities.
+Website for **ZARF Akustik** (formerly Revion): *Mekanik ve Yapı Akustiği | Ses ve Titreşim İzolasyonu Projelendirme ve Uygulama*, Karacabey/Bursa. Brand and content rules: [`docs/brand/zarf-akustik.md`](docs/brand/zarf-akustik.md); rename decision: [ADR-0019](docs/adr/0019-zarf-akustik-rebrand.md).
 
-> **Phase 1 (live preview):** a static UI on GitHub Pages at `https://iskburcin.github.io/revion/`.
+> **Phase 1 (live preview):** a static UI on GitHub Pages at `https://iskburcin.github.io/zarf-akustik/`.
 > Forms work end-to-end in the browser: validation, drafts, files and an outbox. Nothing is sent to a server yet. The admin panel, database and real uploads arrive in phase 2.
 
 ## Features (phase 1)
@@ -37,9 +37,9 @@ pnpm lint && pnpm typecheck
 ```
 Production-like preview (same base path as GitHub Pages):
 ```bash
-NEXT_PUBLIC_BASE_PATH=/revion pnpm build
-NEXT_PUBLIC_BASE_PATH=/revion node apps/web/scripts/serve-out.mjs   # http://localhost:4173/revion/
-pnpm --filter @revion/web test:e2e                                    # Playwright + axe
+NEXT_PUBLIC_BASE_PATH=/zarf pnpm build
+NEXT_PUBLIC_BASE_PATH=/zarf node apps/web/scripts/serve-out.mjs   # http://localhost:4173/zarf-akustik/
+pnpm --filter @zarf/web test:e2e                                    # Playwright + axe
 ```
 
 ## Documentation

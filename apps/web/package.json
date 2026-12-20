@@ -1,5 +1,5 @@
 {
-  "name": "@revion/web",
+  "name": "@zarf/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -15,10 +15,10 @@
     "og:image": "node scripts/og-image.mjs"
   },
   "dependencies": {
-    "@revion/content": "workspace:*",
-    "@revion/logger": "workspace:*",
-    "@revion/schemas": "workspace:*",
-    "@revion/storage": "workspace:*",
+    "@zarf/content": "workspace:*",
+    "@zarf/logger": "workspace:*",
+    "@zarf/schemas": "workspace:*",
+    "@zarf/storage": "workspace:*",
     "clsx": "^2.1.1",
     "idb": "^8.0.4",
     "lucide-react": "^1.82.0",
@@ -32,7 +32,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",
     "@playwright/test": "^1.65.1",
-    "@revion/config": "workspace:*",
+    "@zarf/config": "workspace:*",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^6.9.0",
     "@testing-library/react": "^16.3.3",

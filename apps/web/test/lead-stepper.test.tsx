@@ -1,4 +1,4 @@
-import { InMemoryStorageProvider } from '@revion/storage';
+import { InMemoryStorageProvider } from '@zarf/storage';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';

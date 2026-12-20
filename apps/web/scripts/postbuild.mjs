@@ -118,7 +118,7 @@ async function main() {
 
   const precache = files.map((f) => toUrlPath(outDir, f, basePath)).filter(shouldPrecache).filter((p) => !p.endsWith('/404.html')).sort();
   const version = createHash('sha256').update(precache.join('\n') + Date.now()).digest('hex').slice(0, 12);
-  const manifest = `self.__REVION_SW = ${JSON.stringify({ version, basePath, precache })};\n`;
+  const manifest = `self.__ZARF_SW = ${JSON.stringify({ version, basePath, precache })};\n`;
   await writeFile(join(outDir, 'sw-manifest.js'), manifest);
 
   console.log(

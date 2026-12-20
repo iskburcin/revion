@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE } from '@revion/schemas';
+import { DEFAULT_LOCALE } from '@zarf/schemas';
 import { asset } from '@/lib/paths';
 
 /**
@@ -13,10 +13,10 @@ export default function RootRedirect() {
         <meta httpEquiv="refresh" content={`0; url=${target}`} />
         <meta name="robots" content="noindex" />
         <link rel="canonical" href={target} />
-        <title>Revion</title>
+        <title>ZARF Akustik</title>
       </head>
       <body>
-        <a href={target}>Revion</a>
+        <a href={target}>ZARF Akustik</a>
       </body>
     </html>
   );

@@ -1,4 +1,4 @@
-import { createCorrelationId } from '@revion/logger';
+import { createCorrelationId } from '@zarf/logger';
 import type { FileKindId } from './file-kinds';
 import { FILE_KINDS } from './file-kinds';
 

@@ -1,4 +1,4 @@
-import type { Logger } from '@revion/logger';
+import type { Logger } from '@zarf/logger';
 import {
   buildLeadAnswersSchema,
   createLeadReference,
@@ -7,7 +7,7 @@ import {
   type FileRef,
   type FormDefinition,
   type LeadIntakeResponse,
-} from '@revion/schemas';
+} from '@zarf/schemas';
 import { HttpError } from '../lib/http';
 import type { LeadNotifier } from './lead-notifier';
 

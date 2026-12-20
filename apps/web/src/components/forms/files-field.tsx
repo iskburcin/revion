@@ -1,7 +1,7 @@
 'use client';
 
-import type { FieldDefinition } from '@revion/schemas';
-import { acceptAttribute, FILE_KINDS, getUploadPolicy, sanitizeFileName, type RejectedFile, type StoredObjectMeta } from '@revion/storage';
+import type { FieldDefinition } from '@zarf/schemas';
+import { acceptAttribute, FILE_KINDS, getUploadPolicy, sanitizeFileName, type RejectedFile, type StoredObjectMeta } from '@zarf/storage';
 import { FileAudio, FileText, FileVideo, ImageIcon, Trash2, Upload } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type DragEvent } from 'react';
@@ -42,7 +42,7 @@ function Thumbnail({ meta, load }: { meta: StoredObjectMeta; load: (key: string)
 }
 
 /**
- * File picker with drag & drop. Files are validated by @revion/storage
+ * File picker with drag & drop. Files are validated by @zarf/storage
  * (limits + magic bytes) and kept in IndexedDB until submission.
  */
 export function FilesField({

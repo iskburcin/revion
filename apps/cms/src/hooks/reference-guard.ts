@@ -1,5 +1,5 @@
 import type { CollectionBeforeDeleteHook, PayloadRequest } from 'payload';
-import type { ReferenceTarget } from '@revion/schemas';
+import type { ReferenceTarget } from '@zarf/schemas';
 import { hasRole } from '../access/roles';
 import { createCmsLogger } from '../lib/logger';
 import { userError } from '../lib/user-error';

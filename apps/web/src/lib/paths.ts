@@ -1,4 +1,4 @@
-/** Base path ("/revion" on github.io, "" on a custom domain). */
+/** Base path ("/zarf-akustik" on github.io, "" on a custom domain). */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 /** Prefixes a public asset path (sw.js, icons, manifest) with the base path. */

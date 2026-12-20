@@ -1,4 +1,4 @@
-import type { Locale } from '@revion/schemas';
+import type { Locale } from '@zarf/schemas';
 
 /**
  * Finds the FIRST occurrence of each glossary term in a document's text (brief §7.2: "Blog

@@ -1,4 +1,4 @@
-import type { Guide } from '@revion/schemas';
+import type { Guide } from '@zarf/schemas';
 import { t } from '../helpers';
 
 /** Inline guides used by the pre-analysis form (content is data, ADR-0018). */

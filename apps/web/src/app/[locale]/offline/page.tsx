@@ -1,4 +1,4 @@
-import type { Locale } from '@revion/schemas';
+import type { Locale } from '@zarf/schemas';
 import { WifiOff } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { buttonClasses } from '@/components/ui/button';

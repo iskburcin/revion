@@ -15,6 +15,7 @@ export {
   preAnalysisForms,
   projectsForm,
 } from './forms/pre-analysis';
+export { brandIcon, brandWordmark } from './brand';
 export { siteConfig } from './site';
 export { t } from './helpers';
 export { doorFaqs, generalFaqs } from './faqs';

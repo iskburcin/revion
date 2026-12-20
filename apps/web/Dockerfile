@@ -11,7 +11,7 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store pnpm fetch
 COPY . .
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
-    pnpm install --offline --frozen-lockfile --filter "@revion/web..."
+    pnpm install --offline --frozen-lockfile --filter "@zarf/web..."
 ARG NEXT_PUBLIC_BASE_PATH=""
 ARG NEXT_PUBLIC_API_URL=""
 ARG NEXT_PUBLIC_UPLOAD_ORIGINS="http://localhost:9000"
@@ -21,7 +21,7 @@ ENV NEXT_TELEMETRY_DISABLED=1 \
     NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
     NEXT_PUBLIC_UPLOAD_ORIGINS=$NEXT_PUBLIC_UPLOAD_ORIGINS \
     NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
-RUN pnpm --filter @revion/web build
+RUN pnpm --filter @zarf/web build
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine AS runner
 COPY apps/web/nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf

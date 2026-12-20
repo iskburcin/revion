@@ -1,4 +1,4 @@
-import type { BlogPost } from '@revion/schemas';
+import type { BlogPost } from '@zarf/schemas';
 
 type PostInput = Omit<BlogPost, 'locale' | 'author' | 'tags' | 'categories' | 'template'> &
   Partial<Pick<BlogPost, 'tags' | 'categories' | 'template'>>;
@@ -100,7 +100,7 @@ Bu işler genellikle **site yönetimi** ile birlikte planlanır. Ortak alan soru
     excerpt:
       'Kütle yasası, kütle-yay-kütle prensibi ve hafif çelik yapıların akustik zorlukları: müteahhit ve mimarlar için özet.',
     doors: ['projects', 'engineering'],
-    category: 'Mühendislik',
+    category: 'Teknik',
     tags: ['hafif çelik', 'betonarme', 'kütle-yay-kütle'],
     publishedAt: '2026-11-10',
     readingMinutes: 6,

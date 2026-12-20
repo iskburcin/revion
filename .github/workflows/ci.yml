@@ -18,7 +18,8 @@ concurrency:
 env:
   TURBO_TELEMETRY_DISABLED: 1
   NEXT_TELEMETRY_DISABLED: 1
-  NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH || '/revion' }}
+  # Follows the repo name, so the site keeps working before and after the revion → zarf-akustik rename (ADR-0019).
+  NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}
   NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://iskburcin.github.io' }}
 
 jobs:
@@ -64,8 +65,8 @@ jobs:
           if grep -rhoE 'script-src[^;"]*' apps/web/out --include=*.html | grep -E "unsafe-(inline|eval)"; then
             echo "::error::script-src must not contain unsafe-inline/unsafe-eval"; exit 1
           fi
-      - run: pnpm --filter @revion/web exec playwright install --with-deps chromium
-      - run: pnpm --filter @revion/web test:e2e
+      - run: pnpm --filter @zarf/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @zarf/web test:e2e
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -97,7 +98,7 @@ jobs:
         run: node scripts/dev.mjs up
       - name: Start CMS
         run: |
-          pnpm --filter @revion/cms dev > cms.log 2>&1 &
+          pnpm --filter @zarf/cms dev > cms.log 2>&1 &
           for i in $(seq 1 60); do curl -fsS http://localhost:3501/api/health && break; sleep 3; done
       - run: pnpm seed
       - run: node scripts/smoke-api.mjs

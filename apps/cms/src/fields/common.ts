@@ -1,5 +1,5 @@
 import type { Field } from 'payload';
-import { DOOR_IDS } from '@revion/schemas';
+import { DOOR_IDS } from '@zarf/schemas';
 
 /** Reusable field definitions (DRY across collections). */
 

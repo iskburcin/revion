@@ -1,6 +1,6 @@
 'use client';
 
-import { BUILDING_TYPES, doorFormHref, type BuildingType } from '@revion/schemas';
+import { BUILDING_TYPES, doorFormHref, type BuildingType } from '@zarf/schemas';
 import { Check, Info } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, type ReactNode } from 'react';

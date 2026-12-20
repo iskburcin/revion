@@ -1,4 +1,4 @@
-import { localize, type DoorId, type Locale } from '@revion/schemas';
+import { localize, type DoorId, type Locale } from '@zarf/schemas';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PostCard } from '@/components/blog/post-card';

@@ -1,4 +1,4 @@
-import type { Locale } from '@revion/schemas';
+import type { Locale } from '@zarf/schemas';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LocalDataControls } from '@/components/privacy/local-data-controls';
@@ -15,7 +15,7 @@ type Params = Promise<{ locale: Locale }>;
 const NOTICE: Record<Locale, string> = {
   tr: `## Veri sorumlusu
 
-Revion (ticari ünvan ve iletişim bilgileri: TODO). Bu metin taslaktır ve hukuki inceleme sonrası güncellenecektir.
+ZARF Akustik (ticari ünvan ve iletişim bilgileri: TODO). Bu metin taslaktır ve hukuki inceleme sonrası güncellenecektir.
 
 ## Hangi verileri işliyoruz?
 
@@ -38,7 +38,7 @@ Bu site şu an önizleme aşamasındadır: formlar henüz sunucuya veri **gönde
 KVKK m.11 kapsamındaki haklarınız için iletişim sayfasındaki kanallardan bize ulaşabilirsiniz.`,
   en: `## Data controller
 
-Revion (legal name and contact details: TODO). This is a draft pending legal review.
+ZARF Akustik (legal name and contact details: TODO). This is a draft pending legal review.
 
 ## What we process
 

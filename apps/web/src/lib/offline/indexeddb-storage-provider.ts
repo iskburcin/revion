@@ -1,7 +1,7 @@
 import type { IDBPDatabase } from 'idb';
-import { StorageError, type StorageProvider, type StoredObjectMeta } from '@revion/storage';
+import { StorageError, type StorageProvider, type StoredObjectMeta } from '@zarf/storage';
 import { createAppLogger } from '../logger';
-import type { RevionDB } from './db';
+import type { ZarfDB } from './db';
 
 const log = createAppLogger('offline/files');
 
@@ -12,7 +12,7 @@ const log = createAppLogger('offline/files');
  */
 export class IndexedDbStorageProvider implements StorageProvider {
   constructor(
-    private readonly db: () => Promise<IDBPDatabase<RevionDB>>,
+    private readonly db: () => Promise<IDBPDatabase<ZarfDB>>,
     private readonly now: () => Date = () => new Date(),
   ) {}
 

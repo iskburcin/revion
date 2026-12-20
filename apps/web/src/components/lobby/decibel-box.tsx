@@ -1,4 +1,4 @@
-import type { Locale } from '@revion/schemas';
+import type { Locale } from '@zarf/schemas';
 import { CircleHelp } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';

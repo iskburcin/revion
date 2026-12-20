@@ -1,6 +1,6 @@
 'use client';
 
-import type { KnowledgeCategory } from '@revion/schemas';
+import type { KnowledgeCategory } from '@zarf/schemas';
 import { ArrowRight, ChevronDown, Link2, Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';

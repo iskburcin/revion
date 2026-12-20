@@ -1,4 +1,4 @@
-import type { DoorId, FaqItem } from '@revion/schemas';
+import type { DoorId, FaqItem } from '@zarf/schemas';
 import { doorTerms } from './door-terms';
 import { t } from './helpers';
 

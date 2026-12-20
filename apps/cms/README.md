@@ -1,10 +1,10 @@
-# @revion/cms — Admin panel & API
+# @zarf/cms — Admin panel & API
 
 Payload CMS 3 on Next.js 16 + PostgreSQL. Runs as a Node server on infrastructure in Türkiye (ADR-0003, ADR-0007).
 
 ```bash
 pnpm dev                       # from the repo root: Docker infra + web + cms
-pnpm --filter @revion/cms seed # load phase-1 content
+pnpm --filter @zarf/cms seed # load phase-1 content
 open http://localhost:3501/admin
 ```
 
@@ -37,5 +37,5 @@ src/
 - Customer files live in a private bucket and are never public.
 
 ## Tests
-`pnpm --filter @revion/cms test` covers crypto, rate limiting, HTTP helpers, the ClamAV protocol (against a fake clamd), access rules, lead intake, uploads and scan.
+`pnpm --filter @zarf/cms test` covers crypto, rate limiting, HTTP helpers, the ClamAV protocol (against a fake clamd), access rules, lead intake, uploads and scan.
 End-to-end: `node scripts/smoke-api.mjs` against the running stack.

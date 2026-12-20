@@ -1,5 +1,5 @@
-import { buildingTypeLabels } from '@revion/content';
-import { localize, type Locale } from '@revion/schemas';
+import { buildingTypeLabels } from '@zarf/content';
+import { localize, type Locale } from '@zarf/schemas';
 import { AlertTriangle, ArrowLeft, ArrowRight, Check, Ruler } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';

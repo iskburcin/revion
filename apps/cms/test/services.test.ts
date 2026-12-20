@@ -1,7 +1,7 @@
-import { createLogger, createMemoryTransport } from '@revion/logger';
-import { formDefinitionSchema } from '@revion/schemas';
+import { createLogger, createMemoryTransport } from '@zarf/logger';
+import { formDefinitionSchema } from '@zarf/schemas';
 import { describe, expect, it, vi } from 'vitest';
-import { homeownersForm } from '@revion/content';
+import { homeownersForm } from '@zarf/content';
 import { LeadIntakeService, type LeadStore, type NewLead } from '../src/services/lead-intake';
 import { LoggingLeadNotifier } from '../src/services/lead-notifier';
 import { ScanService } from '../src/services/scan';
@@ -159,7 +159,7 @@ function fakeUploads(initial: UploadRecord[] = []) {
   };
   const objects = new Map<string, Buffer>();
   const storage: ObjectStorage = {
-    presignPost: vi.fn(async ({ key }) => ({ url: 'http://minio.test/revion-private', fields: { key } })),
+    presignPost: vi.fn(async ({ key }) => ({ url: 'http://minio.test/zarf-private', fields: { key } })),
     head: vi.fn(async (_b, key) => (objects.has(key) ? { size: objects.get(key)!.length } : null)),
     get: vi.fn(async (_b, key) => {
       const body = objects.get(key);
@@ -177,9 +177,9 @@ describe('UploadService', () => {
 
   it('issues a policy-constrained presigned POST into quarantine', async () => {
     const { store, storage, records } = fakeUploads();
-    const service = new UploadService({ storage, store, bucket: 'revion-private', logger, enqueueScan: vi.fn(), now: () => new Date('2026-11-28T00:00:00Z') });
+    const service = new UploadService({ storage, store, bucket: 'zarf-private', logger, enqueueScan: vi.fn(), now: () => new Date('2026-11-28T00:00:00Z') });
     const res = await service.presign(presignBody);
-    expect(res).toMatchObject({ uploadId: 'up-1', url: 'http://minio.test/revion-private', expiresAt: '2026-11-28T00:05:00.000Z' });
+    expect(res).toMatchObject({ uploadId: 'up-1', url: 'http://minio.test/zarf-private', expiresAt: '2026-11-28T00:05:00.000Z' });
     const record = records.get('up-1')!;
     expect(record.objectKey).toMatch(/^quarantine\/2026\/11\/.+\.png$/);
     expect(storage.presignPost).toHaveBeenCalledWith(expect.objectContaining({ maxBytes: 2048, contentType: 'image/png', expiresSeconds: 300 }));

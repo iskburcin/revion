@@ -1,48 +1,32 @@
+import { brandWordmark as w } from '@zarf/content';
 import { cn } from '@/lib/utils';
 
-/** The pulse of the official Revion logo (a vibration signal running into the wordmark). */
-export const PULSE_POINTS = '0,20 9,20 11,15 13,24 15,3 18,37 21,9 24,29 26,20 30,20';
-
 /**
- * Official Revion wordmark (client logo, 2026-12-10; original: /brand/revion-logo-original.png):
- * red vibration pulse + heavy condensed "REVION". The pulse keeps the brand red in both
- * themes; the wordmark follows the text colour so it stays readable in dark mode.
+ * ZARF Akustik wordmark (interim Z0 mark, geometry in @zarf/content `brandWordmark`):
+ * geometric "ZARF" (A without a crossbar) over letter-spaced "AKUSTİK" between thin rules.
+ * Drawn with currentColor so it follows the theme's text colour.
  */
-export function Logo({ className, withText = true }: { className?: string; withText?: boolean }) {
+export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn('inline-flex items-center', className)} role="img" aria-label="Revion">
-      <svg viewBox="0 0 30 40" className="h-8 w-auto shrink-0" aria-hidden="true">
-        <polyline
-          points={PULSE_POINTS}
-          fill="none"
-          className="stroke-brand-pulse"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+    <span className={cn('inline-flex items-center text-ink', className)} role="img" aria-label="ZARF Akustik">
+      <svg viewBox={w.viewBox} className="h-10 w-auto shrink-0" aria-hidden="true" focusable="false">
+        <path d={w.letters} fill="none" stroke="currentColor" strokeWidth={w.stroke} strokeLinejoin="bevel" />
+        {w.rules.map(([x1, y1, x2, y2]) => (
+          <line key={x1} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth={w.ruleStroke} />
+        ))}
+        <text
+          x={w.subline.x}
+          y={w.subline.y}
+          textAnchor="middle"
+          textLength={w.subline.length}
+          lengthAdjust="spacing"
+          fontSize={w.subline.size}
+          fontFamily="var(--font-inter), ui-sans-serif, system-ui, sans-serif"
+          fill="currentColor"
+        >
+          {w.subline.text}
+        </text>
       </svg>
-      {withText && (
-        <>
-          <span
-            aria-hidden="true"
-            className="font-wordmark text-[1.75rem] leading-none tracking-wide text-ink"
-          >
-            {/* Literal capitals: CSS uppercase in Turkish would render "REVİON". */}
-            REVION
-          </span>
-          <svg viewBox="0 0 12 40" className="h-8 w-3 shrink-0" aria-hidden="true">
-            <line
-              x1="0"
-              y1="20"
-              x2="12"
-              y2="20"
-              className="stroke-brand-pulse"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          </svg>
-        </>
-      )}
     </span>
   );
 }

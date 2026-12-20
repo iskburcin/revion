@@ -1,5 +1,5 @@
 {
-  "extends": "@revion/config/tsconfig.base.json",
+  "extends": "@zarf/config/tsconfig.base.json",
   "compilerOptions": { "noEmit": true },
   "include": ["src"]
 }

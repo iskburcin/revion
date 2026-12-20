@@ -1,4 +1,4 @@
-# @revion/schemas
+# @zarf/schemas
 
 Single source of truth for **content shapes** and **validation rules** (Zod 4).
 Used by the web app today and by the Payload CMS / API in phase 2.
@@ -23,4 +23,4 @@ Used by the web app today and by the Payload CMS / API in phase 2.
 - **KVKK:** fields carry a `pii` flag. Drafts skip PII fields on shared origins; logs redact them.
 
 ## Tests
-`pnpm --filter @revion/schemas test`
+`pnpm --filter @zarf/schemas test`

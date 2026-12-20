@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Revion — Ses, Darbe ve Titreşim Yalıtımı",
+    "title": "ZARF Akustik — Ses, Darbe ve Titreşim Yalıtımı",
     "description": "Konut, bina mekanik sistemleri, stüdyo ve endüstriyel tesisler için ses, darbe ve titreşim yalıtımı."
   },
   "nav": {
@@ -13,7 +13,7 @@
     "close": "Kapat",
     "primary": "Ana menü",
     "solutions": "Çözümler",
-    "homeLabel": "Revion ana sayfa",
+    "homeLabel": "ZARF Akustik ana sayfa",
     "buildingTypes": "Yapı tipine göre",
     "howWeWork": "Nasıl çalışıyoruz",
     "knowledge": "Bilgi Merkezi",
@@ -34,7 +34,7 @@
     "eyebrow": "Ses ve titreşim yalıtımı",
     "hero": {
       "title": "Duyduğunuz sesin yolunu bulur, ölçer ve keseriz.",
-      "trustLabel": "Neden Revion",
+      "trustLabel": "Neden ZARF Akustik",
       "trust": {
         "device": "1. sınıf ölçüm cihazları",
         "lab": "TÜRKAK akreditasyonlu laboratuvar ortaklarıyla",
@@ -101,7 +101,7 @@
       },
       "design": {
         "title": "Katman kurgusu ve hesap",
-        "body": "Yapıya uygun katman kurgusu ve hesap, gerektiğinde konusunda uzman mühendis desteğiyle."
+        "body": "Yapıya uygun katman kurgusu ve hesap, gerektiğinde konusunda uzman çözüm ortaklarının desteğiyle."
       },
       "install": {
         "title": "Temiz ve planlı uygulama",
@@ -122,7 +122,7 @@
     },
     "team": {
       "title": "Ekibimiz ve çalışma şeklimiz",
-      "body": "Keşif, ölçüm ve uygulamayı kendimiz yürütüyoruz. Gerektiğinde konusunda uzman mühendislerle çalışıyoruz.",
+      "body": "Keşif, ölçüm ve uygulamayı kendimiz yürütüyoruz. Gerektiğinde konusunda uzman çözüm ortaklarıyla çalışıyoruz.",
       "about": "Biz kimiz"
     },
     "knowledge": {
@@ -318,7 +318,7 @@
       "title": "Konumumuz",
       "load": "Haritayı göster",
       "notice": "Harita Google tarafından sağlanır. Gösterdiğinizde Google’a bağlantı kurulur ve çerez kullanılabilir.",
-      "iframeTitle": "Revion konumu, Google Haritalar"
+      "iframeTitle": "ZARF Akustik konumu, Google Haritalar"
     }
   },
   "footer": {

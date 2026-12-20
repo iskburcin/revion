@@ -1,13 +1,14 @@
 import { openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction, type StoreNames } from 'idb';
-import type { LeadSubmission } from '@revion/schemas';
-import type { StoredObjectMeta } from '@revion/storage';
+import type { LeadSubmission } from '@zarf/schemas';
+import type { StoredObjectMeta } from '@zarf/storage';
 import { createAppLogger } from '../logger';
+import { deleteLegacyDatabase } from './legacy-cleanup';
 
 /**
- * Browser database `revion` (see docs/architecture/data-model.md §1).
+ * Browser database `zarf` (see docs/architecture/data-model.md §1).
  * Every structural change bumps DB_VERSION and adds a numbered migration.
  */
-export const DB_NAME = 'revion';
+export const DB_NAME = 'zarf';
 export const DB_VERSION = 1;
 
 export interface DraftRecord {
@@ -34,14 +35,14 @@ export interface OutboxRecord {
   readonly attempts: number;
 }
 
-export interface RevionDB extends DBSchema {
+export interface ZarfDB extends DBSchema {
   drafts: { key: string; value: DraftRecord; indexes: { byExpiresAt: string } };
   draftFiles: { key: string; value: DraftFileRecord; indexes: { byOwner: string } };
   outbox: { key: string; value: OutboxRecord; indexes: { byCreatedAt: string } };
 }
 
-type UpgradeTx = IDBPTransaction<RevionDB, StoreNames<RevionDB>[], 'versionchange'>;
-type Migration = (db: IDBPDatabase<RevionDB>, tx: UpgradeTx) => void;
+type UpgradeTx = IDBPTransaction<ZarfDB, StoreNames<ZarfDB>[], 'versionchange'>;
+type Migration = (db: IDBPDatabase<ZarfDB>, tx: UpgradeTx) => void;
 
 const MIGRATIONS: Readonly<Record<number, Migration>> = {
   1: (db) => {
@@ -57,8 +58,8 @@ export function isIndexedDbAvailable(): boolean {
   return typeof indexedDB !== 'undefined';
 }
 
-export function openRevionDb(name: string = DB_NAME): Promise<IDBPDatabase<RevionDB>> {
-  return openDB<RevionDB>(name, DB_VERSION, {
+export function openZarfDb(name: string = DB_NAME): Promise<IDBPDatabase<ZarfDB>> {
+  return openDB<ZarfDB>(name, DB_VERSION, {
     upgrade(db, oldVersion, newVersion, tx) {
       const target = newVersion ?? DB_VERSION;
       for (let version = oldVersion + 1; version <= target; version += 1) {
@@ -72,11 +73,11 @@ export function openRevionDb(name: string = DB_NAME): Promise<IDBPDatabase<Revio
   });
 }
 
-let shared: Promise<IDBPDatabase<RevionDB>> | undefined;
+let shared: Promise<IDBPDatabase<ZarfDB>> | undefined;
 
 /** Lazily opened, shared connection. */
-export function getDb(): Promise<IDBPDatabase<RevionDB>> {
-  shared ??= openRevionDb();
+export function getDb(): Promise<IDBPDatabase<ZarfDB>> {
+  shared ??= openZarfDb();
   return shared;
 }
 
@@ -84,7 +85,7 @@ export function getDb(): Promise<IDBPDatabase<RevionDB>> {
  * Retention: removes outbox entries and stored files older than `ttlDays`
  * (drafts have their own expiresAt). Returns how many records were removed.
  */
-export async function purgeStaleLocalData(db: IDBPDatabase<RevionDB>, now: Date, ttlDays: number): Promise<number> {
+export async function purgeStaleLocalData(db: IDBPDatabase<ZarfDB>, now: Date, ttlDays: number): Promise<number> {
   const cutoff = new Date(now.getTime() - ttlDays * 24 * 60 * 60 * 1000).toISOString();
   const outboxKeys = await db.getAllKeysFromIndex('outbox', 'byCreatedAt', IDBKeyRange.upperBound(cutoff));
   const fileKeys = (await db.getAll('draftFiles')).filter((f) => f.createdAt < cutoff).map((f) => f.key);
@@ -100,7 +101,7 @@ export async function purgeStaleLocalData(db: IDBPDatabase<RevionDB>, now: Date,
 }
 
 /** "Verilerimi sil": wipes every locally stored draft, file and queued submission. */
-export async function clearAllLocalData(db?: IDBPDatabase<RevionDB>): Promise<void> {
+export async function clearAllLocalData(db?: IDBPDatabase<ZarfDB>): Promise<void> {
   const database = db ?? (await getDb());
   const tx = database.transaction(['drafts', 'draftFiles', 'outbox'], 'readwrite');
   await Promise.all([
@@ -109,5 +110,6 @@ export async function clearAllLocalData(db?: IDBPDatabase<RevionDB>): Promise<vo
     tx.objectStore('outbox').clear(),
     tx.done,
   ]);
+  if (isIndexedDbAvailable()) await deleteLegacyDatabase(indexedDB);
   log.info('local data cleared');
 }

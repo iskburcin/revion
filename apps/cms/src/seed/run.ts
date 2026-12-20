@@ -3,10 +3,10 @@
  * site settings) so the admin opens with real data. Idempotent: existing
  * records (matched by key/slug) are updated, not duplicated.
  *
- *   pnpm --filter @revion/cms seed
+ *   pnpm --filter @zarf/cms seed
  */
 import { getPayload, type Payload } from 'payload';
-import { formDefinitionSchema, type DoorInput, type LocalizedString } from '@revion/schemas';
+import { formDefinitionSchema, type DoorInput, type LocalizedString } from '@zarf/schemas';
 import config from '../payload.config';
 import { createCmsLogger } from '../lib/logger';
 import { planBlogCategories } from '../lib/category-backfill';
@@ -19,7 +19,7 @@ import {
   postsEn,
   postsTr,
   siteConfig,
-} from '@revion/content';
+} from '@zarf/content';
 
 const log = createCmsLogger('seed');
 type Locale = 'tr' | 'en';

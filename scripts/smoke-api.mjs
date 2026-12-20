@@ -45,7 +45,7 @@ const submission = {
   locale: 'tr',
   submittedAt: new Date().toISOString(),
   website: '',
-  // Shared pre-analysis form v2 (ADR-0018): field ids from @revion/content forms/pre-analysis.ts.
+  // Shared pre-analysis form v2 (ADR-0018): field ids from @zarf/content forms/pre-analysis.ts.
   answers: {
     scenario: 'footsteps',
     noiseType: 'impact',

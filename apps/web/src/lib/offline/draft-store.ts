@@ -4,9 +4,9 @@ import {
   isFieldVisible,
   piiFieldIds,
   type FormDefinition,
-} from '@revion/schemas';
+} from '@zarf/schemas';
 import { createAppLogger } from '../logger';
-import type { DraftRecord, RevionDB } from './db';
+import type { DraftRecord, ZarfDB } from './db';
 import type { PersistencePolicy } from './persistence-policy';
 
 const log = createAppLogger('offline/drafts');
@@ -22,7 +22,7 @@ export interface DraftStore {
 }
 
 export class IndexedDbDraftStore implements DraftStore {
-  constructor(private readonly db: () => Promise<IDBPDatabase<RevionDB>>) {}
+  constructor(private readonly db: () => Promise<IDBPDatabase<ZarfDB>>) {}
 
   async load(formId: string) {
     return (await this.db()).get('drafts', formId);

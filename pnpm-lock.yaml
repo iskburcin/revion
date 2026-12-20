@@ -75,16 +75,16 @@ importers:
       '@payloadcms/ui':
         specifier: 3.94.2
         version: 3.94.2(@types/react@19.3.3)(monaco-editor@0.58.0)(next@16.4.6(@babel/core@7.29.13)(@playwright/test@1.65.1)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.94.2(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
-      '@revion/content':
+      '@zarf/content':
         specifier: workspace:*
         version: link:../../packages/content
-      '@revion/logger':
+      '@zarf/logger':
         specifier: workspace:*
         version: link:../../packages/logger
-      '@revion/schemas':
+      '@zarf/schemas':
         specifier: workspace:*
         version: link:../../packages/schemas
-      '@revion/storage':
+      '@zarf/storage':
         specifier: workspace:*
         version: link:../../packages/storage
       cross-env:
@@ -112,9 +112,6 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@revion/config':
-        specifier: workspace:*
-        version: link:../../packages/config
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -124,22 +121,25 @@ importers:
       '@vitest/coverage-v8':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
+      '@zarf/config':
+        specifier: workspace:*
+        version: link:../../packages/config
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(happy-dom@20.14.6)(jsdom@31.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.25.12)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15))
 
   apps/web:
     dependencies:
-      '@revion/content':
+      '@zarf/content':
         specifier: workspace:*
         version: link:../../packages/content
-      '@revion/logger':
+      '@zarf/logger':
         specifier: workspace:*
         version: link:../../packages/logger
-      '@revion/schemas':
+      '@zarf/schemas':
         specifier: workspace:*
         version: link:../../packages/schemas
-      '@revion/storage':
+      '@zarf/storage':
         specifier: workspace:*
         version: link:../../packages/storage
       clsx:
@@ -176,9 +176,6 @@ importers:
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.1
-      '@revion/config':
-        specifier: workspace:*
-        version: link:../../packages/config
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
@@ -203,6 +200,9 @@ importers:
       '@vitest/coverage-v8':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
+      '@zarf/config':
+        specifier: workspace:*
+        version: link:../../packages/config
       fake-indexeddb:
         specifier: ^6.2.8
         version: 6.2.8
@@ -223,22 +223,22 @@ importers:
 
   packages/content:
     dependencies:
-      '@revion/schemas':
+      '@zarf/schemas':
         specifier: workspace:*
         version: link:../schemas
     devDependencies:
-      '@revion/config':
+      '@zarf/config':
         specifier: workspace:*
         version: link:../config
 
   packages/logger:
     devDependencies:
-      '@revion/config':
-        specifier: workspace:*
-        version: link:../config
       '@vitest/coverage-v8':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
+      '@zarf/config':
+        specifier: workspace:*
+        version: link:../config
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(happy-dom@20.14.6)(jsdom@31.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15))
@@ -249,28 +249,28 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@revion/config':
-        specifier: workspace:*
-        version: link:../config
       '@vitest/coverage-v8':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
+      '@zarf/config':
+        specifier: workspace:*
+        version: link:../config
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(happy-dom@20.14.6)(jsdom@31.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15))
 
   packages/storage:
     dependencies:
-      '@revion/logger':
+      '@zarf/logger':
         specifier: workspace:*
         version: link:../logger
     devDependencies:
-      '@revion/config':
-        specifier: workspace:*
-        version: link:../config
       '@vitest/coverage-v8':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
+      '@zarf/config':
+        specifier: workspace:*
+        version: link:../config
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(happy-dom@20.14.6)(jsdom@31.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15))

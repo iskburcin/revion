@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
-import type { Logger } from '@revion/logger';
-import { inviteUserSchema, type InviteUserRequest } from '@revion/schemas';
+import type { Logger } from '@zarf/logger';
+import { inviteUserSchema, type InviteUserRequest } from '@zarf/schemas';
 import { HttpError } from '../lib/http';
 
 /**
@@ -101,7 +101,7 @@ export class InvitationService {
       await this.deps.mailer.send({
         to: user.email,
         link,
-        inviterName: inviter.displayName || 'Revion yöneticisi',
+        inviterName: inviter.displayName || 'ZARF Akustik yöneticisi',
         expiresAt,
       });
       await this.deps.directory.setStatus(user.id, 'pending', { invitedAt: now.toISOString() });
@@ -120,11 +120,11 @@ export function inviteEmail(input: { link: string; inviterName: string; expiresA
   const until = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeStyle: 'short' }).format(
     input.expiresAt,
   );
-  const subject = 'Revion yönetim paneline davet edildiniz';
-  const text = `Merhaba,\n\n${input.inviterName} sizi Revion yönetim paneline davet etti.\n\nŞifrenizi belirlemek için bağlantı (tek kullanımlık, ${until} tarihine kadar geçerli):\n${input.link}\n\nBu daveti beklemiyorsanız e-postayı yok sayabilirsiniz.`;
+  const subject = 'ZARF Akustik yönetim paneline davet edildiniz';
+  const text = `Merhaba,\n\n${input.inviterName} sizi ZARF Akustik yönetim paneline davet etti.\n\nŞifrenizi belirlemek için bağlantı (tek kullanımlık, ${until} tarihine kadar geçerli):\n${input.link}\n\nBu daveti beklemiyorsanız e-postayı yok sayabilirsiniz.`;
   const html = `<div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:auto;color:#15171b">
-<h1 style="font-family:Georgia,serif;font-weight:500">Revion yönetim paneline davet</h1>
-<p><strong>${escapeHtml(input.inviterName)}</strong> sizi Revion yönetim paneline davet etti.</p>
+<h1 style="font-family:Georgia,serif;font-weight:500">ZARF Akustik yönetim paneline davet</h1>
+<p><strong>${escapeHtml(input.inviterName)}</strong> sizi ZARF Akustik yönetim paneline davet etti.</p>
 <p><a href="${escapeHtml(input.link)}" style="display:inline-block;background:#8a5d1c;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none">Şifremi belirle</a></p>
 <p style="color:#555b67;font-size:13px">Bağlantı tek kullanımlıktır ve ${until} tarihine kadar geçerlidir. Bu daveti beklemiyorsanız e-postayı yok sayabilirsiniz.</p>
 </div>`;

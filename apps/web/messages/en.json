@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Revion — Sound, Impact and Vibration Isolation",
+    "title": "ZARF Akustik — Sound, Impact and Vibration Isolation",
     "description": "Sound, impact and vibration isolation for homes, building services, studios and industrial facilities."
   },
   "nav": {
@@ -13,7 +13,7 @@
     "close": "Close",
     "primary": "Main menu",
     "solutions": "Solutions",
-    "homeLabel": "Revion home",
+    "homeLabel": "ZARF Akustik home",
     "buildingTypes": "By building type",
     "howWeWork": "How we work",
     "knowledge": "Knowledge Centre",
@@ -34,7 +34,7 @@
     "eyebrow": "Sound and vibration insulation",
     "hero": {
       "title": "We find the path of the noise you hear, measure it and cut it off.",
-      "trustLabel": "Why Revion",
+      "trustLabel": "Why ZARF Akustik",
       "trust": {
         "device": "Class 1 measuring instruments",
         "lab": "With TÜRKAK-accredited laboratory partners",
@@ -101,7 +101,7 @@
       },
       "design": {
         "title": "Layer design and calculation",
-        "body": "A build-up and calculation suited to the building, with specialist engineers where needed."
+        "body": "A build-up and calculation suited to the building, with specialist partners where needed."
       },
       "install": {
         "title": "Clean, planned installation",
@@ -122,7 +122,7 @@
     },
     "team": {
       "title": "Our team and how we work",
-      "body": "We carry out the survey, measurement and installation ourselves. Where needed, we work with specialist engineers.",
+      "body": "We carry out the survey, measurement and installation ourselves. Where needed, we work with specialist partners.",
       "about": "About us"
     },
     "knowledge": {
@@ -318,7 +318,7 @@
       "title": "Find us",
       "load": "Show map",
       "notice": "The map is provided by Google. Showing it connects to Google and may set cookies.",
-      "iframeTitle": "Revion location on Google Maps"
+      "iframeTitle": "ZARF Akustik location on Google Maps"
     }
   },
   "footer": {

@@ -1,4 +1,4 @@
-import { localize, type Door, type DoorId, type Locale, type NoiseType } from '@revion/schemas';
+import { localize, type Door, type DoorId, type Locale, type NoiseType } from '@zarf/schemas';
 import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';

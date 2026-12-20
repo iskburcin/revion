@@ -1,4 +1,4 @@
-import { isLocale, localize, type Locale } from '@revion/schemas';
+import { isLocale, localize, type Locale } from '@zarf/schemas';
 import type { Metadata, Viewport } from 'next';
 import { Anton, Fraunces, Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
@@ -19,7 +19,7 @@ import { pageMetadata } from '@/lib/seo';
 // Fonts are downloaded at build time and self-hosted (no runtime Google requests).
 const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap' });
 const fraunces = Fraunces({ subsets: ['latin', 'latin-ext'], variable: '--font-fraunces', display: 'swap' });
-// Logo wordmark only (heavy condensed, matches the official Revion logo).
+// Logo wordmark only (heavy condensed, matches the official ZARF Akustik logo).
 const anton = Anton({ weight: '400', subsets: ['latin', 'latin-ext'], variable: '--font-anton', display: 'swap' });
 
 export function generateStaticParams() {
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'meta' });
   return {
     ...pageMetadata({ locale: locale as Locale, path: '/', title: t('title'), description: t('description') }),
-    title: { default: t('title'), template: '%s · Revion' },
+    title: { default: t('title'), template: '%s · ZARF Akustik' },
     manifest: asset('/manifest.webmanifest'),
     icons: { icon: asset('/icon.svg'), apple: asset('/icon.svg') },
     referrer: 'strict-origin-when-cross-origin',

@@ -79,7 +79,7 @@ export const contactFieldSchema = z.object({
 export const filesFieldSchema = z.object({
   ...baseField,
   type: z.literal('files'),
-  /** Key of an upload policy defined in @revion/storage. */
+  /** Key of an upload policy defined in @zarf/storage. */
   policyId: z.string(),
 });
 

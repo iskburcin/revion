@@ -1,13 +1,13 @@
 'use client';
 
-import { DOOR_QUERY, parseDoorQuery, type DoorSelection } from '@revion/schemas';
+import { DOOR_QUERY, parseDoorQuery, type DoorSelection } from '@zarf/schemas';
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { createAppLogger } from '@/lib/logger';
 
 const log = createAppLogger('door/selection');
 
 /** Fired after we rewrite the query string, so every subscriber re-reads it. */
-const CHANGE_EVENT = 'revion:door-selection';
+const CHANGE_EVENT = 'zarf:door-selection';
 
 function subscribe(onChange: () => void) {
   window.addEventListener('popstate', onChange);

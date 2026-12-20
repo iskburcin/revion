@@ -6,8 +6,8 @@ export const dynamic = 'force-static';
 /** Web App Manifest → installable PWA (works offline via public/sw.js). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Revion — Ses, Darbe ve Titreşim Yalıtımı',
-    short_name: 'Revion',
+    name: 'ZARF Akustik — Ses, Darbe ve Titreşim Yalıtımı',
+    short_name: 'ZARF Akustik',
     description: 'Konut, bina mekanik, stüdyo ve endüstriyel ses/titreşim yalıtımı.',
     start_url: asset('/tr/'),
     scope: asset('/'),

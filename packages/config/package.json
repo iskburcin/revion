@@ -1,5 +1,5 @@
 {
-  "name": "@revion/config",
+  "name": "@zarf/config",
   "version": "0.1.0",
   "private": true,
   "files": ["tsconfig.base.json", "tsconfig.react.json", "vitest.shared.ts"],

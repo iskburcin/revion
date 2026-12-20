@@ -1,5 +1,5 @@
 import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
-import { formDefinitionSchema } from '@revion/schemas'
+import { formDefinitionSchema } from '@zarf/schemas'
 import { saveBuilderDoc } from '../forms/persist'
 import { fromFormDefinition, stripBlogSlugs } from '../forms/to-form-definition'
 import { sameJson } from '../lib/stable-json'

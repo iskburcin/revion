@@ -1,7 +1,7 @@
 /**
  * Renders public/og-image.svg to public/og-image.png (1200×630). Social networks
  * (WhatsApp, LinkedIn, Facebook) do not preview SVG share images (brief v3 §10, §12a).
- * Run after changing the SVG: `pnpm --filter @revion/web og:image`. The PNG is committed.
+ * Run after changing the SVG: `pnpm --filter @zarf/web og:image`. The PNG is committed.
  */
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';

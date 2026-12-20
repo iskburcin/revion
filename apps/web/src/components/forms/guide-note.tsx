@@ -1,6 +1,6 @@
 'use client';
 
-import { localize, type Guide, type Locale } from '@revion/schemas';
+import { localize, type Guide, type Locale } from '@zarf/schemas';
 import { ArrowRight, Lightbulb } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useId, useState } from 'react';

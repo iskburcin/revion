@@ -1,5 +1,5 @@
 {
-  "extends": "@revion/config/tsconfig.react.json",
+  "extends": "@zarf/config/tsconfig.react.json",
   "compilerOptions": {
     "jsx": "preserve",
     "allowJs": false,

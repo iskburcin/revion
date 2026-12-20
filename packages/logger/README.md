@@ -1,9 +1,9 @@
-# @revion/logger
+# @zarf/logger
 
-Structured, PII-safe logging for every Revion package (browser and Node).
+Structured, PII-safe logging for every ZARF Akustik package (browser and Node).
 
 ```ts
-import { createLogger, createCorrelationId } from '@revion/logger';
+import { createLogger, createCorrelationId } from '@zarf/logger';
 
 const log = createLogger({ module: 'lead-form' }).child({ correlationId: createCorrelationId() });
 log.info('step completed', { door: 'homeowners', step: 2 });
@@ -22,4 +22,4 @@ log.error('submit failed', { err });
 - One logger per module: `createLogger({ module: 'storage/indexeddb' })`.
 
 ## Tests
-`pnpm --filter @revion/logger test` — redaction, levels, child bindings, error serialisation, transport failure.
+`pnpm --filter @zarf/logger test` — redaction, levels, child bindings, error serialisation, transport failure.

@@ -1,5 +1,5 @@
 import type { Payload, PayloadRequest } from 'payload';
-import { LOCALES } from '@revion/schemas';
+import { LOCALES } from '@zarf/schemas';
 import { builderDataForLocale, type FormBuilderDoc } from './to-form-definition';
 
 /**

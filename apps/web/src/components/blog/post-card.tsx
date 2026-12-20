@@ -1,4 +1,4 @@
-import type { BlogPost } from '@revion/schemas';
+import type { BlogPost } from '@zarf/schemas';
 import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';

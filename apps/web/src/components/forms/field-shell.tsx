@@ -1,6 +1,6 @@
 'use client';
 
-import { localize, type FieldDefinition, type Locale } from '@revion/schemas';
+import { localize, type FieldDefinition, type Locale } from '@zarf/schemas';
 import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { GuideNote } from './guide-note';

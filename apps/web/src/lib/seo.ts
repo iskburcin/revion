@@ -5,7 +5,7 @@ import {
   type FaqItem,
   type Locale,
   type SiteConfig,
-} from '@revion/schemas';
+} from '@zarf/schemas';
 import type { Metadata } from 'next';
 import { absoluteUrl, asset } from './paths';
 
@@ -35,7 +35,7 @@ export function pageMetadata(opts: {
       description: opts.description,
       locale: opts.locale === 'tr' ? 'tr_TR' : 'en_US',
       url: absoluteUrl(`/${opts.locale}${opts.path === '/' ? '' : opts.path}/`),
-      siteName: 'Revion',
+      siteName: 'ZARF Akustik',
       images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630, type: 'image/png' }],
     },
     twitter: { card: 'summary_large_image', title: opts.title, description: opts.description },
@@ -69,7 +69,7 @@ export function localBusinessJsonLd(site: SiteConfig, locale: Locale) {
         }
       : {}),
     sameAs: site.social.filter((s) => s.platform !== 'whatsapp').map((s) => s.url),
-    logo: absoluteUrl('/brand/revion-logo-original.png'),
+    logo: absoluteUrl('/icon.svg'),
   };
 }
 
@@ -84,7 +84,7 @@ export function articleJsonLd(post: BlogPost) {
     author: { '@type': 'Organization', name: post.author },
     publisher: {
       '@type': 'Organization',
-      name: 'Revion',
+      name: 'ZARF Akustik',
       logo: { '@type': 'ImageObject', url: absoluteUrl('/icon.svg') },
     },
     mainEntityOfPage: absoluteUrl(`/${post.locale}/blog/${post.slug}/`),

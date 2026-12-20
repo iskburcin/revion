@@ -13,7 +13,7 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store pnpm fetch
 COPY . .
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
-    pnpm install --offline --frozen-lockfile --filter "@revion/cms..."
+    pnpm install --offline --frozen-lockfile --filter "@zarf/cms..."
 # Build-time placeholders only (this stage is discarded); real secrets come from the runtime env.
 ENV NEXT_TELEMETRY_DISABLED=1 \
     PAYLOAD_SECRET=build-time-placeholder-secret-not-used-at-runtime \
@@ -21,7 +21,7 @@ ENV NEXT_TELEMETRY_DISABLED=1 \
     S3_ACCESS_KEY=build S3_SECRET_KEY=build-placeholder \
     LEAD_ENCRYPTION_KEY=0000000000000000000000000000000000000000000000000000000000000000 \
     LEAD_HMAC_KEY=0000000000000000000000000000000000000000000000000000000000000000
-RUN pnpm --filter @revion/cms build
+RUN pnpm --filter @zarf/cms build
 
 FROM node:22.23.5-alpine AS runner
 WORKDIR /app

@@ -1,6 +1,6 @@
 'use client';
 
-import type { DurationProbe, FileCategory } from '@revion/storage';
+import type { DurationProbe, FileCategory } from '@zarf/storage';
 import { createAppLogger } from './logger';
 
 const log = createAppLogger('media-duration');

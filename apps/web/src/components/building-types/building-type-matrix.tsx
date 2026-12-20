@@ -1,5 +1,5 @@
-import { buildingTypeLabels } from '@revion/content';
-import type { Locale } from '@revion/schemas';
+import { buildingTypeLabels } from '@zarf/content';
+import type { Locale } from '@zarf/schemas';
 import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';

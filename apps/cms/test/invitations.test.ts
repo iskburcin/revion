@@ -1,4 +1,4 @@
-import { createLogger, createMemoryTransport } from '@revion/logger';
+import { createLogger, createMemoryTransport } from '@zarf/logger';
 import { describe, expect, it, vi } from 'vitest';
 import { HttpError } from '../src/lib/http';
 import {

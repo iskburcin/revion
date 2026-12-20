@@ -16,7 +16,7 @@ export const blogPostSchema = z.object({
   categories: z.array(categoryRefSchema).default([]),
   template: z.enum(BLOG_TEMPLATES).default('standard'),
   tags: z.array(z.string()).default([]),
-  author: z.string().default('Revion Mühendislik'),
+  author: z.string().default('ZARF Akustik'),
   publishedAt: z.iso.date(),
   readingMinutes: z.number().int().positive(),
   cover: z.object({ src: z.string(), alt: z.string() }).optional(),

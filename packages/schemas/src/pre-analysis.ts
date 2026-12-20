@@ -3,7 +3,7 @@ import { knownBuildingType } from './taxonomy';
 
 /**
  * Shared 3-step pre-analysis form (brief v3 §8, ADR-0018). The field ids below are the
- * contract between the form content (`@revion/content` forms), the pre-fill from the
+ * contract between the form content (`@zarf/content` forms), the pre-fill from the
  * URL and the CMS lead columns.
  */
 export const PRE_ANALYSIS_FIELDS = {

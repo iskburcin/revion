@@ -6,10 +6,10 @@ import {
   piiFieldIds,
   type FormDefinition,
   type Locale,
-} from '@revion/schemas';
-import type { StoredObjectMeta } from '@revion/storage';
+} from '@zarf/schemas';
+import type { StoredObjectMeta } from '@zarf/storage';
 import { createAppLogger } from '../logger';
-import type { OutboxRecord, RevionDB } from '../offline/db';
+import type { OutboxRecord, ZarfDB } from '../offline/db';
 import type { PersistencePolicy } from '../offline/persistence-policy';
 
 const log = createAppLogger('leads');
@@ -49,7 +49,7 @@ export interface LeadService {
   submit(input: SubmitLeadInput): Promise<SubmitLeadResult>;
 }
 
-/** Shared with the API (single implementation in @revion/schemas). */
+/** Shared with the API (single implementation in @zarf/schemas). */
 export const createReference = createLeadReference;
 
 /** Validates answers + envelope with the shared schemas (same as the phase-2 API). */
@@ -82,7 +82,7 @@ export function buildSubmission(input: SubmitLeadInput, now: Date) {
  */
 export class OutboxLeadService implements LeadService {
   constructor(
-    private readonly db: () => Promise<IDBPDatabase<RevionDB>>,
+    private readonly db: () => Promise<IDBPDatabase<ZarfDB>>,
     private readonly now: () => Date = () => new Date(),
     private readonly policy: () => Pick<PersistencePolicy, 'persistPii'> = () => ({ persistPii: false }),
   ) {}

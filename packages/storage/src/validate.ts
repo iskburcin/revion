@@ -1,4 +1,4 @@
-import type { Logger } from '@revion/logger';
+import type { Logger } from '@zarf/logger';
 import { extensionOf, FILE_KINDS, SNIFF_BYTES, sniffKind, type FileCategory, type FileKindId } from './file-kinds';
 import type { UploadPolicy } from './policy';
 

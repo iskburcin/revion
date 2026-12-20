@@ -1,4 +1,4 @@
-import { fullAnswer, localize, type Locale } from '@revion/schemas';
+import { fullAnswer, localize, type Locale } from '@zarf/schemas';
 import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';

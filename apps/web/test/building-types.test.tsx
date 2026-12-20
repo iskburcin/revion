@@ -1,5 +1,5 @@
-import { buildingTypeLabels, buildingTypePages, buildingTypeSlugs } from '@revion/content';
-import { KNOWN_BUILDING_TYPES, LOCALES } from '@revion/schemas';
+import { buildingTypeLabels, buildingTypePages, buildingTypeSlugs } from '@zarf/content';
+import { KNOWN_BUILDING_TYPES, LOCALES } from '@zarf/schemas';
 import { render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -52,10 +52,9 @@ describe('building-type content (brief §6)', () => {
     expect(copy).not.toMatch(/\d/);
     expect(copy).not.toMatch(/\bdB\b|desibel|decibel/i);
     expect(copy).not.toMatch(/garanti|guarantee|%|sıfır ses|deneyim|experience|yıllık/i);
-    // The only "mühendis" is brief §6.2's verbatim line about the structural check.
-    const engineerMentions = copy.match(/mühendis/gi) ?? [];
-    expect(engineerMentions).toHaveLength(1);
-    expect(content.getBuildingType('light-steel').watchOuts[0]?.tr).toContain('statik hesap yapan bir mühendisle');
+    // ZARF brand rule: no "mühendis" forms; the structural check names a specialist instead.
+    expect(copy).not.toMatch(/mühendis/i);
+    expect(content.getBuildingType('light-steel').watchOuts[0]?.tr).toContain('statik hesap yetkinliği olan bir uzmanla');
   });
 
   it('has an H1 and SEO text in both locales for every page', () => {

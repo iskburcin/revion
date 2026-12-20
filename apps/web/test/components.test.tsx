@@ -87,9 +87,9 @@ describe('<LocalDataControls>', () => {
 
     const checkbox = screen.getByRole('checkbox', { name: /taslak kaydetme/i });
     await userEvent.click(checkbox);
-    expect(window.localStorage.getItem('revion:drafts-opt-out')).toBe('1');
+    expect(window.localStorage.getItem('zarf:drafts-opt-out')).toBe('1');
     await userEvent.click(checkbox);
-    expect(window.localStorage.getItem('revion:drafts-opt-out')).toBeNull();
+    expect(window.localStorage.getItem('zarf:drafts-opt-out')).toBeNull();
   });
 });
 

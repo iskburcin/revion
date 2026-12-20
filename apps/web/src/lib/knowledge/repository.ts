@@ -8,8 +8,8 @@ import {
   type KnowledgeCategory,
   type KnowledgeQuestion,
   type LocalizedString,
-} from '@revion/schemas';
-import { glossaryTerms, knowledgeCategoryLabels, knowledgeQuestions } from '@revion/content';
+} from '@zarf/schemas';
+import { glossaryTerms, knowledgeCategoryLabels, knowledgeQuestions } from '@zarf/content';
 import { ContentValidationError } from '../content/static-repository';
 import { createAppLogger } from '../logger';
 

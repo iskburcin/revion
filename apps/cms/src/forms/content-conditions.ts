@@ -1,5 +1,5 @@
-import { preAnalysisForms } from '@revion/content';
-import { formDefinitionSchema, type FormDefinition } from '@revion/schemas';
+import { preAnalysisForms } from '@zarf/content';
+import { formDefinitionSchema, type FormDefinition } from '@zarf/schemas';
 
 const contentForms = new Map(
   preAnalysisForms.map((raw) => {

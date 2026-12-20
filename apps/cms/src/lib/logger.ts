@@ -1,4 +1,4 @@
-import { createLogger, type Logger } from '@revion/logger';
+import { createLogger, type Logger } from '@zarf/logger';
 
 /** Lead fields that hold personal data on top of the default PII list. */
 export const CMS_REDACT_KEYS = [

@@ -1,4 +1,4 @@
-import type { Logger } from '@revion/logger';
+import type { Logger } from '@zarf/logger';
 import type { FileKindId } from '../file-kinds';
 import { StorageError } from '../provider';
 
@@ -31,7 +31,7 @@ export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
 
 export interface PresignedUploadClientOptions {
   readonly apiBaseUrl: string;
-  /** Origins the browser may POST files to (e.g. https://files.revion.com.tr). */
+  /** Origins the browser may POST files to (e.g. https://files.zarfakustik.com). */
   readonly allowedUploadOrigins: readonly string[];
   readonly fetch?: FetchLike;
   readonly logger?: Logger;

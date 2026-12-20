@@ -1,4 +1,4 @@
-import { localize, type Locale } from '@revion/schemas';
+import { localize, type Locale } from '@zarf/schemas';
 import type { TermMatcher } from './glossary-linker';
 import { getKnowledge, type KnowledgeRepository } from './repository';
 

@@ -1,4 +1,4 @@
-import type { SocialLink } from '@revion/schemas';
+import type { SocialLink } from '@zarf/schemas';
 import { cn } from '@/lib/utils';
 import { SocialIcon } from './social-icon';
 

@@ -1,14 +1,15 @@
-import type { SiteConfig } from '@revion/schemas';
+import type { SiteConfig } from '@zarf/schemas';
 import { generalFaqs } from './faqs';
 import { t } from './helpers';
 
 /**
  * Company & contact configuration. Phase 2: "Site Settings" global in the CMS.
- * Contact data from the client (2026-12-10). Still open: e-mail, exact map pin, legal name.
+ * Identity from the ZARF Akustik brief (2026-12-20, docs/brand/zarf-akustik.md §1).
+ * Still open: VKN, exact map pin, domain e-mail (info@zarfakustik.com once the domain is live, Z8).
  */
 export const siteConfig: SiteConfig = {
-  name: 'Revion',
-  legalName: 'Revion Akustik ve Titreşim Yalıtımı (TODO: ticari ünvan)',
+  name: 'ZARF Akustik',
+  legalName: 'Doğukan Işık — ZARF Akustik',
   slogan: t(
     'Lüks görünen değil, duyulmayandır.',
     'True luxury is not what you see, but what you don’t hear.',
@@ -31,15 +32,16 @@ export const siteConfig: SiteConfig = {
     whatsapp: '905424565482',
     // TODO(client): e-mail address not provided yet (the site hides the line until then).
     address: t(
-      'Runguçpaşa Mah., Runguçpaşa Sk., B. Helvacı Apt. No: 9, 16700 Karacabey / Bursa',
-      'Runguçpaşa Mah., Runguçpaşa Sk., B. Helvacı Apt. No: 9, 16700 Karacabey / Bursa, Türkiye',
+      'Runguçpaşa Mah. Runguçpaşa Cad. No: 29 Kat: 1 Daire: 1, 16700 Karacabey / Bursa',
+      'Runguçpaşa Mah. Runguçpaşa Cad. No: 29 Kat: 1 Daire: 1, 16700 Karacabey / Bursa, Türkiye',
     ),
     // TODO(client): confirm working hours.
     workingHours: t('Hafta içi 09:00–18:00', 'Weekdays 09:00–18:00'),
   },
   // No exact pin yet: the map and directions use the address query.
-  location: { mapsQuery: 'Runguçpaşa Sk. No:9, Runguçpaşa, 16700 Karacabey/Bursa' },
+  location: { mapsQuery: 'Runguçpaşa Cad. No:29, Runguçpaşa, 16700 Karacabey/Bursa' },
   faqs: generalFaqs,
+  // TODO(abi): pre-rebrand accounts (@revion.*) until ZARF accounts exist; handles are not shown on the site.
   social: [
     {
       platform: 'instagram',

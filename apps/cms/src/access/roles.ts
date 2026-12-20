@@ -1,5 +1,5 @@
 import type { Access, FieldAccess, Where } from 'payload';
-import { STAFF_ROLES, type StaffRole } from '@revion/schemas';
+import { STAFF_ROLES, type StaffRole } from '@zarf/schemas';
 
 /**
  * Staff roles (data-model.md §2.2; final list TODO(client) Q47/Q48):
@@ -8,7 +8,7 @@ import { STAFF_ROLES, type StaffRole } from '@revion/schemas';
  *  - sales:  leads + lead files (read/update), no content/users
  *  - field:  only leads assigned to them (read)
  */
-// Single source of truth for role names lives in @revion/schemas.
+// Single source of truth for role names lives in @zarf/schemas.
 export const ROLES = STAFF_ROLES;
 export type Role = StaffRole;
 

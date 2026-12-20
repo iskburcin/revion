@@ -16,9 +16,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.argv[2] ?? join(root, 'docs', 'private', 'developer', 'database-schema.generated.md');
-const container = process.env.PG_CONTAINER ?? 'revion-postgres-1';
-const db = process.env.PG_DB ?? 'revion';
-const user = process.env.PG_USER ?? 'revion';
+const container = process.env.PG_CONTAINER ?? 'zarf-postgres-1';
+const db = process.env.PG_DB ?? 'zarf';
+const user = process.env.PG_USER ?? 'zarf';
 
 function query(sql) {
   const res = spawnSync('docker', ['exec', container, 'psql', '-U', user, '-d', db, '-At', '-F', '\t', '-c', sql], {

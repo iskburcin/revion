@@ -1,4 +1,4 @@
-import type { DoorInput, LocalizedString } from '@revion/schemas';
+import type { DoorInput, LocalizedString } from '@zarf/schemas';
 import { doorTerms as term } from './door-terms';
 import { doorFaqs } from './faqs';
 import { t } from './helpers';
@@ -27,8 +27,8 @@ const promise = {
   survey: t('Sesin türünü ve yolunu yerinde inceler, ölçeriz.', 'We inspect and measure the type and path of the noise on site.'),
   layers: t('Yapınıza uygun katman kurgusu öneririz.', 'We propose a layer build-up that suits your building.'),
   team: t(
-    'Keşif, ölçüm ve uygulamayı kendimiz yürütürüz. Gerektiğinde konusunda uzman mühendislerle çalışırız.',
-    'We run the survey, measurement and installation ourselves. Where needed, we work with specialist engineers.',
+    'Keşif, ölçüm ve uygulamayı kendimiz yürütürüz. Gerektiğinde konusunda uzman çözüm ortaklarıyla çalışırız.',
+    'We run the survey, measurement and installation ourselves. Where needed, we work with specialist partners.',
   ),
   check: t('Sonucu sizinle birlikte kontrol ederiz.', 'We check the result together with you.'),
   noSilence: t('Sıfır ses ya da garantili sessizlik vaat etmeyiz.', 'We do not promise zero noise or guaranteed silence.'),
@@ -105,8 +105,8 @@ const doorList: DoorInput[] = [
           'In light steel, walls and floors have little mass, so bass sounds and footsteps in particular pass easily.',
         ),
         approach: t(
-          'Çok katlı kaplamayla kütle ekler, profilleri ayrıştırır, boşluğu mineral yünle doldurur ve hafif yüzer döşeme kurarız. Eklenen ağırlık için taşıyıcı sistem kontrolü gerekir. Bu kontrol gerektiğinde statik hesap yapan bir mühendisle birlikte yürütülür.',
-          'We add mass with multi-layer boarding, decouple the studs, fill the cavity with mineral wool and lay a lightweight floating floor. The added weight needs a check of the structure, carried out where needed with an engineer who does structural calculations.',
+          'Çok katlı kaplamayla kütle ekler, profilleri ayrıştırır, boşluğu mineral yünle doldurur ve hafif yüzer döşeme kurarız. Eklenen ağırlık için taşıyıcı sistem kontrolü gerekir. Bu kontrol gerektiğinde statik hesap yetkinliği olan bir uzmanla birlikte yürütülür.',
+          'We add mass with multi-layer boarding, decouple the studs, fill the cavity with mineral wool and lay a lightweight floating floor. The added weight needs a check of the structure, carried out where needed with a specialist who does structural calculations.',
         ),
       },
       'timber-clt': {
@@ -403,8 +403,8 @@ const doorList: DoorInput[] = [
       'light-steel': {
         cause: t('Kütle az olduğu için özellikle düşük frekanslı sesler ve darbe sesi zor tutulur.', 'Low mass makes low-frequency sound and impact noise in particular hard to hold back.'),
         approach: t(
-          'Çok katlı kaplama ile kütle artırma, profillerin ayrıştırılması, boşlukta mineral yün, elastik bağlantılar, hafif yüzer döşeme sistemleri. Katman sayısı arttıkça ağırlık taşıyıcıya yük bindirir; bu kontrol gerektiğinde statik hesap yapan bir mühendisle birlikte yürütülür.',
-          'Adding mass with multi-layer boarding, decoupled studs, mineral wool in the cavity, resilient connections, lightweight floating floors. More layers add load on the structure; that check is carried out where needed with an engineer who does structural calculations.',
+          'Çok katlı kaplama ile kütle artırma, profillerin ayrıştırılması, boşlukta mineral yün, elastik bağlantılar, hafif yüzer döşeme sistemleri. Katman sayısı arttıkça ağırlık taşıyıcıya yük bindirir; bu kontrol gerektiğinde statik hesap yetkinliği olan bir uzmanla birlikte yürütülür.',
+          'Adding mass with multi-layer boarding, decoupled studs, mineral wool in the cavity, resilient connections, lightweight floating floors. More layers add load on the structure; that check is carried out where needed with a specialist who does structural calculations.',
         ),
       },
       'steel-frame': {

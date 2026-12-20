@@ -123,38 +123,38 @@
 }
 
 /* Long-form article typography (rendered from safe Markdown). */
-.prose-revion {
+.prose-zarf {
   line-height: 1.75;
   font-size: 1.0625rem;
 }
-.prose-revion h2 {
+.prose-zarf h2 {
   font-family: var(--font-display);
   font-size: 1.6rem;
   margin: 2.2rem 0 0.8rem;
   line-height: 1.25;
 }
-.prose-revion h3 {
+.prose-zarf h3 {
   font-weight: 600;
   font-size: 1.2rem;
   margin: 1.6rem 0 0.6rem;
 }
-.prose-revion p,
-.prose-revion ul,
-.prose-revion ol {
+.prose-zarf p,
+.prose-zarf ul,
+.prose-zarf ol {
   margin: 0 0 1.1rem;
 }
-.prose-revion ul {
+.prose-zarf ul {
   list-style: disc;
   padding-left: 1.4rem;
 }
-.prose-revion ol {
+.prose-zarf ol {
   list-style: decimal;
   padding-left: 1.4rem;
 }
-.prose-revion li {
+.prose-zarf li {
   margin: 0.3rem 0;
 }
-.prose-revion blockquote {
+.prose-zarf blockquote {
   border-left: 3px solid var(--accent);
   padding: 0.4rem 1rem;
   color: var(--muted);
@@ -162,12 +162,12 @@
   background: var(--surface-2);
   border-radius: 0 8px 8px 0;
 }
-.prose-revion a {
+.prose-zarf a {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.prose-revion strong {
+.prose-zarf strong {
   font-weight: 650;
 }
 

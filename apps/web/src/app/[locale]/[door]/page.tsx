@@ -1,4 +1,4 @@
-import { BUILDING_TYPES, LOCALES, localize, type BuildingType, type Locale, type LocalizedString } from '@revion/schemas';
+import { BUILDING_TYPES, LOCALES, localize, type BuildingType, type Locale, type LocalizedString } from '@zarf/schemas';
 import { ArrowLeft, ArrowRight, Check, Clock, Info } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';

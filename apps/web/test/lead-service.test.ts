@@ -7,7 +7,7 @@ import {
   OutboxLeadService,
   SpamDetectedError,
 } from '@/lib/leads/lead-service';
-import { openRevionDb } from '@/lib/offline/db';
+import { openZarfDb } from '@/lib/offline/db';
 
 const form = getContent().getForm('homeowners-v1');
 const validAnswers = {
@@ -54,7 +54,7 @@ describe('buildSubmission', () => {
 
 describe('OutboxLeadService', () => {
   it('queues the lead and removes the draft in one transaction', async () => {
-    const dbPromise = openRevionDb('revion-lead-test');
+    const dbPromise = openZarfDb('zarf-lead-test');
     const db = await dbPromise;
     await db.put('drafts', { formId: form.id, door: 'homeowners', stepIndex: 0, answers: {}, schemaVersion: 1, updatedAt: '', expiresAt: '2999-01-01' });
 
@@ -70,7 +70,7 @@ describe('OutboxLeadService', () => {
   });
 
   it('does not queue invalid leads', async () => {
-    const dbPromise = openRevionDb('revion-lead-test-2');
+    const dbPromise = openZarfDb('zarf-lead-test-2');
     const service = new OutboxLeadService(() => dbPromise);
     await expect(service.submit(input({}))).rejects.toBeInstanceOf(LeadValidationError);
     expect(await (await dbPromise).count('outbox')).toBe(0);

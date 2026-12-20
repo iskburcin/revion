@@ -1,5 +1,5 @@
 /*
- * Revion service worker (hand-written, no build plugin).
+ * ZARF Akustik service worker (hand-written, no build plugin).
  *
  * - Precache: every built HTML page + static assets (manifest generated at build
  *   into sw-manifest.js) → the whole site works offline after the first visit.
@@ -15,10 +15,11 @@
 /* eslint-disable */
 importScripts('./sw-manifest.js');
 
-const { version, basePath, precache } = self.__REVION_SW;
-const STATIC_CACHE = `revion-static-${version}`;
-const PAGES_CACHE = `revion-pages-${version}`;
-const RUNTIME_CACHE = `revion-runtime-${version}`;
+const { version, basePath, precache } = self.__ZARF_SW;
+// Project-specific prefix: the github.io origin's Cache Storage is shared with other Pages projects.
+const STATIC_CACHE = `zarf-akustik-static-${version}`;
+const PAGES_CACHE = `zarf-akustik-pages-${version}`;
+const RUNTIME_CACHE = `zarf-akustik-runtime-${version}`;
 const CURRENT = [STATIC_CACHE, PAGES_CACHE, RUNTIME_CACHE];
 const NEVER_CACHE = [/\/api\//, /\/admin(\/|$)/];
 const NETWORK_TIMEOUT_MS = 4000;
@@ -44,7 +45,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.filter((k) => k.startsWith('revion-') && !CURRENT.includes(k)).map((k) => caches.delete(k)));
+      await Promise.all(keys.filter((k) => (k.startsWith('zarf-akustik-') || k.startsWith('revion-')) && !CURRENT.includes(k)).map((k) => caches.delete(k)));
       await self.clients.claim();
     })(),
   );

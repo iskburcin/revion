@@ -1,4 +1,4 @@
-import { localize, type Door, type Locale, type SiteConfig } from '@revion/schemas';
+import { localize, type Door, type Locale, type SiteConfig } from '@zarf/schemas';
 import { MapPin, MessageCircle, Phone, Mail } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Logo } from '@/components/brand/logo';

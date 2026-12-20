@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
-import type { Logger } from '@revion/logger';
-import { FILE_KINDS, SNIFF_BYTES, sniffKind } from '@revion/storage';
+import type { Logger } from '@zarf/logger';
+import { FILE_KINDS, SNIFF_BYTES, sniffKind } from '@zarf/storage';
 import type { VirusScanner } from '../lib/clamav';
 import type { ObjectStorage, ScanStatus, UploadStore } from './uploads';
 

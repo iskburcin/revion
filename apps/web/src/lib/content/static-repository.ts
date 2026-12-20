@@ -13,7 +13,7 @@ import {
   type KnownBuildingType,
   type Locale,
   type SiteConfig,
-} from '@revion/schemas';
+} from '@zarf/schemas';
 import {
   buildingTypePages as rawBuildingTypes,
   buildingTypeLabels,
@@ -27,7 +27,7 @@ import {
   postsTr,
   projectsForm,
   siteConfig as rawSite,
-} from '@revion/content';
+} from '@zarf/content';
 import { createAppLogger } from '../logger';
 import type { BuildingTypeVocabulary, ContentRepository } from './repository';
 

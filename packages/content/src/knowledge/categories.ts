@@ -1,4 +1,4 @@
-import type { KnowledgeCategory, LocalizedString } from '@revion/schemas';
+import type { KnowledgeCategory, LocalizedString } from '@zarf/schemas';
 import { t } from '../helpers';
 
 /** Filter labels in display order (brief v3 §7.1; `process` = §7.3 "Süreç ve fiyat", ADR-0015). */

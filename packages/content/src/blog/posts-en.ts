@@ -73,7 +73,7 @@ This work is usually planned with the **building management**.`,
     title: 'Why steel and concrete buildings need different acoustic design',
     excerpt: 'The mass law, the mass-spring-mass principle and the acoustic challenges of steel structures — a summary for contractors and architects.',
     doors: ['projects', 'engineering'],
-    category: 'Engineering',
+    category: 'Technical',
     publishedAt: '2026-11-10',
     readingMinutes: 4,
     body: `## The mass law

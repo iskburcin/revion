@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload';
 import { isContentEditor } from '../access/roles';
 import { doorSelect, seoGroup, slugField } from '../fields/common';
-import { BLOG_TEMPLATES } from '@revion/schemas';
+import { BLOG_TEMPLATES } from '@zarf/schemas';
 import { auditAfterChange, auditAfterDelete } from '../hooks/audit';
 import { guardReferencedDelete } from '../hooks/reference-guard';
 
@@ -113,7 +113,7 @@ export const BlogPosts: CollectionConfig = {
     {
       name: 'author',
       type: 'text',
-      defaultValue: 'Revion Mühendislik',
+      defaultValue: 'ZARF Akustik',
       admin: { position: 'sidebar' },
     },
     { name: 'publishedAt', type: 'date', required: true, admin: { position: 'sidebar' } },

@@ -1,6 +1,6 @@
-# @revion/storage
+# @zarf/storage
 
-File infrastructure for Revion: **what** may be uploaded, **how** it is validated, and **where** it goes, behind provider-agnostic ports so the backend can move (IndexedDB → MinIO/S3 in Turkey) without touching callers.
+File infrastructure for ZARF Akustik: **what** may be uploaded, **how** it is validated, and **where** it goes, behind provider-agnostic ports so the backend can move (IndexedDB → MinIO/S3 in Turkey) without touching callers.
 
 ## Building blocks
 | Module | Responsibility |
@@ -25,4 +25,4 @@ admin   ──▶ short-lived signed download link (Content-Disposition: attachm
 Quarantine objects expire after 24 h (bucket lifecycle). Retention: see the KVKK table in `docs/architecture/data-model.md`.
 
 ## Tests
-`pnpm --filter @revion/storage test` — signatures for every kind, disguised files, limits, keys, providers, presigned flow with mocked fetch.
+`pnpm --filter @zarf/storage test` — signatures for every kind, disguised files, limits, keys, providers, presigned flow with mocked fetch.

@@ -1,4 +1,4 @@
-import type { BuildingTypePageInput, KnownBuildingType } from '@revion/schemas';
+import type { BuildingTypePageInput, KnownBuildingType } from '@zarf/schemas';
 import { t } from './helpers';
 
 /**
@@ -82,7 +82,7 @@ export const buildingTypePages: BuildingTypePageInput[] = [
     ],
     watchOuts: [
       t(
-        'Katman sayısı arttıkça ağırlık taşıyıcıya yük bindirir. Bu nedenle hesap ve taşıyıcı sistem kontrolü gerekir. Bu kontrol gerektiğinde statik hesap yapan bir mühendisle birlikte yürütülür.',
+        'Katman sayısı arttıkça ağırlık taşıyıcıya yük bindirir. Bu nedenle hesap ve taşıyıcı sistem kontrolü gerekir. Bu kontrol gerektiğinde statik hesap yetkinliği olan bir uzmanla birlikte yürütülür.',
         'Every extra layer adds weight to the structure. That is why a calculation and a check of the load-bearing system are needed. When required, this check is carried out together with a structural engineer.',
       ),
     ],

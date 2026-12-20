@@ -1,4 +1,4 @@
-import type { Locale } from '@revion/schemas';
+import type { Locale } from '@zarf/schemas';
 import { Fragment, type ReactNode } from 'react';
 import { TermPopover } from '@/components/knowledge/term-popover';
 import { createGlossaryLinker } from '@/lib/knowledge/glossary-linker';
@@ -117,7 +117,7 @@ export function Markdown({
 }) {
   const body = glossary ? glossaryRenderer(glossary, locale) : plainText;
   return (
-    <div className="prose-revion">
+    <div className="prose-zarf">
       {parseBlocks(source).map((block, i) => {
         switch (block.type) {
           case 'h2':

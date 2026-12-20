@@ -1,5 +1,5 @@
 {
-  "name": "@revion/content",
+  "name": "@zarf/content",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,9 +10,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@revion/schemas": "workspace:*"
+    "@zarf/schemas": "workspace:*"
   },
   "devDependencies": {
-    "@revion/config": "workspace:*"
+    "@zarf/config": "workspace:*"
   }
 }

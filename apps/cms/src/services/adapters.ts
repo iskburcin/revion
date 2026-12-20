@@ -7,8 +7,8 @@ import {
 } from '@aws-sdk/client-s3';
 import { createPresignedPost } from '@aws-sdk/s3-presigned-post';
 import type { Payload } from 'payload';
-import type { FormDefinition } from '@revion/schemas';
-import type { FileKindId } from '@revion/storage';
+import type { FormDefinition } from '@zarf/schemas';
+import type { FileKindId } from '@zarf/storage';
 import type { Env } from '../env';
 import { withContentConditions } from '../forms/content-conditions';
 import type { LeadStore, NewLead } from './lead-intake';

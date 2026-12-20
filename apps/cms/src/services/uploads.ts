@@ -1,6 +1,6 @@
-import type { Logger } from '@revion/logger';
-import { presignRequestSchema, uploadCompleteSchema, type PresignResponseBody } from '@revion/schemas';
-import { createObjectKey, FILE_KINDS, getUploadPolicy, type FileKindId } from '@revion/storage';
+import type { Logger } from '@zarf/logger';
+import { presignRequestSchema, uploadCompleteSchema, type PresignResponseBody } from '@zarf/schemas';
+import { createObjectKey, FILE_KINDS, getUploadPolicy, type FileKindId } from '@zarf/storage';
 import { HttpError } from '../lib/http';
 
 export const PRESIGN_TTL_SECONDS = 300;

@@ -1,4 +1,4 @@
-import { LOCALES } from '@revion/schemas';
+import { LOCALES } from '@zarf/schemas';
 import type { MetadataRoute } from 'next';
 import { BUILDING_TYPES_PATH, buildingTypePath } from '@/lib/building-types';
 import { getContent } from '@/lib/content/static-repository';

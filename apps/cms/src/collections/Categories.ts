@@ -1,5 +1,5 @@
 import type { CollectionConfig, Where } from 'payload';
-import { CATEGORY_SCOPES } from '@revion/schemas';
+import { CATEGORY_SCOPES } from '@zarf/schemas';
 import { isContentEditor, publishedOrEditor } from '../access/roles';
 import { orderField, publishedField } from '../fields/common';
 import { auditAfterChange, auditAfterDelete } from '../hooks/audit';

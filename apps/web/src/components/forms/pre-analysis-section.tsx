@@ -1,4 +1,4 @@
-import { localize, type DoorId, type FormDefinition, type Locale } from '@revion/schemas';
+import { localize, type DoorId, type FormDefinition, type Locale } from '@zarf/schemas';
 import { BookOpen, MessageCircle } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';

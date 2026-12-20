@@ -1,5 +1,5 @@
 import type { GlobalConfig } from 'payload';
-import { SOCIAL_PLATFORMS } from '@revion/schemas';
+import { SOCIAL_PLATFORMS } from '@zarf/schemas';
 import { anyone, isContentEditor } from '../access/roles';
 import { faqArray } from '../fields/common';
 import { featuredRefs } from '../fields/featured-refs';
@@ -17,7 +17,7 @@ export const SiteSettings: GlobalConfig = {
         {
           label: { tr: 'Marka', en: 'Brand' },
           fields: [
-            { name: 'name', type: 'text', required: true, defaultValue: 'Revion' },
+            { name: 'name', type: 'text', required: true, defaultValue: 'ZARF Akustik' },
             {
               name: 'legalName',
               type: 'text',

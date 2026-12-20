@@ -1,6 +1,6 @@
 'use client';
 
-import type { Locale } from '@revion/schemas';
+import type { Locale } from '@zarf/schemas';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { visibleLocales } from '@/lib/site-flags';

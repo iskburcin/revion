@@ -1,4 +1,4 @@
-import { localize, type Locale } from '@revion/schemas';
+import { localize, type Locale } from '@zarf/schemas';
 import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -83,7 +83,8 @@ export default async function ContactPage({ params }: { params: Params }) {
 
       <section className="mt-12" aria-labelledby="social-title">
         <h2 id="social-title" className="font-display text-2xl">{t('followUs')}</h2>
-        <SocialLinks links={site.social} showHandles className="mt-4" />
+        {/* TODO(abi): ZARF sosyal hesapları açılınca showHandles geri gelsin (eski hesaplar @revion.*). */}
+        <SocialLinks links={site.social} className="mt-4" />
       </section>
     </Container>
   );

@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   reactStrictMode: true,
-  transpilePackages: ['@revion/content', '@revion/logger', '@revion/schemas', '@revion/storage'],
+  transpilePackages: ['@zarf/content', '@zarf/logger', '@zarf/schemas', '@zarf/storage'],
   outputFileTracingRoot: path.resolve(dirname, '../..'),
   images: { localPatterns: [{ pathname: '/api/media/file/**' }] },
   webpack: (webpackConfig) => {

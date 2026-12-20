@@ -24,10 +24,10 @@ function api(overrides: Record<string, () => Response> = {}) {
   return vi.fn(async (url: string, _init?: RequestInit) => {
     for (const [suffix, respond] of Object.entries(overrides)) if (url.endsWith(suffix)) return respond();
     if (url.endsWith('/uploads/presign')) {
-      return Response.json({ uploadId: 'up-9', url: 'http://localhost:9000/revion-private', fields: { key: 'quarantine/x.png' }, expiresAt: '2026-11-28T00:05:00Z' });
+      return Response.json({ uploadId: 'up-9', url: 'http://localhost:9000/zarf-private', fields: { key: 'quarantine/x.png' }, expiresAt: '2026-11-28T00:05:00Z' });
     }
     if (url.endsWith('/uploads/complete')) return Response.json({ uploadId: 'up-9', status: 'pending' });
-    if (url === 'http://localhost:9000/revion-private') return new Response(null, { status: 204 });
+    if (url === 'http://localhost:9000/zarf-private') return new Response(null, { status: 204 });
     if (url.endsWith('/lead-intake')) return Response.json({ reference: 'RV-261128-ABCD', status: 'received' }, { status: 201 });
     return new Response(null, { status: 404 });
   });
@@ -50,7 +50,7 @@ describe('HttpLeadService', () => {
     expect(result).toEqual({ reference: 'RV-261128-ABCD', status: 'sent' });
     expect(fetch.mock.calls.map((c) => c[0])).toEqual([
       `${API}/api/uploads/presign`,
-      'http://localhost:9000/revion-private',
+      'http://localhost:9000/zarf-private',
       `${API}/api/uploads/complete`,
       `${API}/api/lead-intake`,
     ]);
@@ -102,13 +102,13 @@ describe('HttpLeadService', () => {
 describe('composition', () => {
   it('uses the outbox without an API URL and HTTP with one', () => {
     expect(createLeadService({})).toBeInstanceOf(OutboxLeadService);
-    expect(createLeadService({ NEXT_PUBLIC_API_URL: 'https://api.revion.test/', NEXT_PUBLIC_UPLOAD_ORIGINS: 'https://files.revion.test' })).toBeInstanceOf(HttpLeadService);
+    expect(createLeadService({ NEXT_PUBLIC_API_URL: 'https://api.zarf.test/', NEXT_PUBLIC_UPLOAD_ORIGINS: 'https://files.zarf.test' })).toBeInstanceOf(HttpLeadService);
   });
 
   it('adds API and storage origins to connect-src', () => {
-    const origins = connectOrigins({ NEXT_PUBLIC_API_URL: 'https://api.revion.test/x', NEXT_PUBLIC_UPLOAD_ORIGINS: 'https://files.revion.test, https://files.revion.test' });
-    expect(origins).toEqual(['https://api.revion.test', 'https://files.revion.test']);
-    expect(buildCsp([], origins)).toContain("connect-src 'self' https://api.revion.test https://files.revion.test");
+    const origins = connectOrigins({ NEXT_PUBLIC_API_URL: 'https://api.zarf.test/x', NEXT_PUBLIC_UPLOAD_ORIGINS: 'https://files.zarf.test, https://files.zarf.test' });
+    expect(origins).toEqual(['https://api.zarf.test', 'https://files.zarf.test']);
+    expect(buildCsp([], origins)).toContain("connect-src 'self' https://api.zarf.test https://files.zarf.test");
     expect(connectOrigins({})).toEqual([]);
   });
 });

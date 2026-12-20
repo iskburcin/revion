@@ -1,4 +1,4 @@
-import { localize, type FaqItem, type Locale } from '@revion/schemas';
+import { localize, type FaqItem, type Locale } from '@zarf/schemas';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Link } from '@/i18n/navigation';

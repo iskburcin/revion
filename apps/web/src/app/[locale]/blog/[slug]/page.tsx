@@ -1,4 +1,4 @@
-import { LOCALES, localize, type Locale } from '@revion/schemas';
+import { LOCALES, localize, type Locale } from '@zarf/schemas';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';

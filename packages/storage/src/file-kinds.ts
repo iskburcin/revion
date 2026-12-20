@@ -1,5 +1,5 @@
 /**
- * Registry of file kinds Revion accepts. Each kind declares its MIME types,
+ * Registry of file kinds ZARF Akustik accepts. Each kind declares its MIME types,
  * extensions and a magic-byte matcher. Adding a kind = adding one entry (OCP).
  *
  * Deliberately NOT accepted: SVG/HTML (script injection), Office files and

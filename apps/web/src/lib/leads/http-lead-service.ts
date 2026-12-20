@@ -1,5 +1,5 @@
-import { leadIntakeResponseSchema } from '@revion/schemas';
-import { PresignedUploadClient, StorageError, type FetchLike, type FileKindId } from '@revion/storage';
+import { leadIntakeResponseSchema } from '@zarf/schemas';
+import { PresignedUploadClient, StorageError, type FetchLike, type FileKindId } from '@zarf/storage';
 import { createAppLogger } from '../logger';
 import { buildSubmission, LeadValidationError, type LeadService, type SubmitLeadInput, type SubmitLeadResult } from './lead-service';
 

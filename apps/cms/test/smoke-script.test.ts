@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { homeownersForm } from '@revion/content';
-import { buildLeadAnswersSchema, formDefinitionSchema } from '@revion/schemas';
+import { homeownersForm } from '@zarf/content';
+import { buildLeadAnswersSchema, formDefinitionSchema } from '@zarf/schemas';
 import { describe, expect, it } from 'vitest';
 
 /**

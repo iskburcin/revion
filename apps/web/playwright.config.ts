@@ -2,12 +2,12 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * E2E/smoke tests run against the real static export (`pnpm build` first),
- * served the same way GitHub Pages serves it (base path /revion).
+ * served the same way GitHub Pages serves it (base path /zarf).
  */
 // Override with E2E_PORT when several worktrees run e2e at once: with reuseExistingServer a
 // shared port silently tests another checkout's build.
 const PORT = Number(process.env.E2E_PORT ?? 4174);
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '/revion';
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '/zarf-akustik';
 
 export default defineConfig({
   testDir: './e2e',

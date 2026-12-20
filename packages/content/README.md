@@ -1,8 +1,8 @@
-# @revion/content
+# @zarf/content
 
 Phase-1 site content as typed data: lobby doors, packages, stepper form definitions, blog posts (TR/EN), site settings and the Bilgi Merkezi (`knowledge/`: 35 questions, 16 glossary terms, category labels).
 
-- **Website:** `apps/web` loads it through `StaticContentRepository`, which validates everything with `@revion/schemas` at build time.
+- **Website:** `apps/web` loads it through `StaticContentRepository`, which validates everything with `@zarf/schemas` at build time.
 - **CMS:** `apps/cms/src/seed/run.ts` imports it to seed a new environment (`pnpm seed`).
 
 ## Building types (ADR-0014)
@@ -22,7 +22,7 @@ Edit content here until the client takes over editing in the admin panel.
 
 ## Pre-analysis form (ADR-0018)
 - `forms/pre-analysis.ts`: the shared 3-step form (brief §8). `preAnalysisForm()` builds one definition per door. Only the scenario options (the door's `problems`) and the upload policy differ.
-- Step 1 field ids (`scenario`, `noiseType`, `buildingType`) are the pre-fill contract with `?senaryo=&ses=&yapi=` (`PRE_ANALYSIS_FIELDS` in `@revion/schemas`).
+- Step 1 field ids (`scenario`, `noiseType`, `buildingType`) are the pre-fill contract with `?senaryo=&ses=&yapi=` (`PRE_ANALYSIS_FIELDS` in `@zarf/schemas`).
 - Only name, phone, city and KVKK consent are required (S29). The e-mail field is shown only for the e-mail channel (`showIf`, S26).
 - `forms/shared.ts`: guides, including the optional sound-meter tip (v1 Q42).
 - Change a question: edit the factory and bump `VERSION`, so old drafts are discarded and the CMS stores the new definition version with each lead.

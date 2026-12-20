@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { DoorId, FormDefinition } from '@revion/schemas';
+import type { DoorId, FormDefinition } from '@zarf/schemas';
 import messages from '../messages/tr.json';
 import { PreAnalysisForm, type PreAnalysisDoor } from '@/components/forms/pre-analysis-form';
 import { getContent } from '@/lib/content/static-repository';

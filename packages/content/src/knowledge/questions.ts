@@ -1,4 +1,4 @@
-import type { KnowledgeQuestion } from '@revion/schemas';
+import type { KnowledgeQuestion } from '@zarf/schemas';
 import { t } from '../helpers';
 
 /**

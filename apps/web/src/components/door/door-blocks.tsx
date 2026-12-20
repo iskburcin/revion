@@ -1,4 +1,4 @@
-import { localize, type Door, type Locale, type LocalizedString } from '@revion/schemas';
+import { localize, type Door, type Locale, type LocalizedString } from '@zarf/schemas';
 import { Check, ChevronDown, X } from 'lucide-react';
 import { Icon } from '@/components/ui/icon';
 import { TermLink } from './term-link';

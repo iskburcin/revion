@@ -1,4 +1,4 @@
-import type { Locale } from '@revion/schemas';
+import type { Locale } from '@zarf/schemas';
 import { getLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { resolveTerm } from '@/lib/knowledge/terms';

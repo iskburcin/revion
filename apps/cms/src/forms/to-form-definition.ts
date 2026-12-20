@@ -6,7 +6,7 @@ import {
   type FormDefinition,
   type Locale,
   type LocalizedString,
-} from '@revion/schemas';
+} from '@zarf/schemas';
 import { stableStringify } from '../lib/stable-json';
 
 /**

@@ -13,7 +13,9 @@ export interface PersistencePolicy {
 }
 
 export const DRAFT_TTL_DAYS = 30;
-export const OPT_OUT_KEY = 'revion:drafts-opt-out';
+export const OPT_OUT_KEY = 'zarf:drafts-opt-out';
+/** Pre-rebrand key (ADR-0019); migrated to OPT_OUT_KEY and removed. */
+export const LEGACY_OPT_OUT_KEY = 'revion:drafts-opt-out';
 
 export function resolvePersistencePolicy(
   hostname: string,
@@ -40,7 +42,21 @@ export function writeOptOut(storage: Pick<Storage, 'setItem' | 'removeItem'>, op
   }
 }
 
+/** Carries a pre-rebrand opt-out over to the current key and removes the legacy key. */
+export function migrateLegacyOptOut(storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | undefined): boolean {
+  try {
+    if (!storage) return false;
+    const optedOut = storage.getItem(LEGACY_OPT_OUT_KEY) === '1';
+    if (optedOut) storage.setItem(OPT_OUT_KEY, '1');
+    storage.removeItem(LEGACY_OPT_OUT_KEY);
+    return optedOut;
+  } catch {
+    return false; // storage blocked (private mode): nothing to migrate
+  }
+}
+
 export function currentPolicy(): PersistencePolicy {
   if (typeof window === 'undefined') return { draftsEnabled: false, persistPii: false, ttlDays: DRAFT_TTL_DAYS };
+  migrateLegacyOptOut(window.localStorage);
   return resolvePersistencePolicy(window.location.hostname, readOptOut(window.localStorage));
 }

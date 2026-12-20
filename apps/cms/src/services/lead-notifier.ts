@@ -1,4 +1,4 @@
-import type { Logger } from '@revion/logger';
+import type { Logger } from '@zarf/logger';
 
 /**
  * Port: tells the team a lead arrived. Never carries PII: only the reference and door.

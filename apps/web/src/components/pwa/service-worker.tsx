@@ -4,6 +4,7 @@ import { RefreshCw, WifiOff } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { createAppLogger } from '@/lib/logger';
+import { deleteLegacyDatabase } from '@/lib/offline/legacy-cleanup';
 import { asset, BASE_PATH } from '@/lib/paths';
 
 const log = createAppLogger('pwa');
@@ -30,6 +31,11 @@ export function ServiceWorkerManager() {
   const t = useTranslations('pwa');
   const online = useOnlineStatus();
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
+
+  // Pre-rebrand data (ADR-0019): remove the legacy `revion` IndexedDB on every page, not only form pages.
+  useEffect(() => {
+    if (typeof indexedDB !== 'undefined') void deleteLegacyDatabase(indexedDB);
+  }, []);
 
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;

@@ -1,5 +1,5 @@
 import type { CollectionConfig, FieldAccess } from 'payload';
-import { PROJECT_TEMPLATES, TR_PROVINCE_OPTIONS } from '@revion/schemas';
+import { PROJECT_TEMPLATES, TR_PROVINCE_OPTIONS } from '@zarf/schemas';
 import { hasRole, isContentEditor } from '../access/roles';
 import { doorSelect, seoGroup } from '../fields/common';
 import { auditAfterChange, auditAfterDelete } from '../hooks/audit';

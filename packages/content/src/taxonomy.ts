@@ -1,9 +1,9 @@
-import type { BuildingType, LocalizedString, NoiseType } from '@revion/schemas';
+import type { BuildingType, LocalizedString, NoiseType } from '@zarf/schemas';
 import { t } from './helpers';
 
 /**
  * Labels for the shared vocabulary (brief v3 §2, §4.5, §6). Keys come from
- * `@revion/schemas` taxonomy; page content for each building type belongs to the
+ * `@zarf/schemas` taxonomy; page content for each building type belongs to the
  * building-types module.
  */
 export const buildingTypeLabels: Record<BuildingType, LocalizedString> = {

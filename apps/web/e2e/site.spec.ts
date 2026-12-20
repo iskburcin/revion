@@ -140,7 +140,7 @@ test.describe('lead form', () => {
     await page.goto('tr/ev-konut/kesif/');
     // Jump to the details step (files) through a stored draft.
     await page.evaluate(async () => {
-      const req = indexedDB.open('revion', 1);
+      const req = indexedDB.open('zarf', 1);
       await new Promise((resolve) => {
         req.onupgradeneeded = () => {
           const db = req.result;

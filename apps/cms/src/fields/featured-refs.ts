@@ -1,10 +1,10 @@
 import type { ArrayField, Field, FilterOptions } from 'payload';
-import { LOCALES, REFERENCE_TARGETS, type ReferenceTarget } from '@revion/schemas';
+import { LOCALES, REFERENCE_TARGETS, type ReferenceTarget } from '@zarf/schemas';
 
 /**
  * Curated placements (08-cms-content-model.md §8.5): an ordered array, one row
  * per referenced project / blog post, each with an explicit language choice.
- * The site resolves rows with `resolveRefs` (@revion/schemas) per locale, so a
+ * The site resolves rows with `resolveRefs` (@zarf/schemas) per locale, so a
  * Turkish-only post never appears on an English page.
  */
 export function featuredRefs(

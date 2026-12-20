@@ -5,14 +5,14 @@
       "name": "web-static",
       "runtimeExecutable": "node",
       "runtimeArgs": ["apps/web/scripts/serve-out.mjs", "4173"],
-      "env": { "NEXT_PUBLIC_BASE_PATH": "/revion" },
+      "env": { "NEXT_PUBLIC_BASE_PATH": "/zarf-akustik" },
       "port": 4173,
       "url": "http://localhost:4173"
     },
     {
       "name": "web-dev",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@revion/web", "dev"],
+      "runtimeArgs": ["--filter", "@zarf/web", "dev"],
       "port": 3500
     }
   ]

@@ -14,7 +14,7 @@ Status: in progress · Owner decisions recorded 2026-11-27.
    - `InMemoryStorageProvider` (tests)
 7. **Lead submission** via `LeadService` port; phase 1 adapter stores the submission locally (outbox in IndexedDB) and shows a reference number; phase 2 adapter POSTs to the API. Outbox pattern = offline submissions are queued and retried when online (phase 2).
 8. **Service worker / PWA**: hand-written SW, precache of the static shell (manifest generated at build), runtime cache-first for static assets, network-first for pages with offline fallback, never caches POST/API/admin. Web app manifest, install prompt, update notification.
-9. **Logging**: `@revion/logger` (browser + node), levels, PII redaction, correlation id per form session; phase 2 ships logs to the server.
+9. **Logging**: `@zarf/logger` (browser + node), levels, PII redaction, correlation id per form session; phase 2 ships logs to the server.
 10. **Social & maps**: social links/profile cards from config, share buttons on blog posts, Google Maps embed loaded only after click (KVKK/consent), OpenGraph/Twitter meta, JSON-LD (LocalBusiness, Article).
 11. Docs + ADRs + tests for every module.
 

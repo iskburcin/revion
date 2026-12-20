@@ -1,4 +1,4 @@
-import { knownBuildingType, type BuildingType, type DoorId, type NoiseType } from '@revion/schemas';
+import { knownBuildingType, type BuildingType, type DoorId, type NoiseType } from '@zarf/schemas';
 
 /**
  * Every internal route the site shell and the lobby link to, in one place, so the

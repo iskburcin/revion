@@ -1,6 +1,6 @@
 import type { Block, Field } from 'payload';
-import { OPTION_VALUE_RE } from '@revion/schemas';
-import { UPLOAD_POLICIES } from '@revion/storage';
+import { OPTION_VALUE_RE } from '@zarf/schemas';
+import { UPLOAD_POLICIES } from '@zarf/storage';
 
 /**
  * Question types of the visual form builder (08-cms-content-model.md §8.6).

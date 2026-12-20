@@ -1,5 +1,5 @@
-import { doorTermSlugs } from '@revion/content';
-import { KNOWN_BUILDING_TYPES } from '@revion/schemas';
+import { doorTermSlugs } from '@zarf/content';
+import { KNOWN_BUILDING_TYPES } from '@zarf/schemas';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';

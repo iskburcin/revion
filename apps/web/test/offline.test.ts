@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getContent } from '@/lib/content/static-repository';
-import { clearAllLocalData, openRevionDb } from '@/lib/offline/db';
+import { clearAllLocalData, openZarfDb } from '@/lib/offline/db';
 import {
   createDraftRecord,
   IndexedDbDraftStore,
@@ -10,7 +10,11 @@ import {
   stripForPersistence,
 } from '@/lib/offline/draft-store';
 import { IndexedDbStorageProvider } from '@/lib/offline/indexeddb-storage-provider';
+import { deleteLegacyDatabase, LEGACY_DB_NAME } from '@/lib/offline/legacy-cleanup';
 import {
+  LEGACY_OPT_OUT_KEY,
+  migrateLegacyOptOut,
+  OPT_OUT_KEY,
   readOptOut,
   resolvePersistencePolicy,
   writeOptOut,
@@ -22,15 +26,15 @@ const full: PersistencePolicy = { draftsEnabled: true, persistPii: true, ttlDays
 const shared: PersistencePolicy = { ...full, persistPii: false };
 let dbCounter = 0;
 const freshDb = () => {
-  const db = openRevionDb(`revion-test-${dbCounter++}`);
+  const db = openZarfDb(`zarf-test-${dbCounter++}`);
   return () => db;
 };
 
 describe('persistence policy', () => {
   it('never persists PII on the shared github.io origin', () => {
     expect(resolvePersistencePolicy('iskburcin.github.io', false)).toEqual({ draftsEnabled: true, persistPii: false, ttlDays: 30 });
-    expect(resolvePersistencePolicy('revion.com.tr', false).persistPii).toBe(true);
-    expect(resolvePersistencePolicy('revion.com.tr', true).draftsEnabled).toBe(false);
+    expect(resolvePersistencePolicy('zarfakustik.com', false).persistPii).toBe(true);
+    expect(resolvePersistencePolicy('zarfakustik.com', true).draftsEnabled).toBe(false);
   });
 
   it('reads and writes the opt-out flag defensively', () => {
@@ -40,6 +44,35 @@ describe('persistence policy', () => {
     expect(readOptOut(window.localStorage)).toBe(false);
     expect(readOptOut({ getItem: () => { throw new Error('blocked'); } })).toBe(false);
     expect(readOptOut(undefined)).toBe(false);
+  });
+});
+
+describe('pre-rebrand storage clean-up (ADR-0019)', () => {
+  it('carries a legacy opt-out over to the new key and removes the old key', () => {
+    window.localStorage.clear();
+    window.localStorage.setItem(LEGACY_OPT_OUT_KEY, '1');
+    expect(migrateLegacyOptOut(window.localStorage)).toBe(true);
+    expect(window.localStorage.getItem(OPT_OUT_KEY)).toBe('1');
+    expect(window.localStorage.getItem(LEGACY_OPT_OUT_KEY)).toBeNull();
+    expect(migrateLegacyOptOut(window.localStorage)).toBe(false);
+    expect(migrateLegacyOptOut({ getItem: () => { throw new Error('blocked'); }, setItem: () => {}, removeItem: () => {} })).toBe(false);
+    window.localStorage.clear();
+  });
+
+  it('deletes the legacy IndexedDB database and keeps the new one', async () => {
+    const legacy = await openZarfDb(LEGACY_DB_NAME);
+    legacy.close();
+    await deleteLegacyDatabase(indexedDB);
+    const names = (await indexedDB.databases()).map((d) => d.name);
+    expect(names).not.toContain(LEGACY_DB_NAME);
+    await expect(deleteLegacyDatabase(undefined)).resolves.toBeUndefined();
+    await expect(deleteLegacyDatabase(indexedDB)).resolves.toBeUndefined(); // already gone
+  });
+
+  it('"Verilerimi sil" also removes the legacy database', async () => {
+    (await openZarfDb(LEGACY_DB_NAME)).close();
+    await clearAllLocalData(await openZarfDb('zarf-clear-test'));
+    expect((await indexedDB.databases()).map((d) => d.name)).not.toContain(LEGACY_DB_NAME);
   });
 });
 

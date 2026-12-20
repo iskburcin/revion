@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload';
-import { DOOR_IDS } from '@revion/schemas';
+import { DOOR_IDS } from '@zarf/schemas';
 import { isContentEditor, publishedOrEditor } from '../access/roles';
 import {
   cardArray,
@@ -13,7 +13,7 @@ import {
 import { auditAfterChange } from '../hooks/audit';
 import { featuredRefs, sameDoorFilter } from '../fields/featured-refs';
 
-/** The lobby doors (ADR-0006). Shape mirrors `doorSchema` in @revion/schemas. */
+/** The lobby doors (ADR-0006). Shape mirrors `doorSchema` in @zarf/schemas. */
 export const Doors: CollectionConfig = {
   slug: 'doors',
   labels: {
