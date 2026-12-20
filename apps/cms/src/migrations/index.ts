@@ -8,6 +8,7 @@ import * as migration_20261201_131328_form_builder from './20261201_131328_form_
 import * as migration_20261210_191257_optional_contact from './20261210_191257_optional_contact';
 import * as migration_20261210_193635_five_doors from './20261210_193635_five_doors';
 import * as migration_20261220_120000_zarf_rebrand from './20261220_120000_zarf_rebrand';
+import * as migration_20261220_153750_z2_three_doors_legal_cases from './20261220_153750_z2_three_doors_legal_cases';
 
 export const migrations = [
   {
@@ -59,5 +60,10 @@ export const migrations = [
     up: migration_20261220_120000_zarf_rebrand.up,
     down: migration_20261220_120000_zarf_rebrand.down,
     name: '20261220_120000_zarf_rebrand',
+  },
+  {
+    up: migration_20261220_153750_z2_three_doors_legal_cases.up,
+    down: migration_20261220_153750_z2_three_doors_legal_cases.down,
+    name: '20261220_153750_z2_three_doors_legal_cases'
   },
 ];

@@ -14,12 +14,13 @@ const s = (text: string) => ({ tr: text, en: text });
 const card = (id: string) => ({ id, icon: 'box', title: s(id), summary: s(id) });
 
 const base: DoorInput = {
-  id: 'homeowners',
-  slug: 'ev-konut',
+  id: 'building',
+  slug: 'yapi-akustigi',
   order: 0,
   icon: 'home',
   label: s('Ev'),
   teaser: s('teaser'),
+  scope: [s('a'), s('b'), s('c')],
   hero: { title: s('problem'), subtitle: s('sub') },
   problems: [card('a'), card('b'), card('c')],
   cause: { text: s('general cause'), diagram: 'floor-ceiling', parts: [{ label: s('1') }, { label: s('2') }] },
@@ -28,7 +29,7 @@ const base: DoorInput = {
   solutions: [card('w'), card('x'), card('y'), card('z')],
   process: [{ title: s('t'), body: s('b') }],
   promise: { will: [s('a'), s('b')], wont: [s('c'), s('d')] },
-  formId: 'homeowners-v1',
+  formId: 'building-v1',
 };
 
 describe('door schema (brief §5 template, ADR-0017)', () => {
@@ -81,15 +82,15 @@ describe('door query contract (?senaryo= / ?yapi= / ?ses=)', () => {
   it('carries the lobby noise answer (?ses=) and drops unknown noise values', () => {
     expect(parseDoorQuery('?ses=impact', ids)).toEqual({ noise: 'impact' });
     expect(parseDoorQuery('?ses=loud', ids)).toEqual({});
-    expect(doorFormHref('ev-konut', { scenario: 'footsteps', noise: 'impact' })).toBe('/ev-konut/kesif?senaryo=footsteps&ses=impact');
+    expect(doorFormHref('yapi-akustigi', { scenario: 'footsteps', noise: 'impact' })).toBe('/yapi-akustigi/kesif?senaryo=footsteps&ses=impact');
   });
 
   it('builds the form link with the selection', () => {
     expect(DOOR_QUERY).toEqual({ scenario: 'senaryo', building: 'yapi', noise: 'ses' });
     expect(doorQueryString({})).toBe('');
-    expect(doorFormHref('ev-konut')).toBe('/ev-konut/kesif');
-    expect(doorFormHref('ev-konut', { scenario: 'footsteps', building: 'light-steel' })).toBe(
-      '/ev-konut/kesif?senaryo=footsteps&yapi=light-steel',
+    expect(doorFormHref('yapi-akustigi')).toBe('/yapi-akustigi/kesif');
+    expect(doorFormHref('yapi-akustigi', { scenario: 'footsteps', building: 'light-steel' })).toBe(
+      '/yapi-akustigi/kesif?senaryo=footsteps&yapi=light-steel',
     );
   });
 });

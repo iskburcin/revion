@@ -1,6 +1,6 @@
 import { DEFAULT_REDACT_KEYS } from '@zarf/logger';
 import { buildingTypeLabels, noiseTypeLabels } from '@zarf/content';
-import { BUILDING_TYPES, NOISE_TYPES, piiFieldIds } from '@zarf/schemas';
+import { BUILDING_TYPES, LEGAL_PAGE_SLUGS, NOISE_TYPES, piiFieldIds } from '@zarf/schemas';
 import { getUploadPolicy } from '@zarf/storage';
 import { describe, expect, it } from 'vitest';
 import {
@@ -14,8 +14,8 @@ import { APP_REDACT_KEYS } from '@/lib/logger';
 describe('StaticContentRepository', () => {
   const content = new StaticContentRepository();
 
-  it('loads five doors in lobby order, each with a valid form', () => {
-    expect(content.listDoors().map((d) => d.id)).toEqual(['homeowners', 'mechanical', 'projects', 'engineering', 'commercial']);
+  it('loads the three service doors, mechanical first, each with a valid form (ADR-0021)', () => {
+    expect(content.listDoors().map((d) => d.id)).toEqual(['mechanical', 'building', 'commercial']);
     for (const door of content.listDoors()) {
       expect(content.getForm(door.formId).door).toBe(door.id);
     }
@@ -23,13 +23,14 @@ describe('StaticContentRepository', () => {
 
   it('follows brief v3 copy rules on every door', () => {
     for (const door of content.listDoors()) {
-      // Scenario cards (brief §5): 3–5 per door.
+      // Scenario cards: 3–6 per door; service scope from brand doc §5.2.
       expect(door.problems.length).toBeGreaterThanOrEqual(3);
+      expect(door.scope.length).toBeGreaterThanOrEqual(3);
       // Team language (brief §1): no "engineers" / "engineering" claims in door copy.
-      const copy = JSON.stringify([door.label, door.teaser, door.hero, door.process]);
+      const copy = JSON.stringify([door.label, door.teaser, door.scope, door.hero, door.process]);
       expect(copy).not.toMatch(/mühendis|engineer/i);
     }
-    expect(content.getDoor('commercial').slug).toBe('ticari-mekanlar');
+    expect(content.getDoor('commercial').slug).toBe('ticari-ozel-mekan');
     for (const door of content.listDoors()) expect(() => getUploadPolicy(door.id)).not.toThrow();
   });
 
@@ -65,9 +66,53 @@ describe('StaticContentRepository', () => {
   });
 
   it('finds doors by slug and id', () => {
-    expect(content.getDoorBySlug('ev-konut')?.id).toBe('homeowners');
+    expect(content.getDoorBySlug('yapi-akustigi')?.id).toBe('building');
     expect(content.getDoorBySlug('nope')).toBeUndefined();
-    expect(content.getDoor('engineering').slug).toBe('studyo-sinema');
+    expect(content.getDoor('mechanical').slug).toBe('mekanik-endustriyel');
+  });
+
+  it('redirects every retired door slug to a current door (ADR-0021)', () => {
+    expect(content.listLegacyDoorSlugs().sort()).toEqual(['ev-konut', 'insaat-projeler', 'studyo-sinema', 'ticari-mekanlar']);
+    expect(content.getDoorRedirect('ev-konut')?.id).toBe('building');
+    expect(content.getDoorRedirect('insaat-projeler')?.id).toBe('building');
+    expect(content.getDoorRedirect('studyo-sinema')?.id).toBe('commercial');
+    expect(content.getDoorRedirect('ticari-mekanlar')?.id).toBe('commercial');
+    expect(content.getDoorRedirect('yapi-akustigi')).toBeUndefined();
+    // Old scenario ids that visitors may have bookmarked still exist on the new doors.
+    expect(content.getDoor('building').problems.map((p) => p.id)).toEqual(expect.arrayContaining(['footsteps', 'neighbour-wall']));
+    expect(content.getDoor('commercial').problems.map((p) => p.id)).toEqual(expect.arrayContaining(['home-cinema', 'restaurant-bar']));
+  });
+
+  it('fails the build when a retired slug points nowhere', () => {
+    expect(() => new StaticContentRepository({ ...defaultSources, legacyDoorSlugs: { 'ev-konut': 'nope' } })).toThrow(ContentValidationError);
+    expect(() => new StaticContentRepository({ ...defaultSources, legacyDoorSlugs: { 'yapi-akustigi': 'yapi-akustigi' } })).toThrow(ContentValidationError);
+  });
+
+  it('starts with every content flag off (plan Ç1–Ç3)', () => {
+    expect(content.getContentFlags()).toEqual({ paymentBadges: false, installments: false, accreditedPartner: null });
+  });
+
+  it('seeds the nine legal pages as drafts with a lawyer TODO', () => {
+    const pages = content.listLegalPages();
+    expect(pages.map((p) => p.slug)).toEqual([...LEGAL_PAGE_SLUGS]);
+    for (const page of pages) {
+      expect(page.reviewStatus).toBe('draft');
+      expect(page.effectiveDate).toBeNull();
+      expect(page.body.tr).toContain('TODO(hukuk)');
+    }
+    expect(content.getLegalPage('kvkk')?.title.tr).toBe('KVKK Aydınlatma Metni');
+  });
+
+  it('has three illustrative case scenarios with brand-safe wording (plan Ç6)', () => {
+    const cases = content.listCaseScenarios();
+    expect(cases.map((c) => c.slug)).toEqual(['hidrofor-pompa-odasi', 'endustriyel-boru-ceketleme', 'konut-ust-kat-ayak-sesi']);
+    expect(content.listCaseScenarios({ door: 'mechanical' })).toHaveLength(2);
+    for (const item of cases) {
+      expect(item.kind).toBe('illustrative');
+      const copy = JSON.stringify([item.title, item.problem, item.application, item.result]);
+      expect(copy, item.slug).not.toMatch(/\d|garanti|müşterimiz|referans/i);
+      expect(item.problem.tr.startsWith('Tipik bir')).toBe(true);
+    }
   });
 
   it('has every blog post in both locales with the same slugs', () => {
@@ -78,8 +123,9 @@ describe('StaticContentRepository', () => {
   });
 
   it('filters posts by door and finds related posts', () => {
-    const engineering = content.listPosts('tr', { door: 'engineering' });
-    expect(engineering.every((p) => p.doors.includes('engineering'))).toBe(true);
+    const commercial = content.listPosts('tr', { door: 'commercial' });
+    expect(commercial.length).toBeGreaterThan(0);
+    expect(commercial.every((p) => p.doors.includes('commercial'))).toBe(true);
     const post = content.getPost('tr', 'darbe-sesi-ve-hava-dogusu-ses-farki')!;
     const related = content.relatedPosts(post);
     expect(related).not.toContainEqual(post);

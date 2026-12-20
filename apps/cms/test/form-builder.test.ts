@@ -87,7 +87,7 @@ describe('form builder mapping (golden)', () => {
 describe('form builder compile issues', () => {
   const minimal = (): FormBuilderDoc => ({
     formKey: 'test-v1',
-    door: 'homeowners',
+    door: 'building',
     version: 1,
     steps: [
       {

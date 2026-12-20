@@ -6,7 +6,7 @@ import { HttpLeadService, LeadApiError } from '@/lib/leads/http-lead-service';
 import { LeadValidationError, OutboxLeadService } from '@/lib/leads/lead-service';
 import { createLeadService } from '@/lib/services';
 
-const form = getContent().getForm('homeowners-v1');
+const form = getContent().getForm('building-v1');
 const answers = {
   rooms: ['bedroom'],
   source: ['ceiling'],

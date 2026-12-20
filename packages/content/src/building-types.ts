@@ -53,7 +53,7 @@ export const buildingTypePages: BuildingTypePageInput[] = [
         'Floating screed, resilient ceiling hangers, cutting sound bridges',
       ),
     },
-    relatedDoors: ['homeowners', 'projects', 'mechanical'],
+    relatedDoors: ['building', 'mechanical'],
     seo: {
       title: t('Betonarmede darbe sesi ve ses yalıtımı', 'Impact noise in reinforced concrete buildings'),
       description: t(
@@ -93,7 +93,7 @@ export const buildingTypePages: BuildingTypePageInput[] = [
         'Multi-layer boarding, decoupled profiles, mineral wool in the cavity',
       ),
     },
-    relatedDoors: ['homeowners', 'projects'],
+    relatedDoors: ['building'],
     seo: {
       title: t('Hafif çelik (LGSF) yapılarda ses yalıtımı', 'Sound insulation in light steel (LGSF) buildings'),
       description: t(
@@ -135,7 +135,7 @@ export const buildingTypePages: BuildingTypePageInput[] = [
         'Resilient bearings and mounts, floating floor, decoupled connections',
       ),
     },
-    relatedDoors: ['commercial', 'mechanical', 'projects'],
+    relatedDoors: ['commercial', 'mechanical', 'building'],
     seo: {
       title: t('Çelik karkas yapılarda ses ve titreşim yalıtımı', 'Sound and vibration insulation in steel frame buildings'),
       description: t(
@@ -172,7 +172,7 @@ export const buildingTypePages: BuildingTypePageInput[] = [
         'Mass and resilient decoupling together, floating floor, independent ceiling',
       ),
     },
-    relatedDoors: ['homeowners', 'projects'],
+    relatedDoors: ['building'],
     seo: {
       title: t('Ahşap ve CLT yapılarda ses yalıtımı', 'Sound insulation in timber and CLT buildings'),
       description: t(
@@ -210,7 +210,7 @@ export const buildingTypePages: BuildingTypePageInput[] = [
         'Sealed joints, added mass, lining on an independent frame',
       ),
     },
-    relatedDoors: ['homeowners', 'projects'],
+    relatedDoors: ['building'],
     seo: {
       title: t('Yığma ve gazbeton yapılarda ses yalıtımı', 'Sound insulation in masonry and AAC buildings'),
       description: t(

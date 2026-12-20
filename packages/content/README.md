@@ -13,12 +13,18 @@ Phase-1 site content as typed data: lobby doors, packages, stepper form definiti
 
 Edit content here until the client takes over editing in the admin panel.
 
-## Door pages (ADR-0017)
-- `doors.ts`: the five doors with all seven blocks. Copy comes from brief v3 §5 and §6 only: no figures, thickness, dB values or experience claims (tests enforce it).
+## Door pages (ADR-0017, ADR-0021)
+- `doors.ts`: the three service doors (mechanical, building, commercial) with their `scope` and all seven blocks. `legacyDoorSlugs` maps the retired door URLs to the new doors (redirect pages). Copy comes from brief v3 §5 and §6 only: no figures, thickness, dB values or experience claims (tests enforce it).
 - Door × building-type `variants` are drafts: `TODO(client S42)`. An empty pair shows the general text.
 - `showPackages` stays `false` until client question S23 is answered.
 - `faqs.ts`: door FAQs are verbatim brief §7.3 answers, linked to the knowledge centre with `knowledgeSlug`.
 - `door-terms.ts`: the knowledge-centre slugs used by the door pages. Rename a slug here only.
+
+## Company, flags, legal pages, cases (ADR-0021)
+- `site.ts`: activity line, tax office (VKN `TODO(abi Z-S1)`), slogan placements (`TODO(abi Z-S10)`).
+- `flags.ts`: payment badges, instalments and the accredited partner, all off until the contract or a verified lab exists.
+- `legal-pages.ts`: the nine corporate/legal pages as drafts with a `TODO(hukuk)` placeholder (texts in Z7, lawyer approval before go-live).
+- `cases.ts`: three illustrative scenarios ("Tipik bir uygulamada…", no client claims, no figures).
 
 ## Pre-analysis form (ADR-0018)
 - `forms/pre-analysis.ts`: the shared 3-step form (brief §8). `preAnalysisForm()` builds one definition per door. Only the scenario options (the door's `problems`) and the upload policy differ.

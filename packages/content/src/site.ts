@@ -5,15 +5,28 @@ import { t } from './helpers';
 /**
  * Company & contact configuration. Phase 2: "Site Settings" global in the CMS.
  * Identity from the ZARF Akustik brief (2026-12-20, docs/brand/zarf-akustik.md §1).
- * Still open: VKN, exact map pin, domain e-mail (info@zarfakustik.com once the domain is live, Z8).
+ * Still open: VKN (Z-S1), exact map pin, domain + e-mail (info@zarfakustik.com once the
+ * domain is live, Z8; Z-S3), slogan surfaces (Z-S10).
  */
 export const siteConfig: SiteConfig = {
   name: 'ZARF Akustik',
   legalName: 'Doğukan Işık — ZARF Akustik',
+  activity: t(
+    'Mekanik ve Yapı Akustiği | Ses ve Titreşim İzolasyonu Projelendirme ve Uygulama',
+    'Mechanical and Building Acoustics | Sound and Vibration Isolation Design and Installation',
+  ),
+  activityShort: t('Mekanik ve Yapı Akustiği Sistemleri', 'Mechanical and Building Acoustics Systems'),
+  company: {
+    taxOffice: 'Karacabey',
+    // TODO(abi Z-S1): VKN not provided yet; legal pages show a placeholder until then.
+    // TODO(Z8): domain: 'www.zarfakustik.com' once DNS + HTTPS are live.
+  },
   slogan: t(
     'Lüks görünen değil, duyulmayandır.',
     'True luxury is not what you see, but what you don’t hear.',
   ),
+  // Brand communication only (brand doc §1). TODO(abi Z-S10): confirm the surfaces.
+  sloganPlacements: ['hero', 'footer'],
   // Brief v3 §4.2 subtitle. The slogan above is shown as the hero's second line (TODO(client S35)).
   heroSubtitle: t(
     'Konut, bina mekaniği, stüdyo ve endüstriyel tesislerde ses, darbe ve titreşim yalıtımı.',

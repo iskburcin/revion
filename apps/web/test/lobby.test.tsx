@@ -37,8 +37,8 @@ const labels: FinderLabels = {
 
 describe('finderResult (brief §4.5)', () => {
   it('picks the door from "where" and infers only certain scenarios', () => {
-    expect(finderResult({ where: 'homeowners', noise: 'impact', building: 'concrete' })).toEqual({
-      door: 'homeowners',
+    expect(finderResult({ where: 'building', noise: 'impact', building: 'concrete' })).toEqual({
+      door: 'building',
       scenario: 'footsteps',
       showNoiseHelp: false,
       showBuildingHelp: false,
@@ -64,17 +64,17 @@ describe('<SolutionFinder>', () => {
 
   it('carries the answers to the door as query params', async () => {
     wrap(<SolutionFinder doors={doors} labels={labels} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Evimde' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Evimde ya da binamda' }));
     await userEvent.click(screen.getByRole('button', { name: /ayak sesi/i }));
     await userEvent.click(screen.getByRole('button', { name: /hafif çelik/i }));
-    expect(screen.getByRole('button', { name: 'Evimde' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('link', { name: /^girin/i })).toHaveAttribute('href', '/ev-konut/?senaryo=footsteps&ses=impact&yapi=light-steel');
+    expect(screen.getByRole('button', { name: 'Evimde ya da binamda' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('link', { name: /^girin/i })).toHaveAttribute('href', '/yapi-akustigi/?senaryo=footsteps&ses=impact&yapi=light-steel');
     expect(screen.getByRole('link', { name: /yapınız için özet/i })).toHaveAttribute('href', '/yapi-tipleri/#light-steel');
   });
 
   it('drops "not sure" answers and links the knowledge centre help', async () => {
     wrap(<SolutionFinder doors={doors} labels={labels} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Makine dairesi' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Makine dairesi / tesis' }));
     await userEvent.click(screen.getByRole('button', { name: 'Emin değilim' }));
     await userEvent.click(screen.getByRole('button', { name: 'Bilmiyorum' }));
     expect(screen.getByRole('link', { name: /^girin/i })).toHaveAttribute('href', '/mekanik-endustriyel/');
@@ -91,8 +91,8 @@ describe('signature image (brief §4.3a)', () => {
     expect(resolved).toHaveLength(3);
     for (const path of resolved) expect(path.scenarioLabel, path.id).not.toBeNull();
     expect(resolved.map((p) => p.href)).toEqual([
-      '/ev-konut/?senaryo=neighbour-wall&ses=airborne',
-      '/ev-konut/?senaryo=footsteps&ses=impact',
+      '/yapi-akustigi/?senaryo=neighbour-wall&ses=airborne',
+      '/yapi-akustigi/?senaryo=footsteps&ses=impact',
       '/mekanik-endustriyel/?senaryo=booster-pump&ses=machine',
     ]);
   });

@@ -21,7 +21,7 @@ import {
   type PersistencePolicy,
 } from '@/lib/offline/persistence-policy';
 
-const form = getContent().getForm('homeowners-v1');
+const form = getContent().getForm('building-v1');
 const full: PersistencePolicy = { draftsEnabled: true, persistPii: true, ttlDays: 30 };
 const shared: PersistencePolicy = { ...full, persistPii: false };
 let dbCounter = 0;

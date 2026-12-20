@@ -131,7 +131,7 @@ describe('validateFiles', () => {
   it('accepts an empty declared MIME type (common for DWG/HEIC)', async () => {
     const result = await validateFiles(
       [fakeFile('plan.dwg', '', SIGNATURES.dwg)],
-      UPLOAD_POLICIES.projects,
+      UPLOAD_POLICIES.building,
     );
     expect(result.accepted[0]?.kind).toBe('dwg');
   });
@@ -171,7 +171,7 @@ describe('recording length (S30: video ≤ 2 min, audio ≤ 60 s)', () => {
 
 describe('policies & keys', () => {
   it('looks up policies and builds accept attributes', () => {
-    expect(getUploadPolicy('homeowners').maxFiles).toBe(10);
+    expect(getUploadPolicy('building').maxFiles).toBe(10);
     expect(() => getUploadPolicy('nope')).toThrow('Unknown upload policy');
     for (const door of Object.values(UPLOAD_POLICIES)) {
       expect(door).toMatchObject({ maxFiles: 10, maxFileBytes: 200 * 1024 * 1024, maxDurationSeconds: { video: 120, audio: 60 } });
@@ -210,7 +210,7 @@ describe('InMemoryStorageProvider', () => {
 });
 
 describe('PresignedUploadClient', () => {
-  const request = { policyId: 'homeowners', kind: 'jpeg' as const, size: 3, type: 'image/jpeg', draftId: 'd1' };
+  const request = { policyId: 'building', kind: 'jpeg' as const, size: 3, type: 'image/jpeg', draftId: 'd1' };
 
   it('presigns, uploads directly to storage, then completes', async () => {
     const fetchMock = vi.fn(async (url: string, _init?: RequestInit) => {

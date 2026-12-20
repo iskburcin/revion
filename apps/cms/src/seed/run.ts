@@ -1,12 +1,19 @@
 /**
  * Seeds the CMS with the phase-1 content (doors, packages, forms, blog posts,
- * site settings) so the admin opens with real data. Idempotent: existing
+ * site settings + flags, legal page drafts, case scenarios) so the admin opens with real data. Idempotent: existing
  * records (matched by key/slug) are updated, not duplicated.
  *
  *   pnpm --filter @zarf/cms seed
  */
 import { getPayload, type Payload } from 'payload';
-import { formDefinitionSchema, type DoorInput, type LocalizedString } from '@zarf/schemas';
+import {
+  caseScenarioSchema,
+  contentFlagsSchema,
+  formDefinitionSchema,
+  legalPageSchema,
+  type DoorInput,
+  type LocalizedString,
+} from '@zarf/schemas';
 import config from '../payload.config';
 import { createCmsLogger } from '../lib/logger';
 import { planBlogCategories } from '../lib/category-backfill';
@@ -14,8 +21,11 @@ import { fromFormDefinition } from '../forms/to-form-definition';
 import { saveBuilderDoc } from '../forms/persist';
 // Phase-1 content (packages/content) seeds a fresh environment.
 import {
+  caseScenarios,
+  contentFlags,
   preAnalysisForms,
   doors,
+  legalPages,
   postsEn,
   postsTr,
   siteConfig,
@@ -118,6 +128,7 @@ async function seedDoors(payload: Payload, formIds: Record<string, string | numb
           isPublished: true,
           label: pick(door.label, locale),
           teaser: pick(door.teaser, locale),
+          scope: door.scope.map((item) => ({ item: pick(item, locale) })),
           hero: {
             title: pick(door.hero.title, locale),
             subtitle: pick(door.hero.subtitle, locale),
@@ -219,7 +230,75 @@ async function seedPosts(payload: Payload) {
   }
 }
 
+/**
+ * Legal page drafts (ADR-0021). A page whose text was already edited in the admin
+ * (version above the seed's, or approved) is left alone: the seed never overwrites a real text.
+ */
+async function seedLegalPages(payload: Payload) {
+  for (const raw of legalPages) {
+    const page = legalPageSchema.parse(raw);
+    const { docs } = await payload.find({
+      collection: 'legal-pages',
+      where: { slug: { equals: page.slug } },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    });
+    const existing = docs[0] as { reviewStatus?: string; version?: string } | undefined;
+    if (existing && (existing.reviewStatus !== 'draft' || existing.version !== page.version)) {
+      log.info('legal page edited in the admin, seed skipped', { slug: page.slug });
+      continue;
+    }
+    for (const locale of LOCALES) {
+      await upsert(
+        payload,
+        'legal-pages',
+        { slug: { equals: page.slug } },
+        {
+          slug: page.slug,
+          kind: page.kind,
+          order: page.order,
+          title: pick(page.title, locale),
+          version: page.version,
+          effectiveDate: page.effectiveDate,
+          reviewStatus: page.reviewStatus,
+          body: pick(page.body, locale),
+        },
+        locale,
+      );
+    }
+  }
+}
+
+async function seedCases(payload: Payload) {
+  for (const raw of caseScenarios) {
+    const item = caseScenarioSchema.parse(raw);
+    for (const locale of LOCALES) {
+      await upsert(
+        payload,
+        'cases',
+        { slug: { equals: item.slug } },
+        {
+          slug: item.slug,
+          kind: item.kind,
+          door: item.door,
+          order: item.order,
+          isPublished: true,
+          permissionConfirmed: item.permissionConfirmed,
+          title: pick(item.title, locale),
+          problem: pick(item.problem, locale),
+          application: pick(item.application, locale),
+          result: pick(item.result, locale),
+        },
+        locale,
+      );
+    }
+  }
+}
+
 async function seedSettings(payload: Payload) {
+  const flags = contentFlagsSchema.parse(contentFlags);
+  const partner = flags.trust.turkakPartner;
   for (const locale of LOCALES) {
     await payload.updateGlobal({
       slug: 'site-settings',
@@ -228,7 +307,13 @@ async function seedSettings(payload: Payload) {
       data: {
         name: siteConfig.name,
         legalName: siteConfig.legalName,
+        activity: pick(siteConfig.activity, locale),
+        activityShort: pick(siteConfig.activityShort, locale),
+        taxOffice: siteConfig.company.taxOffice,
+        taxNumber: siteConfig.company.taxNumber ?? null,
+        domain: siteConfig.company.domain ?? null,
         slogan: pick(siteConfig.slogan, locale),
+        sloganPlacements: siteConfig.sloganPlacements,
         heroSubtitle: pick(siteConfig.heroSubtitle, locale),
         disclaimer: pick(siteConfig.disclaimer, locale),
         description: pick(siteConfig.description, locale),
@@ -241,6 +326,20 @@ async function seedSettings(payload: Payload) {
         lng: siteConfig.location.lng ?? null,
         mapsQuery: siteConfig.location.mapsQuery,
         social: siteConfig.social,
+        flags: {
+          paymentBadges: flags.payments.badgesEnabled,
+          installments: flags.payments.installmentsEnabled,
+          accreditedPartner: partner
+            ? {
+                enabled: true,
+                name: partner.name,
+                accreditationNumber: partner.accreditationNumber,
+                scope: pick(partner.scope, locale),
+                verifiedAt: partner.verifiedAt,
+                url: partner.url ?? null,
+              }
+            : { enabled: false },
+        },
         faqs: (siteConfig.faqs ?? []).map((f) => ({
           question: pick(f.question, locale),
           answer: pick(f.answer, locale),
@@ -256,9 +355,13 @@ await seedPosts(payload);
 const formIds = await seedForms(payload);
 await seedDoors(payload, formIds);
 await seedSettings(payload);
+await seedLegalPages(payload);
+await seedCases(payload);
 log.info('seed completed', {
   forms: Object.keys(formIds).length,
   doors: doors.length,
   posts: postsTr.length,
+  legalPages: legalPages.length,
+  cases: caseScenarios.length,
 });
 process.exit(0);

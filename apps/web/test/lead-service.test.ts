@@ -9,7 +9,7 @@ import {
 } from '@/lib/leads/lead-service';
 import { openZarfDb } from '@/lib/offline/db';
 
-const form = getContent().getForm('homeowners-v1');
+const form = getContent().getForm('building-v1');
 const validAnswers = {
   rooms: ['bedroom'],
   source: ['ceiling'],
@@ -20,7 +20,7 @@ const validAnswers = {
   city: 'İstanbul / Kadıköy',
   kvkkConsent: true,
 };
-const file = { key: 'homeowners-v1/x', owner: 'homeowners-v1', name: 'a.jpg', type: 'image/jpeg', size: 10, kind: 'jpeg', createdAt: '' };
+const file = { key: 'building-v1/x', owner: 'building-v1', name: 'a.jpg', type: 'image/jpeg', size: 10, kind: 'jpeg', createdAt: '' };
 const input = (answers: Record<string, unknown>, honeypot = '') => ({ form, answers, files: [file], locale: 'tr' as const, honeypot });
 
 describe('createReference', () => {
@@ -33,7 +33,7 @@ describe('createReference', () => {
 describe('buildSubmission', () => {
   it('validates with the shared schema and attaches file references', () => {
     const submission = buildSubmission(input(validAnswers), new Date('2026-11-27T10:00:00Z'));
-    expect(submission).toMatchObject({ formId: 'homeowners-v1', door: 'homeowners', locale: 'tr', website: '' });
+    expect(submission).toMatchObject({ formId: 'building-v1', door: 'building', locale: 'tr', website: '' });
     expect(submission.answers.attachments).toEqual([{ id: file.key, name: 'a.jpg', size: 10, type: 'image/jpeg', kind: 'jpeg' }]);
   });
 
@@ -56,7 +56,7 @@ describe('OutboxLeadService', () => {
   it('queues the lead and removes the draft in one transaction', async () => {
     const dbPromise = openZarfDb('zarf-lead-test');
     const db = await dbPromise;
-    await db.put('drafts', { formId: form.id, door: 'homeowners', stepIndex: 0, answers: {}, schemaVersion: 1, updatedAt: '', expiresAt: '2999-01-01' });
+    await db.put('drafts', { formId: form.id, door: 'building', stepIndex: 0, answers: {}, schemaVersion: 1, updatedAt: '', expiresAt: '2999-01-01' });
 
     const service = new OutboxLeadService(() => dbPromise, () => new Date('2026-11-27T10:00:00Z'));
     const result = await service.submit(input(validAnswers));

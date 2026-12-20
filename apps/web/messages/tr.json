@@ -37,7 +37,7 @@
       "trustLabel": "Neden ZARF Akustik",
       "trust": {
         "device": "1. sınıf ölçüm cihazları",
-        "lab": "TÜRKAK akreditasyonlu laboratuvar ortaklarıyla",
+        "lab": "Gerektiğinde akredite ölçüm kuruluşlarıyla",
         "location": "Merkez Karacabey, Bursa, hizmet Türkiye geneli"
       }
     },
@@ -67,22 +67,18 @@
     "choose": "Size uygun kapıyı seçin",
     "enter": "İçeri girin",
     "doors": {
-      "homeowners": "Komşu, üst kat ya da dışarıdan gelen ses.",
       "mechanical": "Makine sesi ve titreşimi binaya nasıl geçiyor?",
-      "projects": "En doğru ve ucuz yalıtım, bina yapılırken yapılır.",
-      "engineering": "Ses dışarı sızmasın, dışarıdan içeri girmesin.",
-      "commercial": "Mekânınızın hem komşuya hem kulağa iyi gelmesi."
+      "building": "Komşudan, üst kattan ya da dışarıdan gelen ses.",
+      "commercial": "Mekânınız hem komşuya hem kulağa iyi gelsin."
     },
     "finder": {
       "title": "Doğru çözümü bulun",
       "subtitle": "Üç kısa soru; sizi doğru kapıya yönlendirelim. Cevaplarınız forma taşınır.",
       "where": "Sorun nerede?",
       "whereOptions": {
-        "homeowners": "Evimde",
-        "mechanical": "Makine dairesi",
-        "projects": "İnşaatı süren proje",
-        "engineering": "Stüdyo / sinema",
-        "commercial": "Ticari mekân"
+        "mechanical": "Makine dairesi / tesis",
+        "building": "Evimde ya da binamda",
+        "commercial": "İşletme, stüdyo, sinema odası"
       },
       "what": "Ne tür ses?",
       "building": "Yapınız hangisi?",
@@ -146,6 +142,8 @@
     "faqAll": "Tüm soruları gör"
   },
   "door": {
+    "movedTitle": "Bu sayfa taşındı",
+    "movedBody": "Aradığınız içerik artık “{door}” sayfasında. Sizi oraya yönlendiriyoruz.",
     "scenariosTitle": "Hangisi size benziyor?",
     "scenarioHint": "Size en yakın durumu seçin. Seçiminiz ön analiz formuna taşınır.",
     "scenarioChosen": "Seçiminiz: {scenario}. Ön analiz formuna taşınacak.",
@@ -329,7 +327,9 @@
     "explore": "Keşfedin",
     "serviceAreas": "Hizmet bölgeleri",
     "about": "Biz kimiz",
-    "centre": "Merkez Karacabey, Bursa · hizmet Türkiye geneli"
+    "centre": "Merkez Karacabey, Bursa · hizmet Türkiye geneli",
+    "paymentLink": "Onaylanan projelerde güvenli ödeme linki (Linkle Ödeme)",
+    "installments": "Kredi kartına taksit imkânı"
   },
   "whatsapp": {
     "label": "WhatsApp ile yazın",
@@ -375,7 +375,7 @@
     "solutionTitle": "Çözüm yönü",
     "watchOutsTitle": "Dikkat edilecekler",
     "measurementTitle": "Ne zaman ölçüm gerekir?",
-    "measurementBody": "Yalıtım işinden önce ve sonra aynı noktalardan ölçüm alınarak sonuç karşılaştırılır. Çoğu yalıtım kararı için yerinde ölçüm yeterlidir. Resmî belge gereken durumlarda ölçüm, TÜRKAK akreditasyonlu laboratuvar ortaklarımızla yapılır.",
+    "measurementBody": "Yalıtım işinden önce ve sonra aynı noktalardan ölçüm alınarak sonuç karşılaştırılır. Çoğu yalıtım kararı için yerinde ölçüm yeterlidir. Resmî belge gereken durumlarda ölçüm, akredite ölçüm kuruluşlarıyla yapılır.",
     "approach": "Bu tür yapılarda proje bazlı hesapla ilerliyoruz.",
     "disclaimer": "Bunlar genel akustik ve yapı fiziği prensipleridir, belirli bir projenin hesabı yerine geçmez.",
     "exampleDiagram": "Örnek şema",

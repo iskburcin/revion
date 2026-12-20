@@ -20,7 +20,7 @@ vi.mock('@/i18n/navigation', () => ({
   ),
 }));
 
-const form = getContent().getForm('homeowners-v1');
+const form = getContent().getForm('building-v1');
 const policy: PersistencePolicy = { draftsEnabled: true, persistPii: false, ttlDays: 30 };
 
 function makeServices(): ClientServices {
@@ -40,7 +40,7 @@ function makeServices(): ClientServices {
 function renderStepper(services: ClientServices, props: Partial<LeadStepperProps> = {}) {
   return render(
     <NextIntlClientProvider locale="tr" messages={messages}>
-      <div data-door="homeowners">
+      <div data-door="building">
         <LeadStepper form={form} services={services} policy={policy} {...props} />
       </div>
     </NextIntlClientProvider>,
@@ -50,7 +50,7 @@ function renderStepper(services: ClientServices, props: Partial<LeadStepperProps
 const next = () => userEvent.click(screen.getByRole('button', { name: /devam/i }));
 const draft = (stepIndex: number, answers: Record<string, unknown> = {}) => ({
   formId: form.id,
-  door: 'homeowners' as const,
+  door: 'building' as const,
   stepIndex,
   answers,
   schemaVersion: form.version,

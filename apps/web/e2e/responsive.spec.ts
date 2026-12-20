@@ -7,21 +7,18 @@ import { expect, test } from '@playwright/test';
 const WIDTHS = [320, 375, 768, 1024, 1440] as const;
 const PAGES = [
   'tr/',
-  'tr/ev-konut/',
-  'tr/ev-konut/?senaryo=footsteps&yapi=unknown',
-  'en/ev-konut/',
-  'tr/insaat-projeler/',
-  'tr/studyo-sinema/',
-  'tr/ev-konut/kesif/',
-  'tr/insaat-projeler/kesif/',
-  'tr/studyo-sinema/kesif/',
+  'tr/yapi-akustigi/',
+  'tr/yapi-akustigi/?senaryo=footsteps&yapi=unknown',
+  'en/yapi-akustigi/',
+  'tr/yapi-akustigi/kesif/',
   'tr/mekanik-endustriyel/',
   'tr/mekanik-endustriyel/kesif/',
-  'tr/ticari-mekanlar/',
-  'tr/ticari-mekanlar/kesif/',
+  'tr/ticari-ozel-mekan/',
+  'tr/ticari-ozel-mekan/?senaryo=home-cinema',
+  'tr/ticari-ozel-mekan/kesif/',
   'tr/on-analiz/',
-  'tr/on-analiz/?kapi=ev-konut&senaryo=footsteps&yapi=light-steel',
-  'en/on-analiz/?kapi=ev-konut',
+  'tr/on-analiz/?kapi=yapi-akustigi&senaryo=footsteps&yapi=light-steel',
+  'en/on-analiz/?kapi=yapi-akustigi',
   'tr/yapi-tipleri/',
   'tr/yapi-tipleri/betonarme/',
   'tr/yapi-tipleri/hafif-celik/',
@@ -75,7 +72,7 @@ test.describe('responsive layout', () => {
       expect((rights?.y ?? 0) + (rights?.height ?? 0), `footer hidden under the bar at ${width}px`).toBeLessThanOrEqual(bar?.y ?? 0);
     }
     await page.setViewportSize({ width: 320, height: 700 });
-    await page.goto('tr/ev-konut/kesif/');
+    await page.goto('tr/yapi-akustigi/kesif/');
     const next = page.getByRole('button', { name: 'Devam' });
     await next.scrollIntoViewIfNeeded();
     await next.click({ trial: true });
@@ -83,7 +80,7 @@ test.describe('responsive layout', () => {
 
   test('stepper actions stay tappable (≥ 44 px) on small screens', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    await page.goto('tr/ev-konut/kesif/');
+    await page.goto('tr/yapi-akustigi/kesif/');
     const box = await page.getByRole('button', { name: 'Devam' }).boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
     const option = await page.getByText('Betonarme', { exact: true }).locator('xpath=ancestor::label').boundingBox();

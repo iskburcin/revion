@@ -1,10 +1,14 @@
 import type { GlobalConfig } from 'payload';
-import { SOCIAL_PLATFORMS } from '@zarf/schemas';
+import { SLOGAN_PLACEMENTS, SOCIAL_PLATFORMS } from '@zarf/schemas';
 import { anyone, isContentEditor } from '../access/roles';
+import { contentFlagFields, validateDomain, validateTaxNumber } from '../fields/site-identity';
 import { faqArray } from '../fields/common';
 import { featuredRefs } from '../fields/featured-refs';
 
-/** Company, contact, map and social settings (mirrors `siteConfigSchema`). */
+/**
+ * Company, contact, map, social settings and content flags (mirrors `siteConfigSchema`
+ * and `contentFlagsSchema`, ADR-0021).
+ */
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: { tr: 'Site ayarları', en: 'Site settings' },
@@ -25,11 +29,53 @@ export const SiteSettings: GlobalConfig = {
               label: { tr: 'Ticari ünvan', en: 'Legal name' },
             },
             {
+              name: 'activity',
+              type: 'textarea',
+              required: true,
+              localized: true,
+              label: { tr: 'Faaliyet tanımı', en: 'Activity line' },
+              admin: {
+                description: {
+                  tr: 'ör. "Mekanik ve Yapı Akustiği | Ses ve Titreşim İzolasyonu Projelendirme ve Uygulama"',
+                  en: 'Full activity line shown on the corporate page and in the footer.',
+                },
+              },
+            },
+            {
+              name: 'activityShort',
+              type: 'text',
+              required: true,
+              localized: true,
+              label: { tr: 'Kısa faaliyet tanımı', en: 'Short activity line' },
+            },
+            {
               name: 'slogan',
               type: 'text',
               required: true,
               localized: true,
               label: { tr: 'Ana başlık / motto', en: 'Slogan' },
+            },
+            {
+              name: 'sloganPlacements',
+              type: 'select',
+              hasMany: true,
+              options: SLOGAN_PLACEMENTS.map((value) => ({
+                value,
+                label: {
+                  hero: { tr: 'Ana sayfa üst bölüm', en: 'Home hero' },
+                  footer: { tr: 'Alt bilgi (footer)', en: 'Footer' },
+                  social: { tr: 'Sosyal medya', en: 'Social media' },
+                  about: { tr: 'Hakkımızda', en: 'About page' },
+                }[value],
+              })),
+              defaultValue: ['hero', 'footer'],
+              label: { tr: 'Motto nerede görünsün?', en: 'Where may the slogan appear?' },
+              admin: {
+                description: {
+                  tr: 'Motto yalnızca marka iletişiminde kullanılır; teknik içerikte performans vaadi olarak kullanılmaz.',
+                  en: 'Brand communication only; never used as a performance claim in technical content.',
+                },
+              },
             },
             {
               name: 'heroSubtitle',
@@ -56,6 +102,41 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          label: { tr: 'Firma künyesi', en: 'Company details' },
+          fields: [
+            {
+              name: 'taxOffice',
+              type: 'text',
+              required: true,
+              label: { tr: 'Vergi dairesi', en: 'Tax office' },
+            },
+            {
+              name: 'taxNumber',
+              type: 'text',
+              label: { tr: 'Vergi kimlik no (VKN)', en: 'Tax number (VKN)' },
+              validate: validateTaxNumber,
+              admin: {
+                description: {
+                  tr: '10 haneli VKN (şahıs firmasında 11 haneli TCKN). Boşsa yasal sayfalarda eksik olarak işaretlenir.',
+                  en: '10-digit VKN (11-digit TCKN for a sole proprietorship).',
+                },
+              },
+            },
+            {
+              name: 'domain',
+              type: 'text',
+              label: { tr: 'Alan adı', en: 'Domain' },
+              validate: validateDomain,
+              admin: {
+                description: {
+                  tr: 'ör. www.zarfakustik.com (alan adı yayına alınınca, Z8).',
+                  en: 'e.g. www.example.com, once the domain is live.',
+                },
+              },
+            },
+          ],
+        },
+        {
           label: { tr: 'İletişim', en: 'Contact' },
           fields: [
             { name: 'phone', type: 'text', required: true },
@@ -70,8 +151,8 @@ export const SiteSettings: GlobalConfig = {
               type: 'email',
               admin: {
                 description: {
-                  tr: 'Boşsa sitede e-posta satırı gösterilmez.',
-                  en: 'Hidden on the site when empty.',
+                  tr: 'Alan adlı e-posta (ör. info@…). Boşsa sitede e-posta satırı gösterilmez.',
+                  en: 'Domain e-mail. Hidden on the site when empty.',
                 },
               },
             },
@@ -107,6 +188,10 @@ export const SiteSettings: GlobalConfig = {
               label: { tr: 'Google Haritalar arama metni', en: 'Google Maps query' },
             },
           ],
+        },
+        {
+          label: { tr: 'Bayraklar', en: 'Flags' },
+          fields: contentFlagFields,
         },
         {
           label: { tr: 'SSS', en: 'FAQ' },

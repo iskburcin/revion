@@ -87,7 +87,7 @@ describe('client services composition root', () => {
     try {
       const services = getClientServices();
       expect(services.persistent).toBe(false);
-      const form = getContent().getForm('homeowners-v1');
+      const form = getContent().getForm('building-v1');
       await expect(services.leads.submit({ form, answers: {}, files: [], locale: 'tr', honeypot: '' })).rejects.toThrow();
     } finally {
       globalThis.indexedDB = original;

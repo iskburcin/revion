@@ -10,9 +10,9 @@ import {
 
 const uuid = '7f0c3f43-9a70-4e5a-9d4c-0b3a3f1e9a11';
 const submission = {
-  formId: 'homeowners-v1',
+  formId: 'building-v1',
   formVersion: 1,
-  door: 'homeowners',
+  door: 'building',
   locale: 'tr',
   answers: {},
   submittedAt: '2026-11-28T10:00:00Z',
@@ -21,9 +21,9 @@ const submission = {
 
 describe('API contracts', () => {
   it('presign requests require a per-session UUID draft id and a sane kind', () => {
-    const ok = { policyId: 'homeowners', kind: 'png', size: 10, type: 'image/png', draftId: uuid };
+    const ok = { policyId: 'building', kind: 'png', size: 10, type: 'image/png', draftId: uuid };
     expect(presignRequestSchema.safeParse(ok).success).toBe(true);
-    expect(presignRequestSchema.safeParse({ ...ok, draftId: 'homeowners-v1' }).success).toBe(false);
+    expect(presignRequestSchema.safeParse({ ...ok, draftId: 'building-v1' }).success).toBe(false);
     expect(presignRequestSchema.safeParse({ ...ok, kind: '../etc' }).success).toBe(false);
     expect(presignRequestSchema.safeParse({ ...ok, size: 0 }).success).toBe(false);
   });

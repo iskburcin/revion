@@ -73,6 +73,8 @@ export interface Config {
     categories: Category;
     'blog-posts': BlogPost;
     projects: Project;
+    cases: Case;
+    'legal-pages': LegalPage;
     media: Media;
     'form-definitions': FormDefinition;
     leads: Lead;
@@ -97,6 +99,8 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    cases: CasesSelect<false> | CasesSelect<true>;
+    'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'form-definitions': FormDefinitionsSelect<false> | FormDefinitionsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
@@ -162,7 +166,7 @@ export interface UserAuthOperations {
  */
 export interface Door {
   id: number;
-  key: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
+  key: 'mechanical' | 'building' | 'commercial';
   slug: string;
   order?: number | null;
   isPublished?: boolean | null;
@@ -172,6 +176,15 @@ export interface Door {
   icon?: string | null;
   label: string;
   teaser: string;
+  /**
+   * Sub-items of the door, listed on the home page and the door page.
+   */
+  scope?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
   hero: {
     title: string;
     subtitle: string;
@@ -416,7 +429,7 @@ export interface FormDefinition {
                     blog?: (number | null) | BlogPost;
                     body?: string | null;
                   };
-                  policyId: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
+                  policyId: 'mechanical' | 'building' | 'commercial';
                   id?: string | null;
                   blockName?: string | null;
                   blockType: 'fdFiles';
@@ -450,7 +463,7 @@ export interface FormDefinition {
    * ör. homeowners-v1
    */
   formKey: string;
-  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
+  door: 'mechanical' | 'building' | 'commercial';
   version: number;
   /**
    * An active form must be complete in both languages.
@@ -492,7 +505,7 @@ export interface BlogPost {
    * ## heading, - list, **bold**, [link](https://…)
    */
   body: string;
-  doors: ('homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial')[];
+  doors: ('mechanical' | 'building' | 'commercial')[];
   categories?: (number | Category)[] | null;
   /**
    * Use "Categories" instead.
@@ -560,7 +573,7 @@ export interface Project {
         id?: string | null;
       }[]
     | null;
-  doors: ('homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial')[];
+  doors: ('mechanical' | 'building' | 'commercial')[];
   categories?: (number | Category)[] | null;
   /**
    * Province and optional district only.
@@ -682,7 +695,7 @@ export interface Project {
  */
 export interface Package {
   id: number;
-  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
+  door: 'mechanical' | 'building' | 'commercial';
   key: string;
   order?: number | null;
   isPublished?: boolean | null;
@@ -709,7 +722,7 @@ export interface Package {
  */
 export interface ServiceCategory {
   id: number;
-  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
+  door: 'mechanical' | 'building' | 'commercial';
   slug: string;
   parent?: (number | null) | ServiceCategory;
   order?: number | null;
@@ -726,13 +739,67 @@ export interface ServiceCategory {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cases".
+ */
+export interface Case {
+  id: number;
+  slug: string;
+  order?: number | null;
+  isPublished?: boolean | null;
+  kind: 'illustrative' | 'real';
+  door: 'mechanical' | 'building' | 'commercial';
+  permissionConfirmed?: boolean | null;
+  title: string;
+  problem: string;
+  application: string;
+  /**
+   * No guaranteed dB figures or unmeasured numbers.
+   */
+  result: string;
+  image?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Texts are not published before a lawyer approves them.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages".
+ */
+export interface LegalPage {
+  id: number;
+  slug:
+    | 'hakkimizda'
+    | 'iletisim'
+    | 'hizmet-ve-odeme-sureci'
+    | 'mesafeli-hizmet-sozlesmesi'
+    | 'on-bilgilendirme-formu'
+    | 'iptal-iade-cayma'
+    | 'kvkk'
+    | 'gizlilik'
+    | 'cerez-politikasi';
+  kind: 'corporate' | 'legal';
+  order?: number | null;
+  title: string;
+  version: string;
+  effectiveDate?: string | null;
+  /**
+   * Only the owner can approve.
+   */
+  reviewStatus: 'draft' | 'lawyer-approved';
+  body: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
  */
 export interface Lead {
   id: number;
   reference: string;
   status: 'new' | 'contacted' | 'survey_scheduled' | 'quoted' | 'won' | 'lost' | 'spam';
-  door: 'homeowners' | 'mechanical' | 'projects' | 'engineering' | 'commercial';
+  door: 'mechanical' | 'building' | 'commercial';
   assignedTo?: (number | null) | User;
   /**
    * Stored encrypted (KVKK).
@@ -1013,6 +1080,14 @@ export interface PayloadLockedDocument {
         value: number | Project;
       } | null)
     | ({
+        relationTo: 'cases';
+        value: number | Case;
+      } | null)
+    | ({
+        relationTo: 'legal-pages';
+        value: number | LegalPage;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -1090,6 +1165,12 @@ export interface DoorsSelect<T extends boolean = true> {
   icon?: T;
   label?: T;
   teaser?: T;
+  scope?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
   hero?:
     | T
     | {
@@ -1284,6 +1365,41 @@ export interface ProjectsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cases_select".
+ */
+export interface CasesSelect<T extends boolean = true> {
+  slug?: T;
+  order?: T;
+  isPublished?: T;
+  kind?: T;
+  door?: T;
+  permissionConfirmed?: T;
+  title?: T;
+  problem?: T;
+  application?: T;
+  result?: T;
+  image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages_select".
+ */
+export interface LegalPagesSelect<T extends boolean = true> {
+  slug?: T;
+  kind?: T;
+  order?: T;
+  title?: T;
+  version?: T;
+  effectiveDate?: T;
+  reviewStatus?: T;
+  body?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1675,7 +1791,16 @@ export interface SiteSetting {
   id: number;
   name: string;
   legalName: string;
+  /**
+   * Full activity line shown on the corporate page and in the footer.
+   */
+  activity: string;
+  activityShort: string;
   slogan: string;
+  /**
+   * Brand communication only; never used as a performance claim in technical content.
+   */
+  sloganPlacements?: ('hero' | 'footer' | 'social' | 'about')[] | null;
   heroSubtitle: string;
   /**
    * Shown in small print at the bottom of the lobby.
@@ -1683,13 +1808,22 @@ export interface SiteSetting {
   disclaimer: string;
   description: string;
   logo?: (number | null) | Media;
+  taxOffice: string;
+  /**
+   * 10-digit VKN (11-digit TCKN for a sole proprietorship).
+   */
+  taxNumber?: string | null;
+  /**
+   * e.g. www.example.com, once the domain is live.
+   */
+  domain?: string | null;
   phone: string;
   /**
    * Ülke koduyla, sadece rakam: 905xxxxxxxxx
    */
   whatsapp: string;
   /**
-   * Hidden on the site when empty.
+   * Domain e-mail. Hidden on the site when empty.
    */
   email?: string | null;
   address: string;
@@ -1700,6 +1834,27 @@ export interface SiteSetting {
   lat?: number | null;
   lng?: number | null;
   mapsQuery: string;
+  flags?: {
+    /**
+     * After virtual-POS approval and HTTPS. Do not switch on before the contract / verification is done.
+     */
+    paymentBadges?: boolean | null;
+    /**
+     * Once instalment terms are confirmed by the provider. Do not switch on before the contract / verification is done.
+     */
+    installments?: boolean | null;
+    /**
+     * While empty, no accreditation body is named. Only a lab whose accreditation and scope are verified.
+     */
+    accreditedPartner?: {
+      enabled?: boolean | null;
+      name?: string | null;
+      accreditationNumber?: string | null;
+      scope?: string | null;
+      verifiedAt?: string | null;
+      url?: string | null;
+    };
+  };
   faqs?:
     | {
         question: string;
@@ -1761,11 +1916,17 @@ export interface PayloadJobsStat {
 export interface SiteSettingsSelect<T extends boolean = true> {
   name?: T;
   legalName?: T;
+  activity?: T;
+  activityShort?: T;
   slogan?: T;
+  sloganPlacements?: T;
   heroSubtitle?: T;
   disclaimer?: T;
   description?: T;
   logo?: T;
+  taxOffice?: T;
+  taxNumber?: T;
+  domain?: T;
   phone?: T;
   whatsapp?: T;
   email?: T;
@@ -1774,6 +1935,22 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   lat?: T;
   lng?: T;
   mapsQuery?: T;
+  flags?:
+    | T
+    | {
+        paymentBadges?: T;
+        installments?: T;
+        accreditedPartner?:
+          | T
+          | {
+              enabled?: T;
+              name?: T;
+              accreditationNumber?: T;
+              scope?: T;
+              verifiedAt?: T;
+              url?: T;
+            };
+      };
   faqs?:
     | T
     | {

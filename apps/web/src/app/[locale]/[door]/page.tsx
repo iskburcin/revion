@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PostCard } from '@/components/blog/post-card';
 import { BuildingTypeMatrix } from '@/components/building-types/building-type-matrix';
 import { PromiseBox, SolutionLayers } from '@/components/door/door-blocks';
+import { LegacyDoorRedirect, legacyRedirectMetadata } from '@/components/door/legacy-door-redirect';
 import { DoorDiagramFigure } from '@/components/door/door-diagram';
 import {
   BuildingSelector,
@@ -27,14 +28,19 @@ import { cn } from '@/lib/utils';
 type Params = Promise<{ locale: Locale; door: string }>;
 
 export function generateStaticParams() {
-  const doors = getContent().listDoors();
-  return LOCALES.flatMap((locale) => doors.map((door) => ({ locale, door: door.slug })));
+  const content = getContent();
+  // Current doors plus a redirect page for each retired door slug (ADR-0021).
+  const slugs = [...content.listDoors().map((door) => door.slug), ...content.listLegacyDoorSlugs()];
+  return LOCALES.flatMap((locale) => slugs.map((door) => ({ locale, door })));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, door: slug } = await params;
   const door = getContent().getDoorBySlug(slug);
-  if (!door) return {};
+  if (!door) {
+    const target = getContent().getDoorRedirect(slug);
+    return target ? legacyRedirectMetadata(locale, target) : {};
+  }
   return pageMetadata({
     locale,
     path: `/${door.slug}`,
@@ -44,7 +50,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 /**
- * Door page: one 7-block template for all five doors (brief §5, ADR-0017).
+ * Door page: one 7-block template for the three service doors (ADR-0017, ADR-0021;
+ * per-door layouts come in Z4).
  * Everything audience-specific comes from content; scenario and building type live in
  * the URL (`?senaryo=`, `?yapi=`) and are handled by small client islands.
  */
@@ -53,7 +60,11 @@ export default async function DoorPage({ params }: { params: Params }) {
   setRequestLocale(locale);
   const content = getContent();
   const door = content.getDoorBySlug(slug);
-  if (!door) notFound();
+  if (!door) {
+    const target = content.getDoorRedirect(slug);
+    if (target) return <LegacyDoorRedirect locale={locale} door={target} />;
+    notFound();
+  }
   const t = await getTranslations('door');
   const guides = content.listPosts(locale, { door: door.id }).slice(0, 3);
   const otherDoors = content.listDoors().filter((d) => d.id !== door.id);

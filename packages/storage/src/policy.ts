@@ -29,31 +29,19 @@ const LIMITS = {
 } as const;
 
 export const UPLOAD_POLICIES = {
-  /** Homeowners: photos, short videos and sound recordings of the noise. */
-  homeowners: {
-    id: 'homeowners',
-    allowedKinds: [...IMAGES, ...MEDIA],
-    ...LIMITS,
-  },
   /** Mechanical & industrial: photos/videos/recordings of the machine, measurement PDFs. */
   mechanical: {
     id: 'mechanical',
     allowedKinds: [...IMAGES, 'pdf', ...MEDIA],
     ...LIMITS,
   },
-  /** Contractors/architects: plus project PDFs and DWG drawings. */
-  projects: {
-    id: 'projects',
-    allowedKinds: [...IMAGES, 'pdf', 'dwg', 'mp4', 'mov'],
-    ...LIMITS,
-  },
-  /** Studio & cinema: measurement reports, drawings, recordings. */
-  engineering: {
-    id: 'engineering',
+  /** Building acoustics (homes and projects): photos, recordings, project PDFs and DWG drawings. */
+  building: {
+    id: 'building',
     allowedKinds: [...IMAGES, 'pdf', 'dwg', ...MEDIA],
     ...LIMITS,
   },
-  /** Commercial & large venues: photos, plans (PDF/DWG), videos and recordings. */
+  /** Commercial & special spaces (incl. studios): photos, plans (PDF/DWG), videos and recordings. */
   commercial: {
     id: 'commercial',
     allowedKinds: [...IMAGES, 'pdf', 'dwg', ...MEDIA],

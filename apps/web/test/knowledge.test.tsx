@@ -54,7 +54,9 @@ describe('Bilgi Merkezi content (brief v3 §7.3)', () => {
       .map((q) => `${q.question.tr} ${q.shortAnswer.tr}${q.details ? ` ${q.details.tr}` : ''}`)
       .join('\n');
     // Changing a single character of §7.3 breaks this on purpose: the brief text is not edited.
-    expect(createHash('sha256').update(text, 'utf8').digest('hex')).toBe('b9c519f6373728bd62f91a69c0768fcc9ce9549c5d2c4f05a96d0b26cba54e15');
+    // Only exception so far: the ZARF brand rules (brand doc §3, ADR-0021) replaced the unverified
+    // "TÜRKAK-accredited partner" sentences with "accredited measurement bodies" (2026-12-20).
+    expect(createHash('sha256').update(text, 'utf8').digest('hex')).toBe('447f32be9504a74891acf9a7912597e3152c050604ee2ded14828fa5eef562c1');
   });
 
   it('starts every answer with a 1–2 sentence short answer and fills every category', () => {

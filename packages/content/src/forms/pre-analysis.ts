@@ -237,12 +237,10 @@ export function preAnalysisForm({ id, door, policyId, company = false }: PreAnal
   } satisfies FormDefinitionInput;
 }
 
-// Form ids stay as they are so door `formId`s and CMS form keys keep working.
-export const homeownersForm = preAnalysisForm({ id: 'homeowners-v1', door: 'homeowners', policyId: 'homeowners' });
+// `mechanical-v1` and `commercial-v1` keep their ids (door ids unchanged); `building-v1` is new (ADR-0021).
 export const mechanicalForm = preAnalysisForm({ id: 'mechanical-v1', door: 'mechanical', policyId: 'mechanical', company: true });
-export const projectsForm = preAnalysisForm({ id: 'projects-v1', door: 'projects', policyId: 'projects', company: true });
-export const engineeringForm = preAnalysisForm({ id: 'engineering-v1', door: 'engineering', policyId: 'engineering', company: true });
+export const buildingForm = preAnalysisForm({ id: 'building-v1', door: 'building', policyId: 'building', company: true });
 export const commercialForm = preAnalysisForm({ id: 'commercial-v1', door: 'commercial', policyId: 'commercial', company: true });
 
 /** Every door's form, in door order (seed, static repository). */
-export const preAnalysisForms = [homeownersForm, mechanicalForm, projectsForm, engineeringForm, commercialForm];
+export const preAnalysisForms = [mechanicalForm, buildingForm, commercialForm];

@@ -17,26 +17,26 @@ test.describe('pre-analysis form', () => {
   test('/on-analiz asks for the space first and keeps the building type from a building-type page', async ({ page }) => {
     await page.goto('tr/on-analiz/?yapi=light-steel');
     await expect(page.getByRole('heading', { name: 'Mekân tipi: sorun nerede?' })).toBeVisible();
-    await page.getByTestId('door-picker').getByRole('button', { name: /Ev & Konut/ }).click();
-    await expect(page).toHaveURL(/kapi=ev-konut/);
+    await page.getByTestId('door-picker').getByRole('button', { name: /Yapı Akustiği/ }).click();
+    await expect(page).toHaveURL(/kapi=yapi-akustigi/);
     await expect(page.getByRole('heading', { name: 'Sorun nerede, nasıl bir ses?' })).toBeVisible();
     await expect(page.getByRole('radio', { name: /Hafif çelik/ })).toBeChecked();
     await expect(page.getByTestId('pre-analysis-funnel')).toContainText('Yerinde ölçüm ve teşhis raporu (ücretli)');
   });
 
   test('a door page CTA carries the scenario and building type into the form', async ({ page }) => {
-    await page.goto('tr/ev-konut/?senaryo=footsteps&yapi=light-steel&ses=impact');
-    const cta = page.locator('main a[href*="/ev-konut/kesif"]').first();
+    await page.goto('tr/yapi-akustigi/?senaryo=footsteps&yapi=light-steel&ses=impact');
+    const cta = page.locator('main a[href*="/yapi-akustigi/kesif"]').first();
     await expect(cta).toHaveAttribute('href', /ses=impact/);
     await cta.click();
-    await expect(page).toHaveURL(/\/ev-konut\/kesif\/?\?senaryo=footsteps&yapi=light-steel&ses=impact$/);
+    await expect(page).toHaveURL(/\/yapi-akustigi\/kesif\/?\?senaryo=footsteps&yapi=light-steel&ses=impact$/);
     await expect(page.getByRole('radio', { name: 'Üst kat ayak sesi' })).toBeChecked();
     await expect(page.getByRole('radio', { name: /Hafif çelik/ })).toBeChecked();
     await expect(page.getByRole('radio', { name: 'Ayak sesi, darbe' })).toBeChecked();
   });
 
   test('submits with only the required fields and shows the on-screen confirmation', async ({ page }) => {
-    await page.goto('tr/on-analiz/?kapi=ev-konut');
+    await page.goto('tr/on-analiz/?kapi=yapi-akustigi');
     await page.getByRole('button', { name: 'Devam' }).click();
     await page.getByRole('button', { name: 'Devam' }).click();
     await expect(page.getByRole('heading', { name: 'Size nasıl dönelim?' })).toBeVisible();

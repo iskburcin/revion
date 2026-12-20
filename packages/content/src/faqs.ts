@@ -199,9 +199,7 @@ const kc = {
  * client question S17).
  */
 export const doorFaqs: Record<DoorId, FaqItem[]> = {
-  homeowners: [kc.footsteps, kc.screedVsParquet, kc.spaceLoss, kc.duration],
   mechanical: [kc.structureBorne, kc.mount, kc.mountTypes, kc.naturalFrequency],
-  projects: [kc.soundBridge, kc.lightSteel, kc.concrete, kc.regulation],
-  engineering: [kc.massSpringMass, kc.lowFrequency, kc.weakLinks, kc.insulationVsAbsorption],
-  commercial: [kc.insulationVsAbsorption, kc.weakLinks, kc.price, kc.silence],
+  building: [kc.footsteps, kc.soundBridge, kc.lightSteel, kc.regulation],
+  commercial: [kc.insulationVsAbsorption, kc.lowFrequency, kc.weakLinks, kc.silence],
 };

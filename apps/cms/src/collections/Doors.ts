@@ -3,6 +3,7 @@ import { DOOR_IDS } from '@zarf/schemas';
 import { isContentEditor, publishedOrEditor } from '../access/roles';
 import {
   cardArray,
+  DOOR_LABELS,
   faqArray,
   iconField,
   orderField,
@@ -13,7 +14,7 @@ import {
 import { auditAfterChange } from '../hooks/audit';
 import { featuredRefs, sameDoorFilter } from '../fields/featured-refs';
 
-/** The lobby doors (ADR-0006). Shape mirrors `doorSchema` in @zarf/schemas. */
+/** The three service doors (ADR-0006, ADR-0021). Shape mirrors `doorSchema` in @zarf/schemas. */
 export const Doors: CollectionConfig = {
   slug: 'doors',
   labels: {
@@ -39,7 +40,7 @@ export const Doors: CollectionConfig = {
       type: 'select',
       required: true,
       unique: true,
-      options: [...DOOR_IDS],
+      options: DOOR_IDS.map((id) => ({ value: id, label: DOOR_LABELS[id] })),
       label: { tr: 'Sistem anahtarı', en: 'System key' },
       admin: { position: 'sidebar' },
     },
@@ -60,6 +61,21 @@ export const Doors: CollectionConfig = {
       required: true,
       localized: true,
       label: { tr: 'Lobi kartı metni', en: 'Lobby teaser' },
+    },
+    {
+      name: 'scope',
+      type: 'array',
+      localized: true,
+      label: { tr: 'Hizmet kapsamı', en: 'Service scope' },
+      minRows: 3,
+      maxRows: 8,
+      admin: {
+        description: {
+          tr: 'Kapının alt başlıkları (ör. "Hidrofor ve pompa odaları"). Ana sayfa ve kapı sayfasında listelenir.',
+          en: 'Sub-items of the door, listed on the home page and the door page.',
+        },
+      },
+      fields: [{ name: 'item', type: 'text', required: true, label: { tr: 'Madde', en: 'Item' } }],
     },
     {
       name: 'hero',
