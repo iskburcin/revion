@@ -157,6 +157,8 @@ export class StaticContentRepository implements ContentRepository {
     }
     const doorSlugs = new Set(this.doors.map((d) => d.slug));
     for (const [legacy, target] of Object.entries(this.legacyDoorSlugs)) {
+      // Keys become static path segments: same kebab-case rule as door slugs (security review).
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(legacy)) fail(`retired door slug "${legacy}" is not kebab-case`);
       if (doorSlugs.has(legacy)) fail(`retired door slug "${legacy}" is used by a current door`);
       if (!doorSlugs.has(target)) fail(`retired door slug "${legacy}" points to unknown door "${target}"`);
     }
@@ -173,7 +175,8 @@ export class StaticContentRepository implements ContentRepository {
   }
 
   getDoorRedirect(legacySlug: string) {
-    const target = this.legacyDoorSlugs[legacySlug];
+    // Own keys only: "toString" and friends are not retired doors.
+    const target = Object.hasOwn(this.legacyDoorSlugs, legacySlug) ? this.legacyDoorSlugs[legacySlug] : undefined;
     return target ? this.getDoorBySlug(target) : undefined;
   }
 

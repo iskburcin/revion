@@ -24,6 +24,7 @@ import { Link } from '@/i18n/navigation';
 import { getContent } from '@/lib/content/static-repository';
 import { pageMetadata } from '@/lib/seo';
 import { cn } from '@/lib/utils';
+import { doorTheme } from '@/lib/door-theme';
 
 type Params = Promise<{ locale: Locale; door: string }>;
 
@@ -85,7 +86,7 @@ export default async function DoorPage({ params }: { params: Params }) {
   );
 
   return (
-    <div data-door={door.id} className="pb-24 md:pb-0">
+    <div {...doorTheme(door.id)} className="pb-24 md:pb-0">
       {/* Block 1: problem headline, with the "other doors" strip on top (brief §5 block 7). */}
       <section className="relative overflow-hidden border-b border-border">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50rem_24rem_at_15%_0%,color-mix(in_srgb,var(--door)_16%,transparent),transparent)]" />

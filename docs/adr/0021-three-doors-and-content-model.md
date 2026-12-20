@@ -32,13 +32,26 @@ Door ids are persisted in Postgres enums in 11 columns: doors, packages, service
    - Old values would stay writable through SQL.
    - This is what drizzle generates anyway; we only added the data step.
 
-   Postgres DDL is transactional and Payload runs each migration in a transaction, so a failure changes nothing. `down` reverses the enums. It is lossy: `building` → `homeowners`, and the deleted door rows are not recreated.
+   Postgres DDL is transactional and Payload runs each migration in a transaction, so a failure changes nothing. `down` reverses the enums. It is lossy: `building` → `homeowners`, and the deleted door rows are not recreated. After `down`, the old app needs the old seed to bring back the 5-door content.
 
-   Verified on Postgres 16: old schema plus sample rows → up → down → up, a fresh migrate plus seed (run twice), and `migrate:create` reporting no drift.
+   Hardening from the dba review:
+   - `SET LOCAL lock_timeout = '5s'` at the top of `up` and `down`, so a deploy that meets a long-held lock fails fast and can be retried instead of queueing every query (each `ALTER COLUMN TYPE` takes an ACCESS EXCLUSIVE lock, `leads` included; milliseconds at this size).
+   - The `building` row is renamed from `homeowners`, or from `projects` if a database has no Ev & Konut row. `commercial` is renamed from `engineering` if it is missing. Only then are the remaining retired rows deleted, so every database keeps one row per door even without a seed.
+   - The raw delete skips Payload's version clean-up, so the now parentless `_doors_v` rows are deleted. Their locales and arrays cascade. `_doors_v.version_slug` values that still name a retired slug are rewritten, so restoring an old version cannot bring back `ev-konut`.
+   - **Lead audit.** Before the `leads.door` update, the migration writes one `audit_logs` row per remapped lead. The row has actor NULL, action `migration:z2-door-map:<old>-to-<new>`, entity `leads` and the lead id. There is no personal data, and the old door survives for analytics.
+   - `down` refuses to run while a lawyer-approved legal page exists. Approved texts are contract evidence, so back up `legal_pages*`, `_legal_pages_v*` and `cases*` with `pg_dump` first.
+
+   Verified on Postgres 16:
+   - old schema plus sample rows → up → down → up;
+   - a database with only `projects`/`engineering` door rows maps to building and commercial;
+   - audit rows are written for remapped leads;
+   - `down` is blocked by an approved legal page;
+   - a fresh migrate plus seed, run twice;
+   - `migrate:create` reports no drift.
 4. **Forms and uploads.** Form ids are `mechanical-v1`, `building-v1` (new) and `commercial-v1`. Upload policies are `mechanical`, `building` and `commercial`. Building and commercial accept PDF and DWG. Old form-definition rows stay valid with their door mapped. Lead intake still takes the door from the stored form definition, never from the client. Old offline drafts keyed by retired form ids expire on their own.
 5. **Company identity.** `SiteConfig` gains:
    - `activity` and `activityShort`;
-   - `company` = `taxOffice`, plus `taxNumber` (10-digit VKN or 11-digit TCKN, optional until the owner gives it) and `domain` (optional until Z8);
+   - `company` = `taxOffice`, plus `taxNumber` (10-digit VKN only, optional until the owner gives it; an 11-digit TCKN is rejected because the settings global is public and a TCKN is personal data under KVKK) and `domain` (optional until Z8);
    - `sloganPlacements` (`hero`, `footer`, `social`, `about`; default hero + footer) with `sloganAllowed()`.
 
    The domain e-mail stays `contact.email` (optional). The CMS Site settings global mirrors all of it (new "Firma künyesi" tab).
@@ -52,10 +65,16 @@ Door ids are persisted in Postgres enums in 11 columns: doors, packages, service
 7. **Legal pages.** `legalPageSchema`: the 9 slugs of the site map, `kind` (corporate/legal), `version`, `effectiveDate`, Markdown `body`, `reviewStatus: draft | lawyer-approved`, and `order`. An approved text needs an effective date and no `TODO(hukuk)`.
 
    CMS collection `legal-pages`:
-   - versions kept (50 per page);
+   - versions are kept without limit (`maxPerDoc: 0`). Distance-sales and KVKK records must show which text was in force at a given time;
    - the public reads approved texts only, and versions are editor-only;
-   - only the owner may set "Avukat onaylı" or delete;
-   - a beforeChange check repeats the schema rules.
+   - only the owner may set "Avukat onaylı" (field access on create and update) or delete;
+   - **approval is bound to the approved text** (`legalStatusAfterEdit`, security and dba review):
+     - a non-owner's create always starts as draft;
+     - any change to slug, kind, title, version, effective date or body of an approved page sends it back to draft, so unreviewed text never goes public as approved;
+     - the owner keeps a page approved while editing only by publishing a new `version`, so every public text has its own version number;
+     - system saves (seed, no user) count as non-owner;
+   - the beforeChange check repeats the schema rules. Before approval it loads the page with `locale: 'all'` and rejects a `TODO(hukuk)` left in any locale, not only the one being saved;
+   - the seed fills a legal page only if it does not exist yet. The admin owns it afterwards, so an editor's draft is never overwritten.
 
    All nine pages are seeded as drafts with a `TODO(hukuk)` placeholder. They are not rendered yet: Z7 does that.
 8. **Case scenarios.** `caseScenarioSchema`: title, problem, application, result, door, `kind: illustrative | real`, optional image, and `permissionConfirmed`. A real case requires the permission. CMS collection `cases` adds a contact-data lint on publish. Three illustrative scenarios are seeded, written per plan Ç6: hydrophore/pump room, industrial pipe lagging and residential footsteps. They use "Tipik bir uygulamada…", with no client names, no figures, and no "85 dB" claim ("iş yeri gürültü maruziyet sınır değerlerinin sağlanmasına yönelik").
@@ -67,4 +86,11 @@ Door ids are persisted in Postgres enums in 11 columns: doors, packages, service
 - Z4 still owns the per-door layout. The 7-block template is unchanged for now.
 - After deploy, old door URLs keep working but drop their query string.
 - Admin: door rows for the retired doors are gone. Run `pnpm seed` after `pnpm --filter @zarf/cms migrate` to fill the new door copy and scope.
+- Later, when payment links or consent capture arrive, store the accepted `_legal_pages_v` id (or version plus a body hash) on the lead or payment link.
+- Known low-priority follow-ups from the reviews:
+  - the case lint catches phone and e-mail in the saved locale only, not client names or addresses;
+  - `permissionConfirmed` has no date or evidence reference;
+  - date-only `effectiveDate` is stored as timestamptz (render it in Europe/Istanbul);
+  - `seedSettings` resets the content flags on a re-seed, so the seed is for first load only;
+  - the presign endpoint still trusts the client's `policyId` (now nearly identical policies).
 - English labels follow the Turkish ones. Whether EN ships is still open (Z-S9).

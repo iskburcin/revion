@@ -117,8 +117,8 @@ export const SiteSettings: GlobalConfig = {
               validate: validateTaxNumber,
               admin: {
                 description: {
-                  tr: '10 haneli VKN (şahıs firmasında 11 haneli TCKN). Boşsa yasal sayfalarda eksik olarak işaretlenir.',
-                  en: '10-digit VKN (11-digit TCKN for a sole proprietorship).',
+                  tr: '10 haneli VKN. TC kimlik no (11 hane) KVKK gereği kabul edilmez; şahıs firmasında vergi dairesi + MERSIS yeterli. Boşsa yasal sayfalarda eksik olarak işaretlenir.',
+                  en: '10-digit VKN only. An 11-digit TCKN is rejected (KVKK, public settings).',
                 },
               },
             },

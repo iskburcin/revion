@@ -14,6 +14,7 @@ import { glossaryLinking } from '@/lib/knowledge/terms';
 import { Markdown } from '@/lib/markdown';
 import { absoluteUrl } from '@/lib/paths';
 import { articleJsonLd, pageMetadata } from '@/lib/seo';
+import { doorTheme } from '@/lib/door-theme';
 
 type Params = Promise<{ locale: Locale; slug: string }>;
 
@@ -41,7 +42,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   const related = content.relatedPosts(post);
 
   return (
-    <article data-door={primaryDoor.id}>
+    <article {...doorTheme(primaryDoor.id)}>
       <JsonLd data={articleJsonLd(post)} />
       <Container className="max-w-3xl py-12 sm:py-16">
         <Link href="/blog" className="mb-8 inline-flex items-center gap-2 text-sm text-muted hover:text-ink">

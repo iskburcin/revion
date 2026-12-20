@@ -244,9 +244,10 @@ async function seedLegalPages(payload: Payload) {
       depth: 0,
       overrideAccess: true,
     });
-    const existing = docs[0] as { reviewStatus?: string; version?: string } | undefined;
-    if (existing && (existing.reviewStatus !== 'draft' || existing.version !== page.version)) {
-      log.info('legal page edited in the admin, seed skipped', { slug: page.slug });
+    // First load only: once a page exists, the admin owns it (an editor's draft is never
+    // overwritten, even with an unchanged version — dba review).
+    if (docs[0]) {
+      log.info('legal page already exists, seed skipped', { slug: page.slug });
       continue;
     }
     for (const locale of LOCALES) {

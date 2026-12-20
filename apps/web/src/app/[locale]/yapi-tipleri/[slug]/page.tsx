@@ -12,6 +12,7 @@ import { BUILDING_TYPES_PATH, buildingTypePath, buildingTypeStaticParams, preAna
 import { getContent } from '@/lib/content/static-repository';
 import { asset } from '@/lib/paths';
 import { pageMetadata } from '@/lib/seo';
+import { doorTheme } from '@/lib/door-theme';
 
 type Params = Promise<{ locale: Locale; slug: string }>;
 
@@ -135,7 +136,7 @@ export default async function BuildingTypePage({ params }: { params: Params }) {
       <Section id="doors" title={t('doorsTitle')} className="bg-surface-2/60">
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {doors.map((door) => (
-            <li key={door.id} data-door={door.id}>
+            <li key={door.id} {...doorTheme(door.id)}>
               <Link
                 href={`/${door.slug}`}
                 className="group flex h-full min-h-16 items-center gap-4 rounded-2xl border border-border bg-surface p-5 transition hover:border-(--door)"

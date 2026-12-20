@@ -15,9 +15,12 @@ src/
   env.ts                 Zod-validated environment (fails fast)
   access/roles.ts        owner / editor / sales / field access rules
   collections/           Doors, Packages, ServiceCategories, BlogPosts, Media,
-                         FormDefinitions, Leads, LeadFiles, Users, AuditLogs
-  globals/SiteSettings   brand, contact, map, social
-  fields/                shared field factories; encryptedText / encryptedJson (AES-256-GCM)
+                         FormDefinitions, Leads, LeadFiles, Users, AuditLogs,
+                         LegalPages, Cases (Z2, ADR-0021)
+  globals/SiteSettings   brand, contact, map, social; activity line, slogan placements,
+                         company (tax office, VKN, domain), content flags (ADR-0021)
+  fields/                shared field factories; encryptedText / encryptedJson (AES-256-GCM);
+                         site-identity.ts (VKN/domain validators, content flag fields)
   hooks/audit.ts         append-only audit trail (field names only)
   endpoints/public.ts    /api/lead-intake, /api/uploads/presign|complete, /api/health
   services/              LeadIntakeService, UploadService, ScanService (ports); LeadNotifier port with
@@ -29,6 +32,21 @@ src/
   migrations/            production migrations (applied on boot)
   seed/run.ts            idempotent seed from packages/content/src
 ```
+
+## Content model (Z2, ADR-0021)
+- **Doors:** three keys, `mechanical`, `building` and `commercial`. The Z2 migration maps the retired keys (`homeowners`/`projects` → `building`, `engineering` → `commercial`) in every table and writes one audit row per remapped lead.
+- **Legal pages (`legal-pages`):** the 9 site-map slugs.
+  - Only the owner can set "Avukat onaylı". The public API returns approved texts only.
+  - An approved page that is edited goes back to draft. The owner re-approves with a new `version`.
+  - Approval is rejected while any locale still contains `TODO(hukuk)`.
+  - Versions are unlimited (contract evidence).
+  - The seed only creates pages that do not exist yet.
+- **Cases (`cases`):** illustrative scenarios or real cases. A real case requires `permissionConfirmed`. A phone number or e-mail in the text blocks publishing.
+- **Site settings → Bayraklar:**
+  - `paymentBadges`, `installments` and the accredited partner are all off by default.
+  - A partner is named only when enabled and complete.
+  - `taxNumber` accepts a 10-digit VKN only. A TCKN is rejected because the global is public (KVKK).
+- Rolling back the Z2 migration is refused while a lawyer-approved legal page exists. Back up `legal_pages*` first.
 
 ## Security notes
 - Leads can be created only through `/api/lead-intake`. It checks the Origin allow-list, applies a rate limit, validates with the shared schemas and is idempotent on `clientFormId`.

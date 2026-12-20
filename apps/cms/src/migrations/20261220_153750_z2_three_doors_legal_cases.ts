@@ -7,11 +7,14 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
  *    enum is recreated with the three values. Same transaction, so a failure changes nothing.
  *  - New collections `legal-pages` and `cases`, door `scope`, site-settings company fields,
  *    slogan placements and content flags. NOT NULL columns are backfilled before the constraint.
- * Down is lossy for doors (`building` → `homeowners`) and drops the new tables.
+ * Down is lossy for doors (`building` → `homeowners`) and drops the new tables; it refuses to run
+ * while a lawyer-approved legal page exists. After down, the old app needs the old seed.
  */
 
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
+  -- Fail fast instead of queueing every query behind a long-held lock (dba review); retry the deploy.
+  SET LOCAL lock_timeout = '5s';
    CREATE TYPE "public"."enum_cases_kind" AS ENUM('illustrative', 'real');
   CREATE TYPE "public"."enum_cases_door" AS ENUM('mechanical', 'building', 'commercial');
   CREATE TYPE "public"."enum__cases_v_version_kind" AS ENUM('illustrative', 'real');
@@ -153,10 +156,18 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   -- Z2 (ADR-0021): retired door ids → the three service doors, before the enums shrink.
   -- doors.key is unique: Ev & Konut becomes "building"; the İnşaat and Stüdyo rows are removed
   -- (their copy was merged into the new doors; the seed rewrites door content, version history stays).
-  DELETE FROM "doors" WHERE "key" IN ('projects', 'engineering');
-  UPDATE "doors" SET "key" = 'building', "slug" = 'yapi-akustigi' WHERE "key" = 'homeowners';
+  -- Keep one row per new door even if a database lacks Ev & Konut (or Ticari): rename the best
+  -- candidate first, then remove the rest (production deploys do not run the seed).
+  UPDATE "doors" SET "key" = 'building', "slug" = 'yapi-akustigi' WHERE "id" = (SELECT "id" FROM "doors" WHERE "key" IN ('homeowners', 'projects') ORDER BY ("key" = 'homeowners') DESC LIMIT 1);
+  UPDATE "doors" SET "key" = 'commercial', "slug" = 'ticari-ozel-mekan' WHERE "key" = 'engineering' AND NOT EXISTS (SELECT 1 FROM "doors" WHERE "key" = 'commercial');
+  DELETE FROM "doors" WHERE "key" IN ('homeowners', 'projects', 'engineering');
+  -- A raw delete skips Payload's version clean-up: drop the now parentless version rows
+  -- (their locales and arrays cascade) so they do not linger invisible and unpruned.
+  DELETE FROM "_doors_v" WHERE "parent_id" IS NULL;
   UPDATE "doors" SET "slug" = 'ticari-ozel-mekan' WHERE "key" = 'commercial' AND "slug" = 'ticari-mekanlar';
   UPDATE "_doors_v" SET "version_key" = CASE "version_key" WHEN 'homeowners' THEN 'building' WHEN 'projects' THEN 'building' WHEN 'engineering' THEN 'commercial' ELSE "version_key" END WHERE "version_key" IN ('homeowners', 'projects', 'engineering');
+  -- Restoring an old version must not bring back a retired slug.
+  UPDATE "_doors_v" SET "version_slug" = CASE "version_key" WHEN 'building' THEN 'yapi-akustigi' WHEN 'commercial' THEN 'ticari-ozel-mekan' ELSE "version_slug" END WHERE "version_slug" IN ('ev-konut', 'insaat-projeler', 'studyo-sinema', 'ticari-mekanlar');
   UPDATE "packages" SET "door" = CASE "door" WHEN 'homeowners' THEN 'building' WHEN 'projects' THEN 'building' WHEN 'engineering' THEN 'commercial' ELSE "door" END WHERE "door" IN ('homeowners', 'projects', 'engineering');
   UPDATE "service_categories" SET "door" = CASE "door" WHEN 'homeowners' THEN 'building' WHEN 'projects' THEN 'building' WHEN 'engineering' THEN 'commercial' ELSE "door" END WHERE "door" IN ('homeowners', 'projects', 'engineering');
   UPDATE "blog_posts_doors" SET "value" = CASE "value" WHEN 'homeowners' THEN 'building' WHEN 'projects' THEN 'building' WHEN 'engineering' THEN 'commercial' ELSE "value" END WHERE "value" IN ('homeowners', 'projects', 'engineering');
@@ -169,6 +180,9 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   DELETE FROM "_projects_v_version_doors" a USING "_projects_v_version_doors" b WHERE a."parent_id" = b."parent_id" AND a."value" = b."value" AND a."id" > b."id";
   UPDATE "fd_files" SET "policy_id" = CASE "policy_id" WHEN 'homeowners' THEN 'building' WHEN 'projects' THEN 'building' WHEN 'engineering' THEN 'commercial' ELSE "policy_id" END WHERE "policy_id" IN ('homeowners', 'projects', 'engineering');
   UPDATE "form_definitions" SET "door" = CASE "door" WHEN 'homeowners' THEN 'building' WHEN 'projects' THEN 'building' WHEN 'engineering' THEN 'commercial' ELSE "door" END WHERE "door" IN ('homeowners', 'projects', 'engineering');
+  -- KVKK accountability: one audit row per remapped lead (no personal data; the old door is kept
+  -- in the action name for analytics), written before the lead rows change.
+  INSERT INTO "audit_logs" ("occurred_at", "actor_id", "action", "entity_type", "entity_id") SELECT now(), NULL, 'migration:z2-door-map:' || "door" || '-to-' || CASE "door" WHEN 'engineering' THEN 'commercial' ELSE 'building' END, 'leads', "id"::text FROM "leads" WHERE "door" IN ('homeowners', 'projects', 'engineering');
   UPDATE "leads" SET "door" = CASE "door" WHEN 'homeowners' THEN 'building' WHEN 'projects' THEN 'building' WHEN 'engineering' THEN 'commercial' ELSE "door" END WHERE "door" IN ('homeowners', 'projects', 'engineering');
   DROP TYPE "public"."enum_doors_key";
   CREATE TYPE "public"."enum_doors_key" AS ENUM('mechanical', 'building', 'commercial');
@@ -283,6 +297,14 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
   await db.execute(sql`
+  -- Legal texts are contract evidence: refuse to drop approved ones (dba review). Back them up
+  -- first (pg_dump -t 'legal_pages*' -t '_legal_pages_v*' -t 'cases*'), then remove or demote them.
+  DO $$ BEGIN
+    IF EXISTS (SELECT 1 FROM "legal_pages" WHERE "review_status" = 'lawyer-approved') THEN
+      RAISE EXCEPTION 'Z2 down: lawyer-approved legal pages exist; back up legal_pages before rolling back';
+    END IF;
+  END $$;
+  SET LOCAL lock_timeout = '5s';
    ALTER TABLE "doors_scope" DISABLE ROW LEVEL SECURITY;
   ALTER TABLE "_doors_v_version_scope" DISABLE ROW LEVEL SECURITY;
   ALTER TABLE "cases" DISABLE ROW LEVEL SECURITY;

@@ -78,6 +78,7 @@ describe('StaticContentRepository', () => {
     expect(content.getDoorRedirect('studyo-sinema')?.id).toBe('commercial');
     expect(content.getDoorRedirect('ticari-mekanlar')?.id).toBe('commercial');
     expect(content.getDoorRedirect('yapi-akustigi')).toBeUndefined();
+    expect(content.getDoorRedirect('toString')).toBeUndefined();
     // Old scenario ids that visitors may have bookmarked still exist on the new doors.
     expect(content.getDoor('building').problems.map((p) => p.id)).toEqual(expect.arrayContaining(['footsteps', 'neighbour-wall']));
     expect(content.getDoor('commercial').problems.map((p) => p.id)).toEqual(expect.arrayContaining(['home-cinema', 'restaurant-bar']));
@@ -86,6 +87,7 @@ describe('StaticContentRepository', () => {
   it('fails the build when a retired slug points nowhere', () => {
     expect(() => new StaticContentRepository({ ...defaultSources, legacyDoorSlugs: { 'ev-konut': 'nope' } })).toThrow(ContentValidationError);
     expect(() => new StaticContentRepository({ ...defaultSources, legacyDoorSlugs: { 'yapi-akustigi': 'yapi-akustigi' } })).toThrow(ContentValidationError);
+    expect(() => new StaticContentRepository({ ...defaultSources, legacyDoorSlugs: { '../Ev Konut': 'yapi-akustigi' } })).toThrow(/kebab-case/);
   });
 
   it('starts with every content flag off (plan Ç1–Ç3)', () => {

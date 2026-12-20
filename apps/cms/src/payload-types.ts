@@ -784,7 +784,7 @@ export interface LegalPage {
   version: string;
   effectiveDate?: string | null;
   /**
-   * Only the owner can approve.
+   * Only the owner can approve. Editing an approved text returns it to draft; the owner re-approves with a new version.
    */
   reviewStatus: 'draft' | 'lawyer-approved';
   body: string;
@@ -1810,7 +1810,7 @@ export interface SiteSetting {
   logo?: (number | null) | Media;
   taxOffice: string;
   /**
-   * 10-digit VKN (11-digit TCKN for a sole proprietorship).
+   * 10-digit VKN only. An 11-digit TCKN is rejected (KVKK, public settings).
    */
   taxNumber?: string | null;
   /**

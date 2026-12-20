@@ -1,4 +1,4 @@
-import type { Access, CollectionConfig, FieldAccess, Where } from 'payload';
+import type { Access, CollectionBeforeChangeHook, CollectionConfig, FieldAccess, Where } from 'payload';
 import {
   LEGAL_PAGE_KINDS,
   LEGAL_PAGE_SLUGS,
@@ -25,10 +25,17 @@ export const approvedOrEditor: Access = ({ req }) => {
 const ownerOnly: FieldAccess = ({ req }) => hasRole(req.user as never, 'owner');
 
 interface LegalData {
+  slug?: string;
+  kind?: string;
+  title?: string | null;
+  version?: string;
   reviewStatus?: string;
   effectiveDate?: string | null;
   body?: string | null;
 }
+
+/** Fields whose change makes an approved text a different text (needs a new lawyer review). */
+export const LEGAL_REVIEWED_FIELDS = ['slug', 'kind', 'title', 'version', 'effectiveDate', 'body'] as const;
 
 /** Turkish messages for the editor when a text is marked approved too early (same rules as the schema). */
 export function legalApprovalIssues(data: LegalData): string[] {
@@ -38,6 +45,71 @@ export function legalApprovalIssues(data: LegalData): string[] {
   if (data.body?.includes(LEGAL_TODO_MARKER)) issues.push(`Onaylı metinde "${LEGAL_TODO_MARKER}" kalamaz.`);
   return issues;
 }
+
+/**
+ * Approval is bound to the exact text that was approved (security + dba review, ADR-0021):
+ *  - a non-owner can never create or keep an approved text: create starts as draft, and any
+ *    change to a reviewed field of an approved page sends it back to draft;
+ *  - the owner may keep an approved page approved only while publishing a new text version
+ *    (changed `version`), so every public text has its own version number.
+ * Returns the review status the save must store.
+ */
+export function legalStatusAfterEdit(args: {
+  operation: 'create' | 'update';
+  isOwner: boolean;
+  data: LegalData;
+  originalDoc?: LegalData | null;
+}): string {
+  const { operation, isOwner, data, originalDoc } = args;
+  const requested = data.reviewStatus ?? originalDoc?.reviewStatus ?? 'draft';
+  if (requested !== 'lawyer-approved') return requested;
+  if (!isOwner) {
+    if (operation === 'create' || originalDoc?.reviewStatus !== 'lawyer-approved') return 'draft';
+  }
+  if (operation === 'create' || !originalDoc) return requested;
+  const changed = LEGAL_REVIEWED_FIELDS.filter(
+    (field) => field in data && (data[field] ?? null) !== (originalDoc[field] ?? null),
+  );
+  if (changed.length === 0) return requested;
+  if (isOwner && changed.includes('version')) return requested;
+  return 'draft';
+}
+
+/** An approved text must be final in every locale, not only in the one being saved. */
+export function legalLocaleIssues(bodies: Record<string, string | null | undefined>): string[] {
+  return Object.entries(bodies)
+    .filter(([, body]) => typeof body === 'string' && body.includes(LEGAL_TODO_MARKER))
+    .map(([locale]) => `"${locale}" dilindeki metinde "${LEGAL_TODO_MARKER}" var; onay tüm diller için geçerlidir.`);
+}
+
+const beforeChangeReview: CollectionBeforeChangeHook = async ({ data, originalDoc, operation, req }) => {
+  const isOwner = hasRole(req.user as never, 'owner');
+  const original = (originalDoc ?? null) as (LegalData & { id?: string | number }) | null;
+  const next = data as LegalData;
+  next.reviewStatus = legalStatusAfterEdit({
+    operation: operation === 'create' ? 'create' : 'update',
+    isOwner,
+    data: next,
+    originalDoc: original,
+  });
+  const issues = legalApprovalIssues({ ...original, ...next });
+  if (next.reviewStatus === 'lawyer-approved' && original?.id !== undefined) {
+    // Body is localized and each locale is saved on its own: check the other locales too.
+    const all = (await req.payload.findByID({
+      collection: 'legal-pages',
+      id: original.id,
+      locale: 'all',
+      depth: 0,
+      overrideAccess: true,
+      req,
+    })) as unknown as { body?: Record<string, string | null> | null };
+    const bodies = { ...(all.body ?? {}) };
+    if (req.locale && typeof next.body === 'string') bodies[req.locale] = next.body;
+    issues.push(...legalLocaleIssues(bodies));
+  }
+  if (issues.length) throw userError(`Kaydedilemedi: ${issues.join(' ')}`);
+  return data;
+};
 
 export const LegalPages: CollectionConfig = {
   slug: 'legal-pages',
@@ -62,16 +134,10 @@ export const LegalPages: CollectionConfig = {
     delete: ({ req }) => hasRole(req.user as never, 'owner'),
     readVersions: isContentEditor,
   },
-  versions: { maxPerDoc: 50 },
+  // Unlimited: distance-sales / KVKK records must show which text was in force when (dba review).
+  versions: { maxPerDoc: 0 },
   hooks: {
-    beforeChange: [
-      ({ data, originalDoc }) => {
-        // Body is localized: this checks the locale being saved (each locale is saved on its own).
-        const issues = legalApprovalIssues({ ...(originalDoc as LegalData), ...(data as LegalData) });
-        if (issues.length) throw userError(`Kaydedilemedi: ${issues.join(' ')}`);
-        return data;
-      },
-    ],
+    beforeChange: [beforeChangeReview],
     afterChange: [auditAfterChange],
     afterDelete: [auditAfterDelete],
   },
@@ -137,10 +203,13 @@ export const LegalPages: CollectionConfig = {
         }[value],
       })),
       label: { tr: 'İnceleme durumu', en: 'Review status' },
-      access: { update: ownerOnly },
+      access: { create: ownerOnly, update: ownerOnly },
       admin: {
         position: 'sidebar',
-        description: { tr: 'Yalnızca sahip "Avukat onaylı" yapabilir.', en: 'Only the owner can approve.' },
+        description: {
+          tr: 'Yalnızca sahip "Avukat onaylı" yapabilir. Onaylı metin değişirse taslağa döner; sahip yeni sürüm numarasıyla yeniden onaylar.',
+          en: 'Only the owner can approve. Editing an approved text returns it to draft; the owner re-approves with a new version.',
+        },
       },
     },
     {

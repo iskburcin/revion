@@ -5,6 +5,7 @@ import { PostCard } from '@/components/blog/post-card';
 import { Container } from '@/components/ui/layout';
 import { getContent } from '@/lib/content/static-repository';
 import { pageMetadata } from '@/lib/seo';
+import { doorTheme } from '@/lib/door-theme';
 
 type Params = Promise<{ locale: Locale }>;
 
@@ -31,7 +32,7 @@ export default async function BlogIndex({ params }: { params: Params }) {
         const posts = content.listPosts(locale, { door: door.id as DoorId });
         if (posts.length === 0) return null;
         return (
-          <section key={door.id} data-door={door.id} className="mt-14" aria-labelledby={`blog-${door.id}`}>
+          <section key={door.id} {...doorTheme(door.id)} className="mt-14" aria-labelledby={`blog-${door.id}`}>
             <h2 id={`blog-${door.id}`} className="mb-5 flex items-center gap-3 text-sm font-semibold tracking-wide uppercase">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-(--door)" />
               {localize(door.label, locale)}

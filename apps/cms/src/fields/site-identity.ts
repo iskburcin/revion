@@ -9,7 +9,7 @@ import { contentFlagsSchema, taxNumberSchema, type ContentFlags } from '@zarf/sc
 export const validateTaxNumber = (value: unknown): true | string =>
   value == null || value === '' || taxNumberSchema.safeParse(value).success
     ? true
-    : 'VKN 10 hane, TCKN 11 hane olmalı (yalnızca rakam).';
+    : 'VKN tam 10 hane olmalı (yalnızca rakam). TC kimlik no (11 hane) herkese açık sayfada yayımlanamaz.';
 
 const DOMAIN = /^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/;
 export const validateDomain = (value: unknown): true | string =>

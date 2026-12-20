@@ -10,6 +10,7 @@ import { Container } from '@/components/ui/layout';
 import { Link } from '@/i18n/navigation';
 import { getContent } from '@/lib/content/static-repository';
 import { pageMetadata } from '@/lib/seo';
+import { doorTheme } from '@/lib/door-theme';
 
 type Params = Promise<{ locale: Locale; door: string }>;
 
@@ -46,7 +47,7 @@ export default async function LeadFormPage({ params }: { params: Params }) {
   const t = await getTranslations('form');
 
   return (
-    <div data-door={door.id}>
+    <div {...doorTheme(door.id)}>
       <Container className="max-w-3xl py-10 sm:py-14">
         <Link href={`/${door.slug}`} className="mb-6 inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />

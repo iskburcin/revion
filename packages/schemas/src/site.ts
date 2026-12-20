@@ -28,10 +28,11 @@ export const SLOGAN_PLACEMENTS = ['hero', 'footer', 'social', 'about'] as const;
 export type SloganPlacement = (typeof SLOGAN_PLACEMENTS)[number];
 
 /**
- * Turkish tax number: 10 digits (VKN) or, for a sole proprietorship, the owner's
- * 11-digit TCKN. Digits only.
+ * Turkish tax number (VKN): exactly 10 digits. The site settings are public, so an 11-digit
+ * TCKN (a natural person's national ID, personal data under KVKK) is rejected on purpose
+ * (security review, ADR-0021). A sole proprietorship shows tax office + MERSIS instead.
  */
-export const taxNumberSchema = z.string().regex(/^\d{10,11}$/, 'VKN: 10 digits (TCKN: 11)');
+export const taxNumberSchema = z.string().regex(/^\d{10}$/, 'VKN: exactly 10 digits (TCKN is not accepted)');
 
 /** Bare host name, e.g. `www.zarfakustik.com` (no scheme, no path). */
 const domainSchema = z
