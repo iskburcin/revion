@@ -26,3 +26,6 @@ export { buildingTypeLabels, buildingTypeUnknownHint, noiseTypeLabels } from './
 export { buildingTypePages, buildingTypeSlugs } from './building-types';
 export { glossaryTerms, knowledgeCategoryLabels, knowledgeQuestions } from './knowledge';
 export { doorTerms, doorTermSlugs } from './door-terms';
+export { technicalSystems } from './systems';
+export { workProcess } from './process';
+export { servicePages } from './service-pages';

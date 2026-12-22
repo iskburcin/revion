@@ -1,43 +1,49 @@
-import type { DoorInput, LocalizedString } from '@zarf/schemas';
+import type { DoorInput, LocalizedString, ProcessStepId } from '@zarf/schemas';
 import { doorTerms as term } from './door-terms';
 import { doorFaqs } from './faqs';
 import { t } from './helpers';
+import { workProcess } from './process';
 
 /**
- * The three service doors (ZARF Akustik brand doc §5.2, ADR-0021) on the 7-block page
- * (ADR-0017; the per-door redesign is Z4). Copy follows the brand rules (§3): no
+ * The three service doors (ZARF Akustik brand doc §5.2, ADR-0021): the facts every door has.
+ * What only one service page tells lives in `service-pages.ts` (ADR-0025). Copy follows the brand rules (§3): no
  * figures, thickness, dB values, guarantees or experience claims. Content of the retired
  * doors was merged: Ev & Konut + İnşaat & Projeler → `building`, Stüdyo & Sinema +
  * Ticari → `commercial` (old URLs redirect, see `legacyDoorSlugs`).
  * Door × building-type `variants` are drafts waiting for technical review: TODO(abi).
  */
 
-/** Brief §4.6: the four process steps, same titles on every door. */
+/** Door process rows use the titles of the shared 7-step process (`process.ts`, ADR-0025). */
+const stepTitle = (id: ProcessStepId): LocalizedString => {
+  const step = workProcess.steps.find((s) => s.id === id);
+  if (!step) throw new Error(`Unknown process step "${id}"`);
+  return step.title;
+};
 const step = {
-  survey: t('Yerinde keşif ve ölçüm', 'On-site survey and measurement'),
-  design: t('Katman kurgusu ve hesap', 'Layer build-up and calculation'),
-  install: t('Temiz ve planlı uygulama', 'Clean, planned installation'),
-  verify: t('Sonucu doğrulama', 'Verifying the result'),
+  assess: stepTitle('assess'),
+  design: stepTitle('design'),
+  install: stepTitle('install'),
+  verify: stepTitle('verify'),
 };
 
 /**
  * "Ne vaat ederiz, ne etmeyiz" (brief §5 block 6), built from the principles in brief §1.
- * The team sentence is the brief's own wording: TODO(client S14, S16) confirm it is true today.
+ * The team sentence follows ZARF brief §6.3 and §7: TODO(abi) confirm.
  */
 const promise = {
-  survey: t('Sesin türünü ve yolunu yerinde inceler, ölçeriz.', 'We inspect and measure the type and path of the noise on site.'),
+  survey: t('Sesin türünü ve yolunu yerinde inceleriz.', 'We inspect the type and path of the noise on site.'),
   layers: t('Yapınıza uygun katman kurgusu öneririz.', 'We propose a layer build-up that suits your building.'),
   team: t(
-    'Keşif, ölçüm ve uygulamayı kendimiz yürütürüz. Gerektiğinde konusunda uzman çözüm ortaklarıyla çalışırız.',
-    'We run the survey, measurement and installation ourselves. Where needed, we work with specialist partners.',
+    'Tasarım ve uygulamanın sorumluluğunu üstleniriz. Ölçüm gerektiğinde kapsamı uygun uzman ya da akredite kuruluşlarla çalışırız.',
+    'We take responsibility for design and installation. Where measurement is needed, we work with specialists or accredited bodies with the right scope.',
   ),
   check: t('Sonucu sizinle birlikte kontrol ederiz.', 'We check the result together with you.'),
   noSilence: t('Sıfır ses ya da garantili sessizlik vaat etmeyiz.', 'We do not promise zero noise or guaranteed silence.'),
   noPhonePrice: t('Yapıyı görmeden telefonda sabit fiyat vermeyiz.', 'We do not give a fixed price over the phone without seeing the building.'),
   noFigures: t('Ölçmeden dB rakamı ya da kesin sonuç yazmayız.', 'We do not quote dB figures or exact results without measuring.'),
   noAccreditation: t(
-    'Kendi yerinde ölçümümüzü “akredite ölçüm” diye sunmayız.',
-    'We do not present our own on-site measurement as an “accredited measurement”.',
+    'Ön ölçümümüzü “akredite ölçüm” diye sunmayız.',
+    'We do not present our preliminary checks as an “accredited measurement”.',
   ),
 } satisfies Record<string, LocalizedString>;
 
@@ -87,13 +93,6 @@ const doorList: DoorInput[] = [
         'Machines, pumps and generators pass their own movement mechanically into the structure they are fixed to. The vibration travels through the building and is heard as sound on other floors or in other rooms. Pipes and ducts connected to the machine carry the vibration too.',
       ),
       terms: [term.structureBorne, term.naturalFrequency],
-      diagram: 'machine-isolation',
-      parts: [
-        { label: t('Titreşim kaynağı', 'Vibration source'), term: term.structureBorne },
-        { label: t('Takoz', 'Isolator (mount)'), term: term.mount },
-        { label: t('Atalet tabanı', 'Inertia base') },
-        { label: t('Esnek bağlantı ve askı', 'Flexible connection and hanger') },
-      ],
     },
     approach: t(
       'Kaynağı yapıdan ayırırız: elastomerik ya da yaylı takoz, atalet kaidesi, esnek bağlantılar, boru ve kanal askıları. Gerektiğinde kaynağı akustik kabinle çevreler, boruları ceketler, havalandırmaya susturucu ekleriz. Takoz seçimini makinenin ağırlığına ve devrine göre hesaplarız.',
@@ -106,8 +105,8 @@ const doorList: DoorInput[] = [
           'Concrete holds back airborne sound well. But the stiff structure carries machine vibration to other floors through flanking paths, and services noise spreads the same way.',
         ),
         approach: t(
-          'Kaynakta takoz ve gerektiğinde atalet tabanı kullanırız. Tesisat geçişlerini ve boru askılarını yalıtarak yan yolları keseriz.',
-          'We use mounts at the source and, where needed, an inertia base. Insulating service penetrations and pipe hangers cuts the flanking paths.',
+          'Kaynakta takoz ve gerektiğinde atalet tabanı kullanırız. Tesisat geçişlerini ve boru askılarını yalıtarak yan yolları zayıflatırız.',
+          'We use mounts at the source and, where needed, an inertia base. Insulating service penetrations and pipe hangers weakens the flanking paths.',
         ),
       },
       'light-steel': {
@@ -152,7 +151,7 @@ const doorList: DoorInput[] = [
         id: 'flexible-connections',
         icon: 'waves',
         title: t('Esnek bağlantılar', 'Flexible connections'),
-        summary: t('Makineye bağlanan boru ve kanallarda titreşimin yapıya geçmesini keser.', 'Stop vibration passing into the building along connected pipes and ducts.'),
+        summary: t('Makineye bağlanan boru ve kanallardan yapıya geçen titreşimi azaltır.', 'Reduce vibration passing into the building along connected pipes and ducts.'),
         detail: t(
           'Takozla ayrılan makine sert bir boruyla yapıya bağlı kalırsa titreşim o yoldan geçer.',
           'If a machine on mounts stays rigidly connected to the building by a pipe, vibration passes along it.',
@@ -196,10 +195,10 @@ const doorList: DoorInput[] = [
     ),
     packages: [],
     process: [
-      { title: step.survey, body: t('Kaynağı, çalışma düzenini ve titreşimin yolunu yerinde inceler, ölçeriz.', 'We inspect and measure the source, its operating pattern and the vibration path on site.') },
+      { title: step.assess, body: t('Kaynağı, çalışma düzenini ve titreşimin yolunu yerinde inceleriz.', 'We inspect the source, its operating pattern and the vibration path on site.') },
       { title: step.design, body: t('Takoz ve bağlantı seçimini makinenin ağırlığına ve devrine göre hesaplarız.', 'We calculate the mounts and connections from the machine’s weight and speed.') },
       { title: step.install, body: t('Duruşları bina yönetimi ya da vardiya planıyla birlikte planlarız.', 'Shutdowns are planned with building management or around shifts.') },
-      { title: step.verify, body: t('Uygulama sonrası kontrol eder, gerektiğinde yeniden ölçeriz.', 'We check after installation and measure again where needed.') },
+      { title: step.verify, body: t('Uygulama sonrası kontrol eder, kapsamda varsa ölçümle değerlendiririz.', 'We check after installation and assess by measurement where it is in scope.') },
     ],
     promise: {
       will: standardPromise.will,
@@ -251,20 +250,11 @@ const doorList: DoorInput[] = [
         'Footsteps and dropped objects hit the structure directly; it vibrates and the sound spreads downstairs. This is impact noise. Speech, music and TV travel through the air and pass by making the wall vibrate. Often the sound skips the insulation through a rigid connection or a small leak.',
       ),
       terms: [term.airborneImpact, term.soundBridge],
-      diagram: 'floor-ceiling',
-      parts: [
-        { label: t('Darbe sesi döşemeye geçer', 'Impact noise enters the slab'), term: term.airborneImpact },
-        { label: t('Yüzer şap', 'Floating screed'), term: term.floatingFloor },
-        { label: t('Kenar bandı', 'Edge strip'), term: term.edgeStrip },
-        { label: t('Elastik askılı tavan', 'Resiliently hung ceiling') },
-        { label: t('Duvarda ayrık katman', 'Decoupled wall layer'), term: term.massSpringMass },
-      ],
     },
     approach: t(
       'Önce sesin türünü ve yolunu buluruz. Darbe sesine tavan ve döşeme katman kurgusu (yüzer şap, elastik askılı tavan), komşu duvarına kütle ve ayrık katman uygularız. Katmanları taşıyıcı sisteme göre seçer, ses köprülerini keşifte ya da inşaat aşamasında detayda önleriz.',
       'First we find the type and path of the noise. For impact noise we use ceiling and floor build-ups (floating screed, resiliently hung ceiling); for the party wall, mass and a decoupled layer. We choose layers for the structural system and prevent sound bridges during the survey or, in a new building, in the details.',
     ),
-    // The matrix below summarises all six types; these texts swap the cause/approach blocks.
     variants: {
       concrete: {
         cause: t(
@@ -272,8 +262,8 @@ const doorList: DoorInput[] = [
           'Concrete has a lot of mass, so it holds back airborne sound well. But the structure is stiff, so footsteps and vibration spread easily through floors and walls. Services, socket boxes and doors/windows also let sound through.',
         ),
         approach: t(
-          'Ayak sesine yüzer şap ve darbe yalıtım katmanı ya da alt katta elastik askılı tavan uygularız. Kenar bantları ve tesisat geçişlerinin yalıtımıyla ses köprülerini keseriz. Şap duvara temas ederse yüzer sistemin faydası azalır.',
-          'For footsteps we use a floating screed with an impact layer, or a resiliently hung ceiling below. Edge strips and insulated service penetrations cut the sound bridges. If the screed touches the wall, the floating system loses its benefit.',
+          'Ayak sesine yüzer şap ve darbe yalıtım katmanı ya da alt katta elastik askılı tavan uygularız. Kenar bantları ve tesisat geçişlerinin yalıtımıyla ses köprülerini gideririz. Şap duvara temas ederse yüzer sistemin faydası azalır.',
+          'For footsteps we use a floating screed with an impact layer, or a resiliently hung ceiling below. Edge strips and insulated service penetrations remove the sound bridges. If the screed touches the wall, the floating system loses its benefit.',
         ),
       },
       'light-steel': {
@@ -313,7 +303,7 @@ const doorList: DoorInput[] = [
         id: 'floating-screed',
         icon: 'layers',
         title: t('Yüzer şap', 'Floating screed'),
-        summary: t('Ayak sesini kaynağında, döşemede keser.', 'Stops footsteps at the source, in the floor.'),
+        summary: t('Darbenin yapıya geçişini kaynağında, döşemede azaltır.', 'Reduces impacts entering the structure at the source, in the floor.'),
         detail: t(
           'Taşıyıcı döşemenin üzerine darbe yalıtım levhası, ayırıcı örtü ve şap serilir. Kenar bandı şabın duvara değmesini engeller. Ses üst kattan geliyorsa en etkili yer üst katın zeminidir.',
           'An impact insulation board, a separating sheet and screed are laid on the structural slab. An edge strip keeps the screed off the walls. If the noise comes from upstairs, the most effective place is the upstairs floor.',
@@ -376,15 +366,12 @@ const doorList: DoorInput[] = [
         terms: [term.regulation],
       },
     ],
-    buildingMatrix: true,
-    // Hidden until the client decides (S23); kept so the decision is a one-line change.
-    showPackages: false,
     packages: [],
     process: [
-      { title: step.survey, body: t('Binayı ya da projeyi inceler, sesin türünü ve yolunu yerinde ölçeriz.', 'We review the building or the drawings and measure the type and path of the noise on site.') },
+      { title: step.assess, body: t('Binayı ya da projeyi inceler, sesin türünü ve yolunu yerinde belirleriz.', 'We review the building or the drawings and identify the type and path of the noise on site.') },
       { title: step.design, body: t('Taşıyıcı sisteme ve oda ölçülerine uygun katmanları, gereken en az kalınlıkla seçeriz.', 'We choose layers for the structural system and room size, with the least thickness needed.') },
       { title: step.install, body: t('Eşyalarınızı ya da iş programınızı gözeterek, planlanan günlerde temiz çalışırız.', 'We work cleanly on the planned days, around your belongings or your programme.') },
-      { title: step.verify, body: t('Kritik detayları üstü kapanmadan kontrol eder, iş sonunda gerektiğinde ölçeriz.', 'We check critical details before they are covered and measure at the end where needed.') },
+      { title: step.verify, body: t('Kritik detayları üstü kapanmadan kontrol eder, kapsamda varsa sonucu ölçümle değerlendiririz.', 'We check critical details before they are covered and assess the result by measurement where it is in scope.') },
     ],
     promise: standardPromise,
     formId: 'building-v1',
@@ -429,14 +416,6 @@ const doorList: DoorInput[] = [
         'Music, drums, gym equipment and cinema sound are loud and bass-heavy. Bass makes the structure vibrate more easily, and insulation is lower at low frequencies. Sound escapes most easily through doors, ventilation and rigid connections.',
       ),
       terms: [term.lowFrequency, term.weakLinks],
-      diagram: 'room-in-room',
-      parts: [
-        { label: t('Ana yapı', 'Main structure') },
-        { label: t('İç kabuk (oda içinde oda)', 'Inner shell (room-in-room)'), term: term.massSpringMass },
-        { label: t('Yüzer döşeme', 'Floating floor'), term: term.floatingFloor },
-        { label: t('Elastik mesnet', 'Resilient bearing') },
-        { label: t('Kapı ve havalandırma', 'Door and ventilation'), term: term.weakLinks },
-      ],
     },
     approach: t(
       'Yalıtımı (duvar, döşeme, tavan katmanları, oda içinde oda, ekipman izolasyonu) ve mekân içi yankı kontrolünü tek planda ele alırız. Katmanları yapıya ve mekânın kullanımına göre seçeriz.',
@@ -449,8 +428,8 @@ const doorList: DoorInput[] = [
           'Concrete holds back airborne sound well. But impact noise, equipment vibration and services noise spread through the stiff structure (flanking paths).',
         ),
         approach: t(
-          'Yüzer döşeme, elastik askılı tavan, ekipmanda takoz ve tesisat geçişlerinin yalıtımıyla yan yolları keseriz.',
-          'We cut the flanking paths with floating floors, resiliently hung ceilings, equipment mounts and insulated service penetrations.',
+          'Yüzer döşeme, elastik askılı tavan, ekipmanda takoz ve tesisat geçişlerinin yalıtımıyla yan yolları zayıflatırız.',
+          'We weaken the flanking paths with floating floors, resiliently hung ceilings, equipment mounts and insulated service penetrations.',
         ),
       },
       'steel-frame': {
@@ -536,10 +515,10 @@ const doorList: DoorInput[] = [
     ),
     packages: [],
     process: [
-      { title: step.survey, body: t('Mekânı, komşu sınırlarını ve ses kaynaklarını inceler, ölçeriz.', 'We inspect and measure the space, its neighbours and the noise sources.') },
+      { title: step.assess, body: t('Mekânı, komşu sınırlarını ve ses kaynaklarını inceleriz.', 'We inspect the space, its neighbours and the noise sources.') },
       { title: step.design, body: t('Yalıtımı ve mekân akustiğini tek planda kurgularız.', 'Insulation and room acoustics in one plan.') },
       { title: step.install, body: t('Kapı ve havalandırma detayları dahil, işletmenizin çalışma düzenine göre uygularız.', 'We install everything, door and ventilation details included, around your opening hours.') },
-      { title: step.verify, body: t('Uygulama sonrası kontrol eder, gerektiğinde ölçeriz.', 'We check after installation and measure where needed.') },
+      { title: step.verify, body: t('Uygulama sonrası kontrol eder, kapsamda varsa ölçümle değerlendiririz.', 'We check after installation and assess by measurement where it is in scope.') },
     ],
     promise: standardPromise,
     formId: 'commercial-v1',

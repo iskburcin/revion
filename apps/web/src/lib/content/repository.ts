@@ -14,7 +14,11 @@ import type {
   LocalizedString,
   NoiseType,
   ScenarioAnswers,
+  ServicePages,
   SiteConfig,
+  SystemId,
+  TechnicalSystem,
+  WorkProcess,
 } from '@zarf/schemas';
 
 /** Labels for the shared building-type vocabulary (ADR-0013). */
@@ -64,4 +68,11 @@ export interface ContentRepository {
   getBuildingType(id: KnownBuildingType): BuildingTypePage;
   getBuildingTypeVocabulary(): BuildingTypeVocabulary;
   getPreAssessmentContent(): PreAssessmentContent;
+  /** The eight technical systems (brief §6.4), in page order. */
+  listTechnicalSystems(filter?: { door?: DoorId }): TechnicalSystem[];
+  getTechnicalSystem(id: SystemId): TechnicalSystem;
+  /** The 7-step process and the measurement approach (brief §6.3, §7). */
+  getWorkProcess(): WorkProcess;
+  /** The part of each service page that no other door shares (ADR-0025). */
+  getServicePages(): ServicePages;
 }

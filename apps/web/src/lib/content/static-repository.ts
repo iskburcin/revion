@@ -20,7 +20,15 @@ import {
   type FormDefinition,
   type KnownBuildingType,
   type Locale,
+  type ServicePages,
   type SiteConfig,
+  type SystemId,
+  type TechnicalSystem,
+  type WorkProcess,
+  SYSTEM_IDS,
+  servicePagesSchema,
+  technicalSystemSchema,
+  workProcessSchema,
 } from '@zarf/schemas';
 import {
   buildingTypePages as rawBuildingTypes,
@@ -36,7 +44,10 @@ import {
   preAnalysisForms,
   preAssessmentNotes,
   scenarioAnswers,
+  servicePages as rawServicePages,
   siteConfig as rawSite,
+  technicalSystems as rawSystems,
+  workProcess as rawProcess,
 } from '@zarf/content';
 import { createAppLogger } from '../logger';
 import type { BuildingTypeVocabulary, ContentRepository, PreAssessmentContent } from './repository';
@@ -72,6 +83,9 @@ export interface StaticContentSources {
   readonly legacyDoorSlugs?: Readonly<Record<string, string>>;
   readonly legalPages?: readonly unknown[];
   readonly cases?: readonly unknown[];
+  readonly systems: readonly unknown[];
+  readonly process: unknown;
+  readonly servicePages: unknown;
 }
 
 export const defaultSources: StaticContentSources = {
@@ -84,6 +98,9 @@ export const defaultSources: StaticContentSources = {
   legacyDoorSlugs: rawLegacySlugs,
   legalPages: rawLegalPages,
   cases: rawCases,
+  systems: rawSystems,
+  process: rawProcess,
+  servicePages: rawServicePages,
 };
 
 export class StaticContentRepository implements ContentRepository {
@@ -96,6 +113,9 @@ export class StaticContentRepository implements ContentRepository {
   private readonly legacyDoorSlugs: Readonly<Record<string, string>>;
   private readonly legalPages: LegalPage[];
   private readonly cases: CaseScenario[];
+  private readonly systems: TechnicalSystem[];
+  private readonly process: WorkProcess;
+  private readonly servicePages: ServicePages;
 
   constructor(sources: StaticContentSources = defaultSources) {
     this.site = parse<SiteConfig>(siteConfigSchema, sources.site, 'site');
@@ -124,7 +144,11 @@ export class StaticContentRepository implements ContentRepository {
     this.cases = (sources.cases ?? [])
       .map((c, i) => parse<CaseScenario>(caseScenarioSchema, c, `cases[${i}]`))
       .sort((a, b) => a.order - b.order);
+    this.systems = sources.systems.map((v, i) => parse<TechnicalSystem>(technicalSystemSchema, v, `systems[${i}]`));
+    this.process = parse<WorkProcess>(workProcessSchema, sources.process, 'process');
+    this.servicePages = parse<ServicePages>(servicePagesSchema, sources.servicePages, 'servicePages');
     this.assertIntegrity();
+    this.assertServicePages();
     log.debug('content loaded', {
       doors: this.doors.length,
       forms: this.forms.size,
@@ -166,6 +190,45 @@ export class StaticContentRepository implements ContentRepository {
     }
     if (new Set(this.legalPages.map((p) => p.slug)).size !== this.legalPages.length) fail('duplicate legal page slug');
     if (new Set(this.cases.map((c) => c.slug)).size !== this.cases.length) fail('duplicate case slug');
+  }
+
+  /** Every id a service page points at exists, so a renamed scenario fails the build. */
+  private assertServicePages() {
+    if (this.systems.map((s) => s.id).join() !== SYSTEM_IDS.join())
+      throw new ContentValidationError('systems', `expected ${SYSTEM_IDS.join(', ')} in this order`);
+    if (new Set(this.systems.map((s) => s.slug)).size !== this.systems.length)
+      throw new ContentValidationError('systems', 'duplicate system slug');
+
+    const check = (door: DoorId, kind: 'problems' | 'solutions', ids: readonly string[]) => {
+      const known = new Set(this.doors.find((d) => d.id === door)?.[kind].map((x) => x.id));
+      const missing = ids.find((id) => !known.has(id));
+      if (missing) throw new ContentValidationError(`servicePages.${door}`, `unknown ${kind} id "${missing}"`);
+    };
+    const { mechanical, building, commercial } = this.servicePages;
+    check('mechanical', 'problems', mechanical.equipment.map((e) => e.scenario));
+    check('mechanical', 'solutions', mechanical.stages.flatMap((s) => s.solutions));
+    check('building', 'problems', building.kinds.flatMap((k) => k.scenarios));
+    check('building', 'solutions', building.surfaces.map((s) => s.solution));
+    check('commercial', 'problems', commercial.venues.map((v) => v.scenario));
+  }
+
+  listTechnicalSystems(filter: { door?: DoorId } = {}) {
+    const { door } = filter;
+    return door ? this.systems.filter((s) => s.doors.includes(door)) : this.systems;
+  }
+
+  getTechnicalSystem(id: SystemId) {
+    const system = this.systems.find((s) => s.id === id);
+    if (!system) throw new ContentValidationError('systems', `unknown system "${id}"`);
+    return system;
+  }
+
+  getWorkProcess() {
+    return this.process;
+  }
+
+  getServicePages() {
+    return this.servicePages;
   }
 
   getSiteConfig() {

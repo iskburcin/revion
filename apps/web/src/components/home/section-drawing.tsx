@@ -1,3 +1,5 @@
+import { Callout, Spring } from '@/components/systems/drawing-kit';
+
 /**
  * Hero drawing (ZARF brief §6.1, §6.4, §8): a schematic building section in the
  * technical-drawing style, from the source (a pump in the basement) up to the
@@ -10,29 +12,6 @@
 
 export const SECTION_LEGEND = ['base', 'pipe', 'wall', 'floor'] as const;
 export type SectionLegendKey = (typeof SECTION_LEGEND)[number];
-
-function Callout({ n, x, y, toX, toY }: { n: number; x: number; y: number; toX: number; toY: number }) {
-  return (
-    <g>
-      <line x1={x} y1={y} x2={toX} y2={toY} className="stroke-accent" strokeWidth="1" />
-      <circle cx={toX} cy={toY} r="2.5" className="fill-accent" />
-      <circle cx={x} cy={y} r="12" className="fill-bg stroke-accent" strokeWidth="1.5" />
-      <text x={x} y={y + 4.5} textAnchor="middle" className="fill-accent" fontSize="13" fontWeight="600">
-        {n}
-      </text>
-    </g>
-  );
-}
-
-/** A spring drawn as a zigzag between y1 and y2. */
-function Spring({ x, y1, y2 }: { x: number; y1: number; y2: number }) {
-  const turns = 5;
-  const step = (y2 - y1) / (turns * 2);
-  const points = [`${x},${y1}`];
-  for (let i = 1; i < turns * 2; i++) points.push(`${x + (i % 2 ? 7 : -7)},${y1 + step * i}`);
-  points.push(`${x},${y2}`);
-  return <polyline points={points.join(' ')} fill="none" className="stroke-accent" strokeWidth="1.5" strokeLinejoin="round" />;
-}
 
 export function SectionDrawing({ label }: { label: string }) {
   return (
@@ -107,10 +86,10 @@ export function SectionDrawing({ label }: { label: string }) {
       <line x1="360" y1="240" x2="420" y2="240" stroke="currentColor" strokeWidth="1" />
       <Spring x={420} y1={176} y2={238} />
 
-      <Callout n={1} x={60} y={330} toX={104} toY={400} />
-      <Callout n={2} x={430} y={330} toX={368} toY={297} />
-      <Callout n={3} x={330} y={200} toX={284} toY={232} />
-      <Callout n={4} x={410} y={100} toX={400} toY={147} />
+      <Callout n={1} at={[60, 330]} to={[104, 400]} r={12} fontSize={13} />
+      <Callout n={2} at={[430, 330]} to={[368, 297]} r={12} fontSize={13} />
+      <Callout n={3} at={[330, 200]} to={[284, 232]} r={12} fontSize={13} />
+      <Callout n={4} at={[410, 100]} to={[400, 147]} r={12} fontSize={13} />
     </svg>
   );
 }
