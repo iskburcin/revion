@@ -181,7 +181,7 @@
     "otherDoors": "Diğer çözümler"
   },
   "form": {
-    "title": "Ön analiz formu",
+    "title": "Ön değerlendirme formu",
     "stepOf": "Adım {current} / {total}",
     "next": "Devam",
     "back": "Geri",
@@ -202,7 +202,7 @@
     "dismiss": "Tamam",
     "doNotSave": "Bu cihazda taslak kaydetme",
     "honeypot": "Bu alanı boş bırakın",
-    "consentLink": "Metni oku",
+    "consentLink": "KVKK Aydınlatma Metni’ni okuyun",
     "files": {
       "drop": "Dosyaları buraya sürükleyin veya seçin",
       "choose": "Dosya seç",
@@ -248,13 +248,13 @@
     "call": "Ara"
   },
   "preAnalysis": {
-    "title": "Ücretsiz ön analiz",
-    "subtitle": "Üç kısa adımda sorununuzu anlatın, isterseniz fotoğraf, video ya da ses kaydı ekleyin. Talebinizi inceliyor, size dönüyoruz.",
-    "where": "Mekân tipi: sorun nerede?",
-    "note": "Yükümlülük yok, sabit fiyat verilmez. Yalnızca ad, telefon ve il/ilçe zorunlu.",
+    "title": "Ön değerlendirme",
+    "subtitle": "Üç kısa aşamada projenizi ve sorunu anlatın; isterseniz fotoğraf veya video ekleyin. Sonunda yanıtlarınızın özetini görür, dilerseniz WhatsApp ile bize iletirsiniz.",
+    "where": "Proje türü: hangi alanda destek istiyorsunuz?",
+    "note": "Yükümlülük yok. Yalnızca ad soyad, telefon ve il/ilçe zorunlu. Bu bir ön değerlendirmedir; bağlayıcı teşhis, teklif veya garanti değildir.",
     "whatsapp": "WhatsApp’tan yazın",
     "whereHint": "Seçiminize göre sorular size uygun gelir. Sonra değiştirebilirsiniz.",
-    "space": "Mekân",
+    "space": "Proje türü",
     "change": "Değiştir",
     "funnel": {
       "title": "Nasıl ilerliyoruz?",
@@ -417,5 +417,28 @@
       "open": "“{term}” nedir?",
       "more": "Devamı →"
     }
+  },
+  "preAssessment": {
+    "projectType": "Proje türü",
+    "queuedTitle": "Ön değerlendirme özetiniz hazır",
+    "queuedBody": "Talebiniz henüz bize ulaşmadı: bu sürümde form bilgileri yalnızca bu cihazda tutulur. Aşağıdaki düğmeyle özeti WhatsApp’tan gönderdiğinizde talebiniz bize ulaşır.",
+    "sentTitle": "Talebiniz alındı",
+    "sentBody": "Yanıtlarınızı inceleyip sizinle iletişime geçeceğiz. Dilerseniz özeti WhatsApp’tan da gönderebilirsiniz.",
+    "reference": "Referans: {reference}",
+    "whatsappCta": "Özeti WhatsApp ile gönder",
+    "whatsappPrivacy": "Mesaj WhatsApp’ta hazır açılır; göndermeden önce görebilir ve değiştirebilirsiniz. Metne ad, telefon, e-posta ve açıklamanız eklenmez; ancak WhatsApp’tan yazdığınızda telefon numaranız ve profil adınız bize görünür. Mesajlar WhatsApp’ın (Meta) yurt dışındaki altyapısında işlenir ve kendi gizlilik koşulları geçerlidir.",
+    "summaryTitle": "Yanıtlarınızın özeti",
+    "files": "Eklenen dosya",
+    "filesCount": "{count, plural, one {# dosya} other {# dosya}}",
+    "noteTitle": "Ön değerlendirme notu",
+    "disclaimer": "Bu bir ön değerlendirmedir; bağlayıcı teşhis, teklif veya garanti değildir. Nihai değerlendirme, proje kapsamına göre yapılacak incelemeye bağlıdır.",
+    "newRequest": "Yeni talep oluştur",
+    "screenOnly": "Bu özet yalnızca bu ekranda gösterilir; size otomatik e-posta ya da SMS gönderilmez.",
+    "message": {
+      "greeting": "Merhaba ZARF Akustik, web sitesinden ön değerlendirme talebi gönderiyorum.",
+      "files": "Fotoğraf ve videoları bu sohbetten gönderebilirim.",
+      "closing": "Kısa bir açıklamayı da buraya yazabilirim."
+    },
+    "callAlternative": "WhatsApp kullanmak istemezseniz bizi arayın: {phone}"
   }
 }

@@ -170,7 +170,8 @@ export function ConsentField({ field, formId, value, error, onChange }: FieldPro
   const ids = fieldIds(formId, field.id);
   return (
     <div>
-      <label className="flex items-start gap-3 text-sm">
+      {/* The whole label is the touch target (≥ 44 px tall). */}
+      <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-sm sm:text-base">
         <input
           id={ids.input}
           type="checkbox"
@@ -178,15 +179,19 @@ export function ConsentField({ field, formId, value, error, onChange }: FieldPro
           aria-invalid={Boolean(error)}
           aria-describedby={ids.error}
           onChange={(e) => onChange(e.target.checked)}
-          className="mt-0.5 h-5 w-5 shrink-0 accent-(--door)"
+          className="mt-0.5 h-6 w-6 shrink-0 accent-(--door)"
         />
-        <span>
-          {localize(field.label, locale)}{' '}
-          <Link href={field.documentHref} target="_blank" className="font-medium text-(--door) underline underline-offset-2">
-            {t('consentLink')}
-          </Link>
+        <span className="min-w-0 break-words">
+          {localize(field.label, locale)}
         </span>
       </label>
+      <Link
+        href={field.documentHref}
+        target="_blank"
+        className="ml-9 inline-flex min-h-11 items-center font-medium text-(--door) underline underline-offset-2"
+      >
+        {t('consentLink')}
+      </Link>
       <p id={ids.error} role={error ? 'alert' : undefined} className="mt-2 min-h-5 text-sm text-danger">
         {error ? tAll(errorKey(error) as never) : ''}
       </p>

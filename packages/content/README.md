@@ -26,7 +26,8 @@ Edit content here until the client takes over editing in the admin panel.
 - `legal-pages.ts`: the nine corporate/legal pages as drafts with a `TODO(hukuk)` placeholder (texts in Z7, lawyer approval before go-live).
 - `cases.ts`: three illustrative scenarios ("Tipik bir uygulamada…", no client claims, no figures).
 
-## Pre-analysis form (ADR-0018)
+## Pre-assessment form (ADR-0018, ADR-0023)
+- v3 (ADR-0023, brief §6.6): stages `project` (spaceType, noiseType), `symptom` (options with `when` on noiseType) and `contact`. `scenarioAnswers` maps door scenarios (`?senaryo=`) to stage 1–2 answers. `preAssessmentNotes` holds the result-screen note per source. The paragraph below describes v2 and is kept for history.
 - `forms/pre-analysis.ts`: the shared 3-step form (brief §8). `preAnalysisForm()` builds one definition per door. Only the scenario options (the door's `problems`) and the upload policy differ.
 - Step 1 field ids (`scenario`, `noiseType`, `buildingType`) are the pre-fill contract with `?senaryo=&ses=&yapi=` (`PRE_ANALYSIS_FIELDS` in `@zarf/schemas`).
 - Only name, phone, city and KVKK consent are required (S29). The e-mail field is shown only for the e-mail channel (`showIf`, S26).

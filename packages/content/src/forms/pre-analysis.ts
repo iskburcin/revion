@@ -1,221 +1,159 @@
 import {
-  BUILDING_TYPES,
-  CONTACT_CHANNELS,
   NOISE_TYPES,
   PRE_ANALYSIS_FIELDS as F,
-  URGENCY_LEVELS,
-  type ContactChannel,
+  SPACE_TYPES,
   type DoorId,
   type FieldDefinitionInput,
   type FormDefinitionInput,
   type LocalizedString,
-  type UrgencyLevel,
+  type NoiseType,
+  type ScenarioAnswers,
+  type SpaceType,
+  type Symptom,
 } from '@zarf/schemas';
-import { doors } from '../doors';
 import { t } from '../helpers';
-import { buildingTypeLabels, buildingTypeUnknownHint, noiseTypeLabels } from '../taxonomy';
-import { noiseTypeGuide, soundMeterGuide, structureGuide, UNSURE } from './shared';
+import { noiseTypeGuide, UNSURE } from './shared';
 
 /**
- * The shared 3-step pre-analysis form (brief v3 §8, 13-D; ADR-0018).
- *   1. Durum: scenario (from the door), noise type (§4.5), building type (§6).
- *   2. Ayrıntı: short description, optional one-tap diagnosis questions, files, m², floor.
- *   3. İletişim: name, phone, channel (+ e-mail only for e-mail), city, urgency, KVKK.
- * Required: only name, phone, city and KVKK consent (client default S29).
- * Every door gets the same form; only the scenario list and upload policy differ.
+ * The shared 3-stage pre-assessment form ("Ön değerlendirme"; brief §6.6, brand doc §5.7;
+ * ADR-0018, reshaped 1:1 to the brief in ADR-0023).
+ *   1. Proje: project type is the door (picked on /on-analiz, fixed on door pages),
+ *      then space / facility type and the noise or vibration source.
+ *   2. Belirti: the brief's symptom list, filtered by the source, with "Emin değilim".
+ *   3. İletişim: name, phone, optional e-mail, city / district, optional area, short
+ *      description, optional photo / video, KVKK consent.
+ * Required: only name, phone, city / district and KVKK consent.
+ * Every door gets the same form; only the upload policy differs.
  */
 
-/** Bumped from the old door-specific forms (v1); a v1 draft is discarded on load. */
-const VERSION = 2;
+/** v2 = ADR-0018 shape; v3 = brief §6.6 stages (ADR-0023). Older drafts are discarded on load. */
+const VERSION = 3;
 
-const channelLabels: Record<ContactChannel, LocalizedString> = {
-  phone: t('Telefon', 'Phone'),
-  whatsapp: t('WhatsApp', 'WhatsApp'),
-  email: t('E-posta', 'E-mail'),
+const spaceTypeLabels: Record<SpaceType, LocalizedString> = {
+  residential: t('Konut (daire, müstakil ev, villa)', 'Home (flat, house, villa)'),
+  office: t('Ofis veya toplantı alanı', 'Office or meeting space'),
+  hospitality: t('Restoran, kafe, bar veya otel', 'Restaurant, café, bar or hotel'),
+  leisure: t('Spor salonu, stüdyo, ev sineması veya salon', 'Gym, studio, home cinema or hall'),
+  industrial: t('Fabrika veya üretim tesisi', 'Factory or production facility'),
+  'plant-room': t('Teknik hacim (hidrofor, pompa, jeneratör, makine dairesi)', 'Plant room (booster pump, pump, generator, machinery)'),
+  other: t('Diğer', 'Other'),
 };
 
-const urgencyLabels: Record<UrgencyLevel, LocalizedString> = {
-  'this-week': t('Bu hafta', 'This week'),
-  'this-month': t('Bu ay', 'This month'),
-  'no-rush': t('Acelem yok', 'No rush'),
+/** Stage-1 source labels: the shared noise-type keys, worded as a source. */
+const sourceLabels: Record<NoiseType, LocalizedString> = {
+  airborne: t('Havadan gelen ses (konuşma, TV, müzik)', 'Airborne sound (speech, TV, music)'),
+  impact: t('Darbe ve ayak sesi (üst kat, zemin)', 'Impact and footsteps (upstairs, floor)'),
+  machine: t('Makine, pompa veya tesisat (titreşim, uğultu)', 'Machines, pumps or building services (vibration, hum)'),
+  unsure: UNSURE.label,
 };
 
-function situationStep(door: DoorId) {
-  const problems = doors.find((d) => d.id === door)?.problems ?? [];
+/** Brief §6.6 stage-2 list, in order; `in` = the sources each symptom fits. */
+const symptomOptions: { value: Symptom; label: LocalizedString; in?: NoiseType[] }[] = [
+  { value: 'machine-vibration', label: t('Hidrofor, pompa veya makine titreşimi', 'Booster pump, pump or machine vibration'), in: ['machine', 'impact', 'unsure'] },
+  { value: 'neighbour-speech', label: t('Komşu konuşma ve televizyon sesi', 'Neighbours’ voices and TV'), in: ['airborne', 'unsure'] },
+  { value: 'impact-above', label: t('Üst kattan gelen darbe sesi', 'Impact noise from upstairs'), in: ['impact', 'unsure'] },
+  { value: 'pipe-noise', label: t('Boru ve tesisat kaynaklı ses', 'Noise from pipes and building services'), in: ['machine', 'impact', 'unsure'] },
+  { value: 'echo-bass', label: t('Yankı, çınlama veya bas müzik', 'Echo, ringing or bass music'), in: ['airborne', 'unsure'] },
+  { value: 'other', label: t('Diğer', 'Other') },
+  { value: 'unsure', label: UNSURE.label },
+];
+
+function projectStep() {
   return {
-    id: 'situation',
-    title: t('Sorun nerede, nasıl bir ses?', 'Where is the problem, what kind of noise?'),
+    id: 'project',
+    title: t('Projeniz ve sorunun kaynağı', 'Your project and the source of the problem'),
     description: t(
-      'Bir önceki sayfada seçtikleriniz burada dolu gelir; isterseniz değiştirin. Hepsi isteğe bağlı.',
-      'What you chose on the previous page is filled in here; change it if you like. All optional.',
+      'Seçtiğiniz hizmet alanına göre sorular hazır gelir. Hepsi isteğe bağlı; emin olmadığınızı boş bırakabilirsiniz.',
+      'The questions follow the service area you chose. All optional; leave out what you are not sure about.',
     ),
     fields: [
       {
-        id: F.scenario,
+        id: F.spaceType,
         type: 'choice',
-        label: t('Durumunuz hangisine yakın?', 'Which is closest to your situation?'),
-        options: [
-          ...problems.map((p) => ({ value: p.id, label: p.title })),
-          { value: 'other', label: t('Başka bir durum', 'Something else') },
-        ],
+        label: t('Mekân veya tesis türü', 'Space or facility type'),
+        options: SPACE_TYPES.map((id) => ({ value: id, label: spaceTypeLabels[id] })),
       },
       {
         id: F.noiseType,
         type: 'choice',
-        label: t('Ne tür ses?', 'What kind of noise?'),
+        label: t('Sorunun kaynağı', 'Source of the problem'),
+        help: t('Ses ya da titreşim size nasıl ulaşıyor?', 'How does the noise or vibration reach you?'),
         guide: noiseTypeGuide,
-        options: NOISE_TYPES.map((id) => ({ value: id, label: noiseTypeLabels[id] })),
+        options: NOISE_TYPES.map((id) => ({ value: id, label: sourceLabels[id] })),
       },
+    ] satisfies FieldDefinitionInput[],
+  };
+}
+
+function symptomStep() {
+  return {
+    id: 'symptom',
+    title: t('Ne yaşıyorsunuz?', 'What are you experiencing?'),
+    description: t(
+      'Seçenekler bir önceki adımdaki kaynağa göre gelir. Birden fazla seçebilirsiniz; emin değilseniz “Emin değilim”i seçin.',
+      'The options follow the source you chose. You can pick more than one; if in doubt, choose “I’m not sure”.',
+    ),
+    fields: [
       {
-        id: F.buildingType,
+        id: F.symptom,
         type: 'choice',
-        label: t('Yapınız hangisi?', 'Which is your building?'),
-        guide: structureGuide,
-        options: BUILDING_TYPES.map((id) => ({
-          value: id,
-          label: buildingTypeLabels[id],
-          ...(id === 'unknown' ? { hint: buildingTypeUnknownHint } : {}),
+        multiple: true,
+        label: t('Belirti', 'Symptom'),
+        options: symptomOptions.map(({ value, label, in: sources }) => ({
+          value,
+          label,
+          ...(sources ? { when: { field: F.noiseType, in: sources } } : {}),
         })),
       },
     ] satisfies FieldDefinitionInput[],
   };
 }
 
-function detailsStep(policyId: string) {
+function contactStep(policyId: string) {
   return {
-    id: 'details',
-    title: t('Sorunu biraz anlatın', 'Tell us a little more'),
-    description: t(
-      'Hepsi isteğe bağlı. Kısa sorular, sorunun havadan mı, darbeyle mi, yapıdan mı geldiğini anlamamıza yardım eder.',
-      'All optional. The short questions help us tell whether the noise comes through the air, from impact or through the structure.',
-    ),
+    id: 'contact',
+    title: t('Size nasıl dönelim?', 'How should we get back to you?'),
+    description: t('Yalnızca ad soyad, telefon ve il/ilçe zorunlu.', 'Only name, phone and city / district are required.'),
     fields: [
+      { id: F.fullName, type: 'text', label: t('Ad soyad', 'Full name'), maxLength: 120, required: true, pii: true },
+      { id: F.phone, type: 'tel', label: t('Telefon', 'Phone'), placeholder: t('05xx xxx xx xx', '+90 5xx xxx xx xx'), required: true, pii: true },
+      { id: F.email, type: 'email', label: t('E-posta', 'E-mail'), pii: true },
+      { id: F.city, type: 'text', label: t('İl / ilçe', 'City / district'), placeholder: t('ör. Bursa / Karacabey', 'e.g. Bursa / Karacabey'), maxLength: 80, required: true },
+      { id: F.area, type: 'number', label: t('Yaklaşık alan', 'Approximate area'), unit: 'm²', min: 1, max: 2_000_000 },
       {
-        id: 'description',
+        id: F.description,
         type: 'textarea',
-        label: t('Kısa açıklama', 'Short description'),
-        placeholder: t('ör. Üst kattan gece ayak sesi geliyor, en çok yatak odasında.', 'e.g. Footsteps from upstairs at night, mostly in the bedroom.'),
+        label: t('Kısa problem açıklaması', 'Short description of the problem'),
+        placeholder: t('ör. Bodrumdaki hidrofor çalıştığında 3. katta uğultu duyuluyor.', 'e.g. A hum is heard on the 3rd floor when the basement booster pump runs.'),
         maxLength: 1500,
         // Free text can contain names or addresses.
         pii: true,
       },
       {
-        id: 'whenHeard',
-        type: 'choice',
-        label: t('Ses ne zaman duyuluyor?', 'When do you hear it?'),
-        options: [
-          { value: 'day', label: t('Gündüz', 'Daytime') },
-          { value: 'night', label: t('Gece', 'At night') },
-          { value: 'constant', label: t('Sürekli', 'All the time') },
-          { value: 'intermittent', label: t('Ara ara', 'On and off') },
-        ],
-      },
-      {
-        id: 'character',
-        type: 'choice',
-        label: t('Sesin karakteri nasıl?', 'What is the sound like?'),
-        options: [
-          { value: 'speech', label: t('Konuşma anlaşılıyor', 'I can understand speech') },
-          { value: 'hum-bass', label: t('Uğultu / bas', 'Hum / bass') },
-          { value: 'thud', label: t('Tok darbe ya da kapı çarpması', 'Thuds or doors slamming') },
-          { value: 'machine', label: t('Makine sesi', 'Machine noise') },
-        ],
-      },
-      {
-        id: 'direction',
-        type: 'choice',
-        multiple: true,
-        label: t('Ses nereden geliyor?', 'Where does it come from?'),
-        options: [
-          { value: 'above', label: t('Üstten', 'Above') },
-          { value: 'side', label: t('Yandan', 'Side') },
-          { value: 'below', label: t('Alttan', 'Below') },
-          { value: 'outside', label: t('Dışarıdan', 'Outside') },
-          { value: 'plant-room', label: t('Makine dairesinden', 'Plant room') },
-        ],
-      },
-      {
-        id: 'attachments',
+        id: F.attachments,
         type: 'files',
-        label: t('Sorunu gösteren fotoğraf, video ya da ses kaydı ekleyin', 'Add a photo, video or sound recording of the problem'),
+        label: t('Fotoğraf veya video ekleyin', 'Add photos or videos'),
         help: t(
-          'Ses kaydı ölçüm yerine geçmez; yalnızca sesin karakterini anlamamız içindir.',
-          'A sound recording does not replace a measurement; it only helps us understand the character of the noise.',
+          'Kaynağı (ekipman, duvar, döşeme) gösteren birkaç görsel yeterli. Kayıtlar ölçüm yerine geçmez.',
+          'A few pictures of the source (equipment, wall, floor) are enough. Recordings do not replace a measurement.',
         ),
-        guide: soundMeterGuide,
         policyId,
         // Photos/videos may contain faces, addresses and GPS metadata.
         pii: true,
       },
-      { id: 'area', type: 'number', label: t('Yaklaşık alan', 'Approximate area'), unit: 'm²', min: 1, max: 2_000_000 },
       {
-        id: 'floor',
-        type: 'text',
-        label: t('Kat bilgisi', 'Floor'),
-        placeholder: t('ör. 5 katlı binanın 3. katı', 'e.g. 3rd floor of a 5-storey building'),
-        maxLength: 120,
-      },
-      {
-        id: 'buildingAge',
-        type: 'choice',
-        label: t('Yapı yılı', 'Building age'),
-        options: [
-          { value: 'new', label: t('0–5 yıl', '0–5 years') },
-          { value: 'mid', label: t('5–20 yıl', '5–20 years') },
-          { value: 'old', label: t('20 yıldan eski', 'Over 20 years') },
-          { ...UNSURE, label: buildingTypeLabels.unknown },
-        ],
-      },
-      {
-        id: 'floorType',
-        type: 'text',
-        label: t('Döşeme tipi', 'Floor construction'),
-        placeholder: t('Biliyorsanız; bilmiyorsanız boş bırakın', 'If you know it; otherwise leave blank'),
-        maxLength: 120,
+        id: F.kvkkConsent,
+        type: 'consent',
+        // An acknowledgement, not a bundled "açık rıza": answering a request the visitor
+        // started has its own legal basis (KVKK art. 5/2-c); see ADR-0023.
+        label: t(
+          'KVKK Aydınlatma Metni’ni okudum ve anladım; bilgilerimin ön değerlendirme talebimin yanıtlanması için işleneceğini biliyorum.',
+          'I have read and understood the privacy notice (KVKK) and know that my details will be processed to answer my pre-assessment request.',
+        ),
+        documentHref: '/kvkk',
+        required: true,
       },
     ] satisfies FieldDefinitionInput[],
-  };
-}
-
-function contactStep(withCompany: boolean) {
-  const fields: FieldDefinitionInput[] = [];
-  if (withCompany) {
-    fields.push({ id: 'company', type: 'text', label: t('Firma adı', 'Company name'), maxLength: 150 });
-  }
-  fields.push(
-    { id: 'fullName', type: 'text', label: t('Adınız soyadınız', 'Full name'), maxLength: 120, required: true, pii: true },
-    { id: 'phone', type: 'tel', label: t('Telefon', 'Phone'), placeholder: t('05xx xxx xx xx', '+90 5xx xxx xx xx'), required: true, pii: true },
-    {
-      id: F.channel,
-      type: 'choice',
-      label: t('Size nasıl ulaşalım?', 'How should we reach you?'),
-      options: CONTACT_CHANNELS.map((id) => ({ value: id, label: channelLabels[id] })),
-    },
-    // S26: only when e-mail is the preferred channel; optional.
-    { id: F.email, type: 'email', label: t('E-posta', 'E-mail'), pii: true, showIf: { field: F.channel, equals: 'email' } },
-    { id: 'city', type: 'text', label: t('İl / ilçe', 'City / district'), maxLength: 80, required: true },
-    {
-      id: F.urgency,
-      type: 'choice',
-      label: t('Ne kadar acil?', 'How urgent is it?'),
-      options: URGENCY_LEVELS.map((id) => ({ value: id, label: urgencyLabels[id] })),
-    },
-    {
-      id: 'kvkkConsent',
-      type: 'consent',
-      label: t(
-        'KVKK Aydınlatma Metni’ni okudum; bilgilerimin talebimi değerlendirmek için işlenmesini kabul ediyorum.',
-        'I have read the privacy notice and agree to my data being processed to handle my request.',
-      ),
-      documentHref: '/kvkk',
-      required: true,
-    },
-  );
-  return {
-    id: 'contact',
-    title: t('Size nasıl dönelim?', 'How should we get back to you?'),
-    description: t('Yalnızca ad, telefon ve il/ilçe zorunlu.', 'Only name, phone and city are required.'),
-    fields,
   };
 }
 
@@ -224,23 +162,70 @@ interface PreAnalysisOptions {
   readonly door: DoorId;
   /** Upload policy in `@zarf/storage` (file kinds per door). */
   readonly policyId: string;
-  /** Business doors ask for an optional company name. */
-  readonly company?: boolean;
 }
 
-export function preAnalysisForm({ id, door, policyId, company = false }: PreAnalysisOptions) {
+export function preAnalysisForm({ id, door, policyId }: PreAnalysisOptions) {
   return {
     id,
     door,
     version: VERSION,
-    steps: [situationStep(door), detailsStep(policyId), contactStep(company)],
+    steps: [projectStep(), symptomStep(), contactStep(policyId)],
   } satisfies FormDefinitionInput;
 }
 
-// `mechanical-v1` and `commercial-v1` keep their ids (door ids unchanged); `building-v1` is new (ADR-0021).
-export const mechanicalForm = preAnalysisForm({ id: 'mechanical-v1', door: 'mechanical', policyId: 'mechanical', company: true });
-export const buildingForm = preAnalysisForm({ id: 'building-v1', door: 'building', policyId: 'building', company: true });
-export const commercialForm = preAnalysisForm({ id: 'commercial-v1', door: 'commercial', policyId: 'commercial', company: true });
+// Form ids are unchanged (ADR-0021); only the version moves.
+export const mechanicalForm = preAnalysisForm({ id: 'mechanical-v1', door: 'mechanical', policyId: 'mechanical' });
+export const buildingForm = preAnalysisForm({ id: 'building-v1', door: 'building', policyId: 'building' });
+export const commercialForm = preAnalysisForm({ id: 'commercial-v1', door: 'commercial', policyId: 'commercial' });
 
 /** Every door's form, in door order (seed, static repository). */
 export const preAnalysisForms = [mechanicalForm, buildingForm, commercialForm];
+
+/**
+ * What a door scenario (`?senaryo=`, the door page's problem cards) pre-fills in stages
+ * 1–2. Only what the scenario says for certain; the rest stays for the visitor.
+ */
+export const scenarioAnswers: Readonly<Record<string, ScenarioAnswers>> = {
+  // mechanical
+  'booster-pump': { spaceType: 'plant-room', noiseType: 'machine', symptom: ['machine-vibration'] },
+  generator: { spaceType: 'plant-room', noiseType: 'machine', symptom: ['machine-vibration'] },
+  chiller: { noiseType: 'machine', symptom: ['machine-vibration'] },
+  'production-machine': { spaceType: 'industrial', noiseType: 'machine', symptom: ['machine-vibration'] },
+  'pipe-noise': { noiseType: 'machine', symptom: ['pipe-noise'] },
+  ventilation: { noiseType: 'machine' },
+  // building
+  footsteps: { spaceType: 'residential', noiseType: 'impact', symptom: ['impact-above'] },
+  'neighbour-wall': { spaceType: 'residential', noiseType: 'airborne', symptom: ['neighbour-speech'] },
+  'under-floor': { spaceType: 'residential', noiseType: 'impact' },
+  'lift-plumbing': { spaceType: 'residential', noiseType: 'machine', symptom: ['pipe-noise'] },
+  // commercial
+  'restaurant-bar': { spaceType: 'hospitality', noiseType: 'airborne', symptom: ['echo-bass'] },
+  'office-meeting': { spaceType: 'office', noiseType: 'airborne', symptom: ['neighbour-speech'] },
+  gym: { spaceType: 'leisure', noiseType: 'impact' },
+  'recording-studio': { spaceType: 'leisure', noiseType: 'airborne' },
+  'home-cinema': { spaceType: 'leisure', noiseType: 'airborne', symptom: ['echo-bass'] },
+  hall: { spaceType: 'leisure', noiseType: 'airborne', symptom: ['echo-bass'] },
+};
+
+/**
+ * Result screen "ön bilgilendirme" (brief §6.6): one short, non-binding note per source.
+ * Brand rules §3: no absolute claims, no performance figures.
+ */
+export const preAssessmentNotes: Readonly<Record<NoiseType, LocalizedString>> = {
+  airborne: t(
+    'Havadan gelen seste duvar, döşeme ve tavanın yanında ses köprüleri ve dolaylı iletim yolları da değerlendirilir; tek bir yüzeye yapılan uygulama her durumda yeterli olmayabilir.',
+    'With airborne sound, sound bridges and flanking paths are assessed together with the wall, floor and ceiling; treating a single surface is not always enough.',
+  ),
+  impact: t(
+    'Darbe sesinde iletim çoğunlukla döşeme ve yapı üzerinden olur; yüzer döşeme gibi sistemlerin uygunluğu yapının ve projenin koşullarına göre değerlendirilir.',
+    'Impact noise usually travels through the floor and the structure; whether systems such as floating floors fit depends on the building and the project.',
+  ),
+  machine: t(
+    'Makine ve tesisat kaynaklı titreşimde kaynak ekipman ile iletim yolu (kaide, bağlantılar, askılar) birlikte incelenir; çözüm, ekipmanın çalışma koşullarına göre tasarlanır.',
+    'With machine and services vibration, the equipment and its transmission path (base, connections, hangers) are examined together; the solution is designed for the operating conditions.',
+  ),
+  unsure: t(
+    'Kaynak net değilse ilk adım yerinde inceleme ve gerektiğinde ölçümdür; doğru sistem, sesin hangi yoldan geldiği anlaşıldıktan sonra seçilir.',
+    'If the source is unclear, the first step is a site visit and, where needed, a measurement; the right system is chosen once the path of the sound is understood.',
+  ),
+};

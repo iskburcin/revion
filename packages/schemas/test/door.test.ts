@@ -96,16 +96,26 @@ describe('door query contract (?senaryo= / ?yapi= / ?ses=)', () => {
 });
 
 describe('pre-analysis pre-fill', () => {
-  it('maps the door selection onto the step-1 fields', () => {
-    expect(preAnalysisPrefill({ scenario: 'footsteps', building: 'light-steel', noise: 'impact' })).toEqual({
-      scenario: 'footsteps',
-      buildingType: 'light-steel',
+  const scenarios = {
+    footsteps: { spaceType: 'residential', noiseType: 'impact', symptom: ['impact-above'] },
+    gym: { spaceType: 'leisure' },
+  } as const;
+
+  it('maps the scenario onto the stage 1–2 fields (ADR-0023)', () => {
+    expect(preAnalysisPrefill({ scenario: 'footsteps' }, scenarios)).toEqual({
+      spaceType: 'residential',
       noiseType: 'impact',
+      symptom: ['impact-above'],
     });
   });
 
-  it('treats "Bilmiyorum" (yapi=unknown) as no answer', () => {
-    expect(preAnalysisPrefill({ building: 'unknown' })).toEqual({});
+  it('lets the visitor’s own ?ses= answer win over the scenario', () => {
+    expect(preAnalysisPrefill({ scenario: 'gym', noise: 'airborne' }, scenarios)).toEqual({ spaceType: 'leisure', noiseType: 'airborne' });
+  });
+
+  it('ignores ?yapi= (no longer asked) and unknown scenarios', () => {
+    expect(preAnalysisPrefill({ building: 'light-steel' }, scenarios)).toEqual({});
+    expect(preAnalysisPrefill({ scenario: 'nope' }, scenarios)).toEqual({});
     expect(preAnalysisPrefill({})).toEqual({});
   });
 });

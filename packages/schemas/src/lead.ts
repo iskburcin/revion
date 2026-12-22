@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { FieldDefinition, FormDefinition, StepDefinition } from './form-definition';
+import type { ChoiceOption, FieldDefinition, FormDefinition, StepDefinition } from './form-definition';
 
 /**
  * Builds Zod schemas from a FormDefinition so that the browser stepper and
@@ -109,40 +109,92 @@ export function isFieldVisible(field: FieldDefinition, answers: Record<string, u
   return Array.isArray(value) ? value.includes(field.showIf.equals) : value === field.showIf.equals;
 }
 
+/** Whether a choice option is offered for these answers (`when`, ADR-0023). */
+export function isOptionVisible(option: ChoiceOption, answers: Record<string, unknown>): boolean {
+  if (!option.when) return true;
+  const value = answers[option.when.field];
+  // Unanswered (or cleared) controlling question: offer everything.
+  if (value === undefined || value === null || value === '' || (Array.isArray(value) && value.length === 0)) return true;
+  const allowed = option.when.in;
+  return Array.isArray(value) ? value.some((v) => allowed.includes(v as string)) : allowed.includes(value as string);
+}
+
+/** The options of a choice field offered for these answers. */
+export function visibleOptions(field: Extract<FieldDefinition, { type: 'choice' }>, answers: Record<string, unknown>): ChoiceOption[] {
+  return field.options.filter((option) => isOptionVisible(option, answers));
+}
+
+/**
+ * Drops answers that point at options no longer offered (the visitor changed the
+ * controlling answer). Conditions whose controlling field is not among `fields`
+ * (a single step validated on its own) are left alone; the whole-form schema prunes them.
+ * Returns the same object when nothing changes.
+ */
+export function pruneHiddenOptions(fields: readonly FieldDefinition[], answers: Record<string, unknown>): Record<string, unknown> {
+  const ids = new Set(fields.map((f) => f.id));
+  let out = answers;
+  for (const field of fields) {
+    if (field.type !== 'choice' || !field.options.some((o) => o.when && ids.has(o.when.field))) continue;
+    const value = out[field.id];
+    if (value === undefined) continue;
+    const hidden = new Set(
+      field.options.filter((o) => o.when && ids.has(o.when.field) && !isOptionVisible(o, out)).map((o) => o.value),
+    );
+    if (hidden.size === 0) continue;
+    if (Array.isArray(value)) {
+      const kept = value.filter((v) => !hidden.has(v as string));
+      if (kept.length !== value.length) out = { ...out, [field.id]: kept };
+    } else if (hidden.has(value as string)) {
+      const { [field.id]: _dropped, ...rest } = out;
+      out = rest;
+    }
+  }
+  return out;
+}
+
 /**
  * Object schema for a list of fields. Conditional fields are validated only while
  * visible; a hidden field's value is dropped, so it is never stored or sent.
  * `showIf` always points inside the same step, so step and whole-form schemas agree.
+ * Option conditions (`when`) may point at an earlier step: values of options that are
+ * not offered are dropped (see `pruneHiddenOptions`).
  */
 function buildFieldsSchema(fields: readonly FieldDefinition[]): z.ZodType<Record<string, unknown>> {
+  const isRecord = (value: unknown): value is Record<string, unknown> =>
+    typeof value === 'object' && value !== null && !Array.isArray(value);
+  // Options that are not offered are dropped BEFORE validation, so a required choice
+  // cannot pass with a value that is removed afterwards (regression, Z5 review).
+  const prunedFirst = <T extends z.ZodType>(schema: T) =>
+    z.preprocess((value) => (isRecord(value) ? pruneHiddenOptions(fields, value) : value), schema);
   const shape: Record<string, z.ZodType> = {};
   const conditional = fields.filter((f) => f.showIf);
   for (const field of fields) shape[field.id] = field.showIf ? z.unknown().optional() : buildFieldSchema(field);
   const base = z.object(shape);
-  if (conditional.length === 0) return base;
-  const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
-  return base
-    .superRefine(
-      (value, ctx) => {
+  if (conditional.length === 0) return prunedFirst(base) as z.ZodType<Record<string, unknown>>;
+  return prunedFirst(
+    base
+      .superRefine(
+        (value, ctx) => {
+          for (const field of conditional) {
+            if (!isFieldVisible(field, value)) continue;
+            const parsed = buildFieldSchema(field).safeParse(value[field.id]);
+            for (const issue of parsed.error?.issues ?? [])
+              ctx.addIssue({ code: 'custom', message: issue.message, path: [field.id, ...issue.path] });
+          }
+        },
+        // Also run when other fields already failed, so every error shows at once.
+        { when: ({ value }) => isRecord(value) },
+      )
+      .transform((value) => {
+        const out: Record<string, unknown> = { ...value };
         for (const field of conditional) {
-          if (!isFieldVisible(field, value)) continue;
-          const parsed = buildFieldSchema(field).safeParse(value[field.id]);
-          for (const issue of parsed.error?.issues ?? [])
-            ctx.addIssue({ code: 'custom', message: issue.message, path: [field.id, ...issue.path] });
+          const parsed = isFieldVisible(field, value) ? buildFieldSchema(field).safeParse(value[field.id]) : null;
+          if (parsed?.success && parsed.data !== undefined) out[field.id] = parsed.data;
+          else delete out[field.id];
         }
-      },
-      // Also run when other fields already failed, so every error shows at once.
-      { when: ({ value }) => isRecord(value) },
-    )
-    .transform((value) => {
-      const out: Record<string, unknown> = { ...value };
-      for (const field of conditional) {
-        const parsed = isFieldVisible(field, value) ? buildFieldSchema(field).safeParse(value[field.id]) : null;
-        if (parsed?.success && parsed.data !== undefined) out[field.id] = parsed.data;
-        else delete out[field.id];
-      }
-      return out;
-    });
+        return out;
+      }),
+  ) as z.ZodType<Record<string, unknown>>;
 }
 
 export function buildStepSchema(step: StepDefinition) {

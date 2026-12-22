@@ -18,7 +18,10 @@ function smokeSubmission(): { formId: string; formVersion: number; answers: Reco
   const answers: Record<string, unknown> = {};
   for (const [, key, raw] of block.matchAll(/^\s{4}(\w+): (.+),$/gm)) {
     if (key === 'attachments') continue; // needs a live upload id
-    answers[key!] = raw === 'true' ? true : raw!.replace(/^'(.*)'$/, '$1');
+    if (raw === 'true') answers[key!] = true;
+    else if (raw!.startsWith('[')) answers[key!] = JSON.parse(raw!.replace(/'/g, '"'));
+    else if (/^\d+$/.test(raw!)) answers[key!] = Number(raw);
+    else answers[key!] = raw!.replace(/^'(.*)'$/, '$1');
   }
   return { formId, formVersion, answers };
 }

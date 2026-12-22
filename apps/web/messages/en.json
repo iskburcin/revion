@@ -181,7 +181,7 @@
     "otherDoors": "Other solutions"
   },
   "form": {
-    "title": "Assessment form",
+    "title": "Pre-assessment form",
     "stepOf": "Step {current} of {total}",
     "next": "Continue",
     "back": "Back",
@@ -202,7 +202,7 @@
     "dismiss": "OK",
     "doNotSave": "Don't save drafts on this device",
     "honeypot": "Leave this field empty",
-    "consentLink": "Read the notice",
+    "consentLink": "Read the privacy notice (KVKK)",
     "files": {
       "drop": "Drag files here or choose them",
       "choose": "Choose files",
@@ -248,13 +248,13 @@
     "call": "Call"
   },
   "preAnalysis": {
-    "title": "Free initial assessment",
-    "subtitle": "Describe the problem in three short steps and add a photo, video or sound recording if you like. We review your request and get back to you.",
-    "where": "Type of space: where is the problem?",
-    "note": "No obligation and no fixed prices. Only name, phone and city are required.",
+    "title": "Pre-assessment",
+    "subtitle": "Describe your project and the problem in three short stages; add photos or videos if you like. At the end you see a summary of your answers and can send it to us on WhatsApp.",
+    "where": "Project type: what do you need help with?",
+    "note": "No obligation. Only name, phone and city / district are required. This is a pre-assessment, not a binding diagnosis, quote or guarantee.",
     "whatsapp": "Message us on WhatsApp",
-    "whereHint": "The questions adapt to your choice. You can change it later.",
-    "space": "Space",
+    "whereHint": "The questions follow your choice. You can change it later.",
+    "space": "Project type",
     "change": "Change",
     "funnel": {
       "title": "How we proceed",
@@ -417,5 +417,28 @@
       "open": "What is “{term}”?",
       "more": "Read more →"
     }
+  },
+  "preAssessment": {
+    "projectType": "Project type",
+    "queuedTitle": "Your pre-assessment summary is ready",
+    "queuedBody": "Your request has not reached us yet: in this version the form is only kept on this device. Send the summary on WhatsApp with the button below and it reaches us.",
+    "sentTitle": "Request received",
+    "sentBody": "We will review your answers and get in touch. You can also send the summary on WhatsApp if you like.",
+    "reference": "Reference: {reference}",
+    "whatsappCta": "Send the summary on WhatsApp",
+    "whatsappPrivacy": "The message opens ready in WhatsApp; you can see and change it before sending. Your name, phone, e-mail and description are not added to the text, but when you write on WhatsApp we see your phone number and profile name. Messages are processed on WhatsApp’s (Meta) infrastructure abroad, under its own privacy terms.",
+    "summaryTitle": "Summary of your answers",
+    "files": "Attached files",
+    "filesCount": "{count, plural, one {# file} other {# files}}",
+    "noteTitle": "Pre-assessment note",
+    "disclaimer": "This is a pre-assessment, not a binding diagnosis, quote or guarantee. The final assessment depends on a review of the project scope.",
+    "newRequest": "Start a new request",
+    "screenOnly": "This summary is only shown on this screen; no automatic e-mail or SMS is sent.",
+    "message": {
+      "greeting": "Hello ZARF Akustik, I am sending a pre-assessment request from your website.",
+      "files": "I can send the photos and videos in this chat.",
+      "closing": "I can add a short description here too."
+    },
+    "callAlternative": "Prefer not to use WhatsApp? Call us: {phone}"
   }
 }

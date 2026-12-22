@@ -24,11 +24,23 @@ export const guideSchema = z.object({
 });
 export type Guide = z.infer<typeof guideSchema>;
 
+/**
+ * Dependent option (ADR-0023): offered only while an EARLIER choice field (same or an
+ * earlier step) has one of `in`. While that field is unanswered every option is offered.
+ * A value whose option is not offered is dropped on submit (see `pruneHiddenOptions`).
+ */
+export const optionConditionSchema = z.object({
+  field: idSchema,
+  in: z.array(optionValueSchema).min(1),
+});
+export type OptionCondition = z.infer<typeof optionConditionSchema>;
+
 export const choiceOptionSchema = z.object({
   value: optionValueSchema,
   label: localizedStringSchema,
   hint: localizedStringSchema.optional(),
   icon: z.string().optional(),
+  when: optionConditionSchema.optional(),
 });
 export type ChoiceOption = z.infer<typeof choiceOptionSchema>;
 
@@ -119,6 +131,8 @@ export const formDefinitionSchema = z
   .superRefine((form, ctx) => {
     const seen = new Set<string>();
     const steps = new Set<string>();
+    /** Fields of earlier steps and earlier in this step, for option conditions. */
+    const earlier = new Map<string, FieldDefinition>();
     for (const step of form.steps) {
       if (steps.has(step.id))
         ctx.addIssue({ code: 'custom', message: `duplicate step id "${step.id}"` });
@@ -141,7 +155,20 @@ export const formDefinitionSchema = z
           const values = field.options.map((o) => o.value);
           if (new Set(values).size !== values.length)
             ctx.addIssue({ code: 'custom', message: `duplicate option value in "${field.id}"` });
+          for (const option of field.options) {
+            if (!option.when) continue;
+            const source = earlier.get(option.when.field);
+            const known = source?.type === 'choice' && !source.showIf ? new Set(source.options.map((o) => o.value)) : null;
+            if (!known || option.when.in.some((v) => !known.has(v)))
+              ctx.addIssue({
+                code: 'custom',
+                message: `"${field.id}.${option.value}" when must name an earlier, unconditional choice and its values`,
+              });
+          }
+          if (field.required && field.options.every((o) => o.when))
+            ctx.addIssue({ code: 'custom', message: `"${field.id}": a required choice needs at least one unconditional option` });
         }
+        earlier.set(field.id, field);
         if (field.type === 'number' && field.min > field.max)
           ctx.addIssue({ code: 'custom', message: `min > max in "${field.id}"` });
         // Contact data is always personal data (encrypted at rest, never in shared drafts).

@@ -17,8 +17,9 @@ Used by the web app today and by the Payload CMS / API in phase 2.
 | `taxonomy.ts` | Shared vocabulary: `BUILDING_TYPES`, `NOISE_TYPES` (ADR-0013) |
 | `building-type-page.ts` | Building-type page content (brief §6): problem → solution direction → watch-outs → measurement, matrix summary, SEO; `KnownBuildingType` (ADR-0014) |
 | `knowledge.ts` | Bilgi Merkezi questions (`KnowledgeQuestion`), "?" glossary terms (`GlossaryTerm`, one sentence ≤ 25 words), `fullAnswer()`, `knowledgeIntegrityIssues()` (ADR-0015) |
-| `lead.ts` | `buildStepSchema()` / `buildLeadAnswersSchema()` turn a form definition into a Zod schema; conditional fields (`showIf`, `isFieldVisible()`) are validated only while visible and dropped when hidden (ADR-0018); `leadSubmissionSchema` envelope with honeypot |
-| `pre-analysis.ts` | Shared pre-analysis form contract (ADR-0018): field ids, contact channels (S27), urgency levels (S28), `preAnalysisPrefill()` from a door selection |
+| `lead.ts` | `buildStepSchema()` / `buildLeadAnswersSchema()` turn a form definition into a Zod schema; conditional fields (`showIf`, `isFieldVisible()`) are validated only while visible and dropped when hidden (ADR-0018); dependent options (`when`, `isOptionVisible()`, `visibleOptions()`, `pruneHiddenOptions()`) are pruned before validation (ADR-0023); `leadSubmissionSchema` envelope with honeypot |
+| `pre-analysis.ts` | Shared pre-assessment form contract (ADR-0018/0023): field ids, `SPACE_TYPES`, `SYMPTOMS`, `ScenarioAnswers`, `preAnalysisPrefill(selection, scenarios)` |
+| `lead-summary.ts` | `summarizeLeadAnswers()`: non-PII answer summary for the result screen and the WhatsApp hand-off (ADR-0023) |
 
 ## Principles
 - **DRY:** the form definition is written once; UI and server validation are both derived from it.

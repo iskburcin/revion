@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { formDefinitionSchema } from '@zarf/schemas';
 import { getContent } from '@/lib/content/static-repository';
 import { clearAllLocalData, openZarfDb } from '@/lib/offline/db';
 import {
@@ -77,21 +78,37 @@ describe('pre-rebrand storage clean-up (ADR-0019)', () => {
 });
 
 describe('draft helpers', () => {
-  const answers = { direction: ['above'], fullName: 'Ayşe', phone: '05321234567', description: 'secret' };
+  const answers = { symptom: ['impact-above'], fullName: 'Ayşe', phone: '05321234567', email: 'a@b.co', description: 'secret' };
 
   it('strips PII fields when the policy forbids persisting them', () => {
-    expect(stripForPersistence(form, answers, shared)).toEqual({ direction: ['above'] });
+    expect(stripForPersistence(form, answers, shared)).toEqual({ symptom: ['impact-above'] });
     expect(stripForPersistence(form, answers, full)).toEqual(answers);
   });
 
   it('never keeps a hidden conditional field in the draft — regression', () => {
-    expect(stripForPersistence(form, { channel: 'phone', email: 'a@b.co' }, full)).toEqual({ channel: 'phone' });
-    expect(stripForPersistence(form, { channel: 'email', email: 'a@b.co' }, full)).toEqual({ channel: 'email', email: 'a@b.co' });
+    // The v3 pre-assessment form has no `showIf`; the rule still holds for any form that does.
+    const conditional = formDefinitionSchema.parse({
+      id: 'c',
+      door: 'building',
+      version: 1,
+      steps: [
+        {
+          id: 's',
+          title: { tr: 'S', en: 'S' },
+          fields: [
+            { id: 'channel', type: 'choice', label: { tr: 'K', en: 'C' }, options: [{ value: 'phone', label: { tr: 'T', en: 'P' } }, { value: 'email', label: { tr: 'E', en: 'E' } }] },
+            { id: 'email', type: 'email', label: { tr: 'E', en: 'E' }, pii: true, showIf: { field: 'channel', equals: 'email' } },
+          ],
+        },
+      ],
+    });
+    expect(stripForPersistence(conditional, { channel: 'phone', email: 'a@b.co' }, full)).toEqual({ channel: 'phone' });
+    expect(stripForPersistence(conditional, { channel: 'email', email: 'a@b.co' }, full)).toEqual({ channel: 'email', email: 'a@b.co' });
   });
 
   it('drops unknown fields and invalid values on restore', () => {
     expect(
-      sanitizeRestoredAnswers(form, { direction: ['above', 'hacked'], noiseType: 'impact', injected: '<script>', area: 20 }),
+      sanitizeRestoredAnswers(form, { symptom: ['impact-above', 'hacked'], noiseType: 'impact', injected: '<script>', area: 20 }),
     ).toEqual({ noiseType: 'impact', area: 20 });
   });
 

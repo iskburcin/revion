@@ -15,27 +15,65 @@ import {
 const forms = preAnalysisForms.map((f) => formDefinitionSchema.parse(f));
 
 /**
- * TODO(M6): the builder has no block setting for `showIf` yet (ADR-0018), so the CMS copy
- * shows the e-mail field always (still optional). The website renders the content-package
- * form, which keeps the condition. Remove this once the builder carries `showIf`.
+ * TODO(M6): the builder has no block setting for conditions yet (ADR-0018/0023): neither a
+ * field's `showIf` nor an option's `when`. The CMS copy therefore offers every option; the
+ * website renders the content-package form, which keeps the conditions, and lead intake
+ * copies them back (withContentConditions). Remove this once the builder carries them.
  */
-const withoutShowIf = (form: FormDefinition): FormDefinition => ({
+const withoutConditions = (form: FormDefinition): FormDefinition => ({
   ...form,
   steps: form.steps.map((step) => ({
     ...step,
-    fields: step.fields.map(({ showIf: _showIf, ...field }) => field as typeof step.fields[number]),
+    fields: step.fields.map(({ showIf: _showIf, ...field }) =>
+      (field.type === 'choice'
+        ? { ...field, options: field.options.map(({ when: _when, ...option }) => option) }
+        : field) as typeof step.fields[number],
+    ),
   })),
 });
 
-describe('showIf overlay for builder-stored forms (ADR-0018) — regression', () => {
-  it('restores the e-mail condition, so lead intake drops a hidden e-mail', () => {
-    const compiled = toFormDefinition(fromFormDefinition(forms[0]!));
+describe('condition overlay for builder-stored forms (ADR-0018/0023) — regression', () => {
+  const compiled = toFormDefinition(fromFormDefinition(forms[0]!));
+  const stored = compiled.ok ? compiled.value : forms[0]!;
+  const answers = {
+    fullName: 'A',
+    phone: '0532 123 45 67',
+    city: 'Bursa',
+    kvkkConsent: true,
+    noiseType: 'impact',
+    symptom: ['neighbour-speech', 'impact-above'],
+  };
+
+  it('restores the option conditions, so lead intake drops a symptom that was not offered', () => {
     expect(compiled.ok).toBe(true);
-    if (!compiled.ok) return;
-    const stored = compiled.value;
-    const answers = { fullName: 'A', phone: '0532 123 45 67', city: 'Bursa', kvkkConsent: true, channel: 'phone', email: 'x@example.com' };
-    expect(buildLeadAnswersSchema(stored).parse(answers)).toHaveProperty('email');
-    expect(buildLeadAnswersSchema(withContentConditions(stored)).parse(answers)).not.toHaveProperty('email');
+    expect(buildLeadAnswersSchema(stored).parse(answers)).toMatchObject({ symptom: ['neighbour-speech', 'impact-above'] });
+    expect(buildLeadAnswersSchema(withContentConditions(stored)).parse(answers)).toMatchObject({ symptom: ['impact-above'] });
+  });
+
+  it('gives back exactly the content form', () => {
+    expect(sameJson(withContentConditions(stored), stripBlogSlugs(forms[0]!))).toBe(true);
+  });
+
+  it('does not attach a condition whose controlling field the editor removed', () => {
+    const edited: FormDefinition = { ...stored, steps: stored.steps.map((s) => ({ ...s, fields: s.fields.filter((f) => f.id !== 'noiseType') })) };
+    const symptom = withContentConditions(edited).steps.flatMap((s) => s.fields).find((f) => f.id === 'symptom');
+    expect(symptom?.type === 'choice' && symptom.options.some((o) => o.when)).toBe(false);
+  });
+
+  it('falls back to the stored definition when the overlay would be invalid', () => {
+    // Required symptom whose only unconditional options the editor removed.
+    const edited: FormDefinition = {
+      ...stored,
+      steps: stored.steps.map((s) => ({
+        ...s,
+        fields: s.fields.map((f) =>
+          f.id === 'symptom' && f.type === 'choice'
+            ? { ...f, required: true, options: f.options.filter((o) => !['other', 'unsure'].includes(o.value)) }
+            : f,
+        ),
+      })),
+    };
+    expect(withContentConditions(edited)).toBe(edited);
   });
 
   it('leaves other forms and other versions alone', () => {
@@ -50,7 +88,7 @@ describe('form builder mapping (golden)', () => {
     (_id, form) => {
       const compiled = toFormDefinition(fromFormDefinition(form));
       expect(compiled.ok).toBe(true);
-      if (compiled.ok) expect(sameJson(compiled.value, stripBlogSlugs(withoutShowIf(form)))).toBe(true);
+      if (compiled.ok) expect(sameJson(compiled.value, stripBlogSlugs(withoutConditions(form)))).toBe(true);
     },
   );
 

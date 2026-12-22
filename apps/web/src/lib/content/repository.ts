@@ -12,6 +12,8 @@ import type {
   KnownBuildingType,
   Locale,
   LocalizedString,
+  NoiseType,
+  ScenarioAnswers,
   SiteConfig,
 } from '@zarf/schemas';
 
@@ -20,6 +22,14 @@ export interface BuildingTypeVocabulary {
   labels: Record<BuildingType, LocalizedString>;
   /** Hint next to "Bilmiyorum" (brief §6). */
   unknownHint: LocalizedString;
+}
+
+/** Pre-assessment content besides the form itself (ADR-0023). */
+export interface PreAssessmentContent {
+  /** What a door scenario (`?senaryo=`) pre-fills in stages 1–2. */
+  scenarioAnswers: Readonly<Record<string, ScenarioAnswers>>;
+  /** Result-screen note per source. */
+  notes: Readonly<Record<NoiseType, LocalizedString>>;
 }
 
 /**
@@ -53,4 +63,5 @@ export interface ContentRepository {
   getBuildingTypeBySlug(slug: string): BuildingTypePage | undefined;
   getBuildingType(id: KnownBuildingType): BuildingTypePage;
   getBuildingTypeVocabulary(): BuildingTypeVocabulary;
+  getPreAssessmentContent(): PreAssessmentContent;
 }
