@@ -34,7 +34,8 @@ export const legalPages: LegalPageInput[] = drafts.map((draft, order) => ({
   slug: draft.slug,
   kind: draft.kind,
   title: draft.title,
-  version: '0.1',
+  // 0.2 = the Z7 drafted text (0.1 was the Z2 placeholder).
+  version: '0.2',
   effectiveDate: null,
   body: t(legalBodiesTr[draft.slug], legalBodiesEn[draft.slug]),
   reviewStatus: 'draft',

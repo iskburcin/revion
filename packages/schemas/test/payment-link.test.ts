@@ -31,7 +31,7 @@ describe('payment links (Z7, ADR-0024)', () => {
   it('detects Luhn-valid card numbers only', () => {
     expect(containsCardNumber('4111 1111 1111 1111')).toBe(true);
     expect(containsCardNumber('4111 1111 1111 1112')).toBe(false);
-    expect(containsCardNumber('+90 542 456 54 82')).toBe(false);
+    expect(containsCardNumber('+90 532 000 00 00')).toBe(false);
   });
 
   it('enforces the status machine and owner-only steps', () => {

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { createReference } from './reference';
 
 /**
  * Payment-link records (plan Z7, Z-D3; ADR-0024). Phase 1 is a MANUAL register in the admin:
@@ -29,6 +30,9 @@ export type PaymentCurrency = (typeof PAYMENT_CURRENCIES)[number];
 /** Upper bound for one link (sanity check against typos, not a business limit). */
 export const PAYMENT_AMOUNT_MAX = 10_000_000;
 export const PROVIDER_URL_MAX_LENGTH = 2048;
+export const PAYMENT_QUOTE_REF_MAX = 64;
+export const PAYMENT_DESCRIPTION_MAX = 200;
+export const PAYMENT_NOTES_MAX = 2000;
 
 /**
  * Allowed status changes. `paid` and `cancelled` are final (a correction is a new link);
@@ -59,7 +63,8 @@ export function paymentAmountIssue(amount: unknown): string | null {
 
 /**
  * The provider link must be https, without credentials or port, on one of the provider's
- * exact hosts. Returns an issue or null.
+ * exact hosts (so `paytr.com.evil.tld` and a trailing-dot host fail; an explicit `:443` is the
+ * default port, which URL normalises away, and is accepted). Returns an issue or null.
  */
 export function providerUrlIssue(provider: unknown, value: unknown): string | null {
   if (typeof value !== 'string' || value.length === 0) return 'provider URL is required';
@@ -80,13 +85,24 @@ export function providerUrlIssue(provider: unknown, value: unknown): string | nu
 }
 
 /**
- * True when the text contains something that looks like a payment card number (13–19 digits,
- * spaces or dashes allowed, Luhn-valid). Used to keep card data out of free-text fields.
+ * True when the text contains something that looks like a payment card number: Luhn-valid 13–19
+ * digits made of consecutive groups of a digit run (space, dot, dash or underscore separators), or
+ * any 13–19 digit window of an unseparated run longer than 19 digits. Used to keep card data out of free-text fields.
  */
 export function containsCardNumber(text: string): boolean {
-  for (const match of text.matchAll(/\d(?:[ -]?\d){12,18}/g)) {
-    const digits = match[0].replace(/\D/g, '');
-    if (digits.length >= 13 && digits.length <= 19 && luhn(digits)) return true;
+  const isPan = (digits: string) => digits.length >= 13 && digits.length <= 19 && luhn(digits);
+  // Digit runs with single space, dot, dash or underscore separators (security review Z7).
+  for (const match of text.matchAll(/\d(?:[ .\-_]?\d)*/g)) {
+    const groups = match[0].split(/[ .\-_]/);
+    // Any consecutive separator groups (a PAN typed between other numbers)…
+    for (let i = 0; i < groups.length; i++)
+      for (let j = i + 1; j <= groups.length; j++) if (isPan(groups.slice(i, j).join(''))) return true;
+    // …and every window of an unseparated run longer than a PAN (a PAN glued to other digits).
+    for (const group of groups)
+      if (group.length > 19)
+        for (let start = 0; start + 13 <= group.length; start++)
+          for (let len = 13; len <= 19 && start + len <= group.length; len++)
+            if (luhn(group.slice(start, start + len))) return true;
   }
   return false;
 }
@@ -124,21 +140,9 @@ export function paymentLinkTransitionIssue(args: {
   return null;
 }
 
-const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-
 /** Human-friendly payment-link reference, e.g. ODM-261220-7K3M (unique in the database). */
-export function createPaymentLinkReference(now: Date = new Date(), random: () => number = cryptoRandom): string {
-  const yy = String(now.getUTCFullYear()).slice(2);
-  const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
-  const dd = String(now.getUTCDate()).padStart(2, '0');
-  const suffix = Array.from({ length: 4 }, () => ALPHABET[Math.floor(random() * ALPHABET.length)]).join('');
-  return `ODM-${yy}${mm}${dd}-${suffix}`;
-}
-
-function cryptoRandom(): number {
-  const buf = new Uint32Array(1);
-  globalThis.crypto.getRandomValues(buf);
-  return buf[0]! / 2 ** 32;
+export function createPaymentLinkReference(now?: Date, random?: () => number): string {
+  return createReference('ODM', now, random);
 }
 
 const noCardData = (label: string) =>
@@ -147,17 +151,17 @@ const noCardData = (label: string) =>
 /** Shape of a payment-link record as staff enter it (the CMS mirrors these rules). */
 export const paymentLinkSchema = z
   .object({
-    quoteReference: noCardData('quote reference').pipe(z.string().trim().min(1).max(64)),
+    quoteReference: noCardData('quote reference').pipe(z.string().trim().min(1).max(PAYMENT_QUOTE_REF_MAX)),
     amount: z.number().superRefine((amount, ctx) => {
       const issue = paymentAmountIssue(amount);
       if (issue) ctx.addIssue({ code: 'custom', message: issue });
     }),
     currency: z.enum(PAYMENT_CURRENCIES).default('TRY'),
-    description: noCardData('description').pipe(z.string().trim().min(1).max(200)),
+    description: noCardData('description').pipe(z.string().trim().min(1).max(PAYMENT_DESCRIPTION_MAX)),
     provider: z.enum(PAYMENT_PROVIDERS),
     providerUrl: z.string(),
     status: z.enum(PAYMENT_LINK_STATUSES).default('draft'),
-    notes: noCardData('notes').pipe(z.string().max(2000)).optional(),
+    notes: noCardData('notes').pipe(z.string().max(PAYMENT_NOTES_MAX)).optional(),
   })
   .superRefine((link, ctx) => {
     const issue = providerUrlIssue(link.provider, link.providerUrl);

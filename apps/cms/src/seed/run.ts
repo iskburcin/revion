@@ -10,6 +10,7 @@ import {
   caseScenarioSchema,
   contentFlagsSchema,
   formDefinitionSchema,
+  isUntouchedLegalPlaceholder,
   legalPageSchema,
   type DoorInput,
   type LocalizedString,
@@ -246,10 +247,12 @@ async function seedLegalPages(payload: Payload) {
     });
     // First load only: once a page exists, the admin owns it (an editor's draft is never
     // overwritten, even with an unchanged version — dba review).
-    if (docs[0]) {
+    // Exception (Z7, ADR-0024): the untouched Z2 placeholder is replaced by the drafted text.
+    if (docs[0] && !isUntouchedLegalPlaceholder(docs[0] as never)) {
       log.info('legal page already exists, seed skipped', { slug: page.slug });
       continue;
     }
+    if (docs[0]) log.info('legal page placeholder replaced', { slug: page.slug });
     for (const locale of LOCALES) {
       await upsert(
         payload,

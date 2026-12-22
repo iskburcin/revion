@@ -1,9 +1,14 @@
 import type { CollectionBeforeChangeHook, CollectionBeforeValidateHook, CollectionConfig, FieldAccess } from 'payload';
 import {
+  PAYMENT_AMOUNT_MAX,
   PAYMENT_CURRENCIES,
+  PAYMENT_DESCRIPTION_MAX,
   PAYMENT_LINK_LOCKED_FIELDS,
   PAYMENT_LINK_STATUSES,
+  PAYMENT_NOTES_MAX,
   PAYMENT_PROVIDERS,
+  PAYMENT_QUOTE_REF_MAX,
+  PROVIDER_URL_MAX_LENGTH,
   containsCardNumber,
   createPaymentLinkReference,
   paymentAmountIssue,
@@ -12,7 +17,7 @@ import {
   type PaymentLinkStatus,
 } from '@zarf/schemas';
 import { canManagePaymentLinks, hasRole, nobody, ownerOnlyFieldAccess } from '../access/roles';
-import { auditAfterChange, auditAfterDelete, auditList, auditRead } from '../hooks/audit';
+import { auditAfterChangeStrict, auditAfterDelete, auditList, auditRead } from '../hooks/audit';
 import { createCmsLogger } from '../lib/logger';
 import { userError } from '../lib/user-error';
 
@@ -26,7 +31,9 @@ const log = createCmsLogger('payment-links');
  *    for the books: VUK 5 years, data-model.md §3);
  *  - status follows PAYMENT_LINK_TRANSITIONS; only the owner sets `paid` or cancels a sent link;
  *  - provider, URL, amount and currency are frozen once the link left `draft`;
- *  - every create/update/read/list is audit-logged (names of changed fields only).
+ *  - every create/update/read/list is audit-logged (names of changed fields only); a failed audit
+ *    write rolls the change back (strict audit);
+ *  - sentAt / paidAt are stamped by the server on the status change, never taken from the client.
  * Security + dba review (Z7): exact host allow-list, card-number guard on free text, lead
  * relation SET NULL (the KVKK purge must not delete payment records) with depth 0.
  */
@@ -89,7 +96,12 @@ export function paymentLinkIssues(args: {
   return issues;
 }
 
-/** Fills server-side fields: reference + creator on create, sentAt/paidAt on the status change. */
+/**
+ * Fills server-side fields: reference + creator on create, sentAt/paidAt on the status change.
+ * Client values for sentAt/paidAt are always dropped (security review Z7: no backdating, no
+ * clearing, no paidAt on an unpaid link); they are stamped only when the status enters
+ * sent / paid.
+ */
 export function paymentLinkServerFields(args: {
   operation: 'create' | 'update';
   data: PaymentLinkData;
@@ -100,18 +112,23 @@ export function paymentLinkServerFields(args: {
 }): PaymentLinkData {
   const { operation, data, originalDoc, userId, now = new Date(), reference = createPaymentLinkReference } = args;
   const next: PaymentLinkData = { ...data };
+  delete next.sentAt;
+  delete next.paidAt;
+  const stamp = now.toISOString();
   if (operation === 'create') {
     next.reference = reference();
     next.createdBy = userId ?? null;
+    next.sentAt = next.status === 'sent' ? stamp : null;
     next.paidAt = null;
-  } else {
-    // Server-owned on update too (field access also blocks them; this is defence in depth).
-    delete next.reference;
-    delete next.createdBy;
+    return next;
   }
-  const status = next.status ?? originalDoc?.status ?? 'draft';
-  if (status === 'sent' && !(next.sentAt ?? originalDoc?.sentAt)) next.sentAt = now.toISOString();
-  if (status === 'paid' && !(next.paidAt ?? originalDoc?.paidAt)) next.paidAt = now.toISOString();
+  // Server-owned on update too (field access also blocks them; this is defence in depth).
+  delete next.reference;
+  delete next.createdBy;
+  const from = originalDoc?.status ?? 'draft';
+  const to = next.status ?? from;
+  if (from === 'draft' && to === 'sent') next.sentAt = stamp;
+  if (from !== 'paid' && to === 'paid') next.paidAt = stamp;
   return next;
 }
 
@@ -130,13 +147,41 @@ const beforeValidate: CollectionBeforeValidateHook = ({ data, originalDoc, opera
   return data;
 };
 
-const beforeChange: CollectionBeforeChangeHook = ({ data, originalDoc, operation, req }) =>
-  paymentLinkServerFields({
+/** Retries the random reference when it is already taken (the unique index stays the backstop). */
+export async function uniquePaymentLinkReference(
+  exists: (reference: string) => Promise<boolean>,
+  create: () => string = createPaymentLinkReference,
+  attempts = 5,
+): Promise<string> {
+  for (let i = 0; i < attempts; i++) {
+    const candidate = create();
+    if (!(await exists(candidate))) return candidate;
+  }
+  log.error('payment link reference collisions', { attempts });
+  throw userError('Referans üretilemedi, lütfen tekrar kaydedin.');
+}
+
+const beforeChange: CollectionBeforeChangeHook = async ({ data, originalDoc, operation, req }) => {
+  const reference =
+    operation === 'create'
+      ? await uniquePaymentLinkReference(async (candidate) => {
+          const found = await req.payload.count({
+            collection: 'payment-links',
+            where: { reference: { equals: candidate } },
+            overrideAccess: true,
+            req,
+          });
+          return found.totalDocs > 0;
+        })
+      : undefined;
+  return paymentLinkServerFields({
     operation: operation === 'create' ? 'create' : 'update',
     data: data as PaymentLinkData,
     originalDoc: (originalDoc ?? null) as PaymentLinkData | null,
     userId: (req.user as { id?: string | number } | null)?.id ?? null,
+    ...(reference ? { reference: () => reference } : {}),
   });
+};
 
 const STATUS_LABELS: Record<PaymentLinkStatus, { tr: string; en: string }> = {
   draft: { tr: 'Taslak', en: 'Draft' },
@@ -171,7 +216,7 @@ export const PaymentLinks: CollectionConfig = {
   hooks: {
     beforeValidate: [beforeValidate],
     beforeChange: [beforeChange],
-    afterChange: [auditAfterChange],
+    afterChange: [auditAfterChangeStrict],
     afterRead: [auditRead],
     afterOperation: [auditList],
     afterDelete: [auditAfterDelete],
@@ -209,7 +254,7 @@ export const PaymentLinks: CollectionConfig = {
           type: 'text',
           required: true,
           index: true,
-          maxLength: 64,
+          maxLength: PAYMENT_QUOTE_REF_MAX,
           label: { tr: 'Teklif referansı', en: 'Quote reference' },
         },
         {
@@ -231,7 +276,7 @@ export const PaymentLinks: CollectionConfig = {
           type: 'number',
           required: true,
           min: 0.01,
-          max: 10_000_000,
+          max: PAYMENT_AMOUNT_MAX,
           label: { tr: 'Tutar (vergiler dahil)', en: 'Amount (taxes included)' },
         },
         {
@@ -255,7 +300,7 @@ export const PaymentLinks: CollectionConfig = {
       name: 'providerUrl',
       type: 'text',
       required: true,
-      maxLength: 2048,
+      maxLength: PROVIDER_URL_MAX_LENGTH,
       label: { tr: 'Sağlayıcı ödeme linki', en: 'Provider payment link' },
       admin: {
         description: {
@@ -268,7 +313,7 @@ export const PaymentLinks: CollectionConfig = {
       name: 'description',
       type: 'text',
       required: true,
-      maxLength: 200,
+      maxLength: PAYMENT_DESCRIPTION_MAX,
       label: { tr: 'Açıklama', en: 'Description' },
       admin: {
         description: {
@@ -280,12 +325,18 @@ export const PaymentLinks: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'sentAt', type: 'date', admin: { date: { pickerAppearance: 'dayAndTime' } }, label: { tr: 'Gönderim', en: 'Sent at' } },
+        {
+          name: 'sentAt',
+          type: 'date',
+          // Stamped by the beforeChange hook on draft→sent; client values are ignored.
+          admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
+          label: { tr: 'Gönderim', en: 'Sent at' },
+        },
         {
           name: 'paidAt',
           type: 'date',
-          access: { update: ownerOnlyFieldAccess }, // null on create (hook), set when the owner marks paid
-          admin: { date: { pickerAppearance: 'dayAndTime' } },
+          access: { update: ownerOnlyFieldAccess }, // null on create (hook), stamped when the owner marks paid
+          admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
           label: { tr: 'Ödeme', en: 'Paid at' },
         },
         { name: 'expiresAt', type: 'date', admin: { date: { pickerAppearance: 'dayAndTime' } }, label: { tr: 'Son geçerlilik', en: 'Expires at' } },
@@ -294,7 +345,7 @@ export const PaymentLinks: CollectionConfig = {
     {
       name: 'notes',
       type: 'textarea',
-      maxLength: 2000,
+      maxLength: PAYMENT_NOTES_MAX,
       label: { tr: 'İç notlar', en: 'Internal notes' },
       admin: {
         description: {

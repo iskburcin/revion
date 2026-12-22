@@ -1,4 +1,14 @@
-import { localize, type ContentFlagReader, type Locale, type SiteConfig } from '@zarf/schemas';
+import {
+  LEGAL_BODY_TOKENS,
+  hasLegalTodo,
+  legalBodySyntaxIssues,
+  localize,
+  type ContentFlagReader,
+  type LegalBodyFlag,
+  type LegalBodyToken,
+  type Locale,
+  type SiteConfig,
+} from '@zarf/schemas';
 import { asset } from './paths';
 
 /**
@@ -13,11 +23,7 @@ import { asset } from './paths';
  *  4. consecutive plain lines become separate paragraphs (contract clauses, address lines).
  */
 
-export const LEGAL_BODY_FLAGS = ['paymentBadges', 'installments', 'email', 'domain', 'vkn'] as const;
-export type LegalBodyFlag = (typeof LEGAL_BODY_FLAGS)[number];
-
-export const LEGAL_BODY_TOKENS = ['legalName', 'taxOffice', 'vkn', 'address', 'phone', 'email', 'domain'] as const;
-export type LegalBodyToken = (typeof LEGAL_BODY_TOKENS)[number];
+export type { LegalBodyFlag, LegalBodyToken };
 
 export interface LegalBodyContext {
   readonly flags: Readonly<Record<LegalBodyFlag, boolean>>;
@@ -57,31 +63,13 @@ export class LegalBodyError extends Error {
   override name = 'LegalBodyError';
 }
 
-const isFlag = (name: string): name is LegalBodyFlag => (LEGAL_BODY_FLAGS as readonly string[]).includes(name);
 const isToken = (name: string): name is LegalBodyToken => (LEGAL_BODY_TOKENS as readonly string[]).includes(name);
 
 // Linear patterns only (no nested quantifiers): security review Z7 #9.
-const MARKER = /<!--\s*(\/?)if:([A-Za-z]+)\s*-->/g;
 const COMMENT = /<!--[\s\S]*?-->/g;
 const TOKEN = /\{\{([A-Za-z]+)\}\}/g;
 /** Placeholder for removed text, so lines that held only a comment can be dropped whole. */
 const GAP = '\u0000';
-
-/** Checks that conditional markers are known, paired and not nested. */
-function checkMarkers(body: string): void {
-  let open: string | null = null;
-  for (const [, closing, name] of body.matchAll(MARKER)) {
-    if (!isFlag(name!)) throw new LegalBodyError(`unknown legal-body flag "${name}"`);
-    if (!closing) {
-      if (open) throw new LegalBodyError(`nested if:${name} inside if:${open}`);
-      open = name!;
-    } else {
-      if (open !== name) throw new LegalBodyError(`unexpected /if:${name}`);
-      open = null;
-    }
-  }
-  if (open) throw new LegalBodyError(`unclosed if:${open}`);
-}
 
 const PLAIN_LINE = (line: string) => line !== '' && !/^(#{1,6}\s|[-*]\s|\d+\.\s|>|\||-{3,}$)/.test(line);
 
@@ -99,7 +87,8 @@ function splitParagraphs(text: string): string {
 
 export function resolveLegalBody(body: string, ctx: LegalBodyContext): string {
   let text = body.replace(/\r\n/g, '\n');
-  checkMarkers(text);
+  const syntax = legalBodySyntaxIssues(text);
+  if (syntax.length) throw new LegalBodyError(syntax.join('; '));
 
   text = text.replace(
     /<!--\s*if:([A-Za-z]+)\s*-->([\s\S]*?)<!--\s*\/if:\1\s*-->/g,
@@ -126,7 +115,7 @@ export function resolveLegalBody(body: string, ctx: LegalBodyContext): string {
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
-  if (/TODO\(/.test(text)) throw new LegalBodyError('a TODO note would be rendered');
+  if (hasLegalTodo(text)) throw new LegalBodyError('a TODO note would be rendered');
   return text;
 }
 

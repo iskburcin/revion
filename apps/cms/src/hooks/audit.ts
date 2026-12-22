@@ -34,6 +34,7 @@ export function changedFieldNames(
 async function write(
   req: PayloadRequest,
   entry: { action: string; entityType: string; entityId?: string; changedFields?: string[] },
+  strict = false,
 ) {
   try {
     await req.payload.create({
@@ -49,25 +50,32 @@ async function write(
   } catch (err) {
     // Auditing must never break the user's action, but it must be visible.
     log.error('audit write failed', { action: entry.action, err });
+    // Strict collections (payment links): the change runs in the same transaction, so rethrowing
+    // rolls it back: no money-relevant change without its audit row (security review Z7).
+    if (strict) throw err;
   }
 }
 
-export const auditAfterChange: CollectionAfterChangeHook = async ({
-  doc,
-  previousDoc,
-  operation,
-  req,
-  collection,
-}) => {
-  if (!req.user) return doc; // public intake / seed: logged by the service itself
-  await write(req, {
-    action: `${collection.slug}.${operation}`,
-    entityType: collection.slug,
-    entityId: String(doc.id),
-    changedFields: operation === 'update' ? changedFieldNames(previousDoc, doc) : [],
-  });
-  return doc;
-};
+function auditChange(strict: boolean): CollectionAfterChangeHook {
+  return async ({ doc, previousDoc, operation, req, collection }) => {
+    if (!req.user) return doc; // public intake / seed: logged by the service itself
+    await write(
+      req,
+      {
+        action: `${collection.slug}.${operation}`,
+        entityType: collection.slug,
+        entityId: String(doc.id),
+        changedFields: operation === 'update' ? changedFieldNames(previousDoc, doc) : [],
+      },
+      strict,
+    );
+    return doc;
+  };
+}
+
+export const auditAfterChange: CollectionAfterChangeHook = auditChange(false);
+/** Like auditAfterChange, but a failed audit write fails (and rolls back) the change itself. */
+export const auditAfterChangeStrict: CollectionAfterChangeHook = auditChange(true);
 
 export const auditAfterDelete: CollectionAfterDeleteHook = async ({ doc, req, collection }) => {
   if (req.user)

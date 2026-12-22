@@ -7,8 +7,10 @@ import { useTranslations } from 'next-intl';
  * approval; instalment wording additionally needs `payments.installmentsEnabled`.
  * Neutral text badges only: no card-brand logo files until the provider supplies approved
  * assets (TODO(abi Z-S4)), and no "256-bit" claim unless the provider's wording says so.
+ * The card list must match the provider contract (security/ux review Z7): adjust it before
+ * switching the flag on.
  */
-export const PAYMENT_BADGES = ['SSL', 'Visa', 'MasterCard', 'Troy'] as const;
+export const PAYMENT_BADGES = ['Visa', 'Mastercard', 'Troy'] as const;
 
 export function PaymentBadges({ flags }: { flags: Pick<ContentFlagReader, 'paymentBadges' | 'installments'> }) {
   const t = useTranslations('footer');
@@ -22,7 +24,7 @@ export function PaymentBadges({ flags }: { flags: Pick<ContentFlagReader, 'payme
             {badge}
           </li>
         ))}
-        <li className="rounded-md border border-border bg-bg px-2 py-1 text-xs font-semibold text-ink">Linkle Ödeme</li>
+        <li className="rounded-md border border-border bg-bg px-2 py-1 text-xs font-semibold text-ink">{legal('linkPayment')}</li>
       </ul>
       <p>
         {t('paymentLink')}

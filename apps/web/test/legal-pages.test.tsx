@@ -248,7 +248,8 @@ describe('<Footer> (Z7)', () => {
     unmount();
     renderIntl(await Footer({ site, doors, locale: 'tr', flags: { ...flagsOff, paymentBadges: true } }));
     const badges = screen.getByTestId('payment-badges');
-    for (const label of ['SSL', 'Visa', 'MasterCard', 'Troy', 'Linkle Ödeme']) expect(badges).toHaveTextContent(label);
+    for (const label of ['Visa', 'Mastercard', 'Troy', 'Linkle Ödeme']) expect(badges).toHaveTextContent(label);
+    expect(badges.querySelectorAll('li')).toHaveLength(4); // card list per provider contract, no SSL badge
     expect(badges).not.toHaveTextContent(/taksit/i);
     expect(badges.querySelector('img, svg')).toBeNull();
   });

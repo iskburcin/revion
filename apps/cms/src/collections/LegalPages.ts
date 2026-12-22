@@ -5,6 +5,7 @@ import {
   LEGAL_REVIEW_STATUSES,
   LEGAL_TODO_MARKER,
   hasLegalTodo,
+  legalBodySyntaxIssues,
 } from '@zarf/schemas';
 import { hasRole, isContentEditor } from '../access/roles';
 import { auditAfterChange, auditAfterDelete } from '../hooks/audit';
@@ -94,6 +95,9 @@ const beforeChangeReview: CollectionBeforeChangeHook = async ({ data, originalDo
     originalDoc: original,
   });
   const issues = legalApprovalIssues({ ...original, ...next });
+  // Same syntax the static build resolves (ADR-0024): a broken block would fail the site build.
+  if (typeof next.body === 'string')
+    issues.push(...legalBodySyntaxIssues(next.body).map((issue) => `Metin söz dizimi: ${issue}.`));
   if (next.reviewStatus === 'lawyer-approved' && original?.id !== undefined) {
     // Body is localized and each locale is saved on its own: check the other locales too.
     const all = (await req.payload.findByID({

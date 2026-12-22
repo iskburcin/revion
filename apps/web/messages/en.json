@@ -327,8 +327,8 @@
     "explore": "Explore",
     "serviceAreas": "Service areas",
     "about": "About us",
-    "centre": "Based in Karacabey, Bursa · serving all of Türkiye",
-    "paymentLink": "Secure payment link for approved projects",
+    "centre": "Based in Karacabey, Bursa · serving the Marmara region",
+    "paymentLink": "Personal payment link for approved projects",
     "installments": "Credit card instalments available"
   },
   "whatsapp": {
@@ -444,7 +444,7 @@
       "taxOfficeValue": "{office} Tax Office",
       "vkn": "Tax number (VKN)",
       "vknPending": "To be added",
-      "address": "Registered address",
+      "address": "Head office address",
       "phone": "Phone / WhatsApp",
       "email": "E-mail",
       "web": "Web",
@@ -462,11 +462,12 @@
         "hizmet-ve-odeme-sureci": "Service and payment process",
         "mesafeli-hizmet-sozlesmesi": "Distance service contract",
         "on-bilgilendirme-formu": "Pre-contract information",
-        "iptal-iade-cayma": "Cancellation and withdrawal",
+        "iptal-iade-cayma": "Cancellation, refunds and withdrawal",
         "kvkk": "Privacy notice (KVKK)",
         "gizlilik": "Privacy policy",
         "cerez-politikasi": "Cookie policy"
-      }
+      },
+      "linkPayment": "Pay by link"
     }
   }
 }

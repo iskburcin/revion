@@ -3,7 +3,20 @@
  * End-to-end behaviour against Postgres was checked with the local API (changelog Z7).
  */
 import { describe, expect, it } from 'vitest';
-import { PaymentLinks, paymentLinkIssues, paymentLinkServerFields } from '../src/collections/PaymentLinks';
+import {
+  PAYMENT_AMOUNT_MAX,
+  PAYMENT_DESCRIPTION_MAX,
+  PAYMENT_NOTES_MAX,
+  PAYMENT_QUOTE_REF_MAX,
+  PROVIDER_URL_MAX_LENGTH,
+} from '@zarf/schemas';
+import {
+  PaymentLinks,
+  paymentLinkIssues,
+  paymentLinkServerFields,
+  uniquePaymentLinkReference,
+} from '../src/collections/PaymentLinks';
+import { auditAfterChangeStrict } from '../src/hooks/audit';
 
 type AccessFn = (args: { req: { user?: unknown } }) => unknown;
 const user = (roles: string[], extra: Record<string, unknown> = {}) => ({ id: 7, roles, isActive: true, ...extra });
@@ -79,7 +92,7 @@ describe('payment-link rules', () => {
   it('rejects card numbers in free text (Luhn), but not phone numbers or quote numbers', () => {
     expect(issues({ operation: 'create', isOwner: true, data: { ...draft, notes: 'kart: 4111-1111-1111-1111' } }).join(' ')).toMatch(/kart numarası/);
     expect(issues({ operation: 'create', isOwner: true, data: { ...draft, description: '5555 5555 5555 4444 avans' } })).not.toEqual([]);
-    expect(issues({ operation: 'create', isOwner: true, data: { ...draft, notes: 'Arandı: +90 542 456 54 82, teklif 2026-0012' } })).toEqual([]);
+    expect(issues({ operation: 'create', isOwner: true, data: { ...draft, notes: 'Arandı: +90 532 000 00 00, teklif 2026-0012' } })).toEqual([]);
   });
 
   it('starts only as draft or sent', () => {
@@ -140,5 +153,70 @@ describe('payment-link server fields', () => {
       paymentLinkServerFields({ operation: 'update', data: { status: 'paid' }, originalDoc: { ...draft, status: 'sent', sentAt: earlier }, now }),
     ).toMatchObject({ paidAt: now.toISOString() });
     expect(paymentLinkServerFields({ operation: 'update', data: { notes: 'x' }, originalDoc: { ...draft, status: 'sent', sentAt: earlier }, now }).sentAt).toBeUndefined();
+  });
+
+  it('drops client sentAt/paidAt: no backdating, no clearing, no paidAt on an unpaid link', () => {
+    const earlier = '2026-12-01T00:00:00.000Z';
+    const sent = { ...draft, status: 'sent' as const, sentAt: earlier };
+    const backdate = paymentLinkServerFields({ operation: 'update', data: { sentAt: '2020-01-01', paidAt: '2020-01-01' }, originalDoc: sent, now });
+    expect(backdate).not.toHaveProperty('sentAt');
+    expect(backdate).not.toHaveProperty('paidAt');
+    const clear = paymentLinkServerFields({ operation: 'update', data: { sentAt: null }, originalDoc: sent, now });
+    expect(clear).not.toHaveProperty('sentAt');
+    const createSent = paymentLinkServerFields({ operation: 'create', data: { ...draft, status: 'sent', sentAt: earlier }, now, reference: () => 'R' });
+    expect(createSent).toMatchObject({ sentAt: now.toISOString(), paidAt: null });
+    const createDraft = paymentLinkServerFields({ operation: 'create', data: { ...draft, sentAt: earlier }, now, reference: () => 'R' });
+    expect(createDraft.sentAt).toBeNull();
+  });
+});
+
+describe('payment-link reference', () => {
+  it('retries a taken reference and fails after the attempts are used up', async () => {
+    const seq = ['A', 'B', 'C'];
+    const taken = new Set(['A', 'B']);
+    await expect(uniquePaymentLinkReference(async (r) => taken.has(r), () => seq.shift()!)).resolves.toBe('C');
+    await expect(uniquePaymentLinkReference(async () => true, () => 'X', 3)).rejects.toThrow(/Referans/);
+  });
+});
+
+describe('payment-link field limits follow the shared schema', () => {
+  const flat = (fields: unknown[]): Record<string, Record<string, unknown>> =>
+    Object.fromEntries(
+      (fields as Record<string, unknown>[]).flatMap((field) =>
+        field.type === 'row' ? Object.entries(flat(field.fields as unknown[])) : [[field.name as string, field]],
+      ),
+    );
+  const fields = flat(PaymentLinks.fields);
+
+  it('uses the schema constants', () => {
+    expect(fields.quoteReference!.maxLength).toBe(PAYMENT_QUOTE_REF_MAX);
+    expect(fields.description!.maxLength).toBe(PAYMENT_DESCRIPTION_MAX);
+    expect(fields.notes!.maxLength).toBe(PAYMENT_NOTES_MAX);
+    expect(fields.providerUrl!.maxLength).toBe(PROVIDER_URL_MAX_LENGTH);
+    expect(fields.amount!.max).toBe(PAYMENT_AMOUNT_MAX);
+  });
+
+  it('sentAt and paidAt are read-only in the admin (server-stamped)', () => {
+    expect((fields.sentAt!.admin as { readOnly?: boolean }).readOnly).toBe(true);
+    expect((fields.paidAt!.admin as { readOnly?: boolean }).readOnly).toBe(true);
+  });
+});
+
+describe('payment-link audit is strict', () => {
+  it('uses the strict audit hook', () => {
+    expect(PaymentLinks.hooks!.afterChange).toEqual([auditAfterChangeStrict]);
+  });
+
+  it('a failed audit write fails the change (so the transaction rolls back)', async () => {
+    const req = { user: { id: 1 }, payload: { create: async () => { throw new Error('db down'); } } };
+    await expect(
+      (auditAfterChangeStrict as unknown as (a: unknown) => Promise<unknown>)({
+        doc: { id: 5 },
+        previousDoc: {},
+        operation: 'create',
+        req,
+        collection: { slug: 'payment-links' },
+      }),
+    ).rejects.toThrow('db down');
   });
 });

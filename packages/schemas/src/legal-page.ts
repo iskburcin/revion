@@ -38,6 +38,55 @@ export function hasLegalTodo(body: string): boolean {
   return /TODO\(/.test(body);
 }
 
+/**
+ * Legal-body syntax (Z7, ADR-0024). HTML comments hold notes; `<!-- if:flag -->…<!-- /if:flag -->`
+ * shows a block only when the flag is on; `{{token}}` is filled from the site identity.
+ * Validated here (CMS + content) so an editor cannot save a body the static build would reject.
+ */
+export const LEGAL_BODY_FLAGS = ['paymentBadges', 'installments', 'email', 'domain', 'vkn'] as const;
+export type LegalBodyFlag = (typeof LEGAL_BODY_FLAGS)[number];
+export const LEGAL_BODY_TOKENS = ['legalName', 'taxOffice', 'vkn', 'address', 'phone', 'email', 'domain'] as const;
+export type LegalBodyToken = (typeof LEGAL_BODY_TOKENS)[number];
+
+const BODY_MARKER = /<!--\s*(\/?)if:([A-Za-z]+)\s*-->/g;
+const BODY_TOKEN = /\{\{([A-Za-z]+)\}\}/g;
+const BODY_COMMENT = /<!--[\s\S]*?-->/g;
+
+/** Syntax problems of a legal body (empty = fine). Linear regexes only. */
+export function legalBodySyntaxIssues(body: string): string[] {
+  const issues: string[] = [];
+  let open: string | null = null;
+  for (const [, closing, name] of body.matchAll(BODY_MARKER)) {
+    if (!(LEGAL_BODY_FLAGS as readonly string[]).includes(name!)) issues.push(`unknown legal-body flag "${name}"`);
+    else if (!closing) {
+      if (open) issues.push(`nested if:${name} inside if:${open}`);
+      open = name!;
+    } else {
+      if (open !== name) issues.push(`unexpected /if:${name}`);
+      open = null;
+    }
+  }
+  if (open) issues.push(`unclosed if:${open}`);
+  for (const [, name] of body.matchAll(BODY_TOKEN))
+    if (!(LEGAL_BODY_TOKENS as readonly string[]).includes(name!)) issues.push(`unknown legal-body token {{${name}}}`);
+  const rest = body.replace(BODY_COMMENT, '');
+  if (rest.includes('<!--') || rest.includes('-->')) issues.push('unterminated HTML comment');
+  return issues;
+}
+
+/**
+ * The untouched Z2 seed placeholder (version 0.1 draft starting with the TODO marker): the seed may
+ * replace it with the Z7 text; anything else belongs to the admin and is never overwritten.
+ */
+export function isUntouchedLegalPlaceholder(doc: { reviewStatus?: unknown; version?: unknown; body?: unknown }): boolean {
+  return (
+    doc.reviewStatus === 'draft' &&
+    doc.version === '0.1' &&
+    typeof doc.body === 'string' &&
+    doc.body.startsWith(LEGAL_TODO_MARKER)
+  );
+}
+
 export const legalPageSchema = z
   .object({
     slug: legalPageSlugSchema,
@@ -54,6 +103,9 @@ export const legalPageSchema = z
     order: z.number().int().nonnegative(),
   })
   .superRefine((page, ctx) => {
+    for (const locale of ['tr', 'en'] as const)
+      for (const message of legalBodySyntaxIssues(page.body[locale]))
+        ctx.addIssue({ code: 'custom', path: ['body', locale], message });
     if (page.reviewStatus !== 'lawyer-approved') return;
     if (!page.effectiveDate)
       ctx.addIssue({ code: 'custom', path: ['effectiveDate'], message: 'an approved text needs an effective date' });

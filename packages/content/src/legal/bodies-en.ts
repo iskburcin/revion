@@ -17,7 +17,7 @@ ZARF Akustik designs and installs solutions for airborne sound, impact sound and
 Where needed, we work with accredited measurement bodies and specialist partners. Our own checks and site observations do not replace an accredited measurement report.
 
 ## Service area
-Based in Karacabey / Bursa. Site surveys and installation in Bursa and the Marmara region; large industrial projects across Türkiye.
+Based in Karacabey / Bursa. Site surveys and installation in Bursa and the Marmara region; we can also take on large industrial projects across Türkiye.
 
 ## Our approach
 We do not promise results; we set targets and discuss the building's conditions and limits from the start.
@@ -30,10 +30,10 @@ ${prevails}`,
 The online form takes three short steps. A pre-assessment is for information only: it is not a diagnosis, a quotation or a performance commitment.
 
 ## Service area
-Based in Karacabey / Bursa; site work in Bursa and the Marmara region, large industrial projects across Türkiye.
+Based in Karacabey / Bursa; site work in Bursa and the Marmara region, and we can also take on large industrial projects across Türkiye.
 
 ## Map and privacy
-The Google map loads only when you press the load button; Google may then set its own cookies. WhatsApp is optional: messages go through WhatsApp (Meta). See the [privacy notice](/kvkk/) and the [cookie policy](/cerez-politikasi/).
+The Google map loads only when you press the load button; Google may then set its own cookies. WhatsApp is optional: messages go through WhatsApp (Meta). See the [KVKK notice](/kvkk/), the [privacy policy](/gizlilik/) and the [cookie policy](/cerez-politikasi/).
 
 ${prevails}`,
 
@@ -53,7 +53,7 @@ Single or instalment payments may be available; terms depend on the payment inst
 <!-- /if:installments -->
 
 <!-- if:paymentBadges -->
-Card payments are taken on the payment institution's SSL-encrypted page. Accepted cards: Visa, Mastercard, Troy.
+Card payments are taken on the payment institution's SSL-encrypted page. Accepted cards: Visa, Mastercard, Troy. <!-- TODO(abi): card list approved by the provider -->
 <!-- /if:paymentBadges -->
 
 ${prevails}`,
@@ -77,11 +77,11 @@ ${prevails}`,
 
   kvkk: `This privacy notice is given under the Turkish Personal Data Protection Law (KVKK) art. 10. The data controller is {{legalName}}, {{address}}.
 
-We process identity, contact, project, image and audio, transaction, payment status and security data to handle your request, prepare quotations, perform contracts, meet legal obligations and keep the site secure. **We do not process card details.** Form and customer records are stored on servers in Türkiye. You can exercise your rights under KVKK art. 11 by contacting us.
+We process identity, contact, project, image and audio, transaction, payment status and security data to handle your request, prepare quotations, perform contracts, meet legal obligations and keep the site secure. **We do not process card details.** Form and customer records are stored on servers in Türkiye. If you choose WhatsApp or load the map, data may be processed abroad by Meta or Google. You can exercise your rights under KVKK art. 11 by contacting us.
 
 ${prevails}`,
 
-  gizlilik: `Browsing this site requires no personal data, and there are no ads, tracking pixels or third-party analytics. Form submissions are stored on servers in Türkiye; drafts of an unfinished form stay only in your browser for up to 30 days and can be deleted with "Delete my data". Payments are made on the licensed payment institution's own page; we never see your card details.
+  gizlilik: `Browsing this site requires no personal data, and there are no ads, tracking pixels or third-party analytics. The hosting provider may keep technical access logs (IP address, time, page). Form submissions are stored on servers in Türkiye; drafts of an unfinished form stay only in your browser for up to 30 days and can be deleted with "Delete my data". Payments are made on the licensed payment institution's own page; we never see your card details, and we never ask for them by phone, e-mail or WhatsApp.
 
 ${prevails}`,
 

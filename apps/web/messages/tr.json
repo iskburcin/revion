@@ -327,8 +327,8 @@
     "explore": "Keşfedin",
     "serviceAreas": "Hizmet bölgeleri",
     "about": "Biz kimiz",
-    "centre": "Merkez Karacabey, Bursa · hizmet Türkiye geneli",
-    "paymentLink": "Onaylanan projelerde güvenli ödeme linki (Linkle Ödeme)",
+    "centre": "Merkez Karacabey, Bursa · Marmara Bölgesi'nde hizmet",
+    "paymentLink": "Onaylanan projelerde kişiye özel ödeme linki (Linkle Ödeme)",
     "installments": "Kredi kartına taksit imkânı"
   },
   "whatsapp": {
@@ -466,7 +466,8 @@
         "kvkk": "KVKK Aydınlatma Metni",
         "gizlilik": "Gizlilik Politikası",
         "cerez-politikasi": "Çerez Politikası"
-      }
+      },
+      "linkPayment": "Linkle Ödeme"
     }
   }
 }

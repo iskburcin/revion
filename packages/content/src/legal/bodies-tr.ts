@@ -64,7 +64,7 @@ Harita, Google Haritalar üzerinden gösterilir. Gizliliğiniz için harita siz 
 ## Kişisel verileriniz
 İletişim kanallarımız üzerinden paylaştığınız bilgiler, talebinize dönüş yapmak amacıyla işlenir. Ayrıntılar için [KVKK Aydınlatma Metni](/kvkk/) ve [Gizlilik Politikası](/gizlilik/) sayfalarına bakabilirsiniz.
 
-WhatsApp ile yazdığınızda mesajınız WhatsApp (Meta) altyapısı üzerinden iletilir; bu kanalı kullanmak isteğe bağlıdır. Telefon veya e-posta ile de ulaşabilirsiniz.
+WhatsApp ile yazdığınızda mesajınız WhatsApp (Meta) altyapısı üzerinden iletilir; bu kanalı kullanmak isteğe bağlıdır. Telefonla<!-- if:email --> veya e-postayla<!-- /if:email --> da ulaşabilirsiniz.
 <!-- TODO(hukuk): WhatsApp kullanımı yurt dışına aktarım sayılır (KVKK md. 9, 7499 s. Kanun değişikliği). Kullanıcının kendi başlattığı iletişim olması yeterli mi, ek aydınlatma/rıza gerekir mi? -->
 
 <!-- Footer company block and payment badge area: rendered by components/layout/footer.tsx from the site identity and the payments.badgesEnabled flag. -->
@@ -105,7 +105,7 @@ Kredi kartına tek çekim veya taksitli ödeme seçenekleri sunulmaktadır. Taks
 <!-- /if:installments -->
 
 <!-- if:paymentBadges -->
-Kartla ödemeler, ödeme kuruluşunun SSL ile şifrelenen ödeme sayfasında alınır. Kabul edilen kartlar: Visa, Mastercard, Troy.
+Kartla ödemeler, ödeme kuruluşunun SSL ile şifrelenen ödeme sayfasında alınır. Kabul edilen kartlar: Visa, Mastercard, Troy. <!-- TODO(abi): sağlayıcının onayladığı kart listesi -->
 <!-- /if:paymentBadges -->
 
 **5. Uygulama ve teslim**
@@ -284,7 +284,7 @@ Alıcı: [ad soyad] · Tarih: [tarih] · Teklif no: [teklif ref]
 ## A. Tüketici müşteriler
 
 ### 1. Cayma hakkı (14 gün)
-Sözleşmenin kurulduğu günden itibaren **14 gün** içinde, gerekçe göstermeden ve cezai şart ödemeden sözleşmeden cayabilirsiniz. Bildirim için süre içinde yazılı olarak veya e-postayla<!-- if:email --> ({{email}})<!-- /if:email --> haber vermeniz yeterlidir. Aşağıdaki örnek formu kullanabilirsiniz.
+Sözleşmenin kurulduğu günden itibaren **14 gün** içinde, gerekçe göstermeden ve cezai şart ödemeden sözleşmeden cayabilirsiniz. Bildirim için süre içinde yazılı olarak<!-- if:email --> veya e-postayla ({{email}})<!-- /if:email --> haber vermeniz yeterlidir. Aşağıdaki örnek formu kullanabilirsiniz.
 <!-- TODO(hukuk): Malzeme + montaj içeren işlerde sürenin başlangıcı teyit edilmeli (Yönetmelik md. 9). -->
 
 ### 2. İade
@@ -423,9 +423,9 @@ haklarına sahipsiniz.
 
 ## 9. Nasıl başvurabilirsiniz?
 Başvurunuzu Türkçe ve yazılı olarak; kimliğinizi doğrulayan bilgilerle birlikte
-- yukarıdaki adrese elden veya posta yoluyla,
-- kayıtlı elektronik posta (KEP) ile <!-- TODO(abi): KEP adresi var mı? -->,
-- ya da sistemimizde kayıtlı e-posta adresinizden e-posta adresimize<!-- if:email --> ({{email}})<!-- /if:email -->
+- yukarıdaki adrese elden veya posta yoluyla<!-- if:email -->,
+- ya da sistemimizde kayıtlı e-posta adresinizden {{email}} adresine<!-- /if:email -->
+<!-- TODO(abi): KEP adresi varsa "- kayıtlı elektronik posta (KEP) ile," satırı eklenir. -->
 
 iletebilirsiniz. Başvurunuzu en geç **30 gün** içinde ücretsiz olarak sonuçlandırırız; işlemin ayrıca bir maliyet gerektirmesi hâlinde Kurulca belirlenen tarife uygulanabilir. Başvurunuz reddedilir, yanıt yetersiz bulunur veya süresinde yanıt verilmezse Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz (KVKK md. 14).
 
@@ -448,7 +448,7 @@ Sitenin sunulduğu barındırma altyapısı, teknik nedenlerle erişim kayıtlar
 - Sunucu bağlantısının olmadığı durumlarda form özetinizi WhatsApp ile göndermeniz önerilebilir; bu tercih size aittir.
 
 ## 3. Tarayıcınızda tutulan bilgiler
-Formu yarıda bırakırsanız emeğiniz kaybolmasın diye cevaplarınız **yalnızca sizin tarayıcınızda** (cihazınızda) en fazla 30 gün tutulur. Bu bilgiler biz formu gönderene kadar bize ulaşmaz.
+Formu yarıda bırakırsanız emeğiniz kaybolmasın diye cevaplarınız **yalnızca sizin tarayıcınızda** (cihazınızda) en fazla 30 gün tutulur. Bu bilgiler siz formu gönderene kadar bize ulaşmaz.
 - Ortak bir alan adında yayın yapıldığı dönemde (geçici adres), ad, telefon ve e-posta gibi kişisel alanlar tarayıcıda saklanmaz.
 - **"Verilerimi sil"** seçeneğiyle bu taslakları dilediğiniz an silebilir, taslak kaydını kapatabilirsiniz.
 - Ayrıntılar: [Çerez Politikası](/cerez-politikasi/).
@@ -458,7 +458,7 @@ Telefon, e-posta veya WhatsApp ile bize ulaştığınızda paylaştığınız bi
 
 ## 5. Ödemeler
 Ödemeler, teklif onayından sonra gönderdiğimiz bir link aracılığıyla lisanslı ödeme kuruluşunun (PayTR / Paynkolay) kendi sayfasında yapılır. **Kart bilgileriniz sitemizde girilmez; tarafımızca görülmez ve saklanmaz.** Biz yalnızca ödemenin tutarını ve sonucunu görürüz. <!-- TODO(abi): Z-S4 -->
-Size ödeme linkini yalnızca bilinen kanallarımızdan göndeririz. Şüpheli bir ödeme linki alırsanız ödeme yapmadan önce bizi arayın.
+Size ödeme linkini yalnızca bilinen kanallarımızdan göndeririz. Şüpheli bir ödeme linki alırsanız ödeme yapmadan önce bizi arayın. Kart bilgilerinizi telefonla, e-postayla veya WhatsApp üzerinden istemeyiz.
 
 <!-- if:paymentBadges -->
 Kartla ödemeler, ödeme kuruluşunun SSL ile şifrelenen ödeme sayfasında alınır. <!-- TODO(abi): Ödeme kuruluşu altyapısına ilişkin güvenlik ifadeleri (ör. "256-bit SSL") yalnızca sağlayıcı onayıyla ve sağlayıcının verdiği metinle genişletilir. -->
