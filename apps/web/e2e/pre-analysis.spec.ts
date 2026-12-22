@@ -12,6 +12,24 @@ const WHATSAPP = '905424565482';
 const card = (page: Page, name: string, role: 'radio' | 'checkbox' = 'radio') =>
   page.locator('label').filter({ has: page.getByRole(role, { name, exact: true }) });
 
+/** Rows left in the browser database, per store (ADR-0028: a submitted lead leaves none). */
+const storedRows = (page: Page) =>
+  page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open('zarf');
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = () => reject(open.error);
+    });
+    const count = (store: string) =>
+      new Promise<number>((resolve) => {
+        const request = db.transaction(store).objectStore(store).count();
+        request.onsuccess = () => resolve(request.result);
+      });
+    const rows = await Promise.all([...db.objectStoreNames].map(async (store) => [store, await count(store)] as const));
+    db.close();
+    return Object.fromEntries(rows);
+  });
+
 async function expectNoOverflow(page: Page, label: string) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow, `${label} overflows by ${overflow}px`).toBeLessThanOrEqual(0);
@@ -104,6 +122,9 @@ test.describe('pre-assessment form', () => {
     for (const pii of ['Test Kişi', '0532', 'test@example.com', 'Atatürk']) expect(text).not.toContain(pii);
     await expect(page.getByTestId('whatsapp-handoff')).toHaveAttribute('target', '_blank');
     await expect(result.getByRole('link', { name: /ses ölçümü/i })).toHaveAttribute('href', /bilgi-merkezi\/akredite-akustik-olcum-sureci\/#ses-olcumu-nasil-yapilir$/);
+    // Nothing of the submitted lead stays on the device, also after the save debounce.
+    await page.waitForTimeout(600);
+    expect(await storedRows(page)).toEqual({ drafts: 0, draftFiles: 0, outbox: 0 });
     // No answer ever lands in the page URL.
     expect(page.url()).not.toMatch(/Test|0532|example|Karacabey/);
   });
