@@ -10,7 +10,7 @@ The owner asked that data entered on the site survives a refresh and that the wh
 - Answers are saved (debounced 400 ms) on every change; selected files are stored as Blobs.
 - Drafts carry `schemaVersion` (form version) and `expiresAt` (30 days). Stale/expired drafts are discarded; restored answers are re-validated against the current form schema.
 - On `*.github.io` (shared origin) fields flagged `pii` are **not** persisted; on the custom domain they are. Users can opt out per device and "Verilerimi sil" wipes everything (KVKK page).
-- Submit moves the draft into the `outbox` in one transaction (outbox pattern) — phase 2 drains it to the API when online.
+- ~~Submit moves the draft into the `outbox` in one transaction (outbox pattern) — phase 2 drains it to the API when online.~~ Superseded by ADR-0028: a submitted lead leaves nothing in the browser.
 - Fallback to in-memory adapters when IndexedDB is unavailable (private mode).
 
 **Service worker (`public/sw.js`, hand-written)**

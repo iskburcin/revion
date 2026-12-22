@@ -35,7 +35,7 @@ pnpm seed
 | `pnpm infra:up` / `infra:down` | Start or stop only the Docker services |
 | `pnpm infra:reset` | Stop and **delete all data volumes** |
 | `pnpm infra:logs` | Follow the container logs |
-| `pnpm dev:web-only` | The website alone (forms use the offline outbox demo) |
+| `pnpm dev:web-only` | The website alone (forms end with a WhatsApp summary) |
 | `node scripts/smoke-api.mjs` | End-to-end API check against the running stack |
 | `pnpm --filter @zarf/cms migrate:create <name>` | New DB migration after a schema change |
 
@@ -49,7 +49,7 @@ Everything binds to `127.0.0.1`. Override with env vars (`WEB_PORT`, `CMS_PORT`,
 3. It completes the upload; the scan job then moves the file to `clean/`.
 4. It submits the lead.
 
-The GitHub Pages build has no API URL and keeps using the offline outbox demo.
+The GitHub Pages build has no API URL and ends the form with a summary to send on WhatsApp; nothing is stored or transmitted.
 
 ## Troubleshooting
 - **`Docker is not running`:** start Docker Desktop.

@@ -3,7 +3,7 @@
 Website for **ZARF Akustik** (formerly Revion): *Mekanik ve Yapı Akustiği | Ses ve Titreşim İzolasyonu Projelendirme ve Uygulama*, Karacabey/Bursa. Brand and content rules: [`docs/brand/zarf-akustik.md`](docs/brand/zarf-akustik.md); rename decision: [ADR-0019](docs/adr/0019-zarf-akustik-rebrand.md).
 
 > **Phase 1 (live preview):** a static UI on GitHub Pages at `https://iskburcin.github.io/zarf-akustik/`.
-> Forms work end-to-end in the browser: validation, drafts, files and an outbox. Nothing is sent to a server yet. The admin panel, database and real uploads arrive in phase 2.
+> Forms work end-to-end in the browser: validation, drafts, files and a summary to send on WhatsApp. Nothing is sent to a server yet. The admin panel, database and real uploads arrive in phase 2.
 
 ## Features (phase 1)
 - **The lobby (brief v3).** One home screen with a signature sound-path diagram, five doors (Ev & Konut, Mekanik & Endüstriyel, İnşaat Aşaması & Projeler, Stüdyo & Sinema, Ticari & Büyük Mekânlar), a three-question solution finder, how we work, service areas and FAQ. Each door has its own tone and content (ADR-0013, ADR-0016).

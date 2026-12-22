@@ -39,7 +39,7 @@ Kütle artar ve yalıtım iyileşebilir. Ama levha mevcut duvara profil ve viday
 
 ## Bas sesler neden daha zor? {#dusuk-frekans-bas-sesler}
 
-Kütle yasasına göre yalıtım düşük frekansta daha azdır ve çift katmanlı sistemlerin rezonansı da bu bölgeye düşer. Çözüm genellikle daha fazla kütle, daha derin boşluk ve yapıdan ayrıştırmadır. Yüksek seviyeli müzikte yalnızca bir duvarı değil, odanın tamamını yapıdan ayıran kutu içinde kutu yaklaşımı değerlendirilir.
+Kütle yasasına göre yalıtım düşük frekansta daha azdır ve çift katmanlı sistemlerin rezonansı da bu bölgeye düşer. Çözüm genellikle daha fazla kütle, daha derin boşluk ve yapıdan ayrıştırmadır. Yüksek seviyeli müzikte yalnızca bir duvarı değil, odanın tamamını yapıdan ayıran oda içinde oda (box-in-box) yaklaşımı değerlendirilir.
 
 ## Yapı tipi sonucu nasıl etkiler? {#yapi-tipi-sonucu-nasil-etkiler}
 

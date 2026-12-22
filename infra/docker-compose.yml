@@ -114,6 +114,8 @@ services:
       CLAMAV_HOST: clamav
       SERVER_URL: http://localhost:${CMS_PORT:-3501}
       ALLOWED_ORIGINS: http://localhost:${WEB_PORT:-3500}
+      # Reverse proxies in front of the API; no proxy in the local stack.
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-0}
     ports: ['127.0.0.1:${CMS_PORT:-3501}:3001']
     depends_on:
       postgres: { condition: service_healthy }

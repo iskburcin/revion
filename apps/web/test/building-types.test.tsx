@@ -71,8 +71,9 @@ describe('building-type content (brief §6)', () => {
     const keys = (o: object, prefix = ''): string[] =>
       Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? keys(v as object, `${prefix}${k}.`) : [`${prefix}${k}`]));
     expect(keys(en.buildingTypes).sort()).toEqual(keys(tr.buildingTypes).sort());
-    // §7.3 wording, unchanged.
-    expect(tr.buildingTypes.measurementBody).toContain('Çoğu yalıtım kararı için yerinde ölçüm yeterlidir.');
+    // Brief §7: measurement where needed, and never presented as our own accreditation.
+    expect(tr.buildingTypes.measurementBody).toContain('Her projede ölçüm gerekmez.');
+    expect(tr.buildingTypes.measurementBody).toContain('akredite bağımsız bir kuruluş');
     expect(tr.buildingTypes.approach).toBe('Bu tür yapılarda proje bazlı hesapla ilerliyoruz.');
   });
 });

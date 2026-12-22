@@ -54,6 +54,14 @@ interface PaymentLinkData {
   sentAt?: string | null;
   paidAt?: string | null;
   createdBy?: unknown;
+  lead?: unknown;
+}
+
+/** A relationship may arrive populated (`{ id }`) or as an id, and form posts may send the id as text. */
+function relationId(value: unknown): unknown {
+  const id = typeof value === 'object' && value !== null && 'id' in value ? (value as { id: unknown }).id : value;
+  if (id === undefined || id === null || id === '') return null;
+  return typeof id === 'number' ? String(id) : id;
 }
 
 /** Turkish messages for staff; pure so the rules are unit-tested (same rules as the schema). */
@@ -88,7 +96,7 @@ export function paymentLinkIssues(args: {
 
   if (operation === 'update' && originalDoc && originalDoc.status && originalDoc.status !== 'draft') {
     const changed = PAYMENT_LINK_LOCKED_FIELDS.filter(
-      (field) => field in data && (data[field] ?? null) !== (originalDoc[field] ?? null),
+      (field) => field in data && relationId(data[field]) !== relationId(originalDoc[field]),
     );
     if (changed.length)
       issues.push(`Gönderilmiş linkte değiştirilemez: ${changed.join(', ')}. Linki iptal edip yenisini oluşturun.`);

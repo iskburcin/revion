@@ -30,15 +30,15 @@ export const siteConfig: SiteConfig = {
   // ZARF brief §6.1 hero sub-copy (home page, Z3 / ADR-0022).
   heroSubtitle: t(
     'Makine ve tesisat kaynaklı titreşimlerden yapı içindeki hava doğuşlu ses ve darbe sesi problemlerine kadar; ölçüm, teknik değerlendirme, projelendirme ve uygulama süreçlerini bir bütün olarak ele alıyoruz.',
-    'From vibration caused by machines and building services to airborne and impact sound inside buildings, we handle measurement (with partner laboratories where required), technical assessment, design and installation as one whole.',
+    'From vibration caused by machines and building services to airborne and impact sound inside buildings, we handle measurement, technical assessment, design and installation as one whole.',
   ),
   disclaimer: t(
     'Saha ve yapı koşullarına göre her ortamda "sıfır ses" taahhüdü verilmez; amaç rahatsız edici gürültü ve titreşimi kontrol altına almaktır.',
     'Depending on site and building conditions, "zero noise" cannot be promised in every setting; the goal is to bring disturbing noise and vibration under control.',
   ),
   description: t(
-    'Konut, bina mekanik sistemleri, stüdyo ve endüstriyel tesisler için ses, darbe ve titreşim yalıtımı.',
-    'Sound, impact and vibration isolation for homes, building services, studios and industrial facilities.',
+    'Mekanik ve endüstriyel tesisler, konutlar ve ticari mekânlar için ses ve titreşim izolasyonu projelendirme ve uygulama.',
+    'Sound and vibration isolation design and installation for mechanical and industrial facilities, homes and commercial spaces.',
   ),
   contact: {
     phone: '+90 542 456 54 82',
@@ -48,8 +48,8 @@ export const siteConfig: SiteConfig = {
       'Runguçpaşa Mah. Runguçpaşa Cad. No: 29 Kat: 1 Daire: 1, 16700 Karacabey / Bursa',
       'Runguçpaşa Mah. Runguçpaşa Cad. No: 29 Kat: 1 Daire: 1, 16700 Karacabey / Bursa, Türkiye',
     ),
-    // TODO(client): confirm working hours.
-    workingHours: t('Hafta içi 09:00–18:00', 'Weekdays 09:00–18:00'),
+    // TODO(abi): working hours; a neutral line until confirmed.
+    workingHours: t('Görüşme ve keşif randevuyla planlanır.', 'Calls and surveys are arranged by appointment.'),
   },
   // No exact pin yet: the map and directions use the address query.
   location: { mapsQuery: 'Runguçpaşa Cad. No:29, Runguçpaşa, 16700 Karacabey/Bursa' },
@@ -66,6 +66,6 @@ export const siteConfig: SiteConfig = {
       url: 'https://www.youtube.com/@revion.akustik',
       handle: '@revion.akustik',
     },
-    { platform: 'whatsapp', url: 'https://wa.me/c/905424565482', handle: '@revion.sesizolasyonu' },
+    { platform: 'whatsapp', url: 'https://wa.me/c/905424565482', handle: 'ZARF Akustik' },
   ],
 };

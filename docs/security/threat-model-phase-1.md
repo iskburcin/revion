@@ -7,7 +7,7 @@ Inputs: `CLAUDE.md`, `docs/architecture/phase-1-plan.md`, `.claude/agents/securi
 
 | Asset | Where it lives (phase 1) | Where it lives (phase 2) |
 |---|---|---|
-| Lead form answers (name, phone, e-mail, address, project details) | Visitor's browser only: IndexedDB draft + local outbox | API + PostgreSQL in Turkey |
+| Lead form answers (name, phone, e-mail, address, project details) | Visitor's browser only: IndexedDB draft (deleted on submit, ADR-0028) | API + PostgreSQL in Turkey |
 | Selected files (photos, plans, PDFs), possibly with EXIF/GPS | IndexedDB Blobs | MinIO in Turkey: quarantine → clean |
 | Site integrity (JS bundle, SW, precache manifest) | GitHub Pages (GitHub/Fastly, outside Turkey) | Same, or Turkish host |
 | Build/deploy pipeline | GitHub Actions | GitHub Actions + server deploy |
@@ -22,7 +22,7 @@ Trust boundaries: browser ↔ GitHub Pages; page ↔ third-party iframes/links; 
 | T1 | **Shared origin**: a project site at `iskburcin.github.io/zarf-akustik` shares its origin with every other `iskburcin.github.io/*` repo. Any page there can read the IndexedDB drafts, the Cache Storage and the SW registrations. | I, T | 1 | High |
 | T2 | XSS (blog content, JSON-LD injection, file names shown in the UI, a compromised dependency) leads to reading every draft and Blob in IndexedDB. | I, E | 1 | High |
 | T3 | Drafts stay on shared or lost devices; tampered drafts get loaded back as trusted state. | I, T | 1 | Medium |
-| T4 | **Demo submit on a public site**: visitors think they sent a request, but it only sits in a local outbox. That means a lost lead plus misleading processing. | R, business | 1 | High |
+| T4 | **Demo submit on a public site**: visitors think they sent a request, but nothing is transmitted unless they press WhatsApp or call (stated on the result screen and in the privacy texts). That means a lost lead plus misleading processing. | R, business | 1 | High |
 | T5 | Malicious files (polyglots, SVG with script, macro docs, zip bombs, oversized files) and spoofed `file.type`/extension values. | T, D | 1–2 | Medium (phase 1) / High (phase 2) |
 | T6 | The service worker caches personal data or stale/poisoned assets; a buggy SW breaks the site permanently. | I, D | 1 | Medium |
 | T7 | Third-party leakage: Maps, social SDKs, Google Fonts and CDNs send IPs/referrers abroad without consent (KVKK). | I | 1 | Medium |
@@ -78,7 +78,7 @@ base-uri 'self'; form-action 'none'; upgrade-insecure-requests
 7. [phase1] Before go-live, decide on the **demo-submit** behaviour (T4). On a public deployment, the final step must not claim the request was sent. It must show phone/WhatsApp/e-mail alternatives or a visible "demo" state. Track this as an owner decision.
 8. [phase1] Validate drafts with the shared Zod schema **on load**, not only on save. Discard invalid or tampered drafts, and store a `schemaVersion` with each one.
 9. [phase1] TTL: each draft has `createdAt`/`updatedAt`. Purge drafts older than 30 days at app start and on read. A successful submit deletes the draft and its Blobs.
-10. [phase1] "Verilerimi sil" deletes the whole ZARF Akustik IndexedDB database (drafts, Blobs, outbox) and the localStorage consent flags. It is reachable from every form and from the KVKK page, and confirms completion.
+10. [phase1] "Verilerimi sil" deletes the whole ZARF Akustik IndexedDB database (drafts, Blobs, old outbox rows) and the localStorage consent flags. It is reachable from every form and from the KVKK page, and confirms completion.
 11. [phase1] Show a short notice before the first save ("Your answers are stored only on this device for 30 days"), with an option not to save on this device. Do not ask for special-category data (health, etc.) in any form step.
 12. [phase1] Do not apply client-side encryption to drafts. A key in the same origin adds nothing against XSS. Rely on requirements 1, 2, 9 and 10 instead.
 13. [phase1] Spend no more than the `UploadPolicy` total quota on Blobs. Handle `QuotaExceededError` gracefully, and do not call `navigator.storage.persist()`.

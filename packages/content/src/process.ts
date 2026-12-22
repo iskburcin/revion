@@ -25,7 +25,7 @@ export const workProcess: WorkProcessInput = {
         'Sesin ya da titreşimin nerede, ne zaman ve nasıl duyulduğunu, mekânın kullanımını ve beklentinizi dinleriz. Ön değerlendirme formundaki yanıtlar, fotoğraf ve videolar bu adımı hızlandırır.',
         'We listen to where, when and how the noise or vibration is noticed, how the space is used and what you expect. Your answers in the assessment form, photos and videos speed this step up.',
       ),
-      output: t('Problemin ve beklentinin yazılı özeti', 'A written summary of the problem and the expectation'),
+      output: t('Problemin ve beklentinin netleşmesi', 'A clear picture of the problem and the expectation'),
     },
     {
       id: 'assess',
@@ -59,8 +59,8 @@ export const workProcess: WorkProcessInput = {
       title: t('Sistem tasarımı', 'System design'),
       summary: t('Teknik çözümün ve sistem detaylarının oluşturulması', 'Developing the technical solution and the system details'),
       detail: t(
-        'Katman kurgusunu, izolatör ve bağlantı seçimini yapıya, kaynağa ve hedefe göre oluştururuz. Eklenen yük, yükseklik kaybı, havalandırma ve bakım erişimi bu aşamada çözülür.',
-        'We work out the layer build-up, isolators and fixings for the building, the source and the target. Added load, loss of height, ventilation and maintenance access are resolved at this stage.',
+        'Katman kurgusunu, izolatör ve bağlantı seçimini yapıya, kaynağa ve hedefe göre oluştururuz. Eklenen yük, yükseklik kaybı, havalandırma ve bakım erişimi bu aşamada çözülür. Sistem ve kapsam netleştiğinde yazılı teklif hazırlanır; uygulama, onayınız ve sözleşmeden sonra başlar.',
+        'We work out the layer build-up, isolators and fixings for the building, the source and the target. Added load, loss of height, ventilation and maintenance access are resolved at this stage. Once the system and scope are clear, a written quotation is prepared; installation starts after your approval and the contract.',
       ),
       output: t('Sistem kesitleri ve bağlantı detayları', 'System sections and connection details'),
     },
@@ -84,7 +84,7 @@ export const workProcess: WorkProcessInput = {
         'İş programını işletmenin ya da evin düzenine göre planlar, elektrik, tesisat ve inşaat ekipleriyle koordine ederiz. Kapanacak detayları üstü örtülmeden önce kontrol ederiz.',
         'We plan the programme around the business or the household and coordinate with the electrical, services and building trades. Details that will be covered are checked before they are closed.',
       ),
-      output: t('Uygulanmış sistem ve kapanan detayların kaydı', 'The installed system and a record of covered details'),
+      output: t('Uygulanmış sistem ve kontrol edilmiş detaylar', 'The installed system and checked details'),
     },
     {
       id: 'verify',

@@ -52,4 +52,18 @@ test.describe('corporate and legal pages', () => {
     await page.goto('tr/kvkk/');
     await expect(page.getByRole('button', { name: /Verilerimi bu cihazdan sil/ })).toBeVisible();
   });
+
+  test('the browser keeps only what the cookie policy lists', async ({ page, context }) => {
+    await page.goto('tr/on-analiz/');
+    await page.goto('en/');
+    await page.goto('tr/cerez-politikasi/');
+    const policy = await page.locator('main').innerText();
+    // No cookies at all: neither ours nor the locale cookie of the i18n library.
+    expect(await context.cookies()).toEqual([]);
+    const keys = await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)]);
+    for (const key of keys) expect(policy, `undeclared storage key "${key}"`).toContain(key);
+    expect(policy).toContain('theme');
+    const databases = await page.evaluate(async () => (await indexedDB.databases()).map((d) => d.name));
+    expect(databases.filter((name) => name !== 'zarf')).toEqual([]);
+  });
 });

@@ -5,6 +5,7 @@ import { nodemailerAdapter } from '@payloadcms/email-nodemailer';
 import { s3Storage } from '@payloadcms/storage-s3';
 import { en } from '@payloadcms/translations/languages/en';
 import { tr } from '@payloadcms/translations/languages/tr';
+import { serializeError } from '@zarf/logger';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
 import { AuditLogs } from './collections/AuditLogs';
@@ -34,6 +35,8 @@ const env = getEnv();
 
 export default buildConfig({
   serverURL: env.SERVER_URL,
+  // Payload's own logger: same error serializer as ours, so failed queries never log bound values.
+  logger: { options: { name: 'payload', serializers: { err: serializeError } } },
   secret: env.PAYLOAD_SECRET,
   admin: {
     user: Users.slug,

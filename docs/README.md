@@ -3,7 +3,7 @@
 ## Public (in git)
 | Folder | Contents |
 |---|---|
-| [`adr/`](adr/) | Architecture Decision Records (0001–0027) |
+| [`adr/`](adr/) | Architecture Decision Records (0001–0028) |
 | [`architecture/`](architecture/) | Overview, phase-1 plan, data model |
 | [`security/`](security/) | Threat model |
 | [`devops/`](devops/) | Infrastructure, launch runbook ([`yayin-rehberi.md`](devops/yayin-rehberi.md), Turkish), local development, service-worker kill switch, virtual-POS application checklist ([`sanal-pos-basvuru.md`](devops/sanal-pos-basvuru.md)) |

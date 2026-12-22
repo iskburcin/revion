@@ -35,7 +35,9 @@ export const LEGAL_TODO_MARKER = 'TODO(hukuk)';
  * HTML comments). An approved text must have none.
  */
 export function hasLegalTodo(body: string): boolean {
-  return /TODO\(/.test(body);
+  if (/TODO\(/.test(body)) return true;
+  // Any other note counts too: only `if:` markers may stay in an approved text.
+  return (body.match(BODY_COMMENT) ?? []).some((comment) => !/^<!--\s*\/?if:[A-Za-z]+\s*-->$/.test(comment));
 }
 
 /**
@@ -43,7 +45,7 @@ export function hasLegalTodo(body: string): boolean {
  * shows a block only when the flag is on; `{{token}}` is filled from the site identity.
  * Validated here (CMS + content) so an editor cannot save a body the static build would reject.
  */
-export const LEGAL_BODY_FLAGS = ['paymentBadges', 'installments', 'email', 'domain', 'vkn'] as const;
+export const LEGAL_BODY_FLAGS = ['paymentBadges', 'installments', 'email', 'domain', 'vkn', 'leadApi', 'deviceOnly'] as const;
 export type LegalBodyFlag = (typeof LEGAL_BODY_FLAGS)[number];
 export const LEGAL_BODY_TOKENS = ['legalName', 'taxOffice', 'vkn', 'address', 'phone', 'email', 'domain'] as const;
 export type LegalBodyToken = (typeof LEGAL_BODY_TOKENS)[number];

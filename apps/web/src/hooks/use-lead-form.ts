@@ -259,6 +259,8 @@ export function useLeadForm({
       if (!validateStep(stepIndex)) return;
       setSubmitting(true);
       setSubmitError(null);
+      // A debounced save that fires after the submit would write the draft back.
+      clearTimeout(saveTimer.current);
       try {
         const outcome = await services.leads.submit({
           form,
@@ -270,8 +272,8 @@ export function useLeadForm({
           clientFormId: clientFormId.current,
         });
         clientFormId.current = createCorrelationId();
-        clearTimeout(saveTimer.current);
-        // Phase 1 never transmits files: drop the local copies once queued.
+        // Submitted: neither the answers nor the files stay in the browser, whatever the adapter.
+        await services.drafts.remove(form.id);
         await fileStore.deleteByOwner(form.id);
         setSubmitted({ answers, fileCount: files.length });
         setResult(outcome);
@@ -283,7 +285,7 @@ export function useLeadForm({
         setSubmitting(false);
       }
     },
-    [answers, files, fileStore, form, getFileBlob, locale, log, services.leads, stepIndex, validateStep],
+    [answers, files, fileStore, form, getFileBlob, locale, log, services.drafts, services.leads, stepIndex, validateStep],
   );
 
   const reset = useCallback(async () => {

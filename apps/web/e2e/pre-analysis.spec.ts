@@ -121,10 +121,10 @@ test.describe('pre-assessment form', () => {
     await page.getByRole('checkbox', { name: /read and understood/ }).check();
     await page.getByRole('button', { name: 'Send request' }).click();
 
-    await expect(page.getByRole('heading', { name: 'Your pre-assessment summary is ready' })).toBeVisible();
-    await expect(page.getByTestId('lead-disclaimer')).toContainText('not a binding diagnosis, quote or guarantee');
+    await expect(page.getByRole('heading', { name: 'Your preliminary assessment summary is ready' })).toBeVisible();
+    await expect(page.getByTestId('lead-disclaimer')).toContainText('not a binding diagnosis, quotation or guarantee');
     const lines = await whatsappLines(page);
-    expect(lines[0]).toBe('Hello ZARF Akustik, I am sending a pre-assessment request from your website.');
+    expect(lines[0]).toBe('Hello ZARF Akustik, I am sending a preliminary assessment request from your website.');
     expect(lines).toEqual(expect.arrayContaining(['Space or facility type: Restaurant, café, bar or hotel', 'Symptom: Echo, ringing or bass music', 'City / district: Bursa']));
     expect(lines.join('\n')).not.toMatch(/Test Person|532/);
   });

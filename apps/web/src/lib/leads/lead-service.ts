@@ -1,16 +1,13 @@
-import type { IDBPDatabase } from 'idb';
 import {
   buildLeadAnswersSchema,
   createLeadReference,
   leadSubmissionSchema,
-  piiFieldIds,
   type FormDefinition,
   type Locale,
 } from '@zarf/schemas';
 import type { StoredObjectMeta } from '@zarf/storage';
 import { createAppLogger } from '../logger';
-import type { OutboxRecord, ZarfDB } from '../offline/db';
-import type { PersistencePolicy } from '../offline/persistence-policy';
+import type { DraftStore } from '../offline/draft-store';
 
 const log = createAppLogger('leads');
 
@@ -28,7 +25,7 @@ export interface SubmitLeadInput {
 
 export interface SubmitLeadResult {
   readonly reference: string;
-  /** `queued`: stored locally (phase 1 demo / offline); `sent`: accepted by the API. */
+  /** `queued`: summary ready on this device, not transmitted; `sent`: accepted by the API. */
   readonly status: 'queued' | 'sent';
 }
 
@@ -75,45 +72,27 @@ export function buildSubmission(input: SubmitLeadInput, now: Date) {
 }
 
 /**
- * Phase-1 adapter: validated submissions are queued in the IndexedDB outbox
- * (outbox pattern). Phase 2's HttpLeadService drains the outbox to the API in
- * Turkey and uploads files via presigned URLs. The UI clearly states that the
- * demo does not transmit anything yet.
+ * Adapter for builds without an API: validates the lead, gives it a reference and removes the
+ * draft. Nothing of a submitted lead is stored in the browser (Z9, ADR-0028): the result screen
+ * keeps the summary in memory and the visitor sends it on WhatsApp or by phone.
  */
-export class OutboxLeadService implements LeadService {
+export class OnDeviceLeadService implements LeadService {
   constructor(
-    private readonly db: () => Promise<IDBPDatabase<ZarfDB>>,
+    private readonly drafts: () => Pick<DraftStore, 'remove'>,
     private readonly now: () => Date = () => new Date(),
-    private readonly policy: () => Pick<PersistencePolicy, 'persistPii'> = () => ({ persistPii: false }),
   ) {}
 
   async submit(input: SubmitLeadInput): Promise<SubmitLeadResult> {
     const now = this.now();
-    let payload;
     try {
-      payload = buildSubmission(input, now);
+      buildSubmission(input, now);
     } catch (err) {
       log.warn('lead rejected', { formId: input.form.id, err });
       throw err;
     }
     const reference = createReference(now);
-    // KVKK: on shared origins personal data never lands in browser storage, not even in the outbox.
-    const pii = new Set(piiFieldIds(input.form));
-    const stored = this.policy().persistPii
-      ? payload
-      : { ...payload, answers: Object.fromEntries(Object.entries(payload.answers).filter(([k]) => !pii.has(k))) };
-    const record: OutboxRecord = {
-      id: globalThis.crypto?.randomUUID?.() ?? reference,
-      reference,
-      payload: stored,
-      fileKeys: input.files.map((f) => f.key),
-      createdAt: now.toISOString(),
-      attempts: 0,
-    };
-    const db = await this.db();
-    const tx = db.transaction(['outbox', 'drafts'], 'readwrite');
-    await Promise.all([tx.objectStore('outbox').put(record), tx.objectStore('drafts').delete(input.form.id), tx.done]);
-    log.info('lead queued', { formId: input.form.id, reference, files: input.files.length });
+    await this.drafts().remove(input.form.id);
+    log.info('lead summary ready', { formId: input.form.id, reference, files: input.files.length });
     return { reference, status: 'queued' };
   }
 }

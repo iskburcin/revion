@@ -23,8 +23,8 @@ export const caseScenarios: CaseScenarioInput[] = [
       'The pumps are set on elastomeric or spring mounts chosen for their weight and speed, with an inertia base where needed. Flexible connectors go on the pump connections and resilient hangers on the pipework.',
     ),
     result: t(
-      'Amaç, yapıya geçen titreşimi ve dairelerde duyulan sesi kontrol altına almaktır. Etkisi uygulama öncesi ve sonrası yapılan ölçümle değerlendirilir.',
-      'The aim is to bring the vibration entering the structure, and the noise heard in the flats, under control. The effect is assessed by measuring before and after the work.',
+      'Amaç, yapıya geçen titreşimi ve dairelerde duyulan sesi kontrol altına almaktır. Kapsamda varsa etkisi, uygulama öncesi ve sonrası ölçümle değerlendirilir.',
+      'The aim is to bring the vibration entering the structure, and the noise heard in the flats, under control. Where it is in scope, the effect is assessed by measuring before and after the work.',
     ),
   },
   {
@@ -38,12 +38,12 @@ export const caseScenarios: CaseScenarioInput[] = [
       'In a typical production plant, noise radiated by process and steam lines makes up a large part of the noise in the working area.',
     ),
     application: t(
-      'Hat boyunca boru çapına ve sıcaklığa uygun yutucu ve kütleli ceket katmanları uygulanır. Askı ve duvar geçişlerinde titreşimin yapıya geçmesini kesen ayrıştırma detayları kullanılır.',
-      'Absorbent and heavy lagging layers suited to the pipe diameter and temperature are applied along the line. Hangers and wall penetrations get decoupling details that stop vibration entering the structure.',
+      'Hat boyunca boru çapına ve sıcaklığa uygun yutucu ve kütleli ceket katmanları uygulanır. Askı ve duvar geçişlerinde titreşimin yapıya geçişini azaltan ayrıştırma detayları kullanılır.',
+      'Absorbent and heavy lagging layers suited to the pipe diameter and temperature are applied along the line. Hangers and wall penetrations get decoupling details that reduce vibration entering the structure.',
     ),
     result: t(
-      'İş yeri gürültü maruziyet sınır değerlerinin sağlanmasına yönelik bir iyileştirme hedeflenir. Sonuç, ölçüm ve teknik değerlendirmeyle doğrulanır.',
-      'The work targets an improvement towards meeting workplace noise exposure limit values. The outcome is verified by measurement and technical assessment.',
+      'İş yeri gürültü maruziyet sınır değerlerinin sağlanmasına yönelik bir iyileştirme hedeflenir. Sonuç teknik olarak, kapsamda varsa ölçümle değerlendirilir.',
+      'The work targets an improvement towards meeting workplace noise exposure limit values. The outcome is assessed technically and, where it is in scope, by measurement.',
     ),
   },
   {
@@ -61,8 +61,8 @@ export const caseScenarios: CaseScenarioInput[] = [
       'Where the upstairs floor can be treated, a floating screed with edge strips is laid; otherwise a resiliently hung ceiling is built below. Sound bridges are found during the survey and removed.',
     ),
     result: t(
-      'Darbe sesinin alt kata iletimini azaltmaya yönelik bir sistem kurulur. Sonuç yapıya ve uygulama koşullarına göre değişir; ölçümle değerlendirilir.',
-      'A system aimed at reducing impact noise transmitted to the floor below is installed. The outcome depends on the building and site conditions and is assessed by measurement.',
+      'Darbe sesinin alt kata iletimini azaltmaya yönelik bir sistem kurulur. Sonuç yapıya ve uygulama koşullarına göre değişir; kapsamda varsa ölçümle değerlendirilir.',
+      'A system aimed at reducing impact noise transmitted to the floor below is installed. The outcome depends on the building and site conditions and, where it is in scope, is assessed by measurement.',
     ),
   },
 ];

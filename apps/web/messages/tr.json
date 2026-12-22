@@ -308,10 +308,10 @@
     "change": "Değiştir",
     "funnel": {
       "title": "Nasıl ilerliyoruz?",
-      "intro": "Önce sorunun kaynağını ve iletim yolunu anlamaya çalışırız. Keşfin koşulları ön değerlendirmeden sonra yazılı olarak bildirilir.",
+      "intro": "Önce sorunun kaynağını ve iletim yolunu anlamaya çalışırız. Keşfin koşulları, ön değerlendirmeden sonra ve keşiften önce yazılı olarak bildirilir.",
       "online": {
         "title": "Ön değerlendirme (online)",
-        "body": "Form ve fotoğraf/ses kaydınıza göre kısa bir değerlendirme ve yönlendirme. Sabit fiyat verilmez."
+        "body": "Form yanıtlarınıza ve eklediğiniz fotoğraf ya da videolara göre kısa bir değerlendirme ve yönlendirme. Sabit fiyat verilmez."
       },
       "measurement": {
         "title": "Keşif ve gerekli durumlarda ölçüm",
@@ -325,7 +325,7 @@
         "title": "Kontrol",
         "body": "Uygulamanın kontrolü; sözleşmede varsa uygulama sonrası ölçüm."
       },
-      "travel": "Bursa dışındaki keşiflerde ulaşım bedeli, ön değerlendirmeden sonra ve tekliften önce yazılı olarak bildirilir."
+      "travel": "Bursa dışındaki keşiflerde ulaşım koşulları, ön değerlendirmeden sonra ve keşiften önce yazılı olarak bildirilir."
     },
     "metaDescription": "Ses veya titreşim sorununuzu üç kısa aşamada anlatın, isterseniz fotoğraf veya video ekleyin. Yanıtlarınızın özetini WhatsApp ile bize iletebilirsiniz."
   },
@@ -366,7 +366,7 @@
   "footer": {
     "rights": "Tüm hakları saklıdır.",
     "privacy": "KVKK & Gizlilik",
-    "doors": "Çözümler",
+    "doors": "Hizmetler",
     "company": "Kurumsal",
     "explore": "Keşfedin",
     "serviceAreas": "Hizmet bölgesi",
@@ -382,7 +382,7 @@
   "privacy": {
     "title": "KVKK Aydınlatma Metni & Gizlilik",
     "draftTitle": "Bu cihazdaki verileriniz",
-    "draftBody": "Form taslaklarınız ve eklediğiniz dosyalar, sayfa yenilense veya internet kesilse bile kaybolmaması için yalnızca bu tarayıcıda saklanır ve 30 gün sonra otomatik silinir.",
+    "draftBody": "Yarım kalan form taslağınız, sayfa yenilense veya internet kesilse bile kaybolmaması için yalnızca bu tarayıcıda saklanır. Formu tamamladığınızda hemen, tamamlamazsanız 30 gün sonra siteyi ilk açtığınızda silinir.",
     "clear": "Verilerimi bu cihazdan sil",
     "cleared": "Bu cihazdaki tüm taslaklar ve dosyalar silindi.",
     "optOut": "Bu cihazda taslak kaydetme"
@@ -394,11 +394,6 @@
     "reload": "Yenile",
     "offlineTitle": "Çevrimdışısınız",
     "offlineBody": "Bu sayfa henüz cihazınıza kaydedilmedi. Bağlantınız geldiğinde tekrar deneyin; başladığınız form taslakları güvende."
-  },
-  "notFound": {
-    "title": "Sayfa bulunamadı",
-    "body": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
-    "home": "Lobiye dön"
   },
   "faqPage": {
     "title": "Sık sorulan sorular",
@@ -422,7 +417,7 @@
     "solutionTitle": "Çözüm yönü",
     "watchOutsTitle": "Dikkat edilecekler",
     "measurementTitle": "Ne zaman ölçüm gerekir?",
-    "measurementBody": "Yalıtım işinden önce ve sonra aynı noktalardan ölçüm alınarak sonuç karşılaştırılır. Çoğu yalıtım kararı için yerinde ölçüm yeterlidir. Resmî belge gereken durumlarda ölçüm, akredite ölçüm kuruluşlarıyla yapılır.",
+    "measurementBody": "Her projede ölçüm gerekmez. Sayısal bir hedef belirlenecekse ya da sonucun ölçümle doğrulanması sözleşmede yer alıyorsa ölçüm planlanır; öncesi ve sonrası aynı noktalarda karşılaştırılır. Resmî belge gerekiyorsa ölçümü, o kapsamda akredite bağımsız bir kuruluş yapar.",
     "approach": "Bu tür yapılarda proje bazlı hesapla ilerliyoruz.",
     "disclaimer": "Bunlar genel akustik ve yapı fiziği prensipleridir, belirli bir projenin hesabı yerine geçmez.",
     "exampleDiagram": "Örnek şema",
@@ -574,7 +569,7 @@
     "limit": "Sınırı",
     "principlesTitle": "Performans hedefini nasıl belirleriz?",
     "contractTitle": "Sözleşmede açıkça yazılanlar",
-    "contractBody": "Performans taahhüdü içeren işlerde aşağıdakiler uygulama başlamadan önce tanımlanır.",
+    "contractBody": "Performans hedefi tanımlanan işlerde aşağıdakiler uygulama başlamadan önce yazılı hâle getirilir.",
     "closingTitle": "İlk adım: problemi tanımlayalım",
     "closingBody": "Ön değerlendirme formu birkaç dakikanızı alır. Bağlayıcı bir teşhis ya da teklif değildir.",
     "systemsLink": "Teknik sistemlerin kesitlerini inceleyin"

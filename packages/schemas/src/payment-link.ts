@@ -50,7 +50,15 @@ export const PAYMENT_LINK_TRANSITIONS: Readonly<Record<PaymentLinkStatus, readon
 export const PAYMENT_LINK_INITIAL_STATUSES: readonly PaymentLinkStatus[] = ['draft', 'sent'];
 
 /** Fields frozen once a link has left `draft`: the customer may already have the link. */
-export const PAYMENT_LINK_LOCKED_FIELDS = ['provider', 'providerUrl', 'amount', 'currency'] as const;
+export const PAYMENT_LINK_LOCKED_FIELDS = [
+  'provider',
+  'providerUrl',
+  'amount',
+  'currency',
+  'quoteReference',
+  'lead',
+  'description',
+] as const;
 
 /** Positive amount with at most two decimals (Postgres numeric(12,2) would round silently). */
 export function paymentAmountIssue(amount: unknown): string | null {

@@ -54,6 +54,15 @@ export function encryptedText(
   ];
 }
 
+/** Staff notes: free text that may name the customer. Rows written before encryption stay readable. */
+export const encryptedTextarea = (name: string, label: { tr: string; en: string }): Field => ({
+  name,
+  type: 'textarea',
+  label,
+  admin: { description: { tr: 'Veritabanında şifreli saklanır (KVKK).', en: 'Stored encrypted (KVKK).' } },
+  hooks: { beforeChange: [encryptHook], afterRead: [decryptHook] },
+});
+
 type Sealed = { enc: string };
 const isSealed = (value: unknown): value is Sealed =>
   typeof value === 'object' && value !== null && isEncrypted((value as Sealed).enc);

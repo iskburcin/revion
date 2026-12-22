@@ -4,10 +4,11 @@ import {
   buildSubmission,
   createReference,
   LeadValidationError,
-  OutboxLeadService,
+  OnDeviceLeadService,
   SpamDetectedError,
 } from '@/lib/leads/lead-service';
 import { openZarfDb } from '@/lib/offline/db';
+import { IndexedDbDraftStore } from '@/lib/offline/draft-store';
 
 const form = getContent().getForm('building-v1');
 const validAnswers = {
@@ -52,27 +53,26 @@ describe('buildSubmission', () => {
   });
 });
 
-describe('OutboxLeadService', () => {
-  it('queues the lead and removes the draft in one transaction', async () => {
-    const dbPromise = openZarfDb('zarf-lead-test');
-    const db = await dbPromise;
+describe('OnDeviceLeadService (no API: nothing is transmitted or kept)', () => {
+  it('returns a reference, removes the draft and stores nothing of the submitted lead', async () => {
+    const db = await openZarfDb('zarf-lead-test');
     await db.put('drafts', { formId: form.id, door: 'building', stepIndex: 0, answers: {}, schemaVersion: 1, updatedAt: '', expiresAt: '2999-01-01' });
+    const drafts = new IndexedDbDraftStore(async () => db);
 
-    const service = new OutboxLeadService(() => dbPromise, () => new Date('2026-11-27T10:00:00Z'));
+    const service = new OnDeviceLeadService(() => drafts, () => new Date('2026-11-27T10:00:00Z'));
     const result = await service.submit(input(validAnswers));
 
     expect(result.status).toBe('queued');
     expect(result.reference).toMatch(/^ZA-261127-/);
-    const outbox = await db.getAll('outbox');
-    expect(outbox).toHaveLength(1);
-    expect(outbox[0]).toMatchObject({ reference: result.reference, fileKeys: [file.key], attempts: 0 });
     expect(await db.get('drafts', form.id)).toBeUndefined();
+    // KVKK (Z9): also with "do not save drafts" chosen, no copy may appear in the browser.
+    expect(await db.count('outbox')).toBe(0);
   });
 
-  it('does not queue invalid leads', async () => {
-    const dbPromise = openZarfDb('zarf-lead-test-2');
-    const service = new OutboxLeadService(() => dbPromise);
+  it('keeps the draft when the lead is invalid', async () => {
+    const removed: string[] = [];
+    const service = new OnDeviceLeadService(() => ({ remove: async (id: string) => void removed.push(id) }));
     await expect(service.submit(input({}))).rejects.toBeInstanceOf(LeadValidationError);
-    expect(await (await dbPromise).count('outbox')).toBe(0);
+    expect(removed).toEqual([]);
   });
 });

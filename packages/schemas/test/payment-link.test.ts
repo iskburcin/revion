@@ -59,6 +59,8 @@ describe('payment links (Z7, ADR-0024)', () => {
 describe('legal TODO notes (Z7)', () => {
   it('blocks approval while any TODO note remains, not only TODO(hukuk)', () => {
     expect(hasLegalTodo('Metin <!-- TODO(abi): VKN -->')).toBe(true);
+    expect(hasLegalTodo('Metin <!-- Sapma: sahip metni -->')).toBe(true);
+    expect(hasLegalTodo('<!-- if:email -->x<!-- /if:email -->')).toBe(false);
     const page = {
       slug: 'kvkk',
       kind: 'legal',

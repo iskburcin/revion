@@ -199,6 +199,13 @@ describe('summarizeLeadAnswers', () => {
     expect(text).toContain('Footsteps');
   });
 
+  it.each(['Bursa 0532 123 45 67', 'Karacabey ayse@example.com', 'Atatürk Cd. No:5', 'www.example.com', 'Bursa ٠٥٣٢'])(
+    'leaves out a city that looks like contact details (%s)',
+    (city) => {
+      expect(summarizeLeadAnswers(form, { city }, 'tr')).toEqual([]);
+    },
+  );
+
   it('skips empty answers', () => {
     expect(summarizeLeadAnswers(form, { city: '  ' }, 'tr')).toEqual([]);
   });

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { buildCsp, connectOrigins } from '../scripts/postbuild.mjs';
 import { getContent } from '@/lib/content/static-repository';
 import { HttpLeadService, LeadApiError } from '@/lib/leads/http-lead-service';
-import { LeadValidationError, OutboxLeadService } from '@/lib/leads/lead-service';
+import { LeadValidationError, OnDeviceLeadService } from '@/lib/leads/lead-service';
 import { createLeadService } from '@/lib/services';
 
 const form = getContent().getForm('building-v1');
@@ -100,8 +100,8 @@ describe('HttpLeadService', () => {
 });
 
 describe('composition', () => {
-  it('uses the outbox without an API URL and HTTP with one', () => {
-    expect(createLeadService({})).toBeInstanceOf(OutboxLeadService);
+  it('keeps the lead on the device without an API URL and HTTP with one', () => {
+    expect(createLeadService({})).toBeInstanceOf(OnDeviceLeadService);
     expect(createLeadService({ NEXT_PUBLIC_API_URL: 'https://api.zarf.test/', NEXT_PUBLIC_UPLOAD_ORIGINS: 'https://files.zarf.test' })).toBeInstanceOf(HttpLeadService);
   });
 

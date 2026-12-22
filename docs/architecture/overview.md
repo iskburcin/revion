@@ -8,7 +8,7 @@
                     │   └─ client components                                                                 │
                     │        LeadStepper ─▶ useLeadForm ─┬─▶ DraftStore      (IndexedDB | memory)            │
                     │                                    ├─▶ StorageProvider (IndexedDB | memory | S3 presign)│
-                    │                                    └─▶ LeadService     (Outbox | HTTP in phase 2)      │
+                    │                                    └─▶ LeadService     (on device | HTTP w/ API)       │
                     │   services.ts = client composition root (the only place choosing adapters)             │
                     │   public/sw.js = service worker (precache + offline fallback)                           │
                     └────────────────────────────────────────────────────────────────────────────────────────┘

@@ -2,17 +2,16 @@
 
 import { InMemoryStorageProvider, type StorageProvider } from '@zarf/storage';
 import { HttpLeadService } from './leads/http-lead-service';
-import { buildSubmission, createReference, OutboxLeadService, type LeadService } from './leads/lead-service';
+import { buildSubmission, createReference, OnDeviceLeadService, type LeadService } from './leads/lead-service';
 import { createAppLogger } from './logger';
 import { getDb, isIndexedDbAvailable } from './offline/db';
-import { currentPolicy } from './offline/persistence-policy';
 import { IndexedDbDraftStore, MemoryDraftStore, type DraftStore } from './offline/draft-store';
 import { IndexedDbStorageProvider } from './offline/indexeddb-storage-provider';
 
 /**
  * Client-side composition root: the only place that picks concrete adapters.
  * With NEXT_PUBLIC_API_URL (local dev / production with backend) leads go to the
- * API; without it (GitHub Pages preview) they are queued in the local outbox.
+ * API; without it (GitHub Pages) the visitor gets a summary to send on WhatsApp.
  */
 export interface ClientServices {
   readonly drafts: DraftStore;
@@ -47,10 +46,11 @@ export function getClientServices(): ClientServices {
     services = memoryServices();
     return services;
   }
+  const drafts = new IndexedDbDraftStore(getDb);
   services = {
-    drafts: new IndexedDbDraftStore(getDb),
+    drafts,
     files: new IndexedDbStorageProvider(getDb),
-    leads: createLeadService(),
+    leads: createLeadService(undefined, drafts),
     persistent: true,
   };
   return services;
@@ -60,9 +60,9 @@ export function getClientServices(): ClientServices {
 export function createLeadService(env: Record<string, string | undefined> = {
   NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   NEXT_PUBLIC_UPLOAD_ORIGINS: process.env.NEXT_PUBLIC_UPLOAD_ORIGINS,
-}): LeadService {
+}, drafts: Pick<DraftStore, 'remove'> = new IndexedDbDraftStore(getDb)): LeadService {
   const apiBaseUrl = env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '');
-  if (!apiBaseUrl) return new OutboxLeadService(getDb, () => new Date(), currentPolicy);
+  if (!apiBaseUrl) return new OnDeviceLeadService(() => drafts);
   const allowedUploadOrigins = (env.NEXT_PUBLIC_UPLOAD_ORIGINS ?? '').split(',').map((o) => o.trim()).filter(Boolean);
   log.info('lead api enabled');
   return new HttpLeadService({ apiBaseUrl, allowedUploadOrigins });

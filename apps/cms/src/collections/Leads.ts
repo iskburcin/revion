@@ -1,9 +1,10 @@
 import type { CollectionConfig } from 'payload';
 import { canReadLeads, canUpdateLeads, hasRole, nobody } from '../access/roles';
 import { doorSelect } from '../fields/common';
-import { encryptedJson, encryptedText } from '../fields/encrypted';
+import { encryptedJson, encryptedText, encryptedTextarea } from '../fields/encrypted';
 import { auditAfterChange, auditAfterDelete, auditLeadList, auditLeadRead } from '../hooks/audit';
 import { deleteLeadFiles } from '../hooks/storage-cleanup';
+import { leadRetentionHook } from '../lib/lead-retention';
 
 /** KVKK evidence & provenance: set once by the intake service, never editable via API. */
 const immutable = { update: () => false };
@@ -31,6 +32,7 @@ export const Leads: CollectionConfig = {
     delete: ({ req }) => hasRole(req.user as never, 'owner'),
   },
   hooks: {
+    beforeChange: [leadRetentionHook],
     afterChange: [auditAfterChange],
     afterRead: [auditLeadRead],
     afterOperation: [auditLeadList],
@@ -93,7 +95,7 @@ export const Leads: CollectionConfig = {
         },
       ],
     },
-    { name: 'notes', type: 'textarea', label: { tr: 'İç notlar', en: 'Internal notes' } },
+    encryptedTextarea('notes', { tr: 'İç notlar', en: 'Internal notes' }),
     {
       type: 'collapsible',
       label: { tr: 'Teknik', en: 'Technical' },

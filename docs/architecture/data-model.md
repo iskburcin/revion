@@ -56,9 +56,8 @@ enforced separately and do not need to fit in IndexedDB.)
 - **Purge sweep** runs on app start and on `visibilitychange → visible` (max once per hour): delete `drafts` with
   `expiresAt < now` via the `expiresAt` index, then delete `draftFiles` whose `formId` has no draft **and** is not
   referenced by any `outbox.files[].draftFileId` (orphan sweep). One readwrite transaction per draft.
-- **Submit**: in a single transaction — add `outbox` row, delete the `drafts` row; `draftFiles` stay (referenced).
-- **Outbox retention**: phase 1 (demo, nothing leaves the device) — deleted 30 days after `createdAt`. Phase 2 — deleted
-  together with its `draftFiles` as soon as the API acknowledges the lead and its uploads.
+- **Submit** (ADR-0028): the `drafts` row and the draft files are deleted; the submitted lead is **not** stored in the browser. The `outbox` description above is kept for old rows only.
+- **Outbox retention**: none. Rows left by older versions are deleted on the next page load, together with due drafts (`sweepLocalData()`, run from `ServiceWorkerManager` on every page).
 - **"Clear my data"** (KVKK, on form + privacy page): deletes all three stores in one transaction, no confirmation-free path.
 - Data at rest is **not encrypted** on device (key would live beside it); the privacy page states this and the 30-day expiry.
 
@@ -139,7 +138,8 @@ DB **and** object storage; backups age out per §4 (documented in the privacy no
 | Data | Retention (default) | Purge mechanism |
 |---|---|---|
 | Browser draft + draft files (IndexedDB) | 30 days after last edit | client purge sweep; "clear my data" |
-| Phase-1 outbox (device only) | 30 days | client purge sweep |
+| `outbox` rows written before ADR-0028 (device only) | 0 — deleted on the next page load | `sweepLocalData()`; nothing writes this store any more |
+| Lead with a payment link in `sent` / `paid` | not purged (contract record) | skipped by the job (`leadIdsWithPayments`, ADR-0028) |
 | Lead, status `lost` / `spam` / never contacted | 6 months after `closed_at` (spam: 30 days) | nightly job: `DELETE FROM leads WHERE purge_after < now()` (cascades answers, files, history) |
 | Lead, status `won` | 2 years after `closed_at`; longer only if invoicing law requires (then move to accounting system) | same job; `purge_after` set on status change |
 | Lead files (objects) | same as parent lead; `infected` files deleted immediately | job deletes object first, then row; bucket lifecycle rule as safety net (max age 2y + 30d) |

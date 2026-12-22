@@ -6,7 +6,7 @@
  */
 import type { LegalPageSlug } from '@zarf/schemas';
 
-const prevails = `<!-- TODO(abi Z-S9): full English translation after the lawyer approves the Turkish text. -->
+const prevails = `<!-- TODO(abi) N63 -->
 *This is a short English summary. The full text is available in Turkish (use the language switcher), and the Turkish text prevails.*`;
 
 export const legalBodiesEn: Record<LegalPageSlug, string> = {
@@ -26,21 +26,21 @@ ${prevails}`,
 
   iletisim: `Tell us briefly about your project or the noise or vibration problem; we will agree on a sensible first step together.
 
-## Pre-assessment
-The online form takes three short steps. A pre-assessment is for information only: it is not a diagnosis, a quotation or a performance commitment.
+## Preliminary assessment
+The online form takes three short steps. A preliminary assessment is for information only: it is not a diagnosis, a quotation or a performance commitment.
 
 ## Service area
 Based in Karacabey / Bursa; site work in Bursa and the Marmara region, and we can also take on large industrial projects across Türkiye.
 
 ## Map and privacy
-The Google map loads only when you press the load button; Google may then set its own cookies. WhatsApp is optional: messages go through WhatsApp (Meta). See the [KVKK notice](/kvkk/), the [privacy policy](/gizlilik/) and the [cookie policy](/cerez-politikasi/).
+The Google map loads only when you press "Show map"; Google may then set its own cookies. WhatsApp is optional: messages go through WhatsApp (Meta). See the [KVKK notice](/kvkk/), the [privacy policy](/gizlilik/) and the [cookie policy](/cerez-politikasi/).
 
 ${prevails}`,
 
-  'hizmet-ve-odeme-sureci': `We do not publish fixed per-square-metre prices: every building is different, so we quote in writing after we understand the job.
+  'hizmet-ve-odeme-sureci': `We do not publish fixed per-square-metre prices: every building is different, so we send a written quotation after we understand the job.
 
 ## Steps
-1. Pre-assessment and, if needed, a site survey.
+1. Preliminary assessment and, if needed, a site survey. Survey and travel terms are shared in writing beforehand.
 2. Written quotation: scope, total price including taxes, payment plan, timing and assumptions.
 3. Consumers receive the pre-contract information form and the distance service contract before they confirm.
 4. Payment by bank transfer or by a personal "Linkle Ödeme" payment link that opens the licensed payment institution's own page.
@@ -53,7 +53,7 @@ Single or instalment payments may be available; terms depend on the payment inst
 <!-- /if:installments -->
 
 <!-- if:paymentBadges -->
-Card payments are taken on the payment institution's SSL-encrypted page. Accepted cards: Visa, Mastercard, Troy. <!-- TODO(abi): card list approved by the provider -->
+Card payments are taken on the payment institution's SSL-encrypted page. Accepted cards: Visa, Mastercard, Troy. <!-- TODO(abi) N64 -->
 <!-- /if:paymentBadges -->
 
 ${prevails}`,
@@ -77,15 +77,15 @@ ${prevails}`,
 
   kvkk: `This privacy notice is given under the Turkish Personal Data Protection Law (KVKK) art. 10. The data controller is {{legalName}}, {{address}}.
 
-We process identity, contact, project, image and audio, transaction, payment status and security data to handle your request, prepare quotations, perform contracts, meet legal obligations and keep the site secure. **We do not process card details.** Form and customer records are stored on servers in Türkiye. If you choose WhatsApp or load the map, data may be processed abroad by Meta or Google. You can exercise your rights under KVKK art. 11 by contacting us.
+We process identity, contact, project, image and audio, transaction, payment status and security data to handle your request, prepare quotations, perform contracts, meet legal obligations and keep the site secure. **We do not process card details.** <!-- if:leadApi -->Form and customer records are stored on servers in Türkiye.<!-- /if:leadApi --><!-- if:deviceOnly -->In this version of the site, form answers stay on your own device and are not sent to our server.<!-- /if:deviceOnly --> The site is hosted on GitHub Pages (GitHub, Inc., USA), which may log visitor IP addresses. If you choose WhatsApp or load the map, data may be processed abroad by Meta or Google. You can exercise your rights under KVKK art. 11 by contacting us.
 
 ${prevails}`,
 
-  gizlilik: `Browsing this site requires no personal data, and there are no ads, tracking pixels or third-party analytics. The hosting provider may keep technical access logs (IP address, time, page). Form submissions are stored on servers in Türkiye; drafts of an unfinished form stay only in your browser for up to 30 days and can be deleted with "Delete my data". Payments are made on the licensed payment institution's own page; we never see your card details, and we never ask for them by phone, e-mail or WhatsApp.
+  gizlilik: `Browsing this site requires no personal data, and there are no ads, tracking pixels or third-party analytics. The site is hosted on GitHub Pages (GitHub, Inc., USA), which may keep technical access logs (IP address, time, page). <!-- if:leadApi -->Form submissions are stored on servers in Türkiye.<!-- /if:leadApi --><!-- if:deviceOnly -->In this version, form answers and files are not sent to our server; your request reaches us only if you send the summary on WhatsApp or call us.<!-- /if:deviceOnly --> Drafts of an unfinished form stay only in your browser for up to 30 days and can be deleted with "Delete my data from this device" on the [KVKK page](/kvkk/). Payments are made on the licensed payment institution's own page; we never see your card details, and we never ask for them by phone, e-mail or WhatsApp.
 
 ${prevails}`,
 
-  'cerez-politikasi': `The site uses no advertising or tracking cookies. It keeps only what it needs to work: your draft-saving preference (localStorage), unfinished form drafts for up to 30 days (IndexedDB) and an offline cache of site files. External content such as Google Maps loads only when you choose to load it.
+  'cerez-politikasi': `The site sets no cookies and does no advertising or tracking. It keeps only what it needs to work: your draft-saving and light/dark preferences (localStorage), unfinished form drafts for up to 30 days (IndexedDB) and an offline cache of site files. External content such as Google Maps loads only when you choose to load it.
 
 ${prevails}`,
 };

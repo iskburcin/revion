@@ -2,6 +2,12 @@ import type { FormDefinition } from './form-definition';
 import { localize, type Locale } from './i18n';
 import { isFieldVisible, isOptionVisible } from './lead';
 
+/**
+ * Digits, "@" or a link in a short text answer (city / district) mean a phone number, an e-mail or
+ * a street address was typed there: the line is left out, so it never reaches the WhatsApp URL.
+ */
+const CONTACT_LIKE = /[\p{Nd}@]|https?:|www\./iu;
+
 /** One line of the answer summary ("Mekân veya tesis türü: Konut"). */
 export interface LeadSummaryLine {
   readonly fieldId: string;
@@ -16,7 +22,7 @@ export interface LeadSummaryLine {
  * Never included: personal-data fields (`pii`: name, phone, e-mail, free text, files),
  * consent, hidden fields and options that are no longer offered. What is left are
  * content keys rendered as their labels, numbers with their unit and short non-PII
- * text (city / district).
+ * text (city / district) unless it looks like contact details.
  */
 export function summarizeLeadAnswers(
   form: FormDefinition,
@@ -44,7 +50,7 @@ export function summarizeLeadAnswers(
         break;
       }
       case 'text':
-        value = typeof raw === 'string' && raw.trim() !== '' ? raw.trim().slice(0, field.maxLength) : null;
+        value = typeof raw === 'string' && raw.trim() !== '' && !CONTACT_LIKE.test(raw) ? raw.trim().slice(0, field.maxLength) : null;
         break;
       // textarea, contact, files and consent never go into the summary.
       default:

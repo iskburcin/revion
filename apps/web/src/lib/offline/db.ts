@@ -100,6 +100,27 @@ export async function purgeStaleLocalData(db: IDBPDatabase<ZarfDB>, now: Date, t
   return removed;
 }
 
+/**
+ * App-wide retention sweep (data-model.md §1.3), run once per page load from the service-worker
+ * manager. Submitted copies are no longer written (ADR-0028), so any left from an older version go
+ * at once; drafts and files go when they are due. Skips browsers that never opened the database.
+ */
+export async function sweepLocalData(now: Date, ttlDays: number, name: string = DB_NAME): Promise<void> {
+  if (!isIndexedDbAvailable()) return;
+  try {
+    const known = await indexedDB.databases?.();
+    if (known && !known.some((d) => d.name === name)) return;
+    const db = name === DB_NAME ? await getDb() : await openZarfDb(name);
+    await db.clear('outbox');
+    const due = now.toISOString();
+    const expired = (await db.getAll('drafts')).filter((d) => d.expiresAt <= due).map((d) => d.formId);
+    await Promise.all(expired.map((id) => db.delete('drafts', id)));
+    await purgeStaleLocalData(db, now, ttlDays);
+  } catch (err) {
+    log.warn('local data sweep failed', { err });
+  }
+}
+
 /** "Verilerimi sil": wipes every locally stored draft, file and queued submission. */
 export async function clearAllLocalData(db?: IDBPDatabase<ZarfDB>): Promise<void> {
   const database = db ?? (await getDb());

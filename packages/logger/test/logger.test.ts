@@ -127,6 +127,16 @@ describe('helpers', () => {
     );
   });
 
+  it('serializeError keeps personal data out of the message and the stack', () => {
+    const err = new Error('Failed query: insert into "leads" values ($1, $2)\nparams: Ayşe Yılmaz,0532 123 45 67');
+    const out = JSON.stringify(serializeError(err));
+    expect(out).toContain('Failed query');
+    expect(out).toContain('logger.test');
+    expect(out).not.toMatch(/Ayşe|0532/);
+    const other = serializeError(new Error('no user ayse@example.com'));
+    expect(JSON.stringify(other)).not.toContain('ayse@example.com');
+  });
+
   it('serializeError handles non-errors', () => {
     expect(serializeError('nope')).toEqual({ name: 'NonError', message: 'nope' });
   });

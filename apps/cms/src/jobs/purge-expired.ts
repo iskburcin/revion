@@ -1,4 +1,5 @@
 import type { TaskConfig } from 'payload';
+import { leadIdsWithPayments } from '../lib/lead-retention';
 import { createCmsLogger } from '../lib/logger';
 
 const log = createCmsLogger('jobs/purge');
@@ -7,6 +8,7 @@ const UNCLAIMED_TTL_MS = 24 * 60 * 60 * 1000;
 /**
  * Daily retention job (data-model.md §3):
  *  - leads past `purgeAfter` are deleted (their files + objects via hooks),
+ *    except leads with a sent or paid payment link (contract record),
  *  - uploads never attached to a lead are deleted after 24 h,
  *  - pending invites whose link expired are marked `expired` (ADR-0009).
  */
@@ -19,9 +21,15 @@ export const purgeExpiredTask: TaskConfig<{
   schedule: [{ cron: '0 3 * * *', queue: 'default' }],
   handler: async ({ req }) => {
     const now = new Date();
+    const keep = await leadIdsWithPayments(req.payload, req);
     const leads = await req.payload.delete({
       collection: 'leads',
-      where: { purgeAfter: { less_than: now.toISOString() } },
+      where: {
+        and: [
+          { purgeAfter: { less_than: now.toISOString() } },
+          ...(keep.length ? [{ id: { not_in: keep } }] : []),
+        ],
+      },
       overrideAccess: true,
       req,
     });

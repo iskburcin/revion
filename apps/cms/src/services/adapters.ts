@@ -12,6 +12,7 @@ import type { FileKindId } from '@zarf/storage';
 import type { Env } from '../env';
 import { withContentConditions } from '../forms/content-conditions';
 import type { LeadStore, NewLead } from './lead-intake';
+import { purgeAfterFor } from '../lib/lead-retention';
 import type { LeadNotifier } from './lead-notifier';
 import {
   inviteEmail,
@@ -22,9 +23,6 @@ import {
 import { MAX_PENDING_PER_DRAFT, type ObjectStorage, type UploadRecord, type UploadStore } from './uploads';
 
 /** Adapters binding the service ports to Payload (Postgres) and S3 (MinIO). */
-
-/** New and lost leads: 6 months (client answer v1 Q46, 2026-12-11; lawyer to confirm). Won leads get 2 years when the status changes (M6). */
-const LEAD_RETENTION_DAYS = 180;
 
 export class PayloadLeadStore implements LeadStore {
   constructor(private readonly payload: Payload) {}
@@ -52,7 +50,7 @@ export class PayloadLeadStore implements LeadStore {
   }
 
   async createLead(lead: NewLead) {
-    const purgeAfter = new Date(Date.now() + LEAD_RETENTION_DAYS * 86_400_000).toISOString();
+    const purgeAfter = purgeAfterFor('new', new Date());
     // Lock BEFORE storing: a failure here means no lead was stored, so the visitor's retry is safe.
     await this.lockForm(lead.formDefinition);
     const doc = await this.payload.create({

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { formDefinitionSchema } from '@zarf/schemas';
 import { getContent } from '@/lib/content/static-repository';
-import { clearAllLocalData, openZarfDb } from '@/lib/offline/db';
+import { clearAllLocalData, openZarfDb, sweepLocalData } from '@/lib/offline/db';
 import {
   createDraftRecord,
   IndexedDbDraftStore,
@@ -165,5 +165,26 @@ describe('IndexedDbStorageProvider', () => {
 
     await clearAllLocalData(await db());
     expect(await files.list('g')).toEqual([]);
+  });
+});
+
+describe('app-wide retention sweep (every page load)', () => {
+  const now = new Date('2026-12-22T10:00:00Z');
+  const draft = (formId: string, expiresAt: string) => ({ formId, door: 'building', stepIndex: 0, answers: {}, schemaVersion: 1, updatedAt: '', expiresAt });
+
+  it('deletes due drafts and copies of submitted leads, keeps live drafts', async () => {
+    const name = 'zarf-sweep-test';
+    const db = await openZarfDb(name);
+    await db.put('drafts', draft('old', '2026-12-21T10:00:00.000Z'));
+    await db.put('drafts', draft('live', '2027-01-10T10:00:00.000Z'));
+    await db.put('outbox', { id: '1', reference: 'ZA-1', payload: {} as never, fileKeys: [], createdAt: now.toISOString(), attempts: 0 });
+    await sweepLocalData(now, 30, name);
+    expect(await db.getAllKeys('drafts')).toEqual(['live']);
+    expect(await db.count('outbox')).toBe(0);
+  });
+
+  it('does not create a database for visitors who never used a form', async () => {
+    await sweepLocalData(now, 30, 'zarf-never-opened');
+    expect((await indexedDB.databases()).map((d) => d.name)).not.toContain('zarf-never-opened');
   });
 });

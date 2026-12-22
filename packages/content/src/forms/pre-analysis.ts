@@ -148,7 +148,7 @@ function contactStep(policyId: string) {
         // started has its own legal basis (KVKK art. 5/2-c); see ADR-0023.
         label: t(
           'KVKK Aydınlatma Metni’ni okudum ve anladım; bilgilerimin ön değerlendirme talebimin yanıtlanması için işleneceğini biliyorum.',
-          'I have read and understood the privacy notice (KVKK) and know that my details will be processed to answer my pre-assessment request.',
+          'I have read and understood the privacy notice (KVKK) and know that my details will be processed to answer my preliminary assessment request.',
         ),
         documentHref: '/kvkk',
         required: true,

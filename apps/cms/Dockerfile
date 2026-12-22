@@ -16,6 +16,7 @@ RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
     pnpm install --offline --frozen-lockfile --filter "@zarf/cms..."
 # Build-time placeholders only (this stage is discarded); real secrets come from the runtime env.
 ENV NEXT_TELEMETRY_DISABLED=1 \
+    TRUSTED_PROXY_HOPS=0 \
     PAYLOAD_SECRET=build-time-placeholder-secret-not-used-at-runtime \
     DATABASE_URL=postgres://build:build@localhost:5432/build \
     S3_ACCESS_KEY=build S3_SECRET_KEY=build-placeholder \

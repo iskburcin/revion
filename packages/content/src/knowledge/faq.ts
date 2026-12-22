@@ -126,7 +126,7 @@ export const siteFaqs: SiteFaq[] = [
     question: t('Ses yalıtımı fiyatları neden projeye göre değişir?', 'Why do sound insulation prices vary from project to project?'),
     answer: t(
       'Aynı metrekare için gereken sistem; sesin türüne, hedefe, yapı tipine, mevcut detaylara ve uygulama koşullarına göre farklılaşır. İletim yolları incelenmeden verilen birim fiyat, eksik ya da gereksiz iş içerebilir. Bu nedenle teklif, kapsam netleştikten sonra hazırlanır.',
-      'For the same area, the system needed differs with the type of sound, the target, the building type, the existing details and the working conditions. A unit price given without examining the transmission paths may include too little or unnecessary work. That is why the quote is prepared once the scope is clear.',
+      'For the same area, the system needed differs with the type of sound, the target, the building type, the existing details and the working conditions. A unit price given without examining the transmission paths may include too little or unnecessary work. That is why the quotation is prepared once the scope is clear.',
     ),
   },
   {

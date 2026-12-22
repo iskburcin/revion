@@ -6,7 +6,7 @@ import { z } from 'zod';
  */
 // Dev defaults apply ONLY when NODE_ENV is explicitly development/test (unset = strict).
 const isProd = !['development', 'test'].includes(process.env.NODE_ENV ?? '');
-const devDefault = <T extends z.ZodType>(schema: T, value: string) => (isProd ? schema : schema.default(value as never));
+const devDefault = <T extends z.ZodType>(schema: T, value: string | number) => (isProd ? schema : schema.default(value as never));
 
 const hex32 = z.string().regex(/^[0-9a-f]{64}$/i, 'must be 32 bytes as 64 hex chars');
 
@@ -41,8 +41,9 @@ export const envSchema = z.object({
   CLAMAV_PORT: z.coerce.number().int().default(3310),
 
   RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(10),
-  /** Number of reverse proxies in front of the API that append to X-Forwarded-For (prod: 1). */
-  TRUSTED_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
+  /** Number of reverse proxies in front of the API that append to X-Forwarded-For (prod: 1). Required in
+   *  production: with 0 behind a proxy, all visitors share one rate-limit bucket. */
+  TRUSTED_PROXY_HOPS: devDefault(z.coerce.number().int().min(0).max(5), 0),
 });
 
 export type Env = z.infer<typeof envSchema>;

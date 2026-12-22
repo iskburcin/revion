@@ -370,7 +370,7 @@ const doorList: DoorInput[] = [
     process: [
       { title: step.assess, body: t('Binayı ya da projeyi inceler, sesin türünü ve yolunu gerektiğinde yerinde belirleriz.', 'We review the building or the drawings and identify the type and path of the noise, on site where needed.') },
       { title: step.design, body: t('Taşıyıcı sisteme ve oda ölçülerine uygun katmanları, gereken en az kalınlıkla seçeriz.', 'We choose layers for the structural system and room size, with the least thickness needed.') },
-      { title: step.install, body: t('Eşyalarınızı ya da iş programınızı gözeterek, planlanan günlerde temiz çalışırız.', 'We work cleanly on the planned days, around your belongings or your programme.') },
+      { title: step.install, body: t('Uygulamayı eşyalarınızı ya da iş programınızı gözeterek planlarız.', 'We plan the installation around your belongings or your programme.') },
       { title: step.verify, body: t('Kritik detayları üstü kapanmadan kontrol eder, kapsamda varsa sonucu ölçümle değerlendiririz.', 'We check critical details before they are covered and assess the result by measurement where it is in scope.') },
     ],
     promise: standardPromise,
@@ -499,7 +499,7 @@ const doorList: DoorInput[] = [
       {
         id: 'room-acoustics',
         icon: 'audio-waveform',
-        title: t('Mekân akustiği', 'Room acoustics'),
+        title: t('Hacim akustiği', 'Room acoustics'),
         summary: t('Yankı kontrolü ve konuşma anlaşılırlığı için emici ve dağıtıcı yüzeyler.', 'Absorbent and diffusing surfaces for reverberation control and speech clarity.'),
         detail: t(
           'Yankı, yalıtımla değil emici yüzeylerle azaltılır. Akustik sünger gibi malzemeler oda içi yansımayı kontrol eder; komşuya karşı ses yalıtımı yerine geçmez.',

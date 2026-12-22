@@ -37,6 +37,8 @@ export function legalBodyContext(
   site: SiteConfig,
   flags: Pick<ContentFlagReader, 'paymentBadges' | 'installments'>,
   locale: Locale,
+  /** True when forms are sent to the API; otherwise answers stay on the visitor's device. */
+  leadApi: boolean = Boolean(process.env.NEXT_PUBLIC_API_URL),
 ): LegalBodyContext {
   const { company, contact } = site;
   return {
@@ -46,6 +48,8 @@ export function legalBodyContext(
       email: Boolean(contact.email),
       domain: Boolean(company.domain),
       vkn: Boolean(company.taxNumber),
+      leadApi,
+      deviceOnly: !leadApi,
     },
     tokens: {
       legalName: site.legalName,

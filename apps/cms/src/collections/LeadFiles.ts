@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload';
 import { canReadLeads, hasRole, nobody } from '../access/roles';
-import { auditAfterDelete } from '../hooks/audit';
+import { auditAfterDelete, auditList, auditRead } from '../hooks/audit';
 import { deleteFileObject } from '../hooks/storage-cleanup';
 
 /**
@@ -28,7 +28,7 @@ export const LeadFiles: CollectionConfig = {
     update: nobody,
     delete: ({ req }) => hasRole(req.user as never, 'owner'),
   },
-  hooks: { afterDelete: [deleteFileObject, auditAfterDelete] },
+  hooks: { afterRead: [auditRead], afterOperation: [auditList], afterDelete: [deleteFileObject, auditAfterDelete] },
   fields: [
     { name: 'lead', type: 'relationship', relationTo: 'leads', index: true },
     { name: 'draftId', type: 'text', index: true, admin: { readOnly: true } },

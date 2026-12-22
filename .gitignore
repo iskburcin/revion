@@ -26,3 +26,7 @@ docs/private/
 
 # Local throwaway scripts
 .tmp/
+
+# Client originals (briefs, contracts, quotes): private, kept only on the owner's machine.
+docs/*.docx
+docs/*.pdf

@@ -58,7 +58,7 @@ Malzemenin yangına tepki sınıfı, özellikle halka açık mekânlarda, seçim
 | Tipik malzeme | Sünger, mineral yün panel, kumaş kaplı yutucu | Ağır levha, ayrık karkas, dolgu ve sızdırmazlık |
 | Tek başına komşu sesinde | Belirgin etki beklenmez | Doğru yola uygulandığında azalma sağlayabilir |
 
-Oda akustiği ve kutu içinde kutu sistemleri için [Ticari ve Özel Mekân Akustiği](/ticari-ozel-mekan/), komşu sesi için [Yapı Akustiği ve Ses Yalıtımı](/yapi-akustigi/) sayfasından devam edebilirsiniz.`,
+Hacim akustiği ve oda içinde oda (box-in-box) sistemleri için [Ticari ve Özel Mekân Akustiği](/ticari-ozel-mekan/), komşu sesi için [Yapı Akustiği ve Ses Yalıtımı](/yapi-akustigi/) sayfasından devam edebilirsiniz.`,
   },
   en: {
     title: 'What is the difference between acoustic foam and sound insulation?',

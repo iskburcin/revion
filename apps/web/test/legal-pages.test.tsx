@@ -138,6 +138,30 @@ describe('legal bodies: fail-closed resolver', () => {
     expect(resolveLegalBody(contract, legalBodyContext(fullSite, flagsOff, 'tr'))).toContain('Karacabey V.D. / 1234567890');
   });
 
+  it('describes where form data really goes: device only without an API, server with one (Z9)', () => {
+    for (const slug of ['kvkk', 'gizlilik'] as const) {
+      for (const locale of LOCALES) {
+        const body = localize(content.getLegalPage(slug)!.body, locale);
+        const device = resolveLegalBody(body, legalBodyContext(site, flagsOff, locale, false));
+        const server = resolveLegalBody(body, legalBodyContext(site, flagsOff, locale, true));
+        expect(device, `${slug} ${locale}`).not.toMatch(/Türkiye'deki\*{0,2} sunucu|stored on servers in Türkiye|veritabanında şifre|dosya taraması/);
+        expect(device, `${slug} ${locale}`).toMatch(/sunucumuza \**gönderilmez|not sent to our server/);
+        expect(server, `${slug} ${locale}`).toMatch(/Türkiye'deki\*{0,2} sunucu|servers in Türkiye/);
+        expect(server, `${slug} ${locale}`).not.toMatch(/sunucumuza \**gönderilmez|not sent to our server/);
+        expect(device).toContain('GitHub, Inc.');
+      }
+    }
+  });
+
+  it('keeps legal notes out of the public repo: only `if:` markers and numbered TODO markers (ADR-0028)', () => {
+    for (const page of content.listLegalPages()) {
+      for (const locale of LOCALES) {
+        for (const [comment] of localize(page.body, locale).matchAll(/<!--[\s\S]*?-->/g))
+          expect(comment, page.slug).toMatch(/^<!-- (\/?if:[A-Za-z]+|TODO\((abi|hukuk|dev)(\/(abi|hukuk|dev))?\) N\d{2}) -->$/);
+      }
+    }
+  });
+
   const ctx = legalBodyContext(site, flagsOff, 'tr');
   it.each([
     ['an unknown flag', '<!-- if:turkak -->x<!-- /if:turkak -->', /unknown legal-body flag/],

@@ -19,7 +19,7 @@
   - **Content:** content integrity (every door has a form, every guide link resolves).
   - **KVKK:** every `pii` field is redacted by the logger.
   - **Offline storage:** persistence policy, draft strip/sanitise/restore/expiry/version drop, the IndexedDB stores, local file storage, "clear my data".
-  - **Leads:** lead validation and the outbox transaction.
+  - **Leads:** lead validation, and that a submitted lead leaves nothing in the browser.
   - **Markdown:** safe rendering, with no HTML and no `javascript:` links.
   - **Postbuild:** CSP hashing and injection, the precache manifest, segment flattening.
   - **Stepper:** validation, focus management, guides, draft restore after a remount, full submit.

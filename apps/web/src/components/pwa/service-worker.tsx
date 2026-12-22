@@ -4,7 +4,9 @@ import { RefreshCw, WifiOff } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { createAppLogger } from '@/lib/logger';
+import { sweepLocalData } from '@/lib/offline/db';
 import { deleteLegacyDatabase } from '@/lib/offline/legacy-cleanup';
+import { DRAFT_TTL_DAYS } from '@/lib/offline/persistence-policy';
 import { asset, BASE_PATH } from '@/lib/paths';
 
 const log = createAppLogger('pwa');
@@ -35,6 +37,8 @@ export function ServiceWorkerManager() {
   // Pre-rebrand data (ADR-0019): remove the legacy `revion` IndexedDB on every page, not only form pages.
   useEffect(() => {
     if (typeof indexedDB !== 'undefined') void deleteLegacyDatabase(indexedDB);
+    // The 30-day promise holds on every page, not only when a form is opened again.
+    void sweepLocalData(new Date(), DRAFT_TTL_DAYS);
   }, []);
 
   useEffect(() => {
