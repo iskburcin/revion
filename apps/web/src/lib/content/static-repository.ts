@@ -212,9 +212,8 @@ export class StaticContentRepository implements ContentRepository {
     check('commercial', 'problems', commercial.venues.map((v) => v.scenario));
   }
 
-  listTechnicalSystems(filter: { door?: DoorId } = {}) {
-    const { door } = filter;
-    return door ? this.systems.filter((s) => s.doors.includes(door)) : this.systems;
+  listTechnicalSystems() {
+    return this.systems;
   }
 
   getTechnicalSystem(id: SystemId) {

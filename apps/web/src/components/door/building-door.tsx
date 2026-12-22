@@ -115,7 +115,7 @@ export async function BuildingDoor({ door, locale }: DoorPageProps) {
 
       <HomeSection id="ses-kopruleri" labelledBy="bridges-title">
         <Container>
-          <SectionHeading id="bridges-title" index={3} kicker={m('bridgesKicker')} title={m('bridgesTitle')} intro={m('bridgesIntro')}>
+          <SectionHeading id="bridges-title" index={3} kicker={m('bridgesKicker')} title={m('bridgesTitle')} intro={localize(pickSolutions(door, ['sound-bridges'])[0]!.detail!, locale)}>
             <Terms terms={door.cause.terms} locale={locale} className="mt-4" />
           </SectionHeading>
           <ol className="mt-10 grid gap-x-10 border-t border-border md:grid-cols-2">
@@ -181,7 +181,7 @@ export async function BuildingDoor({ door, locale }: DoorPageProps) {
                   </li>
                 ))}
               </ul>
-              <figcaption className="mt-3 text-sm text-muted">{m('scheduleCaption')}</figcaption>
+              <figcaption className="mt-3 text-base text-muted sm:text-sm">{m('scheduleCaption')}</figcaption>
             </figure>
           </div>
           <PromiseColumns door={door} locale={locale} className="mt-16" />

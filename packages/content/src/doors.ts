@@ -31,7 +31,7 @@ const step = {
  * The team sentence follows ZARF brief §6.3 and §7: TODO(abi) confirm.
  */
 const promise = {
-  survey: t('Sesin türünü ve yolunu yerinde inceleriz.', 'We inspect the type and path of the noise on site.'),
+  survey: t('Sesin türünü ve yolunu belirler, gerektiğinde yerinde inceleriz.', 'We identify the type and path of the noise, on site where needed.'),
   layers: t('Yapınıza uygun katman kurgusu öneririz.', 'We propose a layer build-up that suits your building.'),
   team: t(
     'Tasarım ve uygulamanın sorumluluğunu üstleniriz. Ölçüm gerektiğinde kapsamı uygun uzman ya da akredite kuruluşlarla çalışırız.',
@@ -40,7 +40,7 @@ const promise = {
   check: t('Sonucu sizinle birlikte kontrol ederiz.', 'We check the result together with you.'),
   noSilence: t('Sıfır ses ya da garantili sessizlik vaat etmeyiz.', 'We do not promise zero noise or guaranteed silence.'),
   noPhonePrice: t('Yapıyı görmeden telefonda sabit fiyat vermeyiz.', 'We do not give a fixed price over the phone without seeing the building.'),
-  noFigures: t('Ölçmeden dB rakamı ya da kesin sonuç yazmayız.', 'We do not quote dB figures or exact results without measuring.'),
+  noFigures: t('Ölçmeden dB değeri vermeyiz; kesin sonuç taahhüt etmeyiz.', 'We do not quote dB figures without measuring, and we do not promise an exact result.'),
   noAccreditation: t(
     'Ön ölçümümüzü “akredite ölçüm” diye sunmayız.',
     'We do not present our preliminary checks as an “accredited measurement”.',
@@ -75,8 +75,8 @@ const doorList: DoorInput[] = [
     hero: {
       title: t('Makine sesi ve titreşimi binaya nasıl geçiyor?', 'How do machine noise and vibration get into the building?'),
       subtitle: t(
-        'Hidrofor, jeneratör, chiller ve üretim makinelerinin titreşimini kaynağında ayırıyoruz. Takoz seçimi makinenin ağırlığına ve devrine göre hesaplanır, tahminle yapılmaz.',
-        'We isolate the vibration of booster pumps, generators, chillers and production machines at the source. Mounts are selected by calculation from machine weight and speed, never by guesswork.',
+        'Hidrofor, jeneratör, chiller ve üretim makinelerinin titreşimini kaynağında ayırıyoruz. İzolatör (takoz) seçimi makinenin ağırlığına ve devrine göre hesaplanır.',
+        'We isolate the vibration of booster pumps, generators, chillers and production machines at the source. Isolators (mounts) are selected by calculation from machine weight and speed.',
       ),
     },
     problems: [
@@ -95,7 +95,7 @@ const doorList: DoorInput[] = [
       terms: [term.structureBorne, term.naturalFrequency],
     },
     approach: t(
-      'Kaynağı yapıdan ayırırız: elastomerik ya da yaylı takoz, atalet kaidesi, esnek bağlantılar, boru ve kanal askıları. Gerektiğinde kaynağı akustik kabinle çevreler, boruları ceketler, havalandırmaya susturucu ekleriz. Takoz seçimini makinenin ağırlığına ve devrine göre hesaplarız.',
+      'Kaynağı yapıdan ayırırız: elastomerik ya da yaylı izolatör, atalet kaidesi, esnek bağlantılar, boru ve kanal askıları. Gerektiğinde kaynağı akustik kabinle çevreler, boruları ceketler, havalandırmaya susturucu ekleriz. İzolatör seçimini makinenin ağırlığına ve devrine göre hesaplarız.',
       'We separate the source from the structure: elastomeric or spring mounts, an inertia base, flexible connections, pipe and duct hangers. Where needed we enclose the source, lag the pipes and add silencers to the ventilation. Mounts are selected by calculation from the machine’s weight and speed.',
     ),
     variants: {
@@ -105,21 +105,21 @@ const doorList: DoorInput[] = [
           'Concrete holds back airborne sound well. But the stiff structure carries machine vibration to other floors through flanking paths, and services noise spreads the same way.',
         ),
         approach: t(
-          'Kaynakta takoz ve gerektiğinde atalet tabanı kullanırız. Tesisat geçişlerini ve boru askılarını yalıtarak yan yolları zayıflatırız.',
-          'We use mounts at the source and, where needed, an inertia base. Insulating service penetrations and pipe hangers weakens the flanking paths.',
+          'Kaynakta izolatör ve gerektiğinde atalet kaidesi kullanırız. Tesisat geçişlerini ve boru askılarını yalıtarak yan yolları zayıflatırız.',
+          'We use isolators at the source and, where needed, an inertia base. Insulating service penetrations and pipe hangers weakens the flanking paths.',
         ),
       },
       'light-steel': {
         cause: t('Hafif çelikte kütle az olduğu için özellikle düşük frekanslı makine sesi zor tutulur.', 'Light steel has little mass, so low-frequency machine noise in particular is hard to hold back.'),
         approach: t(
-          'Öncelik makineyi takozla yapıdan ayırmaktır. Ek kütle ve elastik bağlantılar taşıyıcı sistem kontrolüyle birlikte planlanır.',
-          'The priority is to separate the machine from the structure with mounts. Added mass and resilient connections are planned together with a check of the structure.',
+          'Öncelik makineyi izolatörle yapıdan ayırmaktır. Ek kütle ve elastik bağlantılar taşıyıcı sistem kontrolüyle birlikte planlanır.',
+          'The priority is to separate the machine from the structure with isolators. Added mass and resilient connections are planned together with a check of the structure.',
         ),
       },
       'steel-frame': {
         cause: t('Çelik karkasta ses ve titreşim çelik elemanlar üzerinden uzağa taşınır.', 'In a steel frame, sound and vibration travel far through the steel members.'),
         approach: t(
-          'Elastik mesnet ve takoz kullanır, bağlantı noktalarında ayrıştırma yaparız. Makine ve ekipman titreşimi için doğal frekans hesabı gerekir.',
+          'Elastik mesnet ve izolatör kullanır, bağlantı noktalarında ayrıştırma yaparız. Makine ve ekipman titreşimi için doğal frekans hesabı gerekir.',
           'We use resilient bearings and mounts and decouple the connection points. Machine and equipment vibration requires a natural frequency calculation.',
         ),
       },
@@ -132,11 +132,11 @@ const doorList: DoorInput[] = [
       {
         id: 'mounts',
         icon: 'anchor',
-        title: t('Elastomerik ve yaylı takoz', 'Elastomeric and spring mounts'),
+        title: t('Elastomerik ve yaylı izolatör (takoz)', 'Elastomeric and spring isolators (mounts)'),
         summary: t('Makineyi taşıyıcı yapıdan ayıran elastik elemanlar.', 'Resilient elements that separate the machine from the structure.'),
         detail: t(
-          'Elastomerik takozlar genellikle orta ve yüksek frekanslı titreşime, yaylı takozlar düşük doğal frekans gereken ağır ve düşük devirli ekipmana uygundur. Hangisinin uygun olduğu makine ve ortam hesabıyla belirlenir.',
-          'Elastomeric mounts usually suit mid- and high-frequency vibration; spring mounts suit heavy, slow-running equipment that needs a low natural frequency. Which one fits is decided by calculating the machine and its surroundings.',
+          'Elastomerik izolatörler genellikle orta ve yüksek frekanslı titreşime, yaylı izolatörler düşük doğal frekans gereken ağır ve düşük devirli ekipmana uygundur. Hangisinin uygun olduğu makine ve ortam hesabıyla belirlenir.',
+          'Elastomeric isolators usually suit mid- and high-frequency vibration; spring isolators suit heavy, slow-running equipment that needs a low natural frequency. Which one fits is decided by calculating the machine and its surroundings.',
         ),
         terms: [term.mount, term.mountTypes, term.naturalFrequency],
       },
@@ -144,7 +144,7 @@ const doorList: DoorInput[] = [
         id: 'inertia-base',
         icon: 'square-stack',
         title: t('Atalet kaidesi', 'Inertia base'),
-        summary: t('Takozlar üzerinde duran, makineye kütle ekleyen taban.', 'A base on the mounts that adds mass to the machine.'),
+        summary: t('İzolatörlerin üzerinde duran, makineye kütle ekleyen kaide.', 'A base on the isolators that adds mass to the machine.'),
         detail: t('Gerekip gerekmediği makine hesabıyla belirlenir.', 'Whether one is needed is decided by calculating the machine.'),
       },
       {
@@ -153,8 +153,8 @@ const doorList: DoorInput[] = [
         title: t('Esnek bağlantılar', 'Flexible connections'),
         summary: t('Makineye bağlanan boru ve kanallardan yapıya geçen titreşimi azaltır.', 'Reduce vibration passing into the building along connected pipes and ducts.'),
         detail: t(
-          'Takozla ayrılan makine sert bir boruyla yapıya bağlı kalırsa titreşim o yoldan geçer.',
-          'If a machine on mounts stays rigidly connected to the building by a pipe, vibration passes along it.',
+          'İzolatörle ayrılan makine sert bir boruyla yapıya bağlı kalırsa titreşim o yoldan geçer.',
+          'If a machine on isolators stays rigidly connected to the building by a pipe, vibration passes along it.',
         ),
         terms: [term.soundBridge],
       },
@@ -190,13 +190,13 @@ const doorList: DoorInput[] = [
       },
     ],
     note: t(
-      'Takoz seçimi makine ağırlığı ve devrine göre hesaplanır. Bu yüzden burada rakam vermiyoruz.',
-      'Mounts are selected by calculation from the machine’s weight and speed. That is why we give no figures here.',
+      'İzolatör seçimi makine ağırlığı ve devrine göre hesaplanır. Bu yüzden burada rakam vermiyoruz.',
+      'Isolators are selected by calculation from the machine’s weight and speed. That is why we give no figures here.',
     ),
     packages: [],
     process: [
-      { title: step.assess, body: t('Kaynağı, çalışma düzenini ve titreşimin yolunu yerinde inceleriz.', 'We inspect the source, its operating pattern and the vibration path on site.') },
-      { title: step.design, body: t('Takoz ve bağlantı seçimini makinenin ağırlığına ve devrine göre hesaplarız.', 'We calculate the mounts and connections from the machine’s weight and speed.') },
+      { title: step.assess, body: t('Kaynağı, çalışma düzenini ve titreşimin yolunu değerlendirir, gerektiğinde yerinde inceleriz.', 'We assess the source, its operating pattern and the vibration path, on site where needed.') },
+      { title: step.design, body: t('Kaide, izolatör, bağlantı, askı ve susturucu detaylarını tek bir sistem olarak çözeriz.', 'We resolve the base, isolators, connections, hangers and silencers as one system.') },
       { title: step.install, body: t('Duruşları bina yönetimi ya da vardiya planıyla birlikte planlarız.', 'Shutdowns are planned with building management or around shifts.') },
       { title: step.verify, body: t('Uygulama sonrası kontrol eder, kapsamda varsa ölçümle değerlendiririz.', 'We check after installation and assess by measurement where it is in scope.') },
     ],
@@ -204,7 +204,7 @@ const doorList: DoorInput[] = [
       will: standardPromise.will,
       wont: [
         promise.noSilence,
-        t('Takozu tahminle, hesapsız seçmeyiz.', 'We never pick a mount by guesswork, without calculation.'),
+        t('İzolatörü tahminle, hesapsız seçmeyiz.', 'We never pick an isolator by guesswork, without calculation.'),
         promise.noPhonePrice,
         promise.noAccreditation,
       ],
@@ -293,7 +293,7 @@ const doorList: DoorInput[] = [
       'steel-frame': {
         cause: t('Ses ve titreşim çelik elemanlar üzerinden uzağa taşınır.', 'Sound and vibration travel far through the steel members.'),
         approach: t(
-          'Elastik mesnet ve takoz, yüzer döşeme, elastik askılı tavan, bağlantı noktalarında ayrıştırma. Makine ve ekipman titreşimi için doğal frekans hesabı gerekir.',
+          'Elastik mesnet ve izolatör, yüzer döşeme, elastik askılı tavan, bağlantı noktalarında ayrıştırma. Makine ve ekipman titreşimi için doğal frekans hesabı gerekir.',
           'Resilient bearings and mounts, floating floors, resiliently hung ceilings, decoupled connection points. Machine and equipment vibration requires a natural frequency calculation.',
         ),
       },
@@ -368,7 +368,7 @@ const doorList: DoorInput[] = [
     ],
     packages: [],
     process: [
-      { title: step.assess, body: t('Binayı ya da projeyi inceler, sesin türünü ve yolunu yerinde belirleriz.', 'We review the building or the drawings and identify the type and path of the noise on site.') },
+      { title: step.assess, body: t('Binayı ya da projeyi inceler, sesin türünü ve yolunu gerektiğinde yerinde belirleriz.', 'We review the building or the drawings and identify the type and path of the noise, on site where needed.') },
       { title: step.design, body: t('Taşıyıcı sisteme ve oda ölçülerine uygun katmanları, gereken en az kalınlıkla seçeriz.', 'We choose layers for the structural system and room size, with the least thickness needed.') },
       { title: step.install, body: t('Eşyalarınızı ya da iş programınızı gözeterek, planlanan günlerde temiz çalışırız.', 'We work cleanly on the planned days, around your belongings or your programme.') },
       { title: step.verify, body: t('Kritik detayları üstü kapanmadan kontrol eder, kapsamda varsa sonucu ölçümle değerlendiririz.', 'We check critical details before they are covered and assess the result by measurement where it is in scope.') },
@@ -393,20 +393,20 @@ const doorList: DoorInput[] = [
       t('Müzik stüdyoları', 'Music studios'),
       t('Ev sineması', 'Home cinema'),
       t('Yankı (çınlama) kontrolü', 'Reverberation control'),
-      t('Oda akustiği ve oda içinde oda (box-in-box)', 'Room acoustics and room-in-room (box-in-box)'),
+      t('Hacim akustiği ve oda içinde oda (box-in-box)', 'Room acoustics and room-in-room (box-in-box)'),
     ],
     hero: {
       title: t('Mekânınız hem komşuya hem kulağa iyi gelsin.', 'Make your space easy on the neighbours and on the ear.'),
       subtitle: t(
-        'Sesin dışarı sızmasını ve dışarıdan içeri girmesini kontrol eden yalıtım ile mekân içi akustiği birlikte kurguluyoruz.',
-        'We plan the insulation that keeps sound in and noise out together with the acoustics inside the space.',
+        'Sesin dışarı sızmasını ve dışarıdan içeri girmesini kontrol eden yalıtım ile hacim akustiğini (mekânın içindeki ses) birlikte kurguluyoruz.',
+        'We plan the insulation that limits sound leaking out and noise coming in together with the room acoustics (the sound inside the space).',
       ),
     },
     problems: [
       { id: 'restaurant-bar', icon: 'utensils', title: t('Restoran, kafe, bar', 'Restaurant, café, bar'), summary: t('Müzik ve kalabalık sesi komşuya gidiyor, içeride konuşma zorlaşıyor.', 'Music and crowd noise reach the neighbours, and conversation gets hard inside.') },
       { id: 'office-meeting', icon: 'briefcase', title: t('Ofis ve toplantı odası', 'Office and meeting room'), summary: t('Konuşmalar yan odadan duyuluyor, gizlilik kalmıyor.', 'Conversations are heard next door, so privacy is lost.') },
       { id: 'gym', icon: 'dumbbell', title: t('Spor salonu', 'Gym'), summary: t('Düşen ağırlıklar ve müzik alt kata ve komşuya geçiyor.', 'Dropped weights and music reach the floor below and the neighbours.') },
-      { id: 'recording-studio', icon: 'mic', title: t('Müzik ve kayıt stüdyosu', 'Music and recording studio'), summary: t('Dışarıdan ses girmesin, içeriden sızmasın.', 'No noise in, no sound out.') },
+      { id: 'recording-studio', icon: 'mic', title: t('Müzik ve kayıt stüdyosu', 'Music and recording studio'), summary: t('Dış gürültü kayda giriyor, içerideki müzik komşuya ulaşıyor.', 'Outside noise gets into the recording, and music reaches the neighbours.') },
       { id: 'home-cinema', icon: 'audio-waveform', title: t('Ev sineması', 'Home cinema'), summary: t('Bas ve yüksek ses komşuya ve diğer odalara gitmesin.', 'Keep bass and volume away from neighbours and other rooms.') },
       { id: 'hall', icon: 'theater', title: t('Salon ve çok amaçlı mekân', 'Hall and multi-purpose space'), summary: t('Büyük hacimde hem yalıtım hem anlaşılırlık önemli.', 'Large rooms need both insulation and speech clarity.') },
     ],
@@ -428,14 +428,14 @@ const doorList: DoorInput[] = [
           'Concrete holds back airborne sound well. But impact noise, equipment vibration and services noise spread through the stiff structure (flanking paths).',
         ),
         approach: t(
-          'Yüzer döşeme, elastik askılı tavan, ekipmanda takoz ve tesisat geçişlerinin yalıtımıyla yan yolları zayıflatırız.',
+          'Yüzer döşeme, elastik askılı tavan, ekipmanda izolatör ve tesisat geçişlerinin yalıtımıyla yan yolları zayıflatırız.',
           'We weaken the flanking paths with floating floors, resiliently hung ceilings, equipment mounts and insulated service penetrations.',
         ),
       },
       'steel-frame': {
         cause: t('Otel, ofis gibi çelik karkas yapılarda ses ve titreşim çelik elemanlar üzerinden uzağa taşınır.', 'In steel-frame buildings such as hotels and offices, sound and vibration travel far through the steel members.'),
         approach: t(
-          'Elastik mesnet ve takoz, yüzer döşeme, elastik askılı tavan, bağlantı noktalarında ayrıştırma. Ekipman titreşimi için doğal frekans hesabı gerekir.',
+          'Elastik mesnet ve izolatör, yüzer döşeme, elastik askılı tavan, bağlantı noktalarında ayrıştırma. Ekipman titreşimi için doğal frekans hesabı gerekir.',
           'Resilient bearings and mounts, floating floors, resiliently hung ceilings, decoupled connections. Equipment vibration requires a natural frequency calculation.',
         ),
       },
@@ -493,7 +493,7 @@ const doorList: DoorInput[] = [
         icon: 'fan',
         title: t('Ekipman titreşimi', 'Equipment vibration'),
         summary: t('Klima, havalandırma ve mutfak ekipmanının titreşim izolasyonu.', 'Vibration isolation for HVAC, ventilation and kitchen equipment.'),
-        detail: t('Takoz seçimi ekipmanın ağırlığına ve devrine göre hesaplanır.', 'Mounts are selected by calculation from the equipment’s weight and speed.'),
+        detail: t('İzolatör seçimi ekipmanın ağırlığına ve devrine göre hesaplanır.', 'Isolators are selected by calculation from the equipment’s weight and speed.'),
         terms: [term.mount],
       },
       {
@@ -510,13 +510,13 @@ const doorList: DoorInput[] = [
     ],
     // TODO(abi S15): confirm which in-room acoustic designs are done with partners.
     note: t(
-      'Oda içi akustik tasarımında (yankı, ses dengesi) gerektiğinde uzman çözüm ortaklarımızla birlikte çalışırız.',
-      'For in-room acoustic design (reverberation, tonal balance) we work with specialist partners where needed.',
+      'Hacim akustiği tasarımında (yankı, ses dengesi) gerektiğinde uzman çözüm ortaklarımızla birlikte çalışırız.',
+      'For room acoustic design (reverberation, tonal balance) we work with specialist partners where needed.',
     ),
     packages: [],
     process: [
-      { title: step.assess, body: t('Mekânı, komşu sınırlarını ve ses kaynaklarını inceleriz.', 'We inspect the space, its neighbours and the noise sources.') },
-      { title: step.design, body: t('Yalıtımı ve mekân akustiğini tek planda kurgularız.', 'Insulation and room acoustics in one plan.') },
+      { title: step.assess, body: t('Mekânı, komşu sınırlarını ve ses kaynaklarını değerlendirir, gerektiğinde yerinde inceleriz.', 'We assess the space, its neighbours and the noise sources, on site where needed.') },
+      { title: step.design, body: t('Yalıtımı ve hacim akustiğini tek planda kurgularız.', 'We plan insulation and room acoustics together.') },
       { title: step.install, body: t('Kapı ve havalandırma detayları dahil, işletmenizin çalışma düzenine göre uygularız.', 'We install everything, door and ventilation details included, around your opening hours.') },
       { title: step.verify, body: t('Uygulama sonrası kontrol eder, kapsamda varsa ölçümle değerlendiririz.', 'We check after installation and assess by measurement where it is in scope.') },
     ],

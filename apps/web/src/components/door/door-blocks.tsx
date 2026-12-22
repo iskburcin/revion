@@ -52,11 +52,12 @@ export async function DoorCta({ door, className }: { door: Door; className?: str
 export async function ScenarioLink({ door, scenario, noise, locale, label }: DoorPageProps & { scenario: string; noise?: NoiseType; label?: string }) {
   const t = await getTranslations('door');
   const problem = door.problems.find((p) => p.id === scenario);
-  if (!problem) return null;
+  if (!problem) throw new Error(`ScenarioLink: ${door.id} has no scenario "${scenario}"`);
+  const title = localize(problem.title, locale);
   return (
     <MoreLink href={doorFormHref(door.slug, { scenario, ...(noise ? { noise } : {}) })}>
       {label ?? t('scenarioCta')}
-      <span className="sr-only">: {localize(problem.title, locale)}</span>
+      {label !== title && <span className="sr-only">: {title}</span>}
     </MoreLink>
   );
 }
@@ -90,8 +91,13 @@ export function SolutionRows({ items, locale, headingLevel: Heading = 'h4', clas
   );
 }
 
+/** Solutions by id, in the given order. A renamed id fails the build instead of leaving a gap. */
 export function pickSolutions(door: Door, ids: readonly string[]): Solution[] {
-  return ids.flatMap((id) => door.solutions.find((s) => s.id === id) ?? []);
+  return ids.map((id) => {
+    const solution = door.solutions.find((s) => s.id === id);
+    if (!solution) throw new Error(`pickSolutions: ${door.id} has no solution "${id}"`);
+    return solution;
+  });
 }
 
 /**
@@ -131,7 +137,7 @@ export async function StructureNotes({ door, locale, showIndex = false }: DoorPa
           );
         })}
       </div>
-      <p className="mt-4 text-sm text-muted">{t('structureNote')}</p>
+      <p className="mt-4 text-base text-muted sm:text-sm">{t('structureNote')}</p>
       {showIndex && <MoreLink href={BUILDING_TYPES_PATH}>{t('structureAll')}</MoreLink>}
     </div>
   );

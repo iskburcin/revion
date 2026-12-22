@@ -6,7 +6,8 @@ import { t } from './helpers';
  * The only source: the home page diagram shows `title` + `summary`, `/nasil-calisiyoruz`
  * adds `detail` + `output`, the service pages reuse the titles (ADR-0025).
  * Brand doc §3: ZARF is not accredited, and its own checks are never called a report.
- * TODO(abi): confirm the outputs and that preliminary checks are part of the survey.
+ * TODO(abi): confirm the outputs, that preliminary checks are part of the survey, and the working
+ * relationship with accredited bodies.
  */
 export const workProcess: WorkProcessInput = {
   phases: {
@@ -47,8 +48,8 @@ export const workProcess: WorkProcessInput = {
         'Where required, measurement and analysis with suitable specialists or accredited measurement bodies',
       ),
       detail: t(
-        'Hedefin sayısal olarak tanımlanması, resmî belge ya da sözleşmede doğrulama gerekiyorsa ölçüm, kapsamı uygun bir uzman ya da akredite kuruluş tarafından yapılır. Her projede gerekmez.',
-        'If the target has to be defined in figures, or an official document or contractual verification is needed, the measurement is carried out by a specialist or accredited body with the right scope. Not every project needs it.',
+        'Resmî belge gerekiyorsa ölçümü, ilgili kapsamda akredite bağımsız bir kuruluş yapar. Sayısal hedef ya da sözleşmede doğrulama gerekiyorsa ölçümü, kapsamı uygun bir uzman ya da akredite kuruluş yapar. Her projede gerekmez.',
+        'If an official document is needed, an independent body accredited for that scope carries out the measurement. For a numerical target or contractual verification, a specialist or accredited body with the right scope does. Not every project needs it.',
       ),
       output: t('Ölçüm verisi ya da kuruluşun kendi raporu', 'Measurement data or the body’s own report'),
     },
@@ -91,21 +92,21 @@ export const workProcess: WorkProcessInput = {
       title: t('Kontrol', 'Checks'),
       summary: t('İşin kapsamına uygun kontrol ve performans değerlendirmesi', 'Checks and performance assessment suited to the scope of work'),
       detail: t(
-        'Uygulamayı tasarımla karşılaştırırız. Sözleşmede ölçümle doğrulama yer alıyorsa ölçüm, baştan belirlenen koşullarda tekrarlanır.',
-        'We compare the installation with the design. If the contract includes verification by measurement, it is repeated under the conditions agreed at the start.',
+        'Uygulamayı tasarımla karşılaştırırız. Sözleşmede ölçümle doğrulama yer alıyorsa ölçüm, baştan belirlenen koşullarda yapılır.',
+        'We compare the installation with the design. If the contract includes verification by measurement, it is carried out under the conditions agreed at the start.',
       ),
       output: t('Kontrol sonucu ve varsa ölçüm değerlendirmesi', 'The result of the checks and, where included, the measurement assessment'),
     },
   ],
   measurement: {
     statement: t(
-      'ZARF Akustik akredite bir ölçüm kuruluşu değildir. Akredite ölçüm gereken projelerde, ilgili ölçüm kapsamında yetkin bağımsız kuruluşlarla çalışırız; rapor o kuruluşun adıyla düzenlenir.',
-      'ZARF Akustik is not an accredited measurement body. Where a project needs an accredited measurement, we work with independent bodies competent in that scope, and the report is issued in their name.',
+      'ZARF Akustik akredite bir ölçüm kuruluşu değildir. Akredite ölçüm gereken projelerde, ilgili ölçüm kapsamında akredite bağımsız kuruluşlarla çalışırız; rapor o kuruluşun adıyla düzenlenir.',
+      'ZARF Akustik is not an accredited measurement body. Where a project needs an accredited measurement, we work with independent bodies accredited for that scope, and the report is issued in their name.',
     ),
     types: [
       {
         kind: 'preliminary',
-        title: t('Ön inceleme ve ön ölçüm', 'Preliminary check'),
+        title: t('Ön inceleme ve ön ölçüm', 'Preliminary survey and preliminary checks'),
         who: t('Keşif sırasında ZARF Akustik', 'ZARF Akustik, during the survey'),
         use: t(
           'Kaynağı ve baskın iletim yolunu anlamak, çözümün yönünü ve ölçüm ihtiyacını belirlemek.',

@@ -36,7 +36,7 @@ export default async function HowWeWorkPage({ params }: { params: Params }) {
           <h1 className="font-display text-4xl leading-tight break-words sm:text-5xl xl:text-6xl">{home('title')}</h1>
           <p className="mt-5 max-w-2xl text-base text-muted sm:text-lg">{home('intro')}</p>
           <div className="mt-12">
-            <ProcessDiagram process={process} locale={locale} />
+            <ProcessDiagram process={process} locale={locale} titleAs="p" />
           </div>
         </Container>
       </section>

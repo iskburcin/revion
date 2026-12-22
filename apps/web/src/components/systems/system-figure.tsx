@@ -6,13 +6,12 @@ import { DRAWINGS, SHEET } from './drawings';
 /**
  * A technical section with its numbered legend (ADR-0025). The SVG is one labelled image;
  * every word lives in the HTML legend, so it is translatable, selectable and stays at body
- * size on phones. `context` keeps SVG ids unique when a page shows several drawings.
+ * size on phones. SVG ids come from the drawing id, so show a drawing once per page.
  */
 export function SystemFigure({
   drawing,
   locale,
   caption,
-  context = 'sys',
   legend = 'below',
   className,
 }: {
@@ -20,12 +19,11 @@ export function SystemFigure({
   locale: Locale;
   /** "Şematik kesit, ölçeksizdir…" */
   caption: string;
-  context?: string;
   /** `side`: legend beside the drawing from `md` (wide slots only). */
   legend?: 'below' | 'side';
   className?: string;
 }) {
-  const id = `${context}-${drawing.id}`;
+  const id = `drawing-${drawing.id}`;
   const { body, callouts } = DRAWINGS[drawing.id];
   const side = legend === 'side';
   return (
@@ -48,7 +46,7 @@ export function SystemFigure({
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-xs text-muted">{caption}</p>
+        <p className="mt-3 text-base text-muted sm:text-xs">{caption}</p>
       </figcaption>
     </figure>
   );

@@ -14,13 +14,13 @@ export const servicePages: ServicePagesInput = {
         scenario: 'booster-pump',
         heard: t('Devreye girişte ve çıkışta tık, çalışırken uğultu; çoğu zaman pompa odasından uzak katlarda.', 'A knock when it starts and stops, a hum while it runs; often on floors far from the pump room.'),
         path: t('Kaide, basma hattı ve boru kelepçeleri.', 'Base, delivery line and pipe clamps.'),
-        treatment: t('İzolatörlü atalet kaidesi, esnek bağlantı, elastik askı ve boru geçişleri.', 'Inertia base on isolators, flexible connectors, resilient hangers and penetrations.'),
+        treatment: t('İzolatörlü atalet kaidesi, esnek bağlantı, elastik askı ve boru geçişleri; tık sesinde çekvalf ve basınç darbesi kontrolü.', 'Inertia base on isolators, flexible connectors, resilient hangers and penetrations; for the knock, a check of the non-return valve and pressure surges.'),
       },
       {
         scenario: 'generator',
-        heard: t('Çalışma sırasında alçak frekanslı uğultu; egzoz ve hava açıklıklarında yüksek ses.', 'Low-frequency hum while running; loud at the exhaust and air openings.'),
-        path: t('Şasi, egzoz hattı, hava giriş ve çıkış açıklıkları.', 'Chassis, exhaust line, air inlet and outlet openings.'),
-        treatment: t('İzolatör seçimi, egzoz ve hava susturucuları, kabin ya da oda içi yutucu kaplama.', 'Isolator selection, exhaust and air silencers, an enclosure or absorbent lining in the room.'),
+        heard: t('Jeneratörde alçak frekanslı uğultu, egzoz ve hava açıklıklarında yüksek ses; kompresörde devreye girip çıktıkça vuruntu ve titreşim.', 'Generator: low-frequency hum, loud at the exhaust and air openings. Compressor: pulsing and vibration as it cuts in and out.'),
+        path: t('Şasi ve kaide, egzoz ya da basınçlı hava hattı, hava giriş ve çıkış açıklıkları.', 'Chassis and base, exhaust or compressed-air line, air inlet and outlet openings.'),
+        treatment: t('İzolatör seçimi, hatlarda esnek bağlantı, egzoz ve hava susturucuları, kabin ya da oda içi yutucu kaplama.', 'Isolator selection, flexible connectors on the lines, exhaust and air silencers, an enclosure or absorbent lining in the room.'),
       },
       {
         scenario: 'chiller',
@@ -134,7 +134,7 @@ export const servicePages: ServicePagesInput = {
         title: t('Döşeme', 'Floor'),
         solution: 'floating-screed',
         drawing: 'floating-floor',
-        note: t('Darbe sesinde en etkili müdahale yeri, darbenin vurduğu döşemenin üstüdür.', 'For impact sound the most effective place to act is on top of the floor that is struck.'),
+        note: t('Ses üst kattan geliyorsa üst dairenin zemininde çalışmak gerekir. Bu mümkün değilse aşağıdaki tavan çözümü değerlendirilir.', 'If the noise comes from upstairs, the work has to be done on the floor of the flat above. If that is not possible, the ceiling solution below is considered.'),
       },
       {
         id: 'ceiling',
@@ -169,7 +169,7 @@ export const servicePages: ServicePagesInput = {
       { room: t('Yatak odası', 'Bedroom'), adjacent: t('Komşu dairenin salonu', 'Neighbour’s living room'), sound: t('Hava doğuşlu', 'Airborne'), system: t('Bağımsız karkaslı duvar kaplaması', 'Wall lining on an independent frame') },
       { room: t('Salon', 'Living room'), adjacent: t('Üst kattaki daire', 'Flat above'), sound: t('Darbe', 'Impact'), system: t('Üst döşemede kenar bantlı yüzer şap', 'Floating screed with edge strips on the floor above') },
       { room: t('Yatak odası', 'Bedroom'), adjacent: t('Asansör kuyusu', 'Lift shaft'), sound: t('Yapısal titreşim', 'Structure-borne'), system: t('Ray ve makine bağlantılarında ayrıştırma, bağımsız karkas', 'Decoupled rail and machine fixings, independent frame') },
-      { room: t('Islak hacim', 'Bathroom'), adjacent: t('Alt kattaki daire', 'Flat below'), sound: t('Tesisat', 'Services'), system: t('Gider borusunda ceket, astarlı kelepçe ve elastik geçiş', 'Lagged drain pipe, lined clamps and resilient penetration') },
+      { room: t('Salon', 'Living room'), adjacent: t('Üst kattaki dairenin ıslak hacmi', 'Bathroom of the flat above'), sound: t('Tesisat', 'Services'), system: t('Gider borusunda ceket, astarlı kelepçe ve elastik döşeme geçişi', 'Lagged drain pipe, lined clamps and resilient floor penetration') },
     ],
   },
   commercial: {
@@ -272,7 +272,7 @@ export const servicePages: ServicePagesInput = {
         {
           name: t('Gözenekli yutucu: mineral yün panel, akustik sünger, kumaş kaplı panel', 'Porous absorber: mineral wool panel, acoustic foam, fabric-covered panel'),
           use: t('Orta ve yüksek frekanslarda yankıyı ve yansımayı azaltır.', 'Reduces echo and reflections at mid and high frequencies.'),
-          limit: t('İnce panel basta sınırlı kalır. Komşuya geçen sese karşı yalıtım yerine geçmez.', 'A thin panel does little for bass. It does not replace insulation against sound reaching the neighbours.'),
+          limit: t('İnce panel bas seslerde sınırlı kalır; etkisi kalınlığa ve duvarla arasındaki boşluğa bağlıdır.', 'A thin panel does little for bass; its effect depends on thickness and on the gap behind it.'),
         },
         {
           name: t('Bas yutucu: panel ve rezonatör tipi', 'Bass absorber: panel and resonator types'),
@@ -281,7 +281,7 @@ export const servicePages: ServicePagesInput = {
         },
         {
           name: t('Dağıtıcı yüzey', 'Diffusing surface'),
-          use: t('Sesi yutmadan yayar, mekânın canlılığını korur.', 'Scatters sound without absorbing much of it and keeps the room lively.'),
+          use: t('Sesi büyük ölçüde yutmadan farklı yönlere dağıtır, mekânın canlılığını korumaya yardımcı olur.', 'Scatters sound in different directions without absorbing much of it and helps keep the room lively.'),
           limit: t('Etkisi için dinleyiciyle arasında mesafe gerekir; çok küçük odada öncelik yutucudadır.', 'It needs some distance to the listener; in a very small room absorption comes first.'),
         },
       ],

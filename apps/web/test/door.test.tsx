@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import messages from '../messages/tr.json';
 import en from '../messages/en.json';
-import { ScenarioLink, SolutionRows, StructureNotes } from '@/components/door/door-blocks';
+import { pickSolutions, ScenarioLink, SolutionRows, StructureNotes } from '@/components/door/door-blocks';
 import { DoorFormLink } from '@/components/door/door-interactive';
 import { getContent } from '@/lib/content/static-repository';
 
@@ -101,8 +101,10 @@ describe('door content (brief §5 template)', () => {
     }
   });
 
-  it('has the same door message keys in both locales', () => {
-    expect(Object.keys(en.door).sort()).toEqual(Object.keys(messages.door).sort());
+  it('has the same message keys in both locales, nested ones included', () => {
+    const keys = (value: unknown, path = ''): string[] =>
+      value && typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => keys(v, `${path}.${k}`)) : [path];
+    expect(keys(en).sort()).toEqual(keys(messages).sort());
   });
 });
 
@@ -129,7 +131,18 @@ describe('door → form links', () => {
   it('pre-fills the scenario and the noise type, and names the scenario for screen readers', async () => {
     wrap(await ScenarioLink({ door: home, locale: 'tr', scenario: 'footsteps', noise: 'impact' }));
     const title = home.problems.find((p) => p.id === 'footsteps')!.title.tr;
-    expect(screen.getByRole('link', { name: new RegExp(title) })).toHaveAttribute('href', '/yapi-akustigi/kesif?senaryo=footsteps&ses=impact');
+    expect(screen.getByRole('link', { name: `Bu durumu değerlendirelim: ${title}` })).toHaveAttribute('href', '/yapi-akustigi/kesif?senaryo=footsteps&ses=impact');
+  });
+
+  it('does not repeat the scenario name when it is the visible label (regression)', async () => {
+    const title = home.problems[0]!.title.tr;
+    wrap(await ScenarioLink({ door: home, locale: 'tr', scenario: home.problems[0]!.id, label: title }));
+    expect(screen.getByRole('link').textContent).toBe(title);
+  });
+
+  it('fails on a renamed solution or scenario id instead of leaving a gap', async () => {
+    expect(() => pickSolutions(home, ['renamed'])).toThrow(/renamed/);
+    await expect(ScenarioLink({ door: home, locale: 'tr', scenario: 'renamed' })).rejects.toHaveProperty('message', expect.stringContaining('renamed'));
   });
 });
 

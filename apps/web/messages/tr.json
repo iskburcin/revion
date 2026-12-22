@@ -143,7 +143,6 @@
   "door": {
     "movedTitle": "Bu sayfa taşındı",
     "movedBody": "Aradığınız içerik artık “{door}” sayfasında. Sizi oraya yönlendiriyoruz.",
-    "understandWhy": "Nedenini anlayın",
     "promiseTitle": "Ne vaat ederiz, ne etmeyiz",
     "promiseWill": "Yaparız",
     "promiseWont": "Yapmayız",
@@ -184,7 +183,7 @@
     },
     "building": {
       "pathsCaption": "Yalıtımlı bir duvarın çevresinden dolaşan yollar.",
-      "kindsKicker": "Teşhis",
+      "kindsKicker": "Ayrım",
       "kindsTitle": "Önce sesin türü",
       "kindsIntro": "Doğru yüzey, sesin türüne göre değişir. Üç türden biri size tanıdık gelecektir; ikisi birlikte de görülebilir.",
       "clue": "Nasıl tanınır",
@@ -192,9 +191,8 @@
       "response": "Çözüm yönü",
       "surfacesKicker": "Sistemler",
       "surfacesTitle": "Duvar, döşeme, tavan",
-      "bridgesKicker": "Ses köprüleri",
+      "bridgesKicker": "Ses köprüleri ve sızıntılar",
       "bridgesTitle": "Yalıtımı atlayan altı detay",
-      "bridgesIntro": "Küçük bir rijit temas ya da aralık, doğru seçilmiş bir sistemin etkisini belirgin biçimde azaltabilir. Keşifte önce bunlara bakarız.",
       "structureKicker": "Yapı",
       "structureTitle": "Yapı tipine göre fark",
       "structureIntro": "Hafif ve ağır çelik yapılar, betonarmeden farklı detay ister. Yapınızı bulun; ayrıntılı sayfaya da geçebilirsiniz.",

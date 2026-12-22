@@ -69,7 +69,7 @@ export interface ContentRepository {
   getBuildingTypeVocabulary(): BuildingTypeVocabulary;
   getPreAssessmentContent(): PreAssessmentContent;
   /** The eight technical systems (brief §6.4), in page order. */
-  listTechnicalSystems(filter?: { door?: DoorId }): TechnicalSystem[];
+  listTechnicalSystems(): TechnicalSystem[];
   getTechnicalSystem(id: SystemId): TechnicalSystem;
   /** The 7-step process and the measurement approach (brief §6.3, §7). */
   getWorkProcess(): WorkProcess;

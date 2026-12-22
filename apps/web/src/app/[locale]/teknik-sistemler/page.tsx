@@ -37,7 +37,7 @@ export default async function TechnicalSystemsPage({ params }: { params: Params 
           <div className="min-w-0 lg:col-span-7">
             <h1 className="font-display text-4xl leading-tight break-words sm:text-5xl xl:text-6xl">{t('title')}</h1>
             <p className="mt-5 max-w-2xl text-base text-muted sm:text-lg">{t('intro')}</p>
-            <p className="mt-4 max-w-2xl text-sm text-muted">{t('legend')}</p>
+            <p className="mt-4 max-w-2xl text-base text-muted sm:text-sm">{t('legend')}</p>
           </div>
           <nav aria-label={t('indexLabel')} className="min-w-0 lg:col-span-5">
             <ol className="border-t border-border">
