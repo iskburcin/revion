@@ -357,8 +357,8 @@
     "explore": "Keşfedin",
     "serviceAreas": "Hizmet bölgeleri",
     "about": "Biz kimiz",
-    "centre": "Merkez Karacabey, Bursa · hizmet Türkiye geneli",
-    "paymentLink": "Onaylanan projelerde güvenli ödeme linki (Linkle Ödeme)",
+    "centre": "Merkez Karacabey, Bursa · Marmara Bölgesi'nde hizmet",
+    "paymentLink": "Onaylanan projelerde kişiye özel ödeme linki (Linkle Ödeme)",
     "installments": "Kredi kartına taksit imkânı"
   },
   "whatsapp": {
@@ -470,5 +470,57 @@
       "closing": "Kısa bir açıklamayı da buraya yazabilirim."
     },
     "callAlternative": "WhatsApp kullanmak istemezseniz bizi arayın: {phone}"
+  },
+  "legal": {
+    "draftNotice": "Taslak — hukuki inceleme bekleniyor.",
+    "draftNoticeBody": "Bu metin avukat onayından önce bağlayıcı değildir; onaylanan sürüm yayımlandığında bu not kalkar.",
+    "version": "Sürüm {version}",
+    "effective": "Yürürlük tarihi: {date}",
+    "effectivePending": "Yürürlük tarihi onaydan sonra belirlenecek",
+    "descriptions": {
+      "hakkimizda": "ZARF Akustik: mekanik ve yapı akustiği, ses ve titreşim izolasyonu projelendirme ve uygulama. Hizmet alanlarımız, hizmet bölgemiz ve firma künyemiz.",
+      "iletisim": "ZARF Akustik ile telefon, WhatsApp veya ön değerlendirme formu üzerinden iletişime geçin. Karacabey / Bursa merkezli, Marmara Bölgesi'nde yerinde keşif.",
+      "hizmet-ve-odeme-sureci": "Keşiften teslime hizmet sürecimiz: neden sabit fiyat yayınlamadığımız, yazılı teklif, sözleşme, banka havalesi veya Linkle Ödeme ile ödeme.",
+      "mesafeli-hizmet-sozlesmesi": "ZARF Akustik mesafeli hizmet sözleşmesi taslağı: taraflar, hizmet, bedel, ifa, cayma hakkı ve uyuşmazlık çözümü.",
+      "on-bilgilendirme-formu": "Sözleşmeden önce tüketicilere iletilen ön bilgilendirme formu: hizmet sağlayıcı, hizmet, toplam bedel, ödeme ve cayma hakkı.",
+      "iptal-iade-cayma": "Tüketici ve kurumsal müşteriler için iptal, iade ve 14 günlük cayma hakkı koşulları; örnek cayma formu.",
+      "kvkk": "KVKK md. 10 kapsamında aydınlatma metni: hangi kişisel verileri, hangi amaçla işlediğimiz, kimlere aktardığımız ve haklarınız.",
+      "gizlilik": "Sitemizi kullanırken hangi bilgilerin toplandığı, nerede tutulduğu ve nasıl korunduğu. Kart bilgileriniz sitemizde alınmaz.",
+      "cerez-politikasi": "Sitemizin cihazınızda sakladığı bilgiler: reklam veya izleme çerezi yok; form taslakları ve çevrimdışı önbellek."
+    },
+    "register": {
+      "title": "Firma Künyesi",
+      "legalName": "Ticari unvan",
+      "type": "İşletme türü",
+      "typeValue": "Şahıs işletmesi",
+      "taxOffice": "Vergi dairesi",
+      "taxOfficeValue": "{office} Vergi Dairesi",
+      "vkn": "Vergi kimlik no (VKN)",
+      "vknPending": "Eklenecek",
+      "address": "Merkez adres",
+      "phone": "Telefon / WhatsApp",
+      "email": "E-posta",
+      "web": "Web",
+      "activity": "Faaliyet"
+    },
+    "footer": {
+      "corporate": "Kurumsal",
+      "companyLabel": "Firma bilgileri",
+      "taxOffice": "{office} Vergi Dairesi",
+      "vkn": "VKN {vkn}",
+      "paymentsLabel": "Ödeme yöntemleri",
+      "links": {
+        "hakkimizda": "Hakkımızda",
+        "iletisim": "İletişim",
+        "hizmet-ve-odeme-sureci": "Hizmet ve Ödeme Süreci",
+        "mesafeli-hizmet-sozlesmesi": "Mesafeli Hizmet Sözleşmesi",
+        "on-bilgilendirme-formu": "Ön Bilgilendirme Formu",
+        "iptal-iade-cayma": "İptal, İade ve Cayma",
+        "kvkk": "KVKK Aydınlatma Metni",
+        "gizlilik": "Gizlilik Politikası",
+        "cerez-politikasi": "Çerez Politikası"
+      },
+      "linkPayment": "Linkle Ödeme"
+    }
   }
 }

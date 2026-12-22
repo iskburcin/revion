@@ -1,4 +1,4 @@
-import { knownBuildingType, type BuildingType, type DoorId, type NoiseType } from '@zarf/schemas';
+import { knownBuildingType, type BuildingType, type DoorId, type LegalPageSlug, type NoiseType } from '@zarf/schemas';
 
 /**
  * Every internal route the site shell and the home page link to, in one place, so the
@@ -16,9 +16,14 @@ export const ROUTES = {
   howWeWork: '/#nasil-calisiyoruz',
   /** Home page block (closing CTA; footer link). */
   serviceAreas: '/#hizmet-bolgeleri',
-  /** "Biz kimiz" page (G1). `null` hides the link until the page exists. */
-  about: null as string | null,
+  /** Hakkımızda & Firma Künyesi (Z7). `null` would hide the link. */
+  about: '/hakkimizda' as string | null,
 } as const;
+
+/** Locale-relative path of a corporate/legal page (Z7, ADR-0024): one URL per slug. */
+export function legalPagePath(slug: LegalPageSlug): string {
+  return `/${slug}`;
+}
 
 /**
  * Knowledge-centre anchors (brief §7.1: `/bilgi-merkezi/#<slug>`). Shared with the

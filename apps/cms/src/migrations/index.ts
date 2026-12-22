@@ -9,6 +9,7 @@ import * as migration_20261210_191257_optional_contact from './20261210_191257_o
 import * as migration_20261210_193635_five_doors from './20261210_193635_five_doors';
 import * as migration_20261220_120000_zarf_rebrand from './20261220_120000_zarf_rebrand';
 import * as migration_20261220_153750_z2_three_doors_legal_cases from './20261220_153750_z2_three_doors_legal_cases';
+import * as migration_20261220_204633_z7_payment_links from './20261220_204633_z7_payment_links';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261220_153750_z2_three_doors_legal_cases.up,
     down: migration_20261220_153750_z2_three_doors_legal_cases.down,
-    name: '20261220_153750_z2_three_doors_legal_cases'
+    name: '20261220_153750_z2_three_doors_legal_cases',
+  },
+  {
+    up: migration_20261220_204633_z7_payment_links.up,
+    down: migration_20261220_204633_z7_payment_links.down,
+    name: '20261220_204633_z7_payment_links',
   },
 ];

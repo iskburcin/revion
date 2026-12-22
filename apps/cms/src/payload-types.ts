@@ -79,6 +79,7 @@ export interface Config {
     'form-definitions': FormDefinition;
     leads: Lead;
     'lead-files': LeadFile;
+    'payment-links': PaymentLink;
     users: User;
     'audit-logs': AuditLog;
     'payload-kv': PayloadKv;
@@ -105,6 +106,7 @@ export interface Config {
     'form-definitions': FormDefinitionsSelect<false> | FormDefinitionsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     'lead-files': LeadFilesSelect<false> | LeadFilesSelect<true>;
+    'payment-links': PaymentLinksSelect<false> | PaymentLinksSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -918,6 +920,46 @@ export interface LeadFile {
   createdAt: string;
 }
 /**
+ * Payment-link register. Links are created in the provider panel; only the URL and status are recorded here. Never enter card data.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payment-links".
+ */
+export interface PaymentLink {
+  id: number;
+  /**
+   * Automatic.
+   */
+  reference?: string | null;
+  /**
+   * Only the owner marks paid or cancels a sent link.
+   */
+  status: 'draft' | 'sent' | 'paid' | 'cancelled' | 'expired';
+  quoteReference: string;
+  lead?: (number | null) | Lead;
+  amount: number;
+  currency: 'TRY' | 'EUR' | 'USD';
+  provider: 'paytr' | 'paynkolay';
+  /**
+   * Link created in the provider panel (https, provider host only). Frozen once sent.
+   */
+  providerUrl: string;
+  /**
+   * What the payment is for. No customer names, ID numbers, IBAN or card data.
+   */
+  description: string;
+  sentAt?: string | null;
+  paidAt?: string | null;
+  expiresAt?: string | null;
+  /**
+   * Internal only. No card data, ID numbers, IBAN or special-category data.
+   */
+  notes?: string | null;
+  createdBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "audit-logs".
  */
@@ -1102,6 +1144,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'lead-files';
         value: number | LeadFile;
+      } | null)
+    | ({
+        relationTo: 'payment-links';
+        value: number | PaymentLink;
       } | null)
     | ({
         relationTo: 'users';
@@ -1665,6 +1711,28 @@ export interface LeadFilesSelect<T extends boolean = true> {
   sha256?: T;
   scanStatus?: T;
   scannedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payment-links_select".
+ */
+export interface PaymentLinksSelect<T extends boolean = true> {
+  reference?: T;
+  status?: T;
+  quoteReference?: T;
+  lead?: T;
+  amount?: T;
+  currency?: T;
+  provider?: T;
+  providerUrl?: T;
+  description?: T;
+  sentAt?: T;
+  paidAt?: T;
+  expiresAt?: T;
+  notes?: T;
+  createdBy?: T;
   updatedAt?: T;
   createdAt?: T;
 }

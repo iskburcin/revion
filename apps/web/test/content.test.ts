@@ -1,6 +1,6 @@
 import { DEFAULT_REDACT_KEYS } from '@zarf/logger';
 import { buildingTypeLabels, noiseTypeLabels } from '@zarf/content';
-import { BUILDING_TYPES, LEGAL_PAGE_SLUGS, NOISE_TYPES, piiFieldIds } from '@zarf/schemas';
+import { BUILDING_TYPES, LEGAL_PAGE_SLUGS, hasLegalTodo, NOISE_TYPES, piiFieldIds } from '@zarf/schemas';
 import { getUploadPolicy } from '@zarf/storage';
 import { describe, expect, it } from 'vitest';
 import {
@@ -115,13 +115,13 @@ describe('StaticContentRepository', () => {
     expect(content.getContentFlags()).toEqual({ paymentBadges: false, installments: false, accreditedPartner: null });
   });
 
-  it('seeds the nine legal pages as drafts with a lawyer TODO', () => {
+  it('seeds the nine legal pages as drafts with open TODO notes (Z7)', () => {
     const pages = content.listLegalPages();
     expect(pages.map((p) => p.slug)).toEqual([...LEGAL_PAGE_SLUGS]);
     for (const page of pages) {
       expect(page.reviewStatus).toBe('draft');
       expect(page.effectiveDate).toBeNull();
-      expect(page.body.tr).toContain('TODO(hukuk)');
+      expect(hasLegalTodo(page.body.tr)).toBe(true);
     }
     expect(content.getLegalPage('kvkk')?.title.tr).toBe('KVKK Aydınlatma Metni');
   });

@@ -34,6 +34,7 @@ export function changedFieldNames(
 async function write(
   req: PayloadRequest,
   entry: { action: string; entityType: string; entityId?: string; changedFields?: string[] },
+  strict = false,
 ) {
   try {
     await req.payload.create({
@@ -49,25 +50,32 @@ async function write(
   } catch (err) {
     // Auditing must never break the user's action, but it must be visible.
     log.error('audit write failed', { action: entry.action, err });
+    // Strict collections (payment links): the change runs in the same transaction, so rethrowing
+    // rolls it back: no money-relevant change without its audit row (security review Z7).
+    if (strict) throw err;
   }
 }
 
-export const auditAfterChange: CollectionAfterChangeHook = async ({
-  doc,
-  previousDoc,
-  operation,
-  req,
-  collection,
-}) => {
-  if (!req.user) return doc; // public intake / seed: logged by the service itself
-  await write(req, {
-    action: `${collection.slug}.${operation}`,
-    entityType: collection.slug,
-    entityId: String(doc.id),
-    changedFields: operation === 'update' ? changedFieldNames(previousDoc, doc) : [],
-  });
-  return doc;
-};
+function auditChange(strict: boolean): CollectionAfterChangeHook {
+  return async ({ doc, previousDoc, operation, req, collection }) => {
+    if (!req.user) return doc; // public intake / seed: logged by the service itself
+    await write(
+      req,
+      {
+        action: `${collection.slug}.${operation}`,
+        entityType: collection.slug,
+        entityId: String(doc.id),
+        changedFields: operation === 'update' ? changedFieldNames(previousDoc, doc) : [],
+      },
+      strict,
+    );
+    return doc;
+  };
+}
+
+export const auditAfterChange: CollectionAfterChangeHook = auditChange(false);
+/** Like auditAfterChange, but a failed audit write fails (and rolls back) the change itself. */
+export const auditAfterChangeStrict: CollectionAfterChangeHook = auditChange(true);
 
 export const auditAfterDelete: CollectionAfterDeleteHook = async ({ doc, req, collection }) => {
   if (req.user)
@@ -79,13 +87,13 @@ export const auditAfterDelete: CollectionAfterDeleteHook = async ({ doc, req, co
   return doc;
 };
 
-/** One audit row per list/bulk read of leads (how many records, never their contents). */
-export const auditLeadList: CollectionAfterOperationHook = async ({ operation, req, result }) => {
+/** One audit row per list/bulk read (how many records, never their contents): leads, payment links. */
+export const auditList: CollectionAfterOperationHook = async ({ operation, req, result, collection }) => {
   if (operation === 'find' && req.user) {
     const docs = (result as { docs?: { id: unknown }[] }).docs ?? [];
     await write(req, {
-      action: 'leads.list',
-      entityType: 'leads',
+      action: `${collection.slug}.list`,
+      entityType: collection.slug,
       entityId: docs
         .slice(0, 50)
         .map((d) => String(d.id))
@@ -96,9 +104,13 @@ export const auditLeadList: CollectionAfterOperationHook = async ({ operation, r
   return result;
 };
 
-/** Logs single-document reads of leads (list views are audited by auditLeadList). */
-export const auditLeadRead: CollectionAfterReadHook = async ({ doc, req, findMany }) => {
+/** Logs single-document reads (list views are audited by auditList). */
+export const auditRead: CollectionAfterReadHook = async ({ doc, req, findMany, collection }) => {
   if (req.user && !findMany)
-    await write(req, { action: 'leads.read', entityType: 'leads', entityId: String(doc.id) });
+    await write(req, { action: `${collection.slug}.read`, entityType: collection.slug, entityId: String(doc.id) });
   return doc;
 };
+
+/** Lead aliases (kept for existing imports). */
+export const auditLeadList = auditList;
+export const auditLeadRead = auditRead;

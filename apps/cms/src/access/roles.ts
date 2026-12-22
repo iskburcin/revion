@@ -46,6 +46,12 @@ export const canReadLeads: Access = (args) => {
 
 export const canUpdateLeads: Access = (args) => hasRole(userOf(args), 'owner', 'sales');
 
+/** Payment-link records (Z7, ADR-0024): owner and sales only; never public, never the field team. */
+export const canManagePaymentLinks: Access = (args) => hasRole(userOf(args), 'owner', 'sales');
+
+/** Owner-only field (e.g. confirming a payment). */
+export const ownerOnlyFieldAccess: FieldAccess = ({ req }) => hasRole(req.user as MaybeUser, 'owner');
+
 /** Users: owner manages everyone; others may read/update only themselves. */
 export const selfOrOwner: Access = (args) => {
   const user = userOf(args);

@@ -1,6 +1,5 @@
 import { localize, type Locale } from '@zarf/schemas';
 import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
-import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { MapEmbed } from '@/components/maps/map-embed';
@@ -8,16 +7,17 @@ import { mapsDirectionsUrl } from '@/lib/maps';
 import { JsonLd } from '@/components/seo/json-ld';
 import { SocialLinks } from '@/components/social/social-links';
 import { buttonClasses } from '@/components/ui/button';
-import { Card, Container } from '@/components/ui/layout';
+import { LegalRoute } from '@/components/legal/legal-route';
+import { Card } from '@/components/ui/layout';
 import { getContent } from '@/lib/content/static-repository';
-import { localBusinessJsonLd, pageMetadata } from '@/lib/seo';
+import { legalPageMetadata } from '@/lib/legal-pages';
+import { localBusinessJsonLd } from '@/lib/seo';
 
 type Params = Promise<{ locale: Locale }>;
+const SLUG = 'iletisim';
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'contact' });
-  return pageMetadata({ locale, path: '/iletisim', title: t('title'), description: t('subtitle') });
+export async function generateMetadata({ params }: { params: Params }) {
+  return legalPageMetadata(SLUG, (await params).locale);
 }
 
 function ContactRow({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
@@ -40,13 +40,10 @@ export default async function ContactPage({ params }: { params: Params }) {
   const site = getContent().getSiteConfig();
   const { contact, location } = site;
 
-  return (
-    <Container className="py-14 sm:py-20">
-      <JsonLd data={localBusinessJsonLd(site, locale)} />
-      <h1 className="font-display text-4xl sm:text-5xl">{t('title')}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-muted">{t('subtitle')}</p>
-
-      <div className="mt-10 grid gap-6 lg:grid-cols-5">
+  // Contact page (Z7: one of the nine corporate pages). The H1 and the prose come from the
+  // legal-page data; the contact rows, map and social links come from the site identity.
+  const details = (
+    <div className="mb-12 grid gap-6 lg:grid-cols-5">
         <Card className="lg:col-span-2">
           <ul className="space-y-6">
             <ContactRow icon={<Phone className="h-5 w-5" aria-hidden="true" />} label={t('phone')}>
@@ -79,13 +76,17 @@ export default async function ContactPage({ params }: { params: Params }) {
           <h2 className="mb-3 text-sm font-semibold tracking-wide text-muted uppercase">{t('map.title')}</h2>
           <MapEmbed query={location.mapsQuery} locale={locale} />
         </div>
-      </div>
+    </div>
+  );
 
+  return (
+    <LegalRoute slug={SLUG} locale={locale} before={details} wide>
+      <JsonLd data={localBusinessJsonLd(site, locale)} />
       <section className="mt-12" aria-labelledby="social-title">
         <h2 id="social-title" className="font-display text-2xl">{t('followUs')}</h2>
         {/* TODO(abi): ZARF sosyal hesapları açılınca showHandles geri gelsin (eski hesaplar @revion.*). */}
         <SocialLinks links={site.social} className="mt-4" />
       </section>
-    </Container>
+    </LegalRoute>
   );
 }

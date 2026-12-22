@@ -30,8 +30,17 @@ const PAGES = [
   'tr/bilgi-merkezi/',
   'tr/blog/',
   'tr/blog/celik-ve-betonarme-yapilarda-ses-yalitimi/',
+  // Corporate/legal pages (Z7): long words, tables (stacked below sm), contact grid.
+  'tr/hakkimizda/',
   'tr/iletisim/',
+  'tr/hizmet-ve-odeme-sureci/',
+  'tr/mesafeli-hizmet-sozlesmesi/',
+  'tr/on-bilgilendirme-formu/',
+  'tr/iptal-iade-cayma/',
   'tr/kvkk/',
+  'tr/gizlilik/',
+  'tr/cerez-politikasi/',
+  'en/kvkk/',
   'en/',
 ];
 
