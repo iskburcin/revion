@@ -1,47 +1,60 @@
 import {
+  FAQ_GROUPS,
   glossaryTermSchema,
-  KNOWLEDGE_CATEGORIES,
   knowledgeIntegrityIssues,
-  knowledgeQuestionSchema,
+  knowledgeTopicSchema,
   localizedStringSchema,
+  siteFaqSchema,
+  type FaqGroup,
   type GlossaryTerm,
-  type KnowledgeCategory,
-  type KnowledgeQuestion,
+  type KnowledgeGraph,
+  type KnowledgeTopic,
   type LocalizedString,
+  type SiteFaq,
 } from '@zarf/schemas';
-import { glossaryTerms, knowledgeCategoryLabels, knowledgeQuestions } from '@zarf/content';
+import { faqGroupLabels, glossaryTerms, knowledgeTopics, postsEn, postsTr, siteFaqs } from '@zarf/content';
 import { ContentValidationError } from '../content/static-repository';
 import { createAppLogger } from '../logger';
 
 const log = createAppLogger('knowledge/static');
 
+export interface FaqGroupView {
+  readonly id: FaqGroup;
+  readonly label: LocalizedString;
+  readonly items: readonly SiteFaq[];
+}
+
 /**
- * KnowledgeRepository port (Bilgi Merkezi + "?" glossary, ADR-0015). Kept apart from the
- * general ContentRepository (interface segregation): phase 2 swaps in a CMS-backed adapter
- * (collections `knowledge-questions`, `glossary-terms`) without touching page code.
+ * KnowledgeRepository port: topics, FAQ and the "?" glossary (ADR-0015, ADR-0026). Articles
+ * come from the ContentRepository (`listPosts`). Kept apart from it (interface segregation),
+ * so phase 2 can swap in a CMS-backed adapter without touching page code.
  */
 export interface KnowledgeRepository {
-  /** Questions in brief order. */
-  listQuestions(): KnowledgeQuestion[];
-  getQuestion(slug: string): KnowledgeQuestion | undefined;
-  /** Categories in filter order, with labels. */
-  listCategories(): { id: KnowledgeCategory; label: LocalizedString }[];
+  /** Every question with a permanent anchor and the place that answers it. */
+  listTopics(): KnowledgeTopic[];
+  getQuestion(slug: string): KnowledgeTopic | undefined;
+  /** FAQ entries in page order. */
+  listFaqs(): SiteFaq[];
+  listFaqGroups(): FaqGroupView[];
   listTerms(): GlossaryTerm[];
   getTerm(id: string): GlossaryTerm | undefined;
-  /** Newest `updatedAt` of all questions (page-level "Son güncelleme"). */
-  lastUpdated(): string;
 }
 
 export interface KnowledgeSources {
-  readonly questions: readonly unknown[];
+  readonly topics: readonly unknown[];
+  readonly faqs: readonly unknown[];
+  readonly faqGroupLabels: Readonly<Record<string, unknown>>;
   readonly terms: readonly unknown[];
-  readonly categoryLabels: Readonly<Record<string, unknown>>;
+  /** Article bodies per locale, for the anchor check. */
+  readonly articles: KnowledgeGraph['articles'];
 }
 
 export const defaultKnowledgeSources: KnowledgeSources = {
-  questions: knowledgeQuestions,
+  topics: knowledgeTopics,
+  faqs: siteFaqs,
+  faqGroupLabels,
   terms: glossaryTerms,
-  categoryLabels: knowledgeCategoryLabels,
+  articles: [...postsTr.map((p) => ({ ...p, locale: 'tr' })), ...postsEn.map((p) => ({ ...p, locale: 'en' }))],
 };
 
 function parse<T>(schema: { safeParse(v: unknown): { success: boolean; data?: T; error?: { message: string } } }, value: unknown, source: string): T {
@@ -54,35 +67,42 @@ function parse<T>(schema: { safeParse(v: unknown): { success: boolean; data?: T;
 }
 
 export class StaticKnowledgeRepository implements KnowledgeRepository {
-  private readonly questions: KnowledgeQuestion[];
+  private readonly topics: KnowledgeTopic[];
+  private readonly faqs: SiteFaq[];
+  private readonly faqGroups: FaqGroupView[];
   private readonly terms: GlossaryTerm[];
-  private readonly categories: { id: KnowledgeCategory; label: LocalizedString }[];
 
   constructor(sources: KnowledgeSources = defaultKnowledgeSources) {
-    this.questions = sources.questions.map((q, i) => parse<KnowledgeQuestion>(knowledgeQuestionSchema, q, `knowledge.questions[${i}]`));
+    this.topics = sources.topics.map((topic, i) => parse<KnowledgeTopic>(knowledgeTopicSchema, topic, `knowledge.topics[${i}]`));
+    this.faqs = sources.faqs.map((faq, i) => parse<SiteFaq>(siteFaqSchema, faq, `knowledge.faqs[${i}]`));
     this.terms = sources.terms.map((term, i) => parse<GlossaryTerm>(glossaryTermSchema, term, `knowledge.terms[${i}]`));
-    this.categories = KNOWLEDGE_CATEGORIES.map((id) => ({
+    this.faqGroups = FAQ_GROUPS.map((id) => ({
       id,
-      label: parse<LocalizedString>(localizedStringSchema, sources.categoryLabels[id], `knowledge.categories.${id}`),
+      label: parse<LocalizedString>(localizedStringSchema, sources.faqGroupLabels[id], `knowledge.faqGroups.${id}`),
+      items: this.faqs.filter((faq) => faq.group === id),
     }));
-    const issues = knowledgeIntegrityIssues(this.questions, this.terms);
+    const issues = knowledgeIntegrityIssues({ topics: this.topics, faqs: this.faqs, terms: this.terms, articles: sources.articles });
     if (issues.length > 0) {
       log.error('knowledge integrity failed', { issues: issues.length });
       throw new ContentValidationError('knowledge', issues.join('; '));
     }
-    log.debug('knowledge loaded', { questions: this.questions.length, terms: this.terms.length });
+    log.debug('knowledge loaded', { topics: this.topics.length, faqs: this.faqs.length, terms: this.terms.length });
   }
 
-  listQuestions() {
-    return this.questions;
+  listTopics() {
+    return this.topics;
   }
 
   getQuestion(slug: string) {
-    return this.questions.find((q) => q.slug === slug);
+    return this.topics.find((topic) => topic.slug === slug);
   }
 
-  listCategories() {
-    return this.categories;
+  listFaqs() {
+    return this.faqs;
+  }
+
+  listFaqGroups() {
+    return this.faqGroups;
   }
 
   listTerms() {
@@ -91,10 +111,6 @@ export class StaticKnowledgeRepository implements KnowledgeRepository {
 
   getTerm(id: string) {
     return this.terms.find((term) => term.id === id);
-  }
-
-  lastUpdated() {
-    return this.questions.reduce((max, q) => (q.updatedAt > max ? q.updatedAt : max), '');
   }
 }
 

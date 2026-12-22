@@ -15,7 +15,7 @@ export const measurement: Article = {
     },
     category: ARTICLE_CATEGORIES.measurement.tr,
     tags: ['akredite ölçüm', 'Rw', 'DnT,w', 'yönetmelik'],
-    body: `## İki tür ölçüm vardır
+    body: `## İki tür ölçüm vardır {#iki-tur-olcum-vardir}
 
 - **Ön inceleme ölçümü:** Sorunu anlamak, iletim yolunu bulmak ve çözüm seçeneklerini karşılaştırmak için yapılır. Resmî belge değildir.
 - **Akredite ölçüm:** Yetkisi belgelenmiş bir laboratuvarın, belirli bir standarda göre yaptığı ve raporladığı ölçümdür.
@@ -55,7 +55,7 @@ Laboratuvar ve saha değerleri birbirinin yerine kullanılamaz, çünkü sahada 
 
 Evet. Türkiye’de ilgili düzenleme “Binaların Gürültüye Karşı Korunması Hakkında Yönetmelik”tir (Çevre, Şehircilik ve İklim Değişikliği Bakanlığı). Bina işlevine göre bölme elemanlarında en düşük havadan ses yalıtımını, döşemelerde en yüksek darbe sesi seviyesini belirler. Yeni yapılacak binalarda en az C akustik performans sınıfı istenir. Güncel metin ve sınır değerleri Mevzuat Bilgi Sistemi’nde (mevzuat.gov.tr) yayımlanır; projede yürürlükteki metin esas alınmalıdır.
 
-## Performans hedefi nasıl belirlenir?
+## Performans hedefi nasıl belirlenir? {#performans-hedefi-nasil-belirlenir}
 
 Başlangıç koşulları anlaşılmadan kesin performans hedefi vermeyiz. İzlenen sıra şöyledir:
 
@@ -80,7 +80,7 @@ Hangi ölçümün gerektiği projeye bağlıdır. [Yapı akustiği](/yapi-akusti
     },
     category: ARTICLE_CATEGORIES.measurement.en,
     tags: ['accredited measurement', 'Rw', 'DnT,w', 'regulation'],
-    body: `## There are two kinds of measurement
+    body: `## There are two kinds of measurement {#iki-tur-olcum-vardir}
 
 - **Preliminary check:** made to understand the problem, find the transmission path and compare options. It is not an official document.
 - **Accredited measurement:** carried out and reported to a specific standard by a laboratory whose competence is certified.
@@ -120,7 +120,7 @@ Laboratory and field values are not interchangeable, because on site sound also 
 
 Yes. In Türkiye, the relevant rule is the “Regulation on the Protection of Buildings against Noise” (Ministry of Environment, Urbanisation and Climate Change). Depending on building use, it sets the minimum airborne sound insulation of separating elements and the maximum impact sound level of floors. New buildings are required to achieve at least acoustic performance class C. The current text and limit values are published in the Legislation Information System (mevzuat.gov.tr); the text in force should be used for the project.
 
-## How is a performance target set?
+## How is a performance target set? {#performans-hedefi-nasil-belirlenir}
 
 We do not give a definite performance target before the starting conditions are understood. The order is:
 

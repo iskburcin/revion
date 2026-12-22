@@ -15,7 +15,7 @@ export const pumpRoom: Article = {
     },
     category: ARTICLE_CATEGORIES.mechanical.tr,
     tags: ['hidrofor', 'pompa', 'titreşim', 'mekanik oda'],
-    body: `## Ses pompada başlar, yapıda büyür
+    body: `## Ses pompada başlar, yapıda büyür {#ses-pompada-baslar-yapida-buyur}
 
 Bir pompa çalışırken iki tür enerji üretir. Birincisi gövdeden, motordan ve fandan havaya yayılan sestir; pompa dairesinin içinde duyduğunuz budur. İkincisi pompanın döner parçalarından kaideye ve borulara geçen titreşimdir. Üst katlarda rahatsızlık yaratan çoğu zaman ikincisidir.
 
@@ -25,7 +25,7 @@ Titreşimin temel frekansı dönüş hızına bağlıdır. Dakikada 2.900 devirl
 
 Makine, pompa, jeneratör gibi kaynakların, kendi hareketini bağlı olduğu yapıya mekanik olarak aktarmasıdır. Bu titreşim yapı boyunca ilerler, başka katlarda ya da odalarda duvarı ve döşemeyi titreştirerek yeniden ses hâline gelir. Bu yüzden ses, pompa dairesine komşu olmayan bir odada da duyulabilir.
 
-## Titreşim yapıya hangi yollardan geçer?
+## Titreşim yapıya hangi yollardan geçer? {#titresim-yapiya-hangi-yollardan-gecer}
 
 - **Kaide:** Pompa döşemeye rijit bağlıysa ya da altındaki elastik eleman yüke uygun değilse titreşim doğrudan betona geçer.
 - **Boru hattı:** Pompa izolatör üzerinde dursa bile sert boru bağlantısı titreşimi kolektöre ve kolon hattına taşır.
@@ -34,7 +34,7 @@ Makine, pompa, jeneratör gibi kaynakların, kendi hareketini bağlı olduğu ya
 
 Yollardan yalnızca birini ele almak çoğu zaman sonucu sınırlar. İzolatöre alınan ama boruları rijit kalan bir pompa bunun sık görülen örneğidir. Ayrıntılar için [boru tesisatında titreşim ve ses iletimi](/bilgi-merkezi/boru-tesisatinda-titresim-ve-ses/) yazısına bakabilirsiniz.
 
-## Belirtiler ne anlatır?
+## Belirtiler ne anlatır? {#belirtiler-ne-anlatir}
 
 - Su kullanıldığında başlayan ve kesilince biten uğultu, pompanın çalışmasıyla ilişkili olabilir.
 - Pompa dururken duyulan vuruntu, çekvalf kapanmasını ya da koç darbesini düşündürür.
@@ -46,7 +46,7 @@ Bunlar birer ipucudur; teşhis yerinde inceleme ve gerektiğinde ölçümle konu
 
 Çelik elemanlar sesi ve titreşimi çok iyi iletir. Bu yüzden makine, asansör ya da ayak sesi gibi kaynaklardan gelen titreşim, yapının başka bölgelerinde duyulabilir. Betonarme de rijit olduğu için titreşimi taşır. Elastik mesnet, yüzer döşeme ve ayrık tavan gibi çözümler taşıyıcı sisteme göre seçilir.
 
-## Nasıl ele alınır: kaynak, yol, alıcı
+## Nasıl ele alınır: kaynak, yol, alıcı {#nasil-ele-alinir-kaynak-yol-alici}
 
 1. **Kaynakta:** Ekipmanın balansı, rulmanları ve çalışma noktası kontrol edilir; bakım gerektiren bir arıza izolasyonla çözülmez.
 2. **Kaidede:** İzolatör, ağırlık ve devir verisine göre seçilir. Gerektiğinde atalet kaidesi eklenir.
@@ -56,7 +56,7 @@ Bunlar birer ipucudur; teşhis yerinde inceleme ve gerektiğinde ölçümle konu
 
 Jeneratör ve kompresör odalarında aynı mantık geçerlidir. Egzoz ve havalandırma açıklıkları burada ayrıca önem kazanır.
 
-## Değerlendirme için hangi bilgiler işe yarar?
+## Değerlendirme için hangi bilgiler işe yarar? {#degerlendirme-icin-hangi-bilgiler-ise-yarar}
 
 Pompanın etiket bilgisi (güç, devir, ağırlık), kaidenin ve boru bağlantılarının fotoğrafları, sesin duyulduğu oda ve saatler iyi bir başlangıçtır. Mekanik odalar için çalışma alanlarımızı [Mekanik ve Endüstriyel Akustik](/mekanik-endustriyel/) sayfasında bulabilirsiniz.`,
   },
@@ -71,7 +71,7 @@ Pompanın etiket bilgisi (güç, devir, ağırlık), kaidenin ve boru bağlantı
     },
     category: ARTICLE_CATEGORIES.mechanical.en,
     tags: ['booster pump', 'pump', 'vibration', 'plant room'],
-    body: `## The sound starts at the pump and grows in the building
+    body: `## The sound starts at the pump and grows in the building {#ses-pompada-baslar-yapida-buyur}
 
 A running pump produces two kinds of energy. The first is sound radiated into the air by the casing, motor and fan; this is what you hear inside the pump room. The second is vibration passed from the rotating parts to the base and the pipes. The disturbance on the upper floors is usually the second.
 
@@ -81,7 +81,7 @@ The basic frequency of the vibration depends on the speed. At 2,900 revolutions 
 
 It is when sources such as machines, pumps or generators transfer their own motion mechanically to the structure they are attached to. The vibration travels through the building and becomes sound again by making walls and floors vibrate in other rooms. That is why it can be heard in a room that is not next to the pump room.
 
-## Which paths does the vibration take?
+## Which paths does the vibration take? {#titresim-yapiya-hangi-yollardan-gecer}
 
 - **Base:** if the pump is fixed rigidly to the slab, or the elastic element under it does not suit the load, vibration passes straight into the concrete.
 - **Pipework:** even with the pump on isolators, a rigid pipe connection carries vibration to the manifold and the riser.
@@ -90,7 +90,7 @@ It is when sources such as machines, pumps or generators transfer their own moti
 
 Treating only one of these paths usually limits the result. A pump on isolators with rigid pipes is a common example. See [vibration and sound in pipework](/bilgi-merkezi/boru-tesisatinda-titresim-ve-ses/) for details.
 
-## What do the symptoms tell you?
+## What do the symptoms tell you? {#belirtiler-ne-anlatir}
 
 - A hum that starts and stops with water use may be linked to the pump running.
 - A knock when the pump stops suggests a closing check valve or water hammer.
@@ -102,7 +102,7 @@ These are clues. The diagnosis is made by inspection on site and, where needed, 
 
 Steel members transmit sound and vibration very well. So vibration from machines, lifts or footsteps can be heard in other parts of the building. Reinforced concrete is stiff and carries vibration too. Elastic bearings, floating floors and decoupled ceilings are chosen to suit the structure.
 
-## The approach: source, path, receiver
+## The approach: source, path, receiver {#nasil-ele-alinir-kaynak-yol-alici}
 
 1. **At the source:** the balance, bearings and operating point of the equipment are checked; isolation does not fix a maintenance fault.
 2. **At the base:** isolators are selected from weight and speed data, with an inertia base where needed.
@@ -112,7 +112,7 @@ Steel members transmit sound and vibration very well. So vibration from machines
 
 The same logic applies to generator and compressor rooms, where exhaust and ventilation openings matter as well.
 
-## What information helps the assessment?
+## What information helps the assessment? {#degerlendirme-icin-hangi-bilgiler-ise-yarar}
 
 The pump's nameplate data (power, speed, weight), photos of the base and pipe connections, and the room and times where the noise is heard are a good start. Our work in plant rooms is described on the [Mechanical and Industrial Acoustics](/mekanik-endustriyel/) page.`,
   },

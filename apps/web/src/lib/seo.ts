@@ -7,9 +7,9 @@ import {
   type SiteConfig,
 } from '@zarf/schemas';
 import type { Metadata } from 'next';
-import { absoluteUrl, asset } from './paths';
+import { absoluteUrl, articlePath, asset } from './paths';
 
-/** Builds canonical + hreflang alternates for a locale-independent path (e.g. "/blog"). */
+/** Builds canonical + hreflang alternates for a locale-independent path (e.g. "/sss"). */
 export function alternates(locale: Locale, path: string): Metadata['alternates'] {
   const clean = path === '/' ? '' : path;
   return {
@@ -78,7 +78,7 @@ export function articleJsonLd(post: BlogPost) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
-    description: post.excerpt,
+    description: post.seo.description ?? post.excerpt,
     datePublished: post.publishedAt,
     inLanguage: post.locale,
     author: { '@type': 'Organization', name: post.author },
@@ -87,12 +87,12 @@ export function articleJsonLd(post: BlogPost) {
       name: 'ZARF Akustik',
       logo: { '@type': 'ImageObject', url: absoluteUrl('/icon.svg') },
     },
-    mainEntityOfPage: absoluteUrl(`/${post.locale}/blog/${post.slug}/`),
+    mainEntityOfPage: absoluteUrl(`/${post.locale}${articlePath(post.slug)}`),
   };
 }
 
-/** schema.org FAQPage for an accordion of questions. */
-export function faqJsonLd(items: FaqItem[], locale: Locale) {
+/** schema.org FAQPage. Emit each question on one page only (ADR-0026). */
+export function faqJsonLd(items: readonly Pick<FaqItem, 'question' | 'answer'>[], locale: Locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

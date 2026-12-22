@@ -37,7 +37,7 @@ Elastomerik (kauçuk benzeri) takozlar küçük ve ekonomiktir; genellikle orta 
 
 Yaylı takozlar büyük sehim sağlar. Düşük doğal frekans gerektiğinde, özellikle düşük devirli ve ağır ekipmanda kullanılır. Çelik yaylar yüksek frekanslı sesi iletebildiği için yayın altına genellikle elastomer ped eklenir. İki ürün birbirinin iyisi ya da kötüsü değildir; uygun oldukları iş farklıdır.
 
-## Atalet kaidesi ne işe yarar?
+## Atalet kaidesi ne işe yarar? {#atalet-kaidesi-ne-ise-yarar}
 
 Atalet kaidesi, makinenin altına eklenen ve onunla birlikte izolatörlerin üzerinde duran ağır bir tabandır. Doğal frekansı tek başına düşürmez, çünkü ağırlık arttığında izolatör de yeni yüke göre seçilir. Asıl katkıları şunlardır:
 
@@ -48,7 +48,7 @@ Atalet kaidesi, makinenin altına eklenen ve onunla birlikte izolatörlerin üze
 
 Hafif ve dengeli bir ekipmanda gerekmeyebilir. Gerekli olup olmadığına ekipman verisiyle karar verilir.
 
-## Seçimde hangi verilere bakılır?
+## Seçimde hangi verilere bakılır? {#secimde-hangi-verilere-bakilir}
 
 1. Çalışma ağırlığı (içindeki su ve yağ dahil) ve ağırlığın mesnetlere dağılımı
 2. En düşük ve en yüksek çalışma devri; frekans konvertörü varsa tüm aralık
@@ -58,7 +58,7 @@ Hafif ve dengeli bir ekipmanda gerekmeyebilir. Gerekli olup olmadığına ekipma
 6. Deprem ve rüzgâr gibi yatay yükler için gerekli tutucular
 7. Nem, yağ ve dış ortam koşulları
 
-## Montajda sık görülen sorunlar
+## Montajda sık görülen sorunlar {#montajda-sik-gorulen-sorunlar}
 
 - İzolatörün yanında kalan harç, somun ya da kutunun kaideyi döşemeye rijit bağlaması
 - Bütün köşelerde aynı izolatörün kullanılması ve kaidenin eğik oturması
@@ -99,7 +99,7 @@ Elastomeric (rubber-like) mounts are small and economical and generally suit med
 
 Spring mounts provide large deflection. They are used when a low natural frequency is needed, especially for slow-running, heavy equipment. Because steel springs can transmit high-frequency sound, an elastomer pad is usually added under the spring. Neither product is better in itself; they suit different jobs.
 
-## What does an inertia base do?
+## What does an inertia base do? {#atalet-kaidesi-ne-ise-yarar}
 
 An inertia base is a heavy base under the machine that sits on the isolators together with it. It does not lower the natural frequency by itself, because the isolators are then selected for the new load. Its real contributions are:
 
@@ -110,7 +110,7 @@ An inertia base is a heavy base under the machine that sits on the isolators tog
 
 Light, well-balanced equipment may not need one. The decision is made from the equipment data.
 
-## Which data are used for the selection?
+## Which data are used for the selection? {#secimde-hangi-verilere-bakilir}
 
 1. Operating weight (including water and oil) and its distribution over the supports
 2. Lowest and highest operating speed; the whole range if there is a variable-speed drive
@@ -120,7 +120,7 @@ Light, well-balanced equipment may not need one. The decision is made from the e
 6. Restraints for horizontal loads such as earthquake and wind
 7. Moisture, oil and outdoor conditions
 
-## Common installation problems
+## Common installation problems {#montajda-sik-gorulen-sorunlar}
 
 - Mortar, a nut or debris beside the isolator that ties the base rigidly to the floor
 - The same isolator at every corner, so the base sits at an angle

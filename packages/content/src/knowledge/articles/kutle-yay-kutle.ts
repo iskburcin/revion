@@ -41,7 +41,7 @@ Kütle artar ve yalıtım iyileşebilir. Ama levha mevcut duvara profil ve viday
 
 Kütle yasasına göre yalıtım düşük frekansta daha azdır ve çift katmanlı sistemlerin rezonansı da bu bölgeye düşer. Çözüm genellikle daha fazla kütle, daha derin boşluk ve yapıdan ayrıştırmadır. Yüksek seviyeli müzikte yalnızca bir duvarı değil, odanın tamamını yapıdan ayıran kutu içinde kutu yaklaşımı değerlendirilir.
 
-## Yapı tipi sonucu nasıl etkiler?
+## Yapı tipi sonucu nasıl etkiler? {#yapi-tipi-sonucu-nasil-etkiler}
 
 ### Hafif çelik yapıda {#hafif-celik-ses-yalitimi}
 
@@ -55,7 +55,7 @@ Gazbeton hafif olduğu için aynı kalınlıkta tuğla ya da betona göre havada
 
 Duvara birkaç noktadan parmakla vurun. Tok ve kısa bir ses dolu duvarı, boş ve tınlayan bir ses hafif bölmeyi düşündürür. Bu yalnızca bir ön fikirdir; yapı tipi keşifte belirlenir.
 
-## Sistemin çözmediği durumlar
+## Sistemin çözmediği durumlar {#sistemin-cozmedigi-durumlar}
 
 - Ses duvardan değil tavandan, şafttan ya da döşemeden dolanıyorsa tek duvara yapılan uygulama sınırlı kalır.
 - Üst kattan gelen ayak sesi için duvar kaplaması tek başına çözüm değildir; bkz. [darbe sesi](/bilgi-merkezi/ust-kattan-gelen-darbe-sesi/).
@@ -100,7 +100,7 @@ Mass increases and insulation may improve. But if the board is fixed rigidly to 
 
 According to the mass law insulation is lower at low frequencies, and the resonance of double-layer systems falls in the same region. The solution is usually more mass, a deeper cavity and decoupling from the structure. For loud music a box-in-box approach, which separates the whole room rather than one wall, is considered.
 
-## How does the building type affect the result?
+## How does the building type affect the result? {#yapi-tipi-sonucu-nasil-etkiler}
 
 ### In light steel buildings {#hafif-celik-ses-yalitimi}
 
@@ -114,7 +114,7 @@ Because autoclaved aerated concrete (AAC) is light, its airborne sound insulatio
 
 Knock on the wall at a few points. A dull, short sound suggests a solid wall; a hollow, ringing one suggests a light partition. This is only a first idea; the type is determined during the survey.
 
-## What the system does not solve
+## What the system does not solve {#sistemin-cozmedigi-durumlar}
 
 - If sound travels round through the ceiling, a shaft or the floor rather than the wall, work on one wall stays limited.
 - A wall lining alone is not a solution for footsteps from above; see [impact sound](/bilgi-merkezi/ust-kattan-gelen-darbe-sesi/).

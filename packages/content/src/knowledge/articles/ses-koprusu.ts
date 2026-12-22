@@ -26,7 +26,7 @@ Yalıtım katmanını “atlayarak” sesin geçtiği sert bağlantıdır. Tipik
 
 Küçük bir ses köprüsü bile yalıtımın etkisini ciddi biçimde azaltabilir. Kâğıt üzerinde doğru görünen bir sistemin sahada beklenen sonucu vermemesinin sık nedenlerinden biridir.
 
-## Dolaylı ses iletimi nedir?
+## Dolaylı ses iletimi nedir? {#dolayli-ses-iletimi-nedir}
 
 İki oda arasında ses yalnızca ortak duvardan geçmez. Duvara bitişen döşeme, tavan, cephe ve iç duvarlar da titreşir ve sesi yan odaya taşır. Buna dolaylı iletim ya da yan yol iletimi denir.
 
@@ -43,7 +43,7 @@ Ses en kolay hava sızıntılarından geçer. Kapı altındaki boşluk, pencere 
 
 Havalandırma kapatılarak çözülmez. Hava ihtiyacı korunur, kanala susturucu ya da dolambaçlı geçiş eklenir.
 
-## İletim yolları nasıl aranır?
+## İletim yolları nasıl aranır? {#iletim-yollari-nasil-aranir}
 
 1. **Dinleme ve gözlem:** Ses hangi yüzeyde, hangi köşede belirginleşiyor?
 2. **Yapı bilgisi:** Duvar tavana kadar çıkıyor mu, asma tavan boşluğu ortak mı, şaft nereden geçiyor?
@@ -51,7 +51,7 @@ Havalandırma kapatılarak çözülmez. Hava ihtiyacı korunur, kanala susturucu
 
 Asma tavanın üstünde ya da yükseltilmiş döşemenin altında devam eden ortak boşluk, ofislerde sık karşılaşılan bir yoldur.
 
-## Tasarımda alınan önlemler
+## Tasarımda alınan önlemler {#tasarimda-alinan-onlemler}
 
 - Katmanlar arasında yalnızca elastik bağlantı kullanmak
 - Kaplama duvarını mevcut duvardan bağımsız bir karkasla kurmak, çevresini elastik bant ve mastikle ayırmak
@@ -61,7 +61,7 @@ Asma tavanın üstünde ya da yükseltilmiş döşemenin altında devam eden ort
 
 Bu önlemler katmanlar kapanmadan önce kontrol edilir; kapandıktan sonra bir ses köprüsünü bulmak zor ve pahalıdır.
 
-## İlgili konular
+## İlgili konular {#ilgili-konular}
 
 [Kütle-yay-kütle sistemi](/bilgi-merkezi/kutle-yay-kutle-sistemi/) ve [yüzer döşeme](/bilgi-merkezi/yuzer-doseme-nasil-calisir/) yazıları, köprülerin en çok etkilediği iki sistemi anlatır. İletim yollarının değerlendirilmesi [Yapı Akustiği ve Ses Yalıtımı](/yapi-akustigi/) hizmetimizin temel adımlarındandır.`,
   },
@@ -87,7 +87,7 @@ It is a rigid connection through which sound “bypasses” the insulation layer
 
 Even a small sound bridge can seriously reduce the effect of the insulation. It is a common reason why a system that looks right on paper misses the expected result on site.
 
-## What is flanking transmission?
+## What is flanking transmission? {#dolayli-ses-iletimi-nedir}
 
 Sound does not pass between two rooms only through the shared wall. The floor, ceiling, façade and inner walls that meet it vibrate as well and carry sound to the next room. This is called flanking transmission.
 
@@ -104,7 +104,7 @@ Sound passes most easily through air leaks. Even small openings, such as the gap
 
 Closing the ventilation is not the solution. The air supply is kept, and a silencer or a lined, indirect path is added to the duct.
 
-## How are the paths found?
+## How are the paths found? {#iletim-yollari-nasil-aranir}
 
 1. **Listening and observing:** at which surface or corner does the sound become clearer?
 2. **Knowing the building:** does the wall reach the slab, is the ceiling void shared, where does the shaft run?
@@ -112,7 +112,7 @@ Closing the ventilation is not the solution. The air supply is kept, and a silen
 
 A shared void above a suspended ceiling or below a raised floor is a common path in offices.
 
-## Measures in the design
+## Measures in the design {#tasarimda-alinan-onlemler}
 
 - Only elastic connections between the layers
 - A lining on a frame independent of the existing wall, separated at its perimeter with elastic strip and sealant
@@ -122,7 +122,7 @@ A shared void above a suspended ceiling or below a raised floor is a common path
 
 These are checked before the layers are closed; finding a sound bridge afterwards is difficult and expensive.
 
-## Related topics
+## Related topics {#ilgili-konular}
 
 The articles on [mass-spring-mass](/bilgi-merkezi/kutle-yay-kutle-sistemi/) and [floating floors](/bilgi-merkezi/yuzer-doseme-nasil-calisir/) describe the two systems most affected by bridges. Assessing the transmission paths is a basic step of our [Building Acoustics and Sound Insulation](/yapi-akustigi/) service.`,
   },

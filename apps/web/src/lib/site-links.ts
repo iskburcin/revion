@@ -9,8 +9,10 @@ export const ROUTES = {
   preAnalysis: '/on-analiz',
   buildingTypes: '/yapi-tipleri',
   knowledge: '/bilgi-merkezi',
+  faq: '/sss',
   contact: '/iletisim',
-  blog: '/blog',
+  /** The blog merged into the knowledge centre (ADR-0026). The footer's second reading link uses this key; it now opens the FAQ. */
+  blog: '/sss',
   privacy: '/kvkk',
   /** Home section until the "/nasil-calisiyoruz" page exists (Z4). */
   howWeWork: '/#nasil-calisiyoruz',
@@ -19,24 +21,6 @@ export const ROUTES = {
   /** "Biz kimiz" page (G1). `null` hides the link until the page exists. */
   about: null as string | null,
 } as const;
-
-/**
- * Knowledge-centre anchors (brief §7.1: `/bilgi-merkezi/#<slug>`). Shared with the
- * knowledge-centre module; change a slug here and there together.
- */
-export const KNOWLEDGE_SLUGS = {
-  massSpringMass: 'kutle-yay-kutle',
-  floatingFloor: 'yuzer-doseme-nedir',
-  airborneVsImpact: 'havadan-ses-darbe-sesi-farki',
-  lightSteel: 'hafif-celik-ses-yalitimi',
-  decibel: 'desibel-nedir',
-  whatToSend: 'hangi-bilgileri-gondermeliyim',
-} as const;
-export type KnowledgeKey = keyof typeof KNOWLEDGE_SLUGS;
-
-export function knowledgeHref(key: KnowledgeKey): string {
-  return `${ROUTES.knowledge}/#${KNOWLEDGE_SLUGS[key]}`;
-}
 
 /**
  * Door scenarios a noise answer maps to with certainty (brief §5.1 scenario names map

@@ -25,6 +25,7 @@ import {
   contentFlags,
   preAnalysisForms,
   doors,
+  legacyPostSlugs,
   legalPages,
   postsEn,
   postsTr,
@@ -110,7 +111,8 @@ async function seedForms(payload: Payload) {
       continue;
     }
     const builder = fromFormDefinition(definition, {
-      blogIdBySlug: (slug) => postIdBySlug.get(slug),
+      // Form guides may still name a retired post (ADR-0026).
+      blogIdBySlug: (slug) => postIdBySlug.get(legacyPostSlugs[slug] ?? slug),
     });
     ids[definition.id] = await saveBuilderDoc(payload, builder, {
       id: existing?.id,
@@ -229,12 +231,30 @@ async function seedPosts(payload: Payload) {
           tags: post.tags ?? [],
           publishedAt: post.publishedAt,
           readingMinutes: post.readingMinutes,
+          seo: { title: post.seo?.title, description: post.seo?.description },
           _status: 'published',
         },
         locale,
       );
     }
   }
+}
+
+/**
+ * Posts merged into knowledge-centre articles (ADR-0026) go back to draft in databases seeded
+ * before the merge. Nothing is deleted: text and version history stay in the admin.
+ */
+async function retireLegacyPosts(payload: Payload) {
+  const { docs } = await payload.find({
+    collection: 'blog-posts',
+    where: { and: [{ slug: { in: Object.keys(legacyPostSlugs) } }, { _status: { equals: 'published' } }] },
+    limit: 100,
+    depth: 0,
+    overrideAccess: true,
+  });
+  for (const doc of docs)
+    await payload.update({ collection: 'blog-posts', id: doc.id, data: { _status: 'draft' }, overrideAccess: true });
+  if (docs.length > 0) log.info('retired blog posts set to draft', { count: docs.length });
 }
 
 /**
@@ -361,6 +381,8 @@ const payload = await getPayload({ config });
 // Posts first: form info boxes link to them.
 await seedPosts(payload);
 const formIds = await seedForms(payload);
+// After the forms, whose guide links have moved to the new articles by now.
+await retireLegacyPosts(payload);
 await seedDoors(payload, formIds);
 await seedSettings(payload);
 await seedLegalPages(payload);

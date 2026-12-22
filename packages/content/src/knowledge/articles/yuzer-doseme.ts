@@ -40,13 +40,13 @@ Kenar bandı, yüzer şabın duvar ve kolonlarla temas etmesini engelleyen elast
 
 Hayır. “Yüzer şap”, kütleli ve elastik katmanla ayrılmış bir sistemdir. “Yüzer parke” ise genellikle parkenin zemine yapıştırılmadan döşenmesi anlamına gelir. İnce altlıkla yapılan yüzer parke üst tabakadaki tıkırtıyı azaltabilir, ancak tok topuk seslerinde sınırlı kalabilir.
 
-## Elastik katman nasıl seçilir?
+## Elastik katman nasıl seçilir? {#elastik-katman-nasil-secilir}
 
 Levhanın yalnızca kalınlığı değil, dinamik rijitliği önemlidir. Daha esnek bir katman sistemin doğal frekansını düşürür ve etkili olduğu frekans aralığını genişletir. Ancak çok yumuşak bir katman yük altında fazla çöker, şapta çatlak ve kenarda oturma riski doğurur. Seçim, akustik hedef ile taşıma koşulları arasında dengelenir.
 
 Çok yumuşak ya da birden fazla katmanlı çözümler, müzik stüdyosu ve spor salonu gibi yüksek darbeli mekânlarda ayrıca tasarlanır.
 
-## Uygulamada kritik noktalar
+## Uygulamada kritik noktalar {#uygulamada-kritik-noktalar}
 
 - Boru ve kabloların elastik katmanı delmeden, ayrı bir tesviye katmanında çözülmesi
 - Boru geçişlerinde şap ile boru arasında elastik ayırıcı bırakılması
@@ -56,7 +56,7 @@ Levhanın yalnızca kalınlığı değil, dinamik rijitliği önemlidir. Daha es
 
 Tek bir harç köprüsü bile sistemin etkisini belirgin biçimde azaltabilir. Bu yüzden katmanlar kapanmadan önce kontrol edilmelidir.
 
-## Ne zaman uygundur?
+## Ne zaman uygundur? {#ne-zaman-uygundur}
 
 En uygun zaman inşaat ya da kapsamlı yenileme aşamasıdır; mevcut döşemede yükseklik, kapı kotları ve ek yük değerlendirilir. Mevcut bir dairede alternatif, alt katta yapılan elastik askılı tavandır; iki yaklaşımı [üst kattan gelen darbe sesi](/bilgi-merkezi/ust-kattan-gelen-darbe-sesi/) yazısında karşılaştırdık. Hizmet kapsamı için [Yapı Akustiği ve Ses Yalıtımı](/yapi-akustigi/) sayfasına bakabilirsiniz.`,
   },
@@ -96,13 +96,13 @@ The edge strip is an elastic band that stops the floating screed from touching w
 
 No. A “floating screed” is a system with mass, separated by an elastic layer. “Floating parquet” usually means parquet laid without being glued to the floor. On a thin underlay it can reduce light tapping, but may be of limited help against dull heel thuds.
 
-## How is the elastic layer chosen?
+## How is the elastic layer chosen? {#elastik-katman-nasil-secilir}
 
 Not only the thickness of the board matters but its dynamic stiffness. A softer layer lowers the natural frequency of the system and widens the range in which it works. But a layer that is too soft compresses too much under load, with a risk of cracks in the screed and settlement at the edges. The choice balances the acoustic target and the loads.
 
 Very soft or multi-layer solutions are designed separately for spaces with strong impacts, such as music studios and gyms.
 
-## Critical points on site
+## Critical points on site {#uygulamada-kritik-noktalar}
 
 - Pipes and cables run in a separate levelling layer, without cutting through the elastic layer
 - An elastic separator between screed and pipe at penetrations
@@ -112,7 +112,7 @@ Very soft or multi-layer solutions are designed separately for spaces with stron
 
 Even a single mortar bridge can noticeably reduce the effect of the system. That is why the layers should be checked before they are covered.
 
-## When is it suitable?
+## When is it suitable? {#ne-zaman-uygundur}
 
 The best time is during construction or a full renovation; in an existing floor, height, door levels and added load are assessed. In an existing flat the alternative is a ceiling on elastic hangers in the room below; the two are compared in [impact sound from the floor above](/bilgi-merkezi/ust-kattan-gelen-darbe-sesi/). For our services see [Building Acoustics and Sound Insulation](/yapi-akustigi/).`,
   },

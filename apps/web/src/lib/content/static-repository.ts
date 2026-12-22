@@ -30,6 +30,7 @@ import {
   contentFlags as rawFlags,
   doors as rawDoors,
   legacyDoorSlugs as rawLegacySlugs,
+  legacyPostSlugs as rawLegacyPostSlugs,
   legalPages as rawLegalPages,
   postsEn,
   postsTr,
@@ -70,6 +71,8 @@ export interface StaticContentSources {
   readonly flags?: unknown;
   /** Retired door slug → current door slug. */
   readonly legacyDoorSlugs?: Readonly<Record<string, string>>;
+  /** Retired blog slug → knowledge-centre article slug. */
+  readonly legacyPostSlugs?: Readonly<Record<string, string>>;
   readonly legalPages?: readonly unknown[];
   readonly cases?: readonly unknown[];
 }
@@ -82,6 +85,7 @@ export const defaultSources: StaticContentSources = {
   buildingTypes: rawBuildingTypes,
   flags: rawFlags,
   legacyDoorSlugs: rawLegacySlugs,
+  legacyPostSlugs: rawLegacyPostSlugs,
   legalPages: rawLegalPages,
   cases: rawCases,
 };
@@ -94,6 +98,7 @@ export class StaticContentRepository implements ContentRepository {
   private readonly buildingTypes: BuildingTypePage[];
   private readonly flags: ContentFlagReader;
   private readonly legacyDoorSlugs: Readonly<Record<string, string>>;
+  private readonly legacyPostSlugs: Readonly<Record<string, string>>;
   private readonly legalPages: LegalPage[];
   private readonly cases: CaseScenario[];
 
@@ -118,6 +123,7 @@ export class StaticContentRepository implements ContentRepository {
       .sort((a, b) => a.order - b.order);
     this.flags = readContentFlags(parse(contentFlagsSchema, sources.flags ?? {}, 'flags'));
     this.legacyDoorSlugs = sources.legacyDoorSlugs ?? {};
+    this.legacyPostSlugs = sources.legacyPostSlugs ?? {};
     this.legalPages = (sources.legalPages ?? [])
       .map((p, i) => parse<LegalPage>(legalPageSchema, p, `legalPages[${i}]`))
       .sort((a, b) => a.order - b.order);
@@ -144,8 +150,8 @@ export class StaticContentRepository implements ContentRepository {
     }
     const doorIds = new Set(this.doors.map((d) => d.id));
     const fail = (issue: string) => {
-      log.error('building type integrity failed', { issue });
-      throw new ContentValidationError('buildingTypes', issue);
+      log.error('content integrity failed', { issue });
+      throw new ContentValidationError('content', issue);
     };
     for (const id of KNOWN_BUILDING_TYPES) {
       const count = this.buildingTypes.filter((b) => b.id === id).length;
@@ -164,8 +170,22 @@ export class StaticContentRepository implements ContentRepository {
       if (doorSlugs.has(legacy)) fail(`retired door slug "${legacy}" is used by a current door`);
       if (!doorSlugs.has(target)) fail(`retired door slug "${legacy}" points to unknown door "${target}"`);
     }
+    this.assertPosts(fail);
     if (new Set(this.legalPages.map((p) => p.slug)).size !== this.legalPages.length) fail('duplicate legal page slug');
     if (new Set(this.cases.map((c) => c.slug)).size !== this.cases.length) fail('duplicate case slug');
+  }
+
+  /** Articles: unique slugs, the same set in both languages, and retired slugs that resolve. */
+  private assertPosts(fail: (issue: string) => void) {
+    const slugs = new Set(this.posts.tr.map((p) => p.slug));
+    const english = new Set(this.posts.en.map((p) => p.slug));
+    if (slugs.size !== this.posts.tr.length || english.size !== this.posts.en.length) fail('duplicate article slug');
+    if (slugs.size !== english.size || [...slugs].some((slug) => !english.has(slug))) fail('articles differ between languages');
+    for (const [legacy, target] of Object.entries(this.legacyPostSlugs)) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(legacy)) fail(`retired post slug "${legacy}" is not kebab-case`);
+      if (slugs.has(legacy)) fail(`retired post slug "${legacy}" is used by a current article`);
+      if (!slugs.has(target)) fail(`retired post slug "${legacy}" points to unknown article "${target}"`);
+    }
   }
 
   getSiteConfig() {
@@ -233,6 +253,14 @@ export class StaticContentRepository implements ContentRepository {
 
   getPost(locale: Locale, slug: string) {
     return this.posts[locale].find((p) => p.slug === slug);
+  }
+
+  getPostRedirect(legacySlug: string) {
+    return Object.hasOwn(this.legacyPostSlugs, legacySlug) ? this.legacyPostSlugs[legacySlug] : undefined;
+  }
+
+  listLegacyPostSlugs() {
+    return Object.keys(this.legacyPostSlugs);
   }
 
   relatedPosts(post: BlogPost, limit = 3) {

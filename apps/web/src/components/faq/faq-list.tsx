@@ -2,12 +2,13 @@ import { localize, type FaqItem, type Locale } from '@zarf/schemas';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Link } from '@/i18n/navigation';
-import { knowledgeHref } from '@/lib/paths';
+import { isOnFaqPage, knowledgeHref } from '@/lib/paths';
 import { faqJsonLd } from '@/lib/seo';
 
 /**
- * Accessible accordion built on <details>/<summary> (no JS needed) plus
- * schema.org FAQPage data for search engines.
+ * Accessible accordion built on <details>/<summary> (no JS needed) plus schema.org
+ * FAQPage data. Questions answered on `/sss/` are left out of the data here: that page
+ * is their only FAQPage source (ADR-0026).
  */
 export function FaqList({
   items,
@@ -24,9 +25,10 @@ export function FaqList({
   moreLabel?: string;
 }) {
   if (items.length === 0) return null;
+  const ownItems = items.filter((item) => !item.knowledgeSlug || !isOnFaqPage(item.knowledgeSlug));
   return (
     <section aria-labelledby={id}>
-      <JsonLd data={faqJsonLd(items, locale)} />
+      {ownItems.length > 0 && <JsonLd data={faqJsonLd(ownItems, locale)} />}
       <h2 id={id} className="mb-6 font-display text-3xl leading-tight sm:text-4xl">
         {title}
       </h2>

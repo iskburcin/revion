@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/on-analiz',
     '/bilgi-merkezi',
-    '/blog',
+    '/sss',
     '/iletisim',
     '/kvkk',
     ...content.listDoors().map((d) => `/${d.slug}`),
@@ -26,6 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     ...paths.map((p) => entry(p)),
-    ...content.listPosts('tr').map((post) => entry(`/blog/${post.slug}`, post.publishedAt)),
+    ...content.listPosts('tr').map((post) => entry(`/bilgi-merkezi/${post.slug}`, post.publishedAt)),
   ];
 }

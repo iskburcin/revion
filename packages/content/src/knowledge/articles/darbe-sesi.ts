@@ -21,7 +21,7 @@ Havadan gelen ses (konuşma, müzik, TV) havada yayılır ve duvarı ya da döş
 
 Çözümleri de farklıdır. Havadan gelen sesi çoğunlukla kütle, sızdırmazlık ve ayrık katmanlar azaltır. Darbe sesinde ise öncelik, darbenin yapıya geçişini sınırlayan elastik katmandır.
 
-## Hangisini duyduğunuzu nasıl ayırt edersiniz?
+## Hangisini duyduğunuzu nasıl ayırt edersiniz? {#hangisini-duydugunuzu-nasil-ayirt-edersiniz}
 
 - Televizyon ya da konuşma duyuyor, sözleri kısmen seçebiliyorsanız ses büyük olasılıkla havadan geliyordur.
 - Tok vuruşlar, sürtme ve topuk sesi duyuyorsanız darbe sesidir.
@@ -45,7 +45,7 @@ En etkili yaklaşım genellikle darbeyi yapıya girmeden karşılamaktır: elast
 
 Betonarme kütle olarak yüksek olduğu için havadan gelen sesi iyi tutar. Ancak yapı sertliği nedeniyle darbe ve titreşim sesi yapı boyunca kolayca yayılır. Ayrıca tesisat, priz kutuları ve kapı/pencere gibi zayıf noktalar sesi geçirir. “Bina beton, ses geçmemeli” beklentisi bu yüzden darbe sesinde karşılığını bulmaz.
 
-## Değerlendirmede neye bakılır?
+## Değerlendirmede neye bakılır? {#degerlendirmede-neye-bakilir}
 
 1. **Sesin türü ve zamanı:** Topuk sesi, düşen eşya, mobilya hareketi, saatler
 2. **Yapı:** Döşeme tipi ve kalınlığı, üst kattaki kaplama, mevcut şap
@@ -55,7 +55,7 @@ Betonarme kütle olarak yüksek olduğu için havadan gelen sesi iyi tutar. Anca
 
 Gerektiğinde standart darbe makinesiyle ölçüm yapılır ve sonuç L’nT,w göstergesiyle ifade edilir. Bu değer ne kadar düşükse durum o kadar iyidir.
 
-## Beklenti nasıl kurulmalı?
+## Beklenti nasıl kurulmalı? {#beklenti-nasil-kurulmali}
 
 Ses tamamen kaybolmaz; amaç, darbelerin duyulma düzeyini ve rahatsız ediciliğini azaltmaktır. Tok ve düşük frekanslı topuk sesi, hafif tıkırtılara göre daha inatçıdır. Bu yüzden hedef, yapı ve erişim koşulları anlaşıldıktan sonra belirlenir. Darbe sesi çalışmalarımız [Yapı Akustiği ve Ses Yalıtımı](/yapi-akustigi/) hizmetimizin parçasıdır.`,
   },
@@ -76,7 +76,7 @@ Airborne sound (speech, music, TV) travels through the air and passes to the oth
 
 Their solutions differ too. Airborne sound is mostly reduced by mass, airtightness and decoupled layers. For impact sound the priority is an elastic layer that limits the impact's path into the structure.
 
-## How can you tell which one you hear?
+## How can you tell which one you hear? {#hangisini-duydugunuzu-nasil-ayirt-edersiniz}
 
 - If you hear a television or speech and can partly make out the words, the sound is probably airborne.
 - Dull thuds, scraping and heel noise are impact sound.
@@ -100,7 +100,7 @@ Without access upstairs, a heavy boarded ceiling on elastic hangers, with minera
 
 Because reinforced concrete has high mass, it holds back airborne sound well. But because the structure is rigid, impact and vibration noise spread easily through it. Weak points such as services, socket boxes and doors/windows let sound through as well. This is why “the building is concrete, so it should be quiet” does not hold for impact sound.
 
-## What does the assessment look at?
+## What does the assessment look at? {#degerlendirmede-neye-bakilir}
 
 1. **Type and time of the sound:** heels, dropped objects, furniture, hours
 2. **Structure:** slab type and thickness, the finish upstairs, any existing screed
@@ -110,7 +110,7 @@ Because reinforced concrete has high mass, it holds back airborne sound well. Bu
 
 Where needed, a measurement is made with a standard tapping machine and expressed as L’nT,w. The lower this value, the better.
 
-## What should you expect?
+## What should you expect? {#beklenti-nasil-kurulmali}
 
 The sound does not disappear; the aim is to reduce how loud and how disturbing the impacts are. Dull, low-frequency heel thuds are more stubborn than light tapping. That is why the target is set after the structure and the access are understood. Impact sound is part of our [Building Acoustics and Sound Insulation](/yapi-akustigi/) service.`,
   },

@@ -29,7 +29,14 @@
   --door-projects: var(--accent);
   --door-engineering: var(--accent);
   --door-commercial: var(--accent);
-  /* Signature image: one colour per sound path (graphics contrast >= 3:1 on surface). */
+  
+
+/* Section anchors (knowledge centre, ADR-0026): clear of the sticky header. */
+.prose-zarf :is(h2, h3)[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* Signature image: one colour per sound path (graphics contrast >= 3:1 on surface). */
   --path-airborne: #2856c7;
   --path-impact: var(--accent);
   --path-vibration: #0f766e;
