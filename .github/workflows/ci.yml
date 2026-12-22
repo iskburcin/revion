@@ -18,9 +18,10 @@ concurrency:
 env:
   TURBO_TELEMETRY_DISABLED: 1
   NEXT_TELEMETRY_DISABLED: 1
-  # Follows the repo name, so the site keeps working before and after the revion → zarf-akustik rename (ADR-0019).
-  NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}
+  # The public address (ADR-0027). One repository variable switches the site to the custom domain:
+  # SITE_URL = https://www.zarfakustik.com → base path "". Unset: github.io + the repository name (ADR-0019).
   NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://iskburcin.github.io' }}
+  NEXT_PUBLIC_BASE_PATH: ${{ !vars.SITE_URL && format('/{0}', github.event.repository.name) || '' }}
 
 jobs:
   quality:
@@ -65,6 +66,8 @@ jobs:
           if grep -rhoE 'script-src[^;"]*' apps/web/out --include=*.html | grep -E "unsafe-(inline|eval)"; then
             echo "::error::script-src must not contain unsafe-inline/unsafe-eval"; exit 1
           fi
+      - name: SEO audit (canonical, hreflang, sitemap, links, manifest, service worker)
+        run: pnpm --filter @zarf/web seo:audit
       - run: pnpm --filter @zarf/web exec playwright install --with-deps chromium
       - run: pnpm --filter @zarf/web test:e2e
       - if: failure()

@@ -16,8 +16,8 @@ export const ROUTES = {
   howWeWork: '/nasil-calisiyoruz',
   /** Technical section drawings (ADR-0025). */
   systems: '/teknik-sistemler',
-  /** Home page block (closing CTA; footer link). */
-  serviceAreas: '/#hizmet-bolgeleri',
+  /** One page for the whole service area; no city pages (ADR-0027). */
+  serviceAreas: '/hizmet-bolgesi',
   /** Hakkımızda & Firma Künyesi (Z7). `null` would hide the link. */
   about: '/hakkimizda' as string | null,
 } as const;

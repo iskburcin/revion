@@ -20,12 +20,14 @@ import {
   type FormDefinition,
   type KnownBuildingType,
   type Locale,
+  type ServiceArea,
   type ServicePages,
   type SiteConfig,
   type SystemId,
   type TechnicalSystem,
   type WorkProcess,
   SYSTEM_IDS,
+  serviceAreaSchema,
   servicePagesSchema,
   technicalSystemSchema,
   workProcessSchema,
@@ -45,6 +47,7 @@ import {
   preAnalysisForms,
   preAssessmentNotes,
   scenarioAnswers,
+  serviceArea as rawServiceArea,
   servicePages as rawServicePages,
   siteConfig as rawSite,
   technicalSystems as rawSystems,
@@ -89,6 +92,7 @@ export interface StaticContentSources {
   readonly systems: readonly unknown[];
   readonly process: unknown;
   readonly servicePages: unknown;
+  readonly serviceArea: unknown;
 }
 
 export const defaultSources: StaticContentSources = {
@@ -105,6 +109,7 @@ export const defaultSources: StaticContentSources = {
   systems: rawSystems,
   process: rawProcess,
   servicePages: rawServicePages,
+  serviceArea: rawServiceArea,
 };
 
 export class StaticContentRepository implements ContentRepository {
@@ -121,6 +126,7 @@ export class StaticContentRepository implements ContentRepository {
   private readonly systems: TechnicalSystem[];
   private readonly process: WorkProcess;
   private readonly servicePages: ServicePages;
+  private readonly serviceArea: ServiceArea;
 
   constructor(sources: StaticContentSources = defaultSources) {
     this.site = parse<SiteConfig>(siteConfigSchema, sources.site, 'site');
@@ -153,6 +159,7 @@ export class StaticContentRepository implements ContentRepository {
     this.systems = sources.systems.map((v, i) => parse<TechnicalSystem>(technicalSystemSchema, v, `systems[${i}]`));
     this.process = parse<WorkProcess>(workProcessSchema, sources.process, 'process');
     this.servicePages = parse<ServicePages>(servicePagesSchema, sources.servicePages, 'servicePages');
+    this.serviceArea = parse<ServiceArea>(serviceAreaSchema, sources.serviceArea, 'serviceArea');
     this.assertIntegrity();
     this.assertServicePages();
     log.debug('content loaded', {
@@ -330,6 +337,10 @@ export class StaticContentRepository implements ContentRepository {
       .filter((p) => p.slug !== post.slug && p.doors.some((d) => post.doors.includes(d)))
       .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
       .slice(0, limit);
+  }
+
+  getServiceArea() {
+    return this.serviceArea;
   }
 
   listBuildingTypes() {

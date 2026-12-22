@@ -15,6 +15,7 @@ import type {
   NoiseType,
   ScenarioAnswers,
   ServicePages,
+  ServiceArea,
   SiteConfig,
   SystemId,
   TechnicalSystem,
@@ -79,4 +80,6 @@ export interface ContentRepository {
   getWorkProcess(): WorkProcess;
   /** The part of each service page that no other door shares (ADR-0025). */
   getServicePages(): ServicePages;
+  /** Where ZARF works, for `/hizmet-bolgesi` and the LocalBusiness data (ADR-0027). */
+  getServiceArea(): ServiceArea;
 }

@@ -11,6 +11,7 @@ import { DoorFormLink } from '@/components/door/door-interactive';
 import { LegacyDoorRedirect, legacyRedirectMetadata } from '@/components/door/legacy-door-redirect';
 import { MechanicalDoor } from '@/components/door/mechanical-door';
 import { MobileActionBar } from '@/components/layout/mobile-action-bar';
+import { BreadcrumbData } from '@/components/seo/breadcrumbs';
 import { buttonClasses } from '@/components/ui/button';
 import { getContent } from '@/lib/content/static-repository';
 import { doorTheme } from '@/lib/door-theme';
@@ -62,6 +63,7 @@ export default async function DoorPage({ params }: { params: Params }) {
 
   return (
     <div {...doorTheme(door.id)}>
+      <BreadcrumbData locale={locale} trail={[{ name: localize(door.label, locale), path: `/${door.slug}/` }]} />
       <Page door={door} locale={locale} />
       {/* The one sticky bar on phones; its main button keeps a selection from the URL. */}
       <MobileActionBar

@@ -180,7 +180,7 @@ test.describe('lead form', () => {
 
 
 test.describe('accessibility', () => {
-  for (const path of ['tr/', 'tr/mekanik-endustriyel/', 'tr/yapi-akustigi/', 'tr/ticari-ozel-mekan/', 'tr/teknik-sistemler/', 'tr/nasil-calisiyoruz/', 'tr/yapi-akustigi/kesif/', 'tr/iletisim/', 'tr/bilgi-merkezi/', 'tr/bilgi-merkezi/db-dba-dbc-farklari/', 'en/bilgi-merkezi/kutle-yay-kutle-sistemi/', 'tr/sss/']) {
+  for (const path of ['tr/', 'tr/mekanik-endustriyel/', 'tr/yapi-akustigi/', 'tr/ticari-ozel-mekan/', 'tr/teknik-sistemler/', 'tr/nasil-calisiyoruz/', 'tr/yapi-akustigi/kesif/', 'tr/iletisim/', 'tr/bilgi-merkezi/', 'tr/bilgi-merkezi/db-dba-dbc-farklari/', 'en/bilgi-merkezi/kutle-yay-kutle-sistemi/', 'tr/sss/', 'tr/hizmet-bolgesi/']) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();

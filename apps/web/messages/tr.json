@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "ZARF Akustik — Ses, Darbe ve Titreşim Yalıtımı",
-    "description": "Konut, bina mekanik sistemleri, stüdyo ve endüstriyel tesisler için ses, darbe ve titreşim yalıtımı."
+    "description": "Karacabey/Bursa merkezli ZARF Akustik: konut, bina mekaniği, ticari mekân ve endüstriyel tesisler için ses ve titreşim izolasyonu projelendirme ve uygulama."
   },
   "nav": {
     "skip": "İçeriğe geç",
@@ -137,7 +137,8 @@
       "title": "Projenizi birlikte değerlendirelim",
       "body": "Kaynağı, yapıyı ve hedefi birlikte tanımlayalım. Gerekirse yerinde keşif ve ölçümle devam ederiz.",
       "areasTitle": "Hizmet bölgesi",
-      "areasBody": "Karacabey/Bursa merkezliyiz; Bursa ve Marmara Bölgesi genelinde yerinde keşif ve uygulama yapıyoruz. Büyük ölçekli ve uygun kapsamlı endüstriyel projelerde Türkiye genelinde hizmet veriyoruz."
+      "areasBody": "Karacabey/Bursa merkezliyiz; Bursa ve Marmara Bölgesi genelinde yerinde keşif ve uygulama yapıyoruz. Büyük ölçekli ve uygun kapsamlı endüstriyel projelerde Türkiye genelinde hizmet veriyoruz.",
+      "areasMore": "Hangi bölgede ne yapıyoruz?"
     }
   },
   "door": {
@@ -325,7 +326,8 @@
         "body": "Uygulamanın kontrolü; sözleşmede varsa uygulama sonrası ölçüm."
       },
       "travel": "Bursa dışındaki keşiflerde ulaşım bedeli, ön değerlendirmeden sonra ve tekliften önce yazılı olarak bildirilir."
-    }
+    },
+    "metaDescription": "Üç kısa aşamada projenizi ve sorunu anlatın; isterseniz fotoğraf veya video ekleyin. Sonunda yanıtlarınızın özetini görür, dilerseniz WhatsApp ile bize iletirsiniz."
   },
   "validation": {
     "required": "Bu alan zorunlu",
@@ -576,5 +578,24 @@
     "closingTitle": "İlk adım: problemi tanımlayalım",
     "closingBody": "Ön değerlendirme formu birkaç dakikanızı alır. Bağlayıcı bir teşhis ya da teklif değildir.",
     "systemsLink": "Teknik sistemlerin kesitlerini inceleyin"
+  },
+  "serviceArea": {
+    "metaTitle": "Bursa ve Marmara’da ses ve titreşim izolasyonu",
+    "metaDescription": "Karacabey merkezli ZARF Akustik Bursa ve Marmara’da yerinde keşif ve uygulama yapar. Uzaktan ne netleşir, yerinde neye bakılır, keşiften önce ne hazırlanır?",
+    "title": "Karacabey’den Bursa ve Marmara’ya yerinde keşif ve uygulama",
+    "intro": "Her şehir için aynı metni yazmak yerine, hangi mesafede ne yaptığımızı ve keşfe nasıl hazırlanabileceğinizi anlatıyoruz.",
+    "scopeKicker": "Kapsam",
+    "scopeTitle": "Mesafeye göre çalışma biçimi",
+    "provinces": "Yerinde keşif ve uygulama yaptığımız iller",
+    "workKicker": "Keşif",
+    "workTitle": "Uzaktan netleşenler, yerinde bakılanlar",
+    "remote": "Uzaktan ön değerlendirmede",
+    "onSite": "Yerinde keşifte",
+    "measurement": "Resmî belge gerekiyorsa ölçümü, o kapsamda akredite bağımsız bir kuruluş yapar.",
+    "processLink": "Yedi adımlık sürecin tamamı",
+    "prepareKicker": "Hazırlık",
+    "prepareTitle": "Keşiften önce elinizde olursa",
+    "prepareIntro": "Hiçbiri zorunlu değil. Olanları göndermeniz ilk değerlendirmeyi kolaylaştırır.",
+    "servicesTitle": "Bu bölgede verdiğimiz hizmetler"
   }
 }

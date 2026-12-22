@@ -1,20 +1,32 @@
 import {
+  DEFAULT_LOCALE,
   LOCALES,
   localize,
   type BlogPost,
   type FaqItem,
   type Locale,
+  type ServiceArea,
   type SiteConfig,
 } from '@zarf/schemas';
 import type { Metadata } from 'next';
 import { absoluteUrl, articlePath, asset } from './paths';
+
+const SITE_NAME = 'ZARF Akustik';
+/** Search results cut titles at about this length. */
+const TITLE_MAX = 65;
+
+/** hreflang addresses of a locale-independent path (`''` = home); `x-default` is Turkish. */
+export function languageUrls(path: string): Record<string, string> {
+  const url = (locale: Locale) => absoluteUrl(`/${locale}${path}/`);
+  return { ...Object.fromEntries(LOCALES.map((l) => [l, url(l)])), 'x-default': url(DEFAULT_LOCALE) };
+}
 
 /** Builds canonical + hreflang alternates for a locale-independent path (e.g. "/sss"). */
 export function alternates(locale: Locale, path: string): Metadata['alternates'] {
   const clean = path === '/' ? '' : path;
   return {
     canonical: absoluteUrl(`/${locale}${clean}/`),
-    languages: Object.fromEntries(LOCALES.map((l) => [l, absoluteUrl(`/${l}${clean}/`)])),
+    languages: languageUrls(clean),
   };
 }
 
@@ -26,7 +38,8 @@ export function pageMetadata(opts: {
   type?: 'website' | 'article';
 }): Metadata {
   return {
-    title: opts.title,
+    // The layout appends the brand name; a title that would get too long goes without it.
+    title: `${opts.title} · ${SITE_NAME}`.length > TITLE_MAX ? { absolute: opts.title } : opts.title,
     description: opts.description,
     alternates: alternates(opts.locale, opts.path),
     openGraph: {
@@ -35,41 +48,65 @@ export function pageMetadata(opts: {
       description: opts.description,
       locale: opts.locale === 'tr' ? 'tr_TR' : 'en_US',
       url: absoluteUrl(`/${opts.locale}${opts.path === '/' ? '' : opts.path}/`),
-      siteName: 'ZARF Akustik',
-      images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630, type: 'image/png' }],
+      siteName: SITE_NAME,
+      images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630, type: 'image/png', alt: SITE_NAME }],
     },
     twitter: { card: 'summary_large_image', title: opts.title, description: opts.description },
   };
 }
 
-/** schema.org LocalBusiness for the contact page / home page. */
-export function localBusinessJsonLd(site: SiteConfig, locale: Locale) {
+/**
+ * "Street…, 16700 Karacabey / Bursa" → PostalAddress parts. An address in another shape
+ * stays whole in `streetAddress`: nothing is guessed.
+ */
+export function postalAddress(address: string) {
+  const match = /^(.+?),\s*(\d{5})\s+([^/,]+?)\s*\/\s*([^/,]+)$/.exec(address.trim());
+  const [, streetAddress = address, postalCode, addressLocality, addressRegion] = match ?? [];
+  return {
+    '@type': 'PostalAddress',
+    streetAddress,
+    ...(match ? { postalCode, addressLocality, addressRegion } : {}),
+    addressCountry: 'TR',
+  };
+}
+
+/**
+ * schema.org LocalBusiness for the home and contact pages: one entity (`@id`), confirmed facts
+ * only (ADR-0027). Left out until the owner confirms them: opening hours, coordinates without a
+ * pin, `sameAs` (the social accounts still carry the old name), price range and ratings.
+ */
+export function localBusinessJsonLd(site: SiteConfig, serviceArea: ServiceArea, locale: Locale) {
+  const { lat, lng } = site.location;
   return {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
+    '@id': absoluteUrl('/#business'),
     name: site.name,
+    legalName: site.legalName,
     description: localize(site.description, locale),
+    url: absoluteUrl(`/${locale}/`),
+    logo: absoluteUrl('/icon.svg'),
+    image: absoluteUrl('/og-image.png'),
     telephone: site.contact.phone,
     ...(site.contact.email ? { email: site.contact.email } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: localize(site.contact.address, locale),
-      addressLocality: 'Karacabey',
-      addressRegion: 'Bursa',
-      postalCode: '16700',
-      addressCountry: 'TR',
-    },
-    ...(site.location.lat !== undefined && site.location.lng !== undefined
-      ? {
-          geo: {
-            '@type': 'GeoCoordinates',
-            latitude: site.location.lat,
-            longitude: site.location.lng,
-          },
-        }
-      : {}),
-    sameAs: site.social.filter((s) => s.platform !== 'whatsapp').map((s) => s.url),
-    logo: absoluteUrl('/icon.svg'),
+    ...(site.company.taxNumber ? { taxID: site.company.taxNumber } : {}),
+    address: postalAddress(localize(site.contact.address, DEFAULT_LOCALE)),
+    areaServed: serviceArea.provinces.map((name) => ({ '@type': 'AdministrativeArea', name })),
+    ...(lat !== undefined && lng !== undefined ? { geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng } } : {}),
+  };
+}
+
+/** schema.org BreadcrumbList; `path` is locale-relative with slashes (`/yapi-tipleri/`). */
+export function breadcrumbJsonLd(locale: Locale, items: readonly { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: absoluteUrl(`/${locale}${item.path}`),
+    })),
   };
 }
 
@@ -84,7 +121,7 @@ export function articleJsonLd(post: BlogPost) {
     author: { '@type': 'Organization', name: post.author },
     publisher: {
       '@type': 'Organization',
-      name: 'ZARF Akustik',
+      name: SITE_NAME,
       logo: { '@type': 'ImageObject', url: absoluteUrl('/icon.svg') },
     },
     image: absoluteUrl('/og-image.png'),

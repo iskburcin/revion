@@ -37,7 +37,8 @@ export default async function ContactPage({ params }: { params: Params }) {
   setRequestLocale(locale);
   const t = await getTranslations('contact');
   const wa = await getTranslations('whatsapp');
-  const site = getContent().getSiteConfig();
+  const content = getContent();
+  const site = content.getSiteConfig();
   const { contact, location } = site;
 
   // Contact page (Z7: one of the nine corporate pages). The H1 and the prose come from the
@@ -81,7 +82,7 @@ export default async function ContactPage({ params }: { params: Params }) {
 
   return (
     <LegalRoute slug={SLUG} locale={locale} before={details} wide>
-      <JsonLd data={localBusinessJsonLd(site, locale)} />
+      <JsonLd data={localBusinessJsonLd(site, content.getServiceArea(), locale)} />
       <section className="mt-12" aria-labelledby="social-title">
         <h2 id="social-title" className="font-display text-2xl">{t('followUs')}</h2>
         {/* TODO(abi): ZARF sosyal hesapları açılınca showHandles geri gelsin (eski hesaplar @revion.*). */}

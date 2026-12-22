@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE } from '@zarf/schemas';
-import { asset } from '@/lib/paths';
+import { absoluteUrl, asset } from '@/lib/paths';
 
 /**
  * `/` → `/tr/`. Static hosting has no server redirects, so we use a meta
@@ -12,7 +12,7 @@ export default function RootRedirect() {
       <head>
         <meta httpEquiv="refresh" content={`0; url=${target}`} />
         <meta name="robots" content="noindex" />
-        <link rel="canonical" href={target} />
+        <link rel="canonical" href={absoluteUrl(`/${DEFAULT_LOCALE}/`)} />
         <title>ZARF Akustik</title>
       </head>
       <body>

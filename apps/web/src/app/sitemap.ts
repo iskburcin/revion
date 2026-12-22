@@ -1,9 +1,9 @@
-import { LOCALES } from '@zarf/schemas';
 import type { MetadataRoute } from 'next';
 import { BUILDING_TYPES_PATH, buildingTypePath } from '@/lib/building-types';
 import { getContent } from '@/lib/content/static-repository';
 import { indexableLegalPaths } from '@/lib/legal-pages';
 import { absoluteUrl } from '@/lib/paths';
+import { languageUrls } from '@/lib/seo';
 import { ROUTES } from '@/lib/site-links';
 
 export const dynamic = 'force-static';
@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...indexableLegalPaths(),
     ...content.listDoors().map((d) => `/${d.slug}`),
     ROUTES.howWeWork,
+    ROUTES.serviceAreas,
     ROUTES.systems,
     BUILDING_TYPES_PATH,
     ...content.listBuildingTypes().map(buildingTypePath),
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap[number] => ({
     url: absoluteUrl(`/tr${path}/`),
     ...(lastModified ? { lastModified } : {}),
-    alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, absoluteUrl(`/${l}${path}/`)])) },
+    alternates: { languages: languageUrls(path) },
   });
   return [
     ...paths.map((p) => entry(p)),

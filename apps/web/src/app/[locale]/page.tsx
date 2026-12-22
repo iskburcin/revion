@@ -46,7 +46,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   return (
     <>
-      <JsonLd data={localBusinessJsonLd(site, locale)} />
+      <JsonLd data={localBusinessJsonLd(site, content.getServiceArea(), locale)} />
 
       {/* Hero (brief §6.1): message, two actions, the three service areas on the first screen */}
       <section aria-labelledby="hero-title" className="border-b border-border">
@@ -188,6 +188,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <div id="hizmet-bolgeleri" className="mt-8 scroll-mt-24 border-t border-border pt-5">
               <h3 className="text-base font-semibold">{t('closing.areasTitle')}</h3>
               <p className="mt-2 text-base text-muted">{t('closing.areasBody')}</p>
+              <MoreLink href={ROUTES.serviceAreas} className="mt-2">
+                {t('closing.areasMore')}
+              </MoreLink>
             </div>
           </section>
         </Container>

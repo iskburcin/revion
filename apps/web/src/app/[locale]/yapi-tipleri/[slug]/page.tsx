@@ -4,6 +4,7 @@ import { AlertTriangle, ArrowLeft, ArrowRight, Check, Ruler } from 'lucide-react
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { BreadcrumbData } from '@/components/seo/breadcrumbs';
 import { buttonClasses } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Container, Section } from '@/components/ui/layout';
@@ -51,6 +52,13 @@ export default async function BuildingTypePage({ params }: { params: Params }) {
 
   return (
     <div data-building-type={page.id}>
+      <BreadcrumbData
+        locale={locale}
+        trail={[
+          { name: t('index.title'), path: `${BUILDING_TYPES_PATH}/` },
+          { name: label, path: `${buildingTypePath(page)}/` },
+        ]}
+      />
       <section className="border-b border-border">
         <Container className="py-12 sm:py-20">
           <Link href={BUILDING_TYPES_PATH} className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-ink">

@@ -35,3 +35,4 @@ export { doorTerms, doorTermSlugs } from './door-terms';
 export { technicalSystems } from './systems';
 export { workProcess } from './process';
 export { servicePages } from './service-pages';
+export { serviceArea } from './service-area';
