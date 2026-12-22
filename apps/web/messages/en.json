@@ -307,24 +307,24 @@
     "change": "Change",
     "funnel": {
       "title": "How we proceed",
-      "intro": "We start by measuring. The pre-analysis is free; the terms of the on-site measurement are shared after the pre-analysis.",
+      "intro": "We first try to understand the source and the transmission path. The terms of the site survey are shared in writing after the pre-assessment.",
       "online": {
-        "title": "Free online pre-analysis",
+        "title": "Online pre-assessment",
         "body": "A short assessment and guidance based on the form and your photos or recordings. No fixed prices."
       },
       "measurement": {
-        "title": "On-site measurement and diagnosis report (paid)",
-        "body": "Measurement with class 1 instruments, finding the sound path and a layer proposal. If you go ahead with the work, the measurement fee is credited against the offer."
+        "title": "Site survey, and measurement where required",
+        "body": "An on-site look at the source and the transmission path. Where an official document is needed, an independent body accredited for that scope carries out the measurement."
       },
       "offer": {
         "title": "Offer and installation",
-        "body": "A layer build-up based on the measurement, a written offer and the installation."
+        "body": "A system build-up based on the survey, a written offer and the installation."
       },
       "verify": {
-        "title": "Verification",
-        "body": "A measurement after installation, if needed."
+        "title": "Checks",
+        "body": "A check of the installation; a measurement after it if the contract includes one."
       },
-      "travel": "For surveys outside Bursa, the travel cost is shared in writing after the pre-analysis and before the offer."
+      "travel": "For surveys outside Bursa, the travel cost is shared in writing after the pre-assessment and before the offer."
     }
   },
   "validation": {
@@ -414,7 +414,7 @@
       "listTitle": "Which is your building?",
       "cardCta": "Details",
       "unknownTitle": "I don’t know",
-      "unknownCta": "Start with a pre-analysis"
+      "unknownCta": "Start with a pre-assessment"
     },
     "problemTitle": "Where does the problem appear in this structure?",
     "solutionTitle": "Solution direction",
@@ -428,7 +428,7 @@
     "othersTitle": "Other building types",
     "ctaTitle": "Let’s find the right solution for your building",
     "ctaBody": "Describe the problem briefly and add photos if you like. We review your request and get back to you.",
-    "ctaButton": "Free pre-analysis",
+    "ctaButton": "Pre-assessment",
     "matrix": {
       "title": "Insulation approach by structural system",
       "system": "Structural system",

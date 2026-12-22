@@ -3,9 +3,9 @@ import { getTranslations } from 'next-intl/server';
 const STEPS = ['online', 'measurement', 'offer', 'verify'] as const;
 
 /**
- * Brief v3 §8b sales funnel, client default S18–S21: free online pre-analysis → paid
- * on-site measurement and report (credited against the offer if the job goes ahead) →
- * written offer and application → verification if needed. No prices (S20).
+ * Short version of the process (ADR-0025) next to the form: pre-assessment → survey, and
+ * measurement where required → written offer and installation → checks. No prices (S20) and
+ * nothing about fees, "free" or our own instruments until the owner confirms them.
  * TODO(client S21): how the travel cost outside Bursa is calculated.
  */
 export async function PreAnalysisFunnel() {

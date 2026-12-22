@@ -142,15 +142,15 @@ const kc = {
   price: q(
     'Fiyat nasıl belirlenir?',
     'How is the price determined?',
-    'Fiyat, mekânın büyüklüğüne, yapı tipine, ses türüne, istenen yalıtım seviyesine ve uygulama zorluğuna göre keşif sonrası belirlenir. Telefonda sabit fiyat verilmez, çünkü yapıyı görmeden doğru hesap yapılamaz. Ücretsiz ön analiz ile süreci başlatabilirsiniz.',
-    'The price is set after the survey, based on the size of the space, the building type, the type of noise, the target level and how difficult the installation is. We do not give fixed prices over the phone, because a correct calculation is impossible without seeing the building. You can start with the free initial assessment.',
+    'Fiyat, mekânın büyüklüğüne, yapı tipine, ses türüne, istenen yalıtım seviyesine ve uygulama zorluğuna göre keşif sonrası belirlenir. Telefonda sabit fiyat verilmez, çünkü yapıyı görmeden doğru hesap yapılamaz. Ön değerlendirme formuyla süreci başlatabilirsiniz.',
+    'The price is set after the survey, based on the size of the space, the building type, the type of noise, the target level and how difficult the installation is. We do not give fixed prices over the phone, because a correct calculation is impossible without seeing the building. You can start with the pre-assessment form.',
     doorTerms.price.slug,
   ),
   silence: q(
     'Yalıtım yaptırırsam ses tamamen kesilir mi?',
     'If I insulate, will the noise stop completely?',
-    'Hayır. Tam sessizlik vaat edilemez. Yapı, ses türü ve uygulama kalitesine göre azalma değişir. Amaç, rahatsız edici sesi ölçüyle kabul edilebilir seviyeye indirmektir. Bu yüzden önce keşif ve ölçüm yapıyoruz.',
-    'No. Complete silence cannot be promised. The reduction depends on the building, the type of noise and the quality of the installation. The aim is to bring disturbing noise down to an acceptable level, verified by measurement. That is why we start with a survey and measurement.',
+    'Hayır. Tam sessizlik vaat edilemez. Yapı, ses türü ve uygulama kalitesine göre azalma değişir. Amaç, rahatsız edici sesi azaltmaktır. Bu yüzden işe önce kaynağı ve iletim yolunu inceleyerek başlıyoruz.',
+    'No. Complete silence cannot be promised. The reduction depends on the building, the type of noise and the quality of the installation. The aim is to reduce the disturbing noise. That is why we start by looking at the source and the transmission path.',
     doorTerms.silence.slug,
   ),
 };

@@ -307,24 +307,24 @@
     "change": "Değiştir",
     "funnel": {
       "title": "Nasıl ilerliyoruz?",
-      "intro": "Ölçerek başlıyoruz. Ön analiz ücretsizdir; yerinde ölçümün koşulları ön analizden sonra bildirilir.",
+      "intro": "Önce sorunun kaynağını ve iletim yolunu anlamaya çalışırız. Keşfin koşulları ön değerlendirmeden sonra yazılı olarak bildirilir.",
       "online": {
-        "title": "Ücretsiz ön analiz (online)",
+        "title": "Ön değerlendirme (online)",
         "body": "Form ve fotoğraf/ses kaydınıza göre kısa bir değerlendirme ve yönlendirme. Sabit fiyat verilmez."
       },
       "measurement": {
-        "title": "Yerinde ölçüm ve teşhis raporu (ücretli)",
-        "body": "1. sınıf cihazlarla ölçüm, sesin yolunun belirlenmesi ve katman önerisi. Uygulama yaptırırsanız ölçüm bedeli teklife mahsup edilir."
+        "title": "Keşif ve gerekli durumlarda ölçüm",
+        "body": "Kaynağın ve iletim yolunun yerinde incelenmesi. Resmî belge gerekiyorsa ölçümü, ilgili kapsamda akredite bağımsız bir kuruluş yapar."
       },
       "offer": {
         "title": "Teklif ve uygulama",
-        "body": "Ölçüme göre katman kurgusu, yazılı teklif ve uygulama."
+        "body": "İncelemeye göre sistem kurgusu, yazılı teklif ve uygulama."
       },
       "verify": {
-        "title": "Sonuç doğrulama",
-        "body": "Gerekirse uygulama sonrası ölçüm."
+        "title": "Kontrol",
+        "body": "Uygulamanın kontrolü; sözleşmede varsa uygulama sonrası ölçüm."
       },
-      "travel": "Bursa dışındaki keşiflerde ulaşım bedeli, ön analizden sonra ve tekliften önce yazılı olarak bildirilir."
+      "travel": "Bursa dışındaki keşiflerde ulaşım bedeli, ön değerlendirmeden sonra ve tekliften önce yazılı olarak bildirilir."
     }
   },
   "validation": {
@@ -345,7 +345,7 @@
   },
   "contact": {
     "title": "İletişim",
-    "subtitle": "Telefon, WhatsApp veya e-posta ile bize ulaşın; ya da rehberli formla ön analiz başlatın.",
+    "subtitle": "Telefon, WhatsApp veya e-posta ile bize ulaşın; ya da rehberli formla ön değerlendirme başlatın.",
     "phone": "Telefon",
     "whatsapp": "WhatsApp",
     "email": "E-posta",
@@ -414,7 +414,7 @@
       "listTitle": "Yapınız hangisi?",
       "cardCta": "Ayrıntılar",
       "unknownTitle": "Bilmiyorum",
-      "unknownCta": "Ön analizle başlayın"
+      "unknownCta": "Ön değerlendirmeyle başlayın"
     },
     "problemTitle": "Bu yapıda sorun nerede çıkar?",
     "solutionTitle": "Çözüm yönü",
@@ -428,7 +428,7 @@
     "othersTitle": "Diğer yapı tipleri",
     "ctaTitle": "Yapınıza uygun çözümü birlikte bulalım",
     "ctaBody": "Sorunu kısaca anlatın, isterseniz fotoğraf ekleyin. Talebinizi inceliyor, size dönüyoruz.",
-    "ctaButton": "Ücretsiz ön analiz",
+    "ctaButton": "Ön değerlendirme",
     "matrix": {
       "title": "Yapı sisteminize göre yalıtım yaklaşımı",
       "system": "Yapı sistemi",

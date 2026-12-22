@@ -109,6 +109,12 @@ describe('brand guard (ZARF Akustik)', () => {
   it('makes no absolute performance promises', () => {
     expect(scan((line) => ABSOLUTE_CLAIM.test(line) && !NEGATION.test(line))).toEqual([]);
   });
+
+  it('claims no unconfirmed fee terms or own instruments (owner decision pending)', () => {
+    const UNCONFIRMED = /ücretsiz (ön|online)|ön analiz ücretsiz|free (online )?(pre-|initial assessment)|teklife mahsup|credited against the offer|1\. sınıf cihazlarla (ölçüm|ölçüyoruz)|with class 1 instruments/i;
+    // Turkish capitals (İ, I) only fold correctly with the tr locale.
+    expect(scan((line) => UNCONFIRMED.test(line.toLocaleLowerCase('tr')))).toEqual([]);
+  });
 });
 
 function flatten(value: unknown, out: Record<string, string> = {}, prefix = ''): Record<string, string> {

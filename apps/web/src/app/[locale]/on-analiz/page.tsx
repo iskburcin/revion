@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 /**
- * Entry point of every "Ücretsiz ön analiz" button (brief v3 §4.1, §8, 13-A/D). The shared
+ * Entry point of every "Ön değerlendirme" button (brief v3 §4.1, §8, 13-A/D). The shared
  * 3-step form; the door ("mekân tipi") is picked first unless `?kapi=` names it, and
  * `?senaryo=&yapi=&ses=` pre-fill step 1 (ADR-0018).
  */
