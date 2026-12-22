@@ -3,8 +3,6 @@
  * CMS seed). Phase 2: the CMS becomes the source of truth; this package then
  * only seeds new environments.
  */
-export { postsEn } from './blog/posts-en';
-export { postsTr } from './blog/posts-tr';
 export { doors, legacyDoorSlugs } from './doors';
 export {
   buildingForm,
@@ -24,5 +22,13 @@ export { t } from './helpers';
 export { doorFaqs, generalFaqs } from './faqs';
 export { buildingTypeLabels, buildingTypeUnknownHint, noiseTypeLabels } from './taxonomy';
 export { buildingTypePages, buildingTypeSlugs } from './building-types';
-export { glossaryTerms, knowledgeCategoryLabels, knowledgeQuestions } from './knowledge';
+export {
+  faqGroupLabels,
+  glossaryTerms,
+  knowledgeTopics,
+  legacyPostSlugs,
+  postsEn,
+  postsTr,
+  siteFaqs,
+} from './knowledge';
 export { doorTerms, doorTermSlugs } from './door-terms';

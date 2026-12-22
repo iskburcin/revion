@@ -3,7 +3,8 @@ import { t } from '../helpers';
 
 /**
  * "?" terms (brief v3 §7.2). Each definition is ONE sentence of at most 25 words, taken from
- * the §7.3 answer it links to (verbatim, or with only the connective "ise" dropped).
+ * the first knowledge centre (ADR-0015). `questionSlug` is a topic (`topics.ts`), so
+ * "Devamı" opens the article section or FAQ entry that answers it now (ADR-0026).
  * TODO(client S45): confirm the one-sentence definitions.
  * §7.2 also lists "Ln,w": §7.3 only defines L’nT,w (a different, field quantity), so no
  * "Ln,w" alias is added until the client supplies a definition (TODO(client), see ADR-0015).

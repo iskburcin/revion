@@ -1,29 +1,13 @@
 import { z } from 'zod';
-import { localizedStringSchema, type LocalizedString } from './i18n';
+import { localizedStringSchema } from './i18n';
 
 /**
- * Bilgi Merkezi (knowledge centre, brief v3 §7) and the "?" glossary (§7.2), ADR-0015.
- * The website, the `<Term>` popover and (phase 2) the CMS collections share these shapes.
+ * Bilgi Merkezi (knowledge centre), FAQ and the "?" glossary (ADR-0015, ADR-0026).
+ * Articles are `BlogPost`s (blog.ts); this file holds what ties them together: topics
+ * (stable anchors → where a question is answered), FAQ entries and glossary terms.
  */
 
-/**
- * Filter categories. The first five are brief §7.1; `process` holds §7.3 "Süreç ve fiyat",
- * which none of the five fits (TODO(client): confirm the sixth filter, new question for the S-list).
- * §7.3 sub-headings map as: "Temel kavramlar" + "Kütle ve ayrışma" → basics,
- * "Yüzer döşeme ve darbe sesi" → residential-impact.
- */
-export const KNOWLEDGE_CATEGORIES = [
-  'basics',
-  'residential-impact',
-  'vibration',
-  'building-types',
-  'measurement',
-  'process',
-] as const;
-export type KnowledgeCategory = (typeof KNOWLEDGE_CATEGORIES)[number];
-export const knowledgeCategorySchema = z.enum(KNOWLEDGE_CATEGORIES);
-
-/** Permanent anchor (`/bilgi-merkezi/#slug`): lowercase ASCII words joined by hyphens. */
+/** Permanent anchor or URL segment: lowercase ASCII words joined by hyphens. */
 export const knowledgeSlugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80);
 
 /** Brief §7.2: a term explanation is one sentence of at most 25 words. */
@@ -47,25 +31,41 @@ const oneSentence = (max?: number) =>
     { message: max ? `must be one sentence of at most ${max} words` : 'must be one sentence' },
   );
 
-export const knowledgeQuestionSchema = z.object({
-  slug: knowledgeSlugSchema,
-  category: knowledgeCategorySchema,
-  /** Shown as the heading: always a question sentence (brief §7.1, §10). */
-  question: localizedStringSchema.refine((v) => Object.values(v).every((q) => q.trim().endsWith('?')), {
-    message: 'question must end with "?"',
-  }),
-  /** "Kısa cevap": the first 1–2 sentences of the answer. */
-  shortAnswer: localizedStringSchema.refine((v) => Object.values(v).every((s) => countSentences(s) <= 2), {
-    message: 'short answer is at most two sentences',
-  }),
-  /** The rest of the answer ("devamı"); full answer = shortAnswer + " " + details. */
-  details: localizedStringSchema.optional(),
-  /** "İlgili sorular": 2–3 other question slugs (brief §7.1). */
-  related: z.array(knowledgeSlugSchema).min(2).max(3),
-  /** "Son güncelleme" (ISO date). */
-  updatedAt: z.iso.date(),
+const questionText = localizedStringSchema.refine((v) => Object.values(v).every((q) => q.trim().endsWith('?')), {
+  message: 'question must end with "?"',
 });
-export type KnowledgeQuestion = z.infer<typeof knowledgeQuestionSchema>;
+
+/**
+ * One question of the knowledge centre and where it is answered: the section `#<slug>` of an
+ * article, or an entry of the FAQ page. Exactly one of the two.
+ */
+export const knowledgeTopicSchema = z
+  .object({
+    slug: knowledgeSlugSchema,
+    question: questionText,
+    article: knowledgeSlugSchema.optional(),
+    faq: knowledgeSlugSchema.optional(),
+  })
+  .refine((topic) => (topic.article === undefined) !== (topic.faq === undefined), {
+    message: 'a topic needs either an article or a faq target',
+  });
+export type KnowledgeTopic = z.infer<typeof knowledgeTopicSchema>;
+
+/** Groups of the FAQ page, in display order. */
+export const FAQ_GROUPS = ['expectations', 'sources', 'process'] as const;
+export type FaqGroup = (typeof FAQ_GROUPS)[number];
+
+/** One entry of the FAQ page `/sss/` (ZARF brief §6.8). */
+export const siteFaqSchema = z.object({
+  /** Permanent anchor on the FAQ page. */
+  slug: knowledgeSlugSchema,
+  group: z.enum(FAQ_GROUPS),
+  question: questionText,
+  answer: localizedStringSchema,
+  /** Article with the longer explanation. */
+  article: knowledgeSlugSchema.optional(),
+});
+export type SiteFaq = z.infer<typeof siteFaqSchema>;
 
 const aliasSchema = z.string().trim().min(2).max(60);
 
@@ -76,7 +76,7 @@ export const glossaryTermSchema = z.object({
   term: z.object({ tr: z.string().trim().min(1).max(60), en: z.string().trim().min(1).max(60) }),
   /** One sentence, ≤ 25 words (brief §7.2). */
   definition: oneSentence(GLOSSARY_MAX_WORDS),
-  /** "Devamı →" target: a knowledge question slug. */
+  /** "Devamı →" target: a knowledge topic slug. */
   questionSlug: knowledgeSlugSchema,
   /** Extra spellings matched when auto-linking blog text (the term itself always matches). */
   // Bounded (linker work grows with patterns × text) and never blank (a " " alias would link spaces).
@@ -87,42 +87,58 @@ export const glossaryTermSchema = z.object({
 export type GlossaryTerm = z.infer<typeof glossaryTermSchema>;
 export type GlossaryTermInput = z.input<typeof glossaryTermSchema>;
 
-/** Full answer text (short answer + details), e.g. for FAQPage JSON-LD and search. */
-export function fullAnswer(question: Pick<KnowledgeQuestion, 'shortAnswer' | 'details'>): LocalizedString {
-  const join = (a: string, b?: string) => (b ? `${a} ${b}` : a);
-  return {
-    tr: join(question.shortAnswer.tr, question.details?.tr),
-    en: join(question.shortAnswer.en, question.details?.en),
-  };
+/** `## Heading {#anchor}` in an article body (the web renderer uses the same pattern). */
+export const HEADING_LINE = /^(#{2,3})\s+(.+?)(?:\s+\{#([a-z0-9]+(?:-[a-z0-9]+)*)\})?$/;
+
+/** Anchors defined in an article body, in order (duplicates kept, so checks can report them). */
+export function articleAnchors(body: string): string[] {
+  return body.split('\n').flatMap((line) => HEADING_LINE.exec(line.trim())?.[3] ?? []);
+}
+
+export interface KnowledgeGraph {
+  readonly topics: readonly Pick<KnowledgeTopic, 'slug' | 'article' | 'faq'>[];
+  readonly faqs: readonly Pick<SiteFaq, 'slug' | 'article'>[];
+  readonly terms: readonly Pick<GlossaryTerm, 'id' | 'questionSlug'>[];
+  /** One entry per article and locale. */
+  readonly articles: readonly { readonly slug: string; readonly locale: string; readonly body: string }[];
 }
 
 /**
- * Cross-reference check for a whole knowledge base: unique slugs and term ids, no self
- * references, and every related slug / glossary target resolves. Returns readable issues
- * (empty = valid); the static repository fails the build on any issue.
+ * Cross-reference check for the whole knowledge base: unique slugs and anchors, and every
+ * topic, FAQ and term target resolves in every locale. Returns readable issues (empty =
+ * valid); the static repository fails the build on any issue.
  */
-export function knowledgeIntegrityIssues(
-  questions: readonly Pick<KnowledgeQuestion, 'slug' | 'related'>[],
-  terms: readonly Pick<GlossaryTerm, 'id' | 'questionSlug'>[],
-): string[] {
+export function knowledgeIntegrityIssues({ topics, faqs, terms, articles }: KnowledgeGraph): string[] {
   const issues: string[] = [];
-  const slugs = new Set<string>();
-  for (const q of questions) {
-    if (slugs.has(q.slug)) issues.push(`duplicate question slug "${q.slug}"`);
-    slugs.add(q.slug);
-  }
-  for (const q of questions) {
-    if (new Set(q.related).size !== q.related.length) issues.push(`"${q.slug}" lists a related question twice`);
-    for (const r of q.related) {
-      if (r === q.slug) issues.push(`"${q.slug}" relates to itself`);
-      else if (!slugs.has(r)) issues.push(`"${q.slug}" relates to unknown "${r}"`);
+  const unique = (kind: string, slugs: readonly string[]) => {
+    const seen = new Set<string>();
+    for (const slug of slugs) {
+      if (seen.has(slug)) issues.push(`duplicate ${kind} "${slug}"`);
+      seen.add(slug);
+    }
+    return seen;
+  };
+  const topicSlugs = unique('topic', topics.map((topic) => topic.slug));
+  const faqSlugs = unique('faq', faqs.map((faq) => faq.slug));
+  unique('glossary term', terms.map((term) => term.id));
+  const articleSlugs = new Set(articles.map((article) => article.slug));
+  for (const article of articles) unique(`anchor in ${article.locale}/${article.slug}`, articleAnchors(article.body));
+
+  for (const topic of topics) {
+    if (topic.faq !== undefined && !faqSlugs.has(topic.faq)) issues.push(`topic "${topic.slug}" targets unknown faq "${topic.faq}"`);
+    if (topic.article === undefined) continue;
+    if (!articleSlugs.has(topic.article)) issues.push(`topic "${topic.slug}" targets unknown article "${topic.article}"`);
+    for (const article of articles) {
+      if (article.slug === topic.article && !articleAnchors(article.body).includes(topic.slug)) {
+        issues.push(`article ${article.locale}/${article.slug} has no section "#${topic.slug}"`);
+      }
     }
   }
-  const ids = new Set<string>();
+  for (const faq of faqs) {
+    if (faq.article !== undefined && !articleSlugs.has(faq.article)) issues.push(`faq "${faq.slug}" links to unknown article "${faq.article}"`);
+  }
   for (const term of terms) {
-    if (ids.has(term.id)) issues.push(`duplicate glossary term "${term.id}"`);
-    ids.add(term.id);
-    if (!slugs.has(term.questionSlug)) issues.push(`term "${term.id}" targets unknown "${term.questionSlug}"`);
+    if (!topicSlugs.has(term.questionSlug)) issues.push(`term "${term.id}" targets unknown topic "${term.questionSlug}"`);
   }
   return issues;
 }

@@ -1,4 +1,5 @@
-/** Bilgi Merkezi content (brief v3 §7, ADR-0015): questions, "?" glossary, category labels. */
-export { knowledgeCategoryLabels } from './categories';
+/** Bilgi Merkezi content (ADR-0026): curated articles, FAQ, "?" glossary, topic map. */
+export { articles, legacyPostSlugs, postsEn, postsTr } from './articles';
+export { faqGroupLabels, siteFaqs } from './faq';
 export { glossaryTerms } from './glossary';
-export { knowledgeQuestions } from './questions';
+export { knowledgeTopics } from './topics';
