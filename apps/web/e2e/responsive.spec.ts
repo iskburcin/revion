@@ -47,6 +47,8 @@ const PAGES = [
   'en/bilgi-merkezi/db-dba-dbc-farklari/',
   'tr/sss/',
   'en/sss/',
+  'tr/hizmet-bolgesi/',
+  'en/hizmet-bolgesi/',
   // Corporate/legal pages (Z7): long words, tables (stacked below sm), contact grid.
   'tr/hakkimizda/',
   'tr/iletisim/',

@@ -39,8 +39,14 @@ export function ServiceWorkerManager() {
 
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
+    // The first worker takes over an uncontrolled page (clients.claim): nothing to reload then.
+    let controlled = Boolean(navigator.serviceWorker.controller);
     let reloading = false;
     const onControllerChange = () => {
+      if (!controlled) {
+        controlled = true;
+        return;
+      }
       if (reloading) return;
       reloading = true;
       window.location.reload();

@@ -6,7 +6,7 @@ import { openZarfDb } from '@/lib/offline/db';
 import { IndexedDbStorageProvider } from '@/lib/offline/indexeddb-storage-provider';
 import { currentPolicy, writeOptOut } from '@/lib/offline/persistence-policy';
 import { absoluteUrl, asset } from '@/lib/paths';
-import { alternates, articleJsonLd, localBusinessJsonLd, pageMetadata, serializeJsonLd } from '@/lib/seo';
+import { alternates, articleJsonLd, breadcrumbJsonLd, localBusinessJsonLd, pageMetadata, postalAddress, serializeJsonLd } from '@/lib/seo';
 import { getClientServices, setClientServices } from '@/lib/services';
 import { cn, formatBytes } from '@/lib/utils';
 
@@ -18,7 +18,7 @@ describe('seo', () => {
   it('builds canonical + hreflang alternates per locale', () => {
     const alt = alternates('en', '/sss');
     expect(alt?.canonical).toBe(absoluteUrl('/en/sss/'));
-    expect(alt?.languages).toEqual({ tr: absoluteUrl('/tr/sss/'), en: absoluteUrl('/en/sss/') });
+    expect(alt?.languages).toEqual({ tr: absoluteUrl('/tr/sss/'), en: absoluteUrl('/en/sss/'), 'x-default': absoluteUrl('/tr/sss/') });
     expect(alternates('tr', '/')?.canonical).toBe(absoluteUrl('/tr/'));
   });
 
@@ -27,10 +27,46 @@ describe('seo', () => {
     expect(meta.openGraph).toMatchObject({ locale: 'tr_TR', title: 'T', type: 'website' });
   });
 
-  it('builds LocalBusiness and Article JSON-LD without WhatsApp in sameAs', () => {
+  it('drops the brand suffix only when the title would be cut in search results', () => {
+    const title = (value: string) => pageMetadata({ locale: 'tr', path: '/x', title: value, description: 'D' }).title;
+    expect(title('Kısa başlık')).toBe('Kısa başlık');
+    expect(title('b'.repeat(60))).toEqual({ absolute: 'b'.repeat(60) });
+  });
+
+  it('describes one LocalBusiness with confirmed facts only (ADR-0027)', () => {
     const content = getContent();
-    const business = localBusinessJsonLd(content.getSiteConfig(), 'tr');
-    expect(business.sameAs.some((u) => u.includes('wa.me'))).toBe(false);
+    const site = content.getSiteConfig();
+    const business = localBusinessJsonLd(site, content.getServiceArea(), 'tr');
+    expect(business['@id']).toBe(localBusinessJsonLd(site, content.getServiceArea(), 'en')['@id']);
+    expect(business.address).toEqual({
+      '@type': 'PostalAddress',
+      streetAddress: 'Runguçpaşa Mah. Runguçpaşa Cad. No: 29 Kat: 1 Daire: 1',
+      postalCode: '16700',
+      addressLocality: 'Karacabey',
+      addressRegion: 'Bursa',
+      addressCountry: 'TR',
+    });
+    // Unconfirmed: hours, pin, e-mail, ratings; the social accounts still carry the old name.
+    for (const key of ['openingHours', 'openingHoursSpecification', 'geo', 'email', 'taxID', 'sameAs', 'priceRange', 'aggregateRating']) {
+      expect(business).not.toHaveProperty(key);
+    }
+    const complete = { ...site, contact: { ...site.contact, email: 'info@example.com' }, location: { ...site.location, lat: 40.2, lng: 28.3 } };
+    expect(localBusinessJsonLd(complete, content.getServiceArea(), 'tr')).toMatchObject({ email: 'info@example.com', geo: { latitude: 40.2 } });
+  });
+
+  it('keeps an address of another shape whole instead of guessing its parts', () => {
+    expect(postalAddress('Organize Sanayi Bölgesi, Bursa')).toEqual({ '@type': 'PostalAddress', streetAddress: 'Organize Sanayi Bölgesi, Bursa', addressCountry: 'TR' });
+  });
+
+  it('builds breadcrumbs with absolute addresses', () => {
+    expect(breadcrumbJsonLd('tr', [{ name: 'Ana sayfa', path: '/' }, { name: 'SSS', path: '/sss/' }]).itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: absoluteUrl('/tr/') },
+      { '@type': 'ListItem', position: 2, name: 'SSS', item: absoluteUrl('/tr/sss/') },
+    ]);
+  });
+
+  it('builds Article JSON-LD', () => {
+    const content = getContent();
     const post = content.listPosts('en')[0]!;
     expect(articleJsonLd(post)).toMatchObject({ headline: post.title, inLanguage: 'en', mainEntityOfPage: absoluteUrl(`/en/bilgi-merkezi/${post.slug}/`) });
   });

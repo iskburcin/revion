@@ -8,7 +8,7 @@ export function asset(path: string): string {
   return `${BASE_PATH}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
-/** Absolute site URL for canonical/OG tags. */
+/** Origin for canonical/OG tags; next.config.ts always sets it (scripts/site-address.mjs). */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://iskburcin.github.io').replace(/\/$/, '');
 
 export function absoluteUrl(path: string): string {

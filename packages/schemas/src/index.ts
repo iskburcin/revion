@@ -20,3 +20,4 @@ export * from './reference';
 export * from './technical-system';
 export * from './work-process';
 export * from './service-page';
+export * from './service-area';

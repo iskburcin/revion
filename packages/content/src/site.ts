@@ -19,7 +19,7 @@ export const siteConfig: SiteConfig = {
   company: {
     taxOffice: 'Karacabey',
     // TODO(abi Z-S1): VKN not provided yet; legal pages show a placeholder until then.
-    // TODO(Z8): domain: 'www.zarfakustik.com' once DNS + HTTPS are live.
+    // TODO(Z8): domain: 'www.zarfakustik.com' once DNS + HTTPS are live (docs/devops/yayin-rehberi.md).
   },
   slogan: t(
     'Lüks görünen değil, duyulmayandır.',

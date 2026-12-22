@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { copyFile, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveSiteAddress } from './site-address.mjs';
 
 const INLINE_SCRIPT = /<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi;
 
@@ -100,7 +101,7 @@ export function shouldPrecache(urlPath) {
 
 async function main() {
   const outDir = fileURLToPath(new URL('../out', import.meta.url));
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  const { basePath } = resolveSiteAddress();
   await stat(outDir);
   await writeFile(join(outDir, '.nojekyll'), '');
 

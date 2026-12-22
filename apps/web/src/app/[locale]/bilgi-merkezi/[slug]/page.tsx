@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PostCard } from '@/components/blog/post-card';
 import { ArticleFigure } from '@/components/knowledge/article-figure';
+import { BreadcrumbData } from '@/components/seo/breadcrumbs';
 import { JsonLd } from '@/components/seo/json-ld';
 import { ShareButtons } from '@/components/social/share-buttons';
 import { buttonClasses } from '@/components/ui/button';
@@ -49,6 +50,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const post = content.getPost(locale, slug);
   if (!post) notFound();
   const t = await getTranslations('knowledge');
+  const nav = await getTranslations('nav');
   const service = content.getDoor(post.doors[0]!);
   const related = content.relatedPosts(post);
   const sections = parseBlocks(post.body).flatMap((block) => (block.type === 'h2' && block.id ? [{ id: block.id, text: block.text }] : []));
@@ -58,6 +60,13 @@ export default async function ArticlePage({ params }: { params: Params }) {
     <>
       <article>
         <JsonLd data={articleJsonLd(post)} />
+        <BreadcrumbData
+          locale={locale}
+          trail={[
+            { name: nav('knowledge'), path: `${ROUTES.knowledge}/` },
+            { name: post.title, path: articlePath(post.slug) },
+          ]}
+        />
         <Container className="py-8 sm:py-14">
           <Link href={`${ROUTES.knowledge}/`} className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-ink">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

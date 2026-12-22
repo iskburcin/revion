@@ -58,7 +58,7 @@ export const buildingTypePages: BuildingTypePageInput[] = [
       title: t('Betonarmede darbe sesi ve ses yalıtımı', 'Impact noise in reinforced concrete buildings'),
       description: t(
         'Betonarme yapılarda darbe sesi, yan yollar ve tesisat sesi neden duyulur? Sorunun nerede çıktığı, çözüm yönü ve ses izolasyonunda dikkat edilecekler.',
-        'Why impact noise, flanking paths and plumbing noise are heard in reinforced concrete buildings: where the problem appears, the solution direction and what to watch out for.',
+        'Why impact noise, flanking paths and plumbing noise are heard in reinforced concrete buildings: the solution direction and what to watch out for.',
       ),
     },
   },
@@ -245,7 +245,7 @@ export const buildingTypePages: BuildingTypePageInput[] = [
     seo: {
       title: t(
         'Prefabrik ve sandviç panel yapılarda ses ve titreşim yalıtımı',
-        'Sound and vibration insulation in prefab and sandwich panel buildings',
+        'Sound insulation in prefab and sandwich panel buildings',
       ),
       description: t(
         'Depo ve fabrika gibi prefabrik ve sandviç panel yapılarda panel birleşimleri ve makine titreşimi: sorunun nerede çıktığı ve çözüm yönü.',

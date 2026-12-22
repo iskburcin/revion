@@ -8,32 +8,28 @@ Owner inputs: public repo `iskburcin/zarf-akustik`, no domain yet, Cloudflare DN
 
 **URL:** `https://iskburcin.github.io/zarf-akustik/` until a domain is bought.
 
-**Workflow** (`.github/workflows/deploy-pages.yml`, triggered by a push to `main` and `workflow_dispatch`):
-- `permissions: { contents: read, pages: write, id-token: write }`, plus `concurrency: { group: pages, cancel-in-progress: false }`.
-- Job `build`: checkout → `pnpm/action-setup` → `actions/setup-node` (`node-version-file: .nvmrc`, pnpm cache) →
-  `pnpm install --frozen-lockfile` → lint, typecheck, test, build → Playwright smoke against `apps/web/out` →
-  `actions/upload-pages-artifact` (path `apps/web/out`).
-- Job `deploy`: `environment: github-pages`, `actions/deploy-pages`. Repo setting: Pages → Source = "GitHub Actions".
-- The same CI jobs, without deploy, run on every PR (`ci.yml`). Deploy requires a green build in the same run.
+**Workflow** (`.github/workflows/ci.yml`, on pull requests, pushes to `main` and manual runs):
+- Jobs `quality` (lint, typecheck, unit tests, audit), `build` (export, CSP guard, SEO audit, Playwright), `integration` and `docker`.
+- Job `deploy`: only on `main` (push or manual run), after `quality`, `build` and `integration`. It alone has `pages: write` and `id-token: write`. Repo setting: Pages → Source = "GitHub Actions".
+- A newer run cancels an older one only on pull requests, never on `main`.
 
-**Base path handling.** There is one variable, `NEXT_PUBLIC_BASE_PATH` (`/zarf` on github.io, empty on a custom domain):
-- `next.config`: `output: 'export'`, `basePath` and `assetPrefix` from the variable, `trailingSlash: true` (Pages serves `dir/index.html`), `images.unoptimized: true`.
-- Everything that builds URLs by hand must prefix it: the service worker registration path and its `scope`, the SW precache manifest,
-  the web manifest `start_url`/`scope`/icons, OG image URLs, `sitemap.xml`, `robots.txt`, canonical and `hreflang` links, and the offline fallback.
-- Add `out/.nojekyll` so `_next/` is served, and `404.html` for unknown routes. The locale root `/` redirects to `/tr/` with a static meta-refresh page (there is no middleware).
-- The workflow sets the variable from a repo **variable** (`vars.BASE_PATH`), so the domain switch is a settings change, not a code change.
+**Public address (ADR-0027).** One repository variable, `SITE_URL`, decides it. `ci.yml` derives both build variables:
 
-**Custom domain later** (for example `zarfakustik.com`):
-1. Verify the domain in GitHub account settings → Pages (prevents subdomain takeover).
-2. Add `apps/web/public/CNAME` containing the domain (it ships in `out/`). Set `vars.BASE_PATH` to empty.
-3. Cloudflare DNS: `www` CNAME → `iskburcin.github.io`. Apex: a CNAME (Cloudflare flattens it) or A records 185.199.108-111.153.
-   Start **DNS-only (grey cloud)** so GitHub can issue its Let's Encrypt certificate, then tick "Enforce HTTPS".
-   Optionally switch to orange cloud later (SSL mode "Full (strict)") to get edge cache and security headers via Transform Rules.
-   That is acceptable here because the static site carries no personal data.
-4. Redirect the apex to `www` (or the reverse) and keep a single canonical host.
+| `vars.SITE_URL` | `NEXT_PUBLIC_SITE_URL` | `NEXT_PUBLIC_BASE_PATH` |
+|---|---|---|
+| unset (today) | `https://iskburcin.github.io` | `/<repository name>` |
+| `https://www.zarfakustik.com` | the same | empty |
+
+- `apps/web/scripts/site-address.mjs` checks the pair and fails the build on a wrong one (http, a path in the origin, a base path on a custom domain).
+- Everything that builds an address reads it through `src/lib/paths.ts` (`asset`, `absoluteUrl`) or the postbuild step (service worker manifest).
+- `pnpm --filter @zarf/web seo:audit` checks the finished export: canonical, hreflang, Open Graph, sitemap, robots, manifest, service worker, redirects, links and anchors. CI runs it after every build.
+- After changing the variable, run the CI workflow by hand on `main`; a manual run on `main` deploys too.
+- Postbuild adds `.nojekyll` so `_next/` is served. `/` redirects to `/tr/` with a static meta-refresh page (there is no middleware).
+
+**Custom domain:** the owner's step-by-step runbook is [`yayin-rehberi.md`](yayin-rehberi.md) (Turkish). No `CNAME` file: GitHub ignores it when Pages is published by an Actions workflow; the domain is a repository setting plus a DNS record.
 
 Pages limits worth knowing: about 1 GB per site, a soft limit of 100 GB/month of bandwidth, no custom response headers (so the CSP goes in a `<meta>` tag),
-and GitHub's terms discourage using Pages mainly to run a commercial business. A company brochure site is generally tolerated.
+and GitHub does not allow Pages as free hosting for an online business or a site mainly for commercial transactions. This is a brochure site and payments happen on the provider's page, but the line is open to interpretation.
 Fallbacks are Cloudflare Pages or serving `out/` from the Turkish server's Caddy. Both are one workflow change.
 
 ## 2. Phase 2: target topology

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "ZARF Akustik — Sound, Impact and Vibration Isolation",
-    "description": "Sound, impact and vibration isolation for homes, building services, studios and industrial facilities."
+    "description": "Based in Karacabey/Bursa, ZARF Akustik designs and installs sound and vibration isolation for homes, plant rooms, commercial spaces and industrial facilities."
   },
   "nav": {
     "skip": "Skip to content",
@@ -137,7 +137,8 @@
       "title": "Let’s assess your project together",
       "body": "Let’s define the source, the building and the target together. Where needed, we continue with an on-site survey and measurement.",
       "areasTitle": "Service area",
-      "areasBody": "We are based in Karacabey/Bursa and carry out on-site surveys and installation across Bursa and the Marmara region. Large industrial projects of suitable scope are served across Türkiye."
+      "areasBody": "We are based in Karacabey/Bursa and carry out on-site surveys and installation across Bursa and the Marmara region. Large industrial projects of suitable scope are served across Türkiye.",
+      "areasMore": "What we do in each area"
     }
   },
   "door": {
@@ -325,7 +326,8 @@
         "body": "A check of the installation; a measurement after it if the contract includes one."
       },
       "travel": "For surveys outside Bursa, the travel cost is shared in writing after the pre-assessment and before the offer."
-    }
+    },
+    "metaDescription": "Describe your noise or vibration problem in three short stages, with photos or videos if you like. You get a summary you can send to us on WhatsApp."
   },
   "validation": {
     "required": "This field is required",
@@ -367,7 +369,7 @@
     "doors": "Solutions",
     "company": "Company",
     "explore": "Explore",
-    "serviceAreas": "Service areas",
+    "serviceAreas": "Service area",
     "about": "About us",
     "centre": "Based in Karacabey, Bursa · serving the Marmara region",
     "paymentLink": "Personal payment link for approved projects",
@@ -410,7 +412,7 @@
     "index": {
       "title": "Solutions by building type",
       "subtitle": "The same problem (footsteps, for example) is solved differently depending on the building type. Pick your structure to see where the problem appears and the solution direction.",
-      "seoDescription": "Sound and vibration insulation in reinforced concrete, light steel, steel frame, timber/CLT, masonry/AAC and prefab buildings: where the problem appears and the solution direction.",
+      "seoDescription": "Sound and vibration insulation in concrete, light steel, steel frame, timber, masonry and prefab buildings: where the problem appears and what to do.",
       "listTitle": "Which is your building?",
       "cardCta": "Details",
       "unknownTitle": "I don’t know",
@@ -440,7 +442,7 @@
   },
   "knowledge": {
     "title": "Knowledge Centre",
-    "metaTitle": "Knowledge Centre: articles on sound, vibration and measurement",
+    "metaTitle": "Knowledge Centre: sound, vibration and measurement",
     "subtitle": "Articles that explain how sound and vibration problems arise, which solution works where, and what a measurement tells you.",
     "metaDescription": "Technical articles on booster pump vibration, impact sound, mass-spring-mass, floating floors, sound bridges and acoustic measurement.",
     "readingTime": "{minutes} min read",
@@ -544,7 +546,7 @@
   },
   "systems": {
     "metaTitle": "Technical systems: sound and vibration isolation sections",
-    "metaDescription": "Mass-spring-mass wall, independent frame, floating floor, spring-isolated machine base, pipe hangers and acoustic enclosure: eight systems in section, how they work and their limits.",
+    "metaDescription": "Mass-spring-mass wall, floating floor, spring-isolated machine base, pipe hangers, enclosure: eight systems in section, how they work and their limits.",
     "title": "Technical systems",
     "intro": "Eight basic systems in section: how they work and where they reach their limit. The source, the building and the target decide which one fits; a project often combines several.",
     "legend": "Dark lines and hatching show structure and mass; coloured elements show decoupling. In the flanking section, the coloured arrows are the paths around the wall.",
@@ -560,7 +562,7 @@
   },
   "processPage": {
     "metaTitle": "How we work: process and measurement approach",
-    "metaDescription": "Seven steps from defining the problem to installation and checks; the difference between a preliminary check and an accredited measurement, and how a performance target is set.",
+    "metaDescription": "Seven steps from defining the problem to installation and checks, and the difference between a preliminary check and an accredited measurement.",
     "stepsKicker": "Steps",
     "stepsTitle": "What happens in each step?",
     "output": "Outcome",
@@ -576,5 +578,24 @@
     "closingTitle": "First step: let’s define the problem",
     "closingBody": "The assessment form takes a few minutes. It is not a binding diagnosis or quotation.",
     "systemsLink": "See the sections of the technical systems"
+  },
+  "serviceArea": {
+    "metaTitle": "Sound and vibration isolation in Bursa and Marmara",
+    "metaDescription": "Based in Karacabey, ZARF Akustik surveys for and installs sound and vibration isolation in Bursa and Marmara: scope, site survey and what to prepare.",
+    "title": "Sound and vibration isolation in Bursa and Marmara",
+    "intro": "We carry out on-site surveys and installation from our base in Karacabey. Here is how we work at each distance, what we assess remotely and how to prepare for a survey.",
+    "scopeKicker": "Scope",
+    "scopeTitle": "How we work at each distance",
+    "provinces": "Provinces where we survey and install on site",
+    "workKicker": "Survey",
+    "workTitle": "What we assess remotely, what we check on site",
+    "remote": "In the remote preliminary assessment",
+    "onSite": "During the on-site survey",
+    "measurement": "If an official document is needed, an independent body accredited for that scope carries out the measurement.",
+    "processLink": "The full seven-step process",
+    "prepareKicker": "Preparation",
+    "prepareTitle": "Useful to have before the survey",
+    "prepareIntro": "None of it is required. Sending what you have makes the first assessment easier.",
+    "servicesTitle": "Services in this area"
   }
 }

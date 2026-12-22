@@ -1,5 +1,13 @@
 import { z } from 'zod';
 
+/**
+ * Zod compiles object parsers with `Function()` where it can. The site's CSP forbids that
+ * (no `unsafe-eval`), so every page logged a CSP violation from the probe (ADR-0027). It lives
+ * here because every content and form schema loads this module; the package is side-effect
+ * free, so a separate file would be dropped from the bundle.
+ */
+z.config({ jitless: true });
+
 export const LOCALES = ['tr', 'en'] as const;
 export const DEFAULT_LOCALE = 'tr' satisfies Locale;
 export type Locale = (typeof LOCALES)[number];
