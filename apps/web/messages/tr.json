@@ -6,7 +6,7 @@
   "nav": {
     "skip": "İçeriğe geç",
     "home": "Ana sayfa",
-    "blog": "Rehber",
+    "faq": "Sık sorulan sorular",
     "contact": "İletişim",
     "cta": "Ön Değerlendirme Talep Et",
     "menu": "Menü",
@@ -339,16 +339,9 @@
     "consent": "Devam etmek için onay vermeniz gerekiyor"
   },
   "blog": {
-    "title": "Rehber & Blog",
-    "subtitle": "Sesin türünü anlamaktan endüstriyel ölçüme kadar, karar vermenizi kolaylaştıran yazılar.",
-    "readingTime": "{minutes} dk okuma",
-    "all": "Tümü",
-    "related": "İlgili yazılar",
     "share": "Paylaş",
     "copyLink": "Bağlantıyı kopyala",
-    "copied": "Kopyalandı",
-    "back": "Tüm yazılar",
-    "forDoor": "Bu yazı şu kapı için: {door}"
+    "copied": "Kopyalandı"
   },
   "contact": {
     "title": "İletişim",
@@ -405,8 +398,11 @@
     "body": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
     "home": "Lobiye dön"
   },
-  "faq": {
-    "title": "Sıkça sorulan sorular"
+  "faqPage": {
+    "title": "Sık sorulan sorular",
+    "metaTitle": "Ses yalıtımı ve titreşim izolasyonu: sık sorulan sorular",
+    "subtitle": "Ses yalıtımı ve titreşim izolasyonu hakkında en çok sorulanlar. Cevaplar geneldir; kesin sonuç, yerinde inceleme yapılmadan söylenemez.",
+    "metaDescription": "Ses yalıtımı, darbe sesi, hidrofor titreşimi, uygulama süresi ve fiyat hakkında sık sorulan sorulara koşullarıyla birlikte verilen açık cevaplar."
   },
   "buildingTypes": {
     "eyebrow": "Yapı tipine göre çözümler",
@@ -444,24 +440,25 @@
   },
   "knowledge": {
     "title": "Bilgi Merkezi",
-    "metaTitle": "Bilgi Merkezi: ses ve titreşim yalıtımı soruları",
-    "subtitle": "Ses yalıtımı, darbe sesi, titreşim ve ölçüm hakkında sık sorulan soruların kısa ve net cevapları.",
-    "updatedShort": "Son güncelleme:",
-    "searchLabel": "Sorularda ara",
-    "searchPlaceholder": "Örn. yüzer şap, takoz, ölçüm",
-    "filtersLabel": "Kategoriye göre filtrele",
-    "all": "Tümü",
-    "results": "{count, plural, =0 {Soru bulunamadı} other {# soru}}",
-    "resultsTitle": "Arama sonuçları",
-    "noResults": "Aradığınız soruyu bulamadık. Sorununuzu bize anlatın, ön analizde birlikte bakalım.",
-    "clear": "Aramayı temizle",
-    "shortAnswer": "Kısa cevap",
-    "related": "İlgili sorular",
-    "cta": "Sorunuz bu mu? Ücretsiz ön analiz",
-    "permalink": "Bu sorunun bağlantısı",
-    "bottomTitle": "Sorunuzu bulamadınız mı?",
-    "bottomBody": "Sorunun nerede ve ne zaman olduğunu kısaca anlatın, ücretsiz ön analizle değerlendirelim.",
-    "bottomButton": "Ücretsiz ön analiz",
+    "metaTitle": "Bilgi Merkezi: ses, titreşim ve ölçüm yazıları",
+    "subtitle": "Ses ve titreşim sorunlarının nasıl oluştuğunu, hangi çözümün nerede işe yaradığını ve ölçümün ne anlattığını açıklayan yazılar.",
+    "metaDescription": "Hidrofor titreşimi, darbe sesi, kütle-yay-kütle, yüzer döşeme, ses köprüsü ve akustik ölçüm üzerine açıklayıcı teknik yazılar.",
+    "readingTime": "{minutes} dk okuma",
+    "back": "Bilgi Merkezi",
+    "contents": "Bu yazıda",
+    "related": "İlgili yazılar",
+    "faqTitle": "Sık sorulan sorular",
+    "faqAll": "Tüm soruları görün",
+    "serviceTitle": "Benzer bir sorun mu yaşıyorsunuz?",
+    "generalNote": "Bu yazı genel bilgi verir. Uygun çözüm; ses kaynağına, yapıya ve hedefe göre belirlenir.",
+    "serviceLink": "{service} hizmetini inceleyin",
+    "askTitle": "Sorunuzun cevabını bulamadınız mı?",
+    "askBody": "Sorunun nerede ve ne zaman yaşandığını kısaca anlatın. Bilgileri inceleyip size dönelim.",
+    "askButton": "Ön Değerlendirme Talep Et",
+    "moved": {
+      "title": "Bu sayfa taşındı",
+      "body": "Blog yazıları Bilgi Merkezi’nde toplandı. Sizi yeni sayfaya yönlendiriyoruz."
+    },
     "term": {
       "open": "“{term}” nedir?",
       "more": "Devamı →"

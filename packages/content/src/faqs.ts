@@ -1,9 +1,10 @@
 import type { DoorId, FaqItem } from '@zarf/schemas';
 import { doorTerms } from './door-terms';
 import { t } from './helpers';
+import { siteFaqs } from './knowledge/faq';
 
 /**
- * Frequently asked questions (lobby + per door). Answers stay factual and avoid
+ * Frequently asked questions (site-wide + per door). Answers stay factual and avoid
  * guaranteed figures: results depend on the building (see the lobby disclaimer).
  */
 
@@ -14,55 +15,16 @@ const q = (questionTr: string, questionEn: string, answerTr: string, answerEn: s
 });
 
 /**
- * Lobby FAQ (brief v3 §4.11): six questions from the knowledge centre (§7.3), Turkish
- * answers verbatim. Once the knowledge-centre content lands, this list can reference
- * its slugs instead of repeating the text.
+ * Site-wide FAQ (site settings, home page teaser): the entries of `/sss/` (ADR-0026).
+ * `knowledgeSlug` is their anchor there, so FAQPage data is emitted once, on `/sss/`.
  */
-export const generalFaqs: FaqItem[] = [
-  q(
-    'Ses yalıtımı ile ses emilimi (akustik düzenleme) aynı şey mi?',
-    'Are sound insulation and sound absorption (room acoustics) the same thing?',
-    'Hayır. Ses yalıtımı, sesin bir mekândan başka bir mekâna geçmesini engellemeyi hedefler. Bunun için ağır, sızdırmaz ve gerektiğinde ayrık yapılar kullanılır. Ses emilimi ise oda içindeki yankıyı azaltır ve genellikle gözenekli, yumuşak malzemelerle yapılır. Köpük, sünger ya da yumurta kolisi yankıyı azaltabilir ama komşuya geçen sesi belirgin biçimde azaltmaz.',
-    'No. Sound insulation aims to stop sound passing from one space to another. It uses heavy, airtight and, where needed, decoupled constructions. Sound absorption reduces the echo inside a room and is usually done with porous, soft materials. Foam, sponge or egg boxes can reduce echo but do not noticeably reduce the sound reaching the neighbours.',
-  ),
-  q(
-    'Yalıtım yaptırırsam ses tamamen kesilir mi?',
-    'If I have insulation installed, will the noise stop completely?',
-    'Hayır. Tam sessizlik vaat edilemez. Yapı, ses türü ve uygulama kalitesine göre azalma değişir. Amaç, rahatsız edici sesi ölçüyle kabul edilebilir seviyeye indirmektir. Bu yüzden önce keşif ve ölçüm yapıyoruz.',
-    'No. Complete silence cannot be promised. The reduction depends on the building, the type of noise and the quality of the work. The aim is to bring disturbing noise down to an acceptable level, verified by measurement. That is why we start with a survey and measurement.',
-  ),
-  q(
-    'Fiyat nasıl belirlenir?',
-    'How is the price determined?',
-    'Fiyat, mekânın büyüklüğüne, yapı tipine, ses türüne, istenen yalıtım seviyesine ve uygulama zorluğuna göre keşif sonrası belirlenir. Telefonda sabit fiyat verilmez, çünkü yapıyı görmeden doğru hesap yapılamaz. Ücretsiz ön analiz ile süreci başlatabilirsiniz.',
-    'The price is set after the survey, based on the size of the space, the building type, the type of noise, the insulation level required and how difficult the work is. We do not give fixed prices over the phone, because a correct calculation is not possible without seeing the building. You can start with the free pre-analysis.',
-  ),
-  q(
-    'Yalıtım uygulaması ne kadar sürer, evden taşınmam gerekir mi?',
-    'How long does the work take, and do I need to move out?',
-    'Süre yapıya ve kapsama göre değişir. Bazı işler dolu evde, bazıları (döşeme sökümü gibi) boşaltılmış alanda yapılır. Keşifte net bilgi veririz.',
-    'It depends on the building and the scope. Some work is done in a furnished home, some (such as removing a floor) in an emptied space. We give clear information at the survey.',
-  ),
-  q(
-    'Hangi bilgileri ve fotoğrafı göndermem gerekir?',
-    'What information and photos should I send?',
-    'Sorunun nerede ve ne zaman olduğu, kaç katlı bir binada olduğunuz ve yapı tipi (biliyorsanız), ilgili odanın birkaç fotoğrafı yeterli. Bilmediğiniz noktaları keşifte biz belirleriz.',
-    'Where and when the problem occurs, how many floors the building has, the building type (if you know it) and a few photos of the room are enough. We work out what you do not know during the survey.',
-  ),
-  q(
-    'Binalarda ses yalıtımı için yönetmelik var mı?',
-    'Is there a regulation on sound insulation in buildings?',
-    'Evet. Türkiye’de ilgili düzenleme “Binaların Gürültüye Karşı Korunması Hakkında Yönetmelik”tir (Çevre, Şehircilik ve İklim Değişikliği Bakanlığı). Konut, okul, hastane, büro gibi bina işlevlerine göre bölme elemanlarında en düşük havadan ses yalıtımını, döşemelerde en yüksek darbe sesi seviyesini belirler. Yeni yapılacak binalarda en az C akustik performans sınıfı istenir. Sınır değerleri bina işlevine göre değişir, güncel metin Mevzuat Bilgi Sistemi’nde (mevzuat.gov.tr) yayımlanır.',
-    'Yes. In Türkiye the relevant rule is the “Regulation on the Protection of Buildings against Noise” (Ministry of Environment, Urbanisation and Climate Change). Depending on the building’s use — housing, school, hospital, office and so on — it sets the minimum airborne sound insulation for separating elements and the maximum impact sound level for floors. New buildings must reach at least acoustic performance class C. Limit values depend on the building’s use; the current text is published in the Legislation Information System (mevzuat.gov.tr).',
-  ),
-];
+export const generalFaqs: FaqItem[] = siteFaqs.map(({ slug, question, answer }) => ({ question, answer, knowledgeSlug: slug }));
 
 /**
  * Door FAQs (brief §5 block 7, §7.2): 3–4 questions per door, taken word for word from
  * the knowledge-centre drafts (brief §7.3, which must not be reworded) and linked to the
- * full answer with `knowledgeSlug`. English is our translation (client question S48).
- * HOOK(knowledge-centre): when its question data lands, resolve these by slug instead of
- * keeping a copy here.
+ * full answer with `knowledgeSlug` (resolved through `knowledgeTopics`, ADR-0026).
+ * English is our translation (client question S48).
  */
 const kc = {
   footsteps: q(

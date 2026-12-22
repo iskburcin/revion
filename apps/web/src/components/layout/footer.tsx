@@ -54,7 +54,7 @@ export async function Footer({
     { href: ROUTES.buildingTypes, label: nav('buildingTypes') },
     { href: ROUTES.howWeWork, label: nav('howWeWork') },
     { href: ROUTES.knowledge, label: nav('knowledge') },
-    { href: ROUTES.blog, label: nav('blog') },
+    { href: ROUTES.faq, label: nav('faq') },
     { href: ROUTES.serviceAreas, label: t('serviceAreas') },
   ];
   const corporate = legalSlugs.map((slug) => ({ href: legalPagePath(slug), label: legal(`links.${slug}`) }));

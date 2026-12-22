@@ -253,6 +253,10 @@
     color: var(--muted);
   }
 }
+/* Section anchors (knowledge centre, ADR-0026): clear of the sticky header. */
+.prose-zarf :is(h2, h3)[id] {
+  scroll-margin-top: 6rem;
+}
 
 /* Signature image (brief v3 §4.3a): dashes travel along each sound path. */
 @keyframes sound-flow {

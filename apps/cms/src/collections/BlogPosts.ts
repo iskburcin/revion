@@ -6,15 +6,16 @@ import { auditAfterChange, auditAfterDelete } from '../hooks/audit';
 import { guardReferencedDelete } from '../hooks/reference-guard';
 
 /**
- * Guide articles. Body is Markdown (rendered by the site's safe renderer — no
+ * Knowledge-centre articles (`/bilgi-merkezi/<slug>/`, ADR-0026). The slug `blog-posts` and
+ * the fields are unchanged, so there is no migration. Body is Markdown (rendered by the site's safe renderer — no
  * raw HTML), localized per language with fallback to Turkish.
  * Drafts/versions give a review step before publishing (Q56/Q57).
  */
 export const BlogPosts: CollectionConfig = {
   slug: 'blog-posts',
   labels: {
-    singular: { tr: 'Blog yazısı', en: 'Blog post' },
-    plural: { tr: 'Blog / Rehber', en: 'Blog / Guides' },
+    singular: { tr: 'Bilgi Merkezi yazısı', en: 'Knowledge-centre article' },
+    plural: { tr: 'Bilgi Merkezi yazıları', en: 'Knowledge-centre articles' },
   },
   admin: {
     useAsTitle: 'title',
@@ -60,8 +61,8 @@ export const BlogPosts: CollectionConfig = {
       admin: {
         rows: 24,
         description: {
-          tr: '## başlık, - liste, **kalın**, [bağlantı](https://…)',
-          en: '## heading, - list, **bold**, [link](https://…)',
+          tr: '## başlık {#kalici-baglanti}, - liste, | tablo |, **kalın**, [bağlantı](/yapi-akustigi/)',
+          en: '## heading {#anchor}, - list, | table |, **bold**, [link](/yapi-akustigi/)',
         },
       },
     },

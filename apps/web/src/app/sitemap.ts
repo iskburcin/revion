@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/on-analiz',
     '/bilgi-merkezi',
-    '/blog',
+    '/sss',
     // Corporate/legal pages only once lawyer-approved: drafts are noindex (Z7, ADR-0024).
     ...indexableLegalPaths(),
     ...content.listDoors().map((d) => `/${d.slug}`),
@@ -30,6 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     ...paths.map((p) => entry(p)),
-    ...content.listPosts('tr').map((post) => entry(`/blog/${post.slug}`, post.publishedAt)),
+    ...content.listPosts('tr').map((post) => entry(`/bilgi-merkezi/${post.slug}`, post.publishedAt)),
   ];
 }

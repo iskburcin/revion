@@ -9,8 +9,8 @@ export const ROUTES = {
   preAnalysis: '/on-analiz',
   buildingTypes: '/yapi-tipleri',
   knowledge: '/bilgi-merkezi',
+  faq: '/sss',
   contact: '/iletisim',
-  blog: '/blog',
   privacy: '/kvkk',
   /** The 7-step process and the measurement approach (ADR-0025). */
   howWeWork: '/nasil-calisiyoruz',
@@ -30,24 +30,6 @@ export function legalPagePath(slug: LegalPageSlug): string {
 /** Anchor of one technical system on `/teknik-sistemler`. */
 export function systemHref(slug: string): string {
   return `${ROUTES.systems}/#${slug}`;
-}
-
-/**
- * Knowledge-centre anchors (brief §7.1: `/bilgi-merkezi/#<slug>`). Shared with the
- * knowledge-centre module; change a slug here and there together.
- */
-export const KNOWLEDGE_SLUGS = {
-  massSpringMass: 'kutle-yay-kutle',
-  floatingFloor: 'yuzer-doseme-nedir',
-  airborneVsImpact: 'havadan-ses-darbe-sesi-farki',
-  lightSteel: 'hafif-celik-ses-yalitimi',
-  decibel: 'desibel-nedir',
-  whatToSend: 'hangi-bilgileri-gondermeliyim',
-} as const;
-export type KnowledgeKey = keyof typeof KNOWLEDGE_SLUGS;
-
-export function knowledgeHref(key: KnowledgeKey): string {
-  return `${ROUTES.knowledge}/#${KNOWLEDGE_SLUGS[key]}`;
 }
 
 /** wa.me click-to-chat link; the number is reduced to digits (it may come from CMS data in phase 2). */

@@ -1,6 +1,6 @@
 # @zarf/content
 
-Phase-1 site content as typed data: lobby doors, packages, stepper form definitions, blog posts (TR/EN), site settings and the Bilgi Merkezi (`knowledge/`: 35 questions, 16 glossary terms, category labels).
+Phase-1 site content as typed data: lobby doors, packages, stepper form definitions, site settings and the Bilgi Merkezi (`knowledge/`: 10 articles, 12 FAQ entries, the topic map and the "?" glossary, TR/EN).
 
 - **Website:** `apps/web` loads it through `StaticContentRepository`, which validates everything with `@zarf/schemas` at build time.
 - **CMS:** `apps/cms/src/seed/run.ts` imports it to seed a new environment (`pnpm seed`).
@@ -8,8 +8,13 @@ Phase-1 site content as typed data: lobby doors, packages, stepper form definiti
 ## Building types (ADR-0014)
 `src/building-types.ts` holds the six building-type pages and their URL slugs (`buildingTypeSlugs`). Copy comes from brief §6 only: no thicknesses, dB values or experience claims. Where the brief has no text, leave the field empty and mark `TODO(client)`. A web unit test enforces this.
 
-## Knowledge centre (ADR-0015)
-**`knowledge/questions.ts` is the brief's §7.3 text verbatim.** Do not reword it: a checksum test fails on any change, and the client must approve every edit first (ADR-0015).
+## Knowledge centre and FAQ (ADR-0026)
+- `knowledge/articles/`: one file per article, Turkish and English side by side. `index.ts` sets the display order and builds `postsTr` / `postsEn`. It also holds `legacyPostSlugs` (old blog URL → article).
+- **Write a section** as `## Heading {#anchor}`. Use the same anchors in both languages; tests compare them.
+- **Link inside the site** without a language: `[text](/yapi-akustigi/)`. The page adds the base path and language.
+- `knowledge/faq.ts`: the 12 questions of `/sss/`. Answers are conditional, with no figures and no promise (tests).
+- `knowledge/topics.ts`: old question slug → article section or FAQ entry. Glossary, door pages and the form link through these slugs. Move an answer by changing its target here; the build fails if the target does not exist.
+- Technical statements need the owner's approval before a change goes live.
 
 Edit content here until the client takes over editing in the admin panel.
 

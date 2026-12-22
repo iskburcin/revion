@@ -9,7 +9,7 @@ import { LocaleSwitcher } from '@/components/layout/locale-switcher';
 import { isDoorPage, isFormPage, MobileActionBar } from '@/components/layout/mobile-action-bar';
 import { getContent } from '@/lib/content/static-repository';
 import { isEnglishVisible, visibleLocales } from '@/lib/site-flags';
-import { knowledgeHref, ROUTES, systemHref, whatsappHref } from '@/lib/site-links';
+import { ROUTES, systemHref, whatsappHref } from '@/lib/site-links';
 
 const nav = vi.hoisted(() => ({ pathname: '/' }));
 
@@ -40,10 +40,9 @@ beforeEach(() => {
 });
 
 describe('site links', () => {
-  it('links the Z4 routes, system anchors and knowledge anchors (ADR-0025)', () => {
+  it('links the Z4 routes, and system anchors (ADR-0025)', () => {
     expect(ROUTES.howWeWork).toBe('/nasil-calisiyoruz');
     expect(systemHref('yuzer-doseme')).toBe('/teknik-sistemler/#yuzer-doseme');
-    expect(knowledgeHref('massSpringMass')).toBe('/bilgi-merkezi/#kutle-yay-kutle');
   });
 
   it('keeps only digits in WhatsApp numbers', () => {

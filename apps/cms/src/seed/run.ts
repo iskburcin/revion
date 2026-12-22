@@ -26,6 +26,7 @@ import {
   contentFlags,
   preAnalysisForms,
   doors,
+  legacyPostSlugs,
   legalPages,
   postsEn,
   postsTr,
@@ -111,7 +112,8 @@ async function seedForms(payload: Payload) {
       continue;
     }
     const builder = fromFormDefinition(definition, {
-      blogIdBySlug: (slug) => postIdBySlug.get(slug),
+      // Form guides may still name a retired post (ADR-0026).
+      blogIdBySlug: (slug) => postIdBySlug.get(legacyPostSlugs[slug] ?? slug),
     });
     ids[definition.id] = await saveBuilderDoc(payload, builder, {
       id: existing?.id,
@@ -230,12 +232,44 @@ async function seedPosts(payload: Payload) {
           tags: post.tags ?? [],
           publishedAt: post.publishedAt,
           readingMinutes: post.readingMinutes,
+          seo: { title: post.seo?.title, description: post.seo?.description },
           _status: 'published',
         },
         locale,
       );
     }
   }
+}
+
+/** Retired posts (ADR-0026) whose replacement article is not in the database yet. */
+async function findPostsToRetire(payload: Payload): Promise<string[]> {
+  const { docs } = await payload.find({
+    collection: 'blog-posts',
+    where: { slug: { in: Object.values(legacyPostSlugs) } },
+    limit: 100,
+    depth: 0,
+    overrideAccess: true,
+  });
+  const existing = new Set(docs.map((doc) => doc.slug));
+  return Object.keys(legacyPostSlugs).filter((slug) => !existing.has(legacyPostSlugs[slug]!));
+}
+
+/**
+ * Sets merged posts back to draft, once: on the seed that first adds their replacement. A post
+ * an editor publishes again later stays published. Nothing is deleted.
+ */
+async function retirePosts(payload: Payload, slugs: string[]) {
+  if (slugs.length === 0) return;
+  const { docs } = await payload.find({
+    collection: 'blog-posts',
+    where: { and: [{ slug: { in: slugs } }, { _status: { equals: 'published' } }] },
+    limit: 100,
+    depth: 0,
+    overrideAccess: true,
+  });
+  for (const doc of docs)
+    await payload.update({ collection: 'blog-posts', id: doc.id, data: { _status: 'draft' }, overrideAccess: true });
+  if (docs.length > 0) log.info('retired blog posts set to draft', { slugs: docs.map((doc) => doc.slug) });
 }
 
 /**
@@ -361,9 +395,12 @@ async function seedSettings(payload: Payload) {
 }
 
 const payload = await getPayload({ config });
+const postsToRetire = await findPostsToRetire(payload);
 // Posts first: form info boxes link to them.
 await seedPosts(payload);
 const formIds = await seedForms(payload);
+// After the forms, whose guide links have moved to the new articles by now.
+await retirePosts(payload, postsToRetire);
 await seedDoors(payload, formIds);
 await seedSettings(payload);
 await seedLegalPages(payload);

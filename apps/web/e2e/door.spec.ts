@@ -42,7 +42,7 @@ test.describe('service pages', () => {
     await steel.locator('summary').click();
     await expect(steel).toHaveAttribute('open', '');
     expect(await rows.count()).toBeGreaterThanOrEqual(4);
-    await expect(page.locator('[data-term="yuzer-doseme-nedir"]').first()).toHaveAttribute('href', /\/tr\/bilgi-merkezi\/?#yuzer-doseme-nedir$/);
+    await expect(page.locator('[data-term="yuzer-doseme-nedir"]').first()).toHaveAttribute('href', /\/tr\/bilgi-merkezi\/yuzer-doseme-nasil-calisir\/?#yuzer-doseme-nedir$/);
     await steel.getByRole('link').click();
     await expect(page).toHaveURL(/\/tr\/yapi-tipleri\/hafif-celik\/$/);
   });

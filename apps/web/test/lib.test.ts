@@ -16,9 +16,9 @@ describe('seo', () => {
   });
 
   it('builds canonical + hreflang alternates per locale', () => {
-    const alt = alternates('en', '/blog');
-    expect(alt?.canonical).toBe(absoluteUrl('/en/blog/'));
-    expect(alt?.languages).toEqual({ tr: absoluteUrl('/tr/blog/'), en: absoluteUrl('/en/blog/') });
+    const alt = alternates('en', '/sss');
+    expect(alt?.canonical).toBe(absoluteUrl('/en/sss/'));
+    expect(alt?.languages).toEqual({ tr: absoluteUrl('/tr/sss/'), en: absoluteUrl('/en/sss/') });
     expect(alternates('tr', '/')?.canonical).toBe(absoluteUrl('/tr/'));
   });
 
@@ -32,7 +32,7 @@ describe('seo', () => {
     const business = localBusinessJsonLd(content.getSiteConfig(), 'tr');
     expect(business.sameAs.some((u) => u.includes('wa.me'))).toBe(false);
     const post = content.listPosts('en')[0]!;
-    expect(articleJsonLd(post)).toMatchObject({ headline: post.title, inLanguage: 'en' });
+    expect(articleJsonLd(post)).toMatchObject({ headline: post.title, inLanguage: 'en', mainEntityOfPage: absoluteUrl(`/en/bilgi-merkezi/${post.slug}/`) });
   });
 });
 

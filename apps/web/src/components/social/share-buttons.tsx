@@ -48,7 +48,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
     }
   };
 
-  const btn = 'inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-ink transition hover:border-accent hover:text-accent';
+  const btn = 'inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink transition hover:border-accent hover:text-accent';
 
   return (
     <div className="flex flex-wrap items-center gap-2" aria-label={t('share')} role="group">

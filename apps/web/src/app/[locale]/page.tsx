@@ -18,7 +18,7 @@ import { getContent } from '@/lib/content/static-repository';
 import { localBusinessJsonLd } from '@/lib/seo';
 import { ROUTES, whatsappHref } from '@/lib/site-links';
 
-/** FAQ teaser: the first questions of the site FAQ; the rest live in the knowledge centre. */
+/** FAQ teaser: the first questions of the site FAQ; the rest live on `/sss/`. */
 const FAQ_TEASER_COUNT = 4;
 
 /** Large buttons that may wrap to two lines on 320 px phones instead of overflowing. */
@@ -163,7 +163,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-7">
             <FaqList items={site.faqs.slice(0, FAQ_TEASER_COUNT)} locale={locale} title={t('faq.title')} id="home-faq" />
-            <Link href={`${ROUTES.knowledge}/`} className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:underline">
+            <Link href={`${ROUTES.faq}/`} className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:underline">
               {t('faq.all')}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

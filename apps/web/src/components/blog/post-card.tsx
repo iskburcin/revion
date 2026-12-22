@@ -2,14 +2,16 @@ import type { BlogPost } from '@zarf/schemas';
 import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { articlePath } from '@/lib/paths';
 
+/** Knowledge-centre article card (door pages, related articles). */
 export async function PostCard({ post }: { post: BlogPost }) {
-  const t = await getTranslations({ locale: post.locale, namespace: 'blog' });
+  const t = await getTranslations({ locale: post.locale, namespace: 'knowledge' });
   return (
     <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition hover:border-accent">
       <p className="text-xs font-semibold tracking-wide text-accent uppercase">{post.category}</p>
       <h3 className="mt-2 font-display text-xl leading-snug">
-        <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 focus:outline-none">
+        <Link href={articlePath(post.slug)} className="after:absolute after:inset-0 after:rounded-2xl">
           <span className="relative">{post.title}</span>
         </Link>
       </h3>

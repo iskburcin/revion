@@ -180,6 +180,20 @@ describe('FAQ', () => {
     expect(ld.mainEntity[0]).toMatchObject({ '@type': 'Question', acceptedAnswer: { '@type': 'Answer' } });
   });
 
+  it('leaves questions answered on /sss/ out of the FAQPage data (ADR-0026)', () => {
+    const count = (items: typeof site.faqs) => {
+      const { container, unmount } = render(<FaqList items={items} locale="tr" title="SSS" id="t" />);
+      const script = container.querySelector('script[type="application/ld+json"]');
+      const n = script ? JSON.parse(script.textContent ?? '{}').mainEntity.length : 0;
+      unmount();
+      return n;
+    };
+    expect(count(site.faqs)).toBe(0);
+    const commercial = doors.find((d) => d.id === 'commercial')!.faqs;
+    expect(count(commercial)).toBe(commercial.length - 1);
+    expect(count(doors.find((d) => d.id === 'mechanical')!.faqs)).toBe(4);
+  });
+
   it('renders nothing without items', () => {
     const { container } = render(<FaqList items={[]} locale="tr" title="SSS" id="t" />);
     expect(container).toBeEmptyDOMElement();

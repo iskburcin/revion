@@ -60,7 +60,11 @@ export interface ContentRepository {
   getForm(id: string): FormDefinition;
   listPosts(locale: Locale, filter?: { door?: DoorId }): BlogPost[];
   getPost(locale: Locale, slug: string): BlogPost | undefined;
-  /** Posts sharing a door with `post`, newest first. */
+  /** Current article slug for a retired `/blog/<slug>/` URL (ADR-0026), for the redirect pages. */
+  getPostRedirect(legacySlug: string): string | undefined;
+  /** Retired blog slugs that get a redirect page. */
+  listLegacyPostSlugs(): string[];
+  /** Posts sharing a door with `post`: same category first, then content order. */
   relatedPosts(post: BlogPost, limit?: number): BlogPost[];
   /** The six building-type pages (brief §6), in display order. */
   listBuildingTypes(): BuildingTypePage[];

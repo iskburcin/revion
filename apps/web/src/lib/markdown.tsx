@@ -1,4 +1,4 @@
-import type { Locale } from '@zarf/schemas';
+import { parseHeading, type Locale } from '@zarf/schemas';
 import { Fragment, type ReactNode } from 'react';
 import { TermPopover } from '@/components/knowledge/term-popover';
 import { createGlossaryLinker } from '@/lib/knowledge/glossary-linker';
@@ -11,12 +11,14 @@ import type { GlossaryLinking } from '@/lib/knowledge/terms';
  * interpreted (React escapes everything), and only http(s)/relative links are rendered.
  * `resolveHref` may rewrite a link (legal pages: site-relative `/slug/` → base path + locale)
  * before the safety check.
+ * `## Heading {#anchor}` gives a heading a permanent id (lowercase ASCII and hyphens only, ADR-0026).
  * With `glossary`, the first occurrence of each "?" term in body text (not headings, links
  * or emphasis) gets a `<TermPopover>` (brief v3 §7.2, ADR-0015).
  */
 
 export type Block =
-  | { type: 'h2' | 'h3' | 'p' | 'quote'; text: string }
+  | { type: 'h2' | 'h3'; text: string; id?: string }
+  | { type: 'p' | 'quote'; text: string }
   | { type: 'ul' | 'ol'; items: string[] }
   | { type: 'hr' }
   | { type: 'table'; head: string[]; rows: string[][] };
@@ -72,14 +74,14 @@ export function parseBlocks(source: string): Block[] {
       blocks.push({ type: 'hr' });
       continue;
     }
-    const heading = /^(#{2,3})\s+(.*)$/.exec(line);
+    const heading = parseHeading(line);
     const bullet = /^[-*]\s+(.*)$/.exec(line);
     const ordered = /^\d+\.\s+(.*)$/.exec(line);
     const quote = /^>\s?(.*)$/.exec(line);
 
     if (heading) {
       flush();
-      blocks.push({ type: heading[1] === '##' ? 'h2' : 'h3', text: heading[2]! });
+      blocks.push({ type: heading.level === 2 ? 'h2' : 'h3', text: heading.text, ...(heading.id ? { id: heading.id } : {}) });
     } else if (bullet || ordered) {
       const type = bullet ? 'ul' : 'ol';
       if (paragraph.length || (list && list.type !== type)) flush();
@@ -99,6 +101,8 @@ export function parseBlocks(source: string): Block[] {
 
 // Absolute http(s), same-site paths (not protocol-relative //host or /\host) and anchors.
 const SAFE_HREF = /^(https?:\/\/|\/(?![/\\])|#)/i;
+/** Browsers drop tabs and newlines inside URLs (`/<TAB>/host` → `//host`); no real link has them. */
+const UNSAFE_HREF_CHARS = /[\s\\]/;
 const INLINE = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
 
 /** Turns a plain text run into nodes (identity unless glossary linking is on). */
@@ -121,7 +125,7 @@ export function renderInline(
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
     if (link) {
       const href = resolveHref(link[2]!.trim());
-      if (!SAFE_HREF.test(href)) return <Fragment key={i}>{link[1]}</Fragment>;
+      if (!SAFE_HREF.test(href) || UNSAFE_HREF_CHARS.test(href)) return <Fragment key={i}>{link[1]}</Fragment>;
       const external = /^https?:/i.test(href);
       return (
         <a key={i} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
@@ -169,33 +173,34 @@ export function Markdown({
       {parseBlocks(source).map((block, i) => {
         switch (block.type) {
           case 'h2':
-            return <h2 key={i}>{inline(block.text)}</h2>;
+            return <h2 key={i} id={block.id}>{inline(block.text)}</h2>;
           case 'h3':
-            return <h3 key={i}>{inline(block.text)}</h3>;
+            return <h3 key={i} id={block.id}>{inline(block.text)}</h3>;
           case 'hr':
             return <hr key={i} />;
           case 'table': {
             const hasHead = block.head.some(Boolean);
             return (
               // Stacks into label/value cards below `sm` (globals.css), so no horizontal scroll.
+              // Explicit roles: `display: block` can drop the table semantics.
               <div key={i} className="prose-table">
-                <table>
+                <table role="table">
                   {hasHead && (
-                    <thead>
-                      <tr>
+                    <thead role="rowgroup">
+                      <tr role="row">
                         {block.head.map((cell, j) => (
-                          <th key={j} scope="col">
+                          <th key={j} role="columnheader" scope="col">
                             {inline(cell)}
                           </th>
                         ))}
                       </tr>
                     </thead>
                   )}
-                  <tbody>
+                  <tbody role="rowgroup">
                     {block.rows.map((row, r) => (
-                      <tr key={r}>
+                      <tr key={r} role="row">
                         {row.map((cell, j) => (
-                          <td key={j} data-label={hasHead ? block.head[j]?.replace(/[*`]/g, '') : undefined}>
+                          <td key={j} role="cell" data-label={hasHead ? block.head[j]?.replace(/[*`]/g, '') : undefined}>
                             {inline(cell, body)}
                           </td>
                         ))}

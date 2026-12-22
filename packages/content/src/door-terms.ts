@@ -2,11 +2,8 @@ import type { TermRef } from '@zarf/schemas';
 import { t } from './helpers';
 
 /**
- * Knowledge-centre answers the door pages link to (`/bilgi-merkezi#<slug>`, brief §7.2).
- * The knowledge-centre module owns the answers and their final slugs: this is the one
- * place to rename a slug if that module picks a different one.
- * Slugs match the knowledge-centre question table (its ADR, branch claude/bilgi-merkezi).
- * HOOK(knowledge-centre): after merge, add a test that every slug below exists in its data.
+ * Knowledge-centre answers the door pages link to (brief §7.2). The slugs are topics of
+ * `knowledge/topics.ts`, which says where each one is answered now (ADR-0026).
  */
 const ref = (slug: string, tr: string, en: string): TermRef => ({ slug, label: t(tr, en) });
 

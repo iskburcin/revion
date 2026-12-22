@@ -6,7 +6,7 @@
   "nav": {
     "skip": "Skip to content",
     "home": "Home",
-    "blog": "Guides",
+    "faq": "Frequently asked questions",
     "contact": "Contact",
     "cta": "Request a preliminary assessment",
     "menu": "Menu",
@@ -339,16 +339,9 @@
     "consent": "Please give your consent to continue"
   },
   "blog": {
-    "title": "Guides & Blog",
-    "subtitle": "From telling noise types apart to industrial measurement — articles that make decisions easier.",
-    "readingTime": "{minutes} min read",
-    "all": "All",
-    "related": "Related articles",
     "share": "Share",
     "copyLink": "Copy link",
-    "copied": "Copied",
-    "back": "All articles",
-    "forDoor": "This article is for: {door}"
+    "copied": "Copied"
   },
   "contact": {
     "title": "Contact",
@@ -405,8 +398,11 @@
     "body": "The page you're looking for may have moved or been removed.",
     "home": "Back to lobby"
   },
-  "faq": {
-    "title": "Frequently asked questions"
+  "faqPage": {
+    "title": "Frequently asked questions",
+    "metaTitle": "Sound insulation and vibration isolation: FAQ",
+    "subtitle": "What people ask most about sound insulation and vibration isolation. The answers are general; a definite result cannot be stated without an on-site inspection.",
+    "metaDescription": "Clear, conditional answers to common questions about sound insulation, impact sound, pump vibration, installation time and price."
   },
   "buildingTypes": {
     "eyebrow": "Solutions by building type",
@@ -444,24 +440,25 @@
   },
   "knowledge": {
     "title": "Knowledge Centre",
-    "metaTitle": "Knowledge Centre: sound and vibration insulation questions",
-    "subtitle": "Short, clear answers to frequently asked questions about sound insulation, impact sound, vibration and measurement.",
-    "updatedShort": "Last updated:",
-    "searchLabel": "Search the questions",
-    "searchPlaceholder": "e.g. floating screed, mount, measurement",
-    "filtersLabel": "Filter by category",
-    "all": "All",
-    "results": "{count, plural, =0 {No questions found} one {# question} other {# questions}}",
-    "resultsTitle": "Search results",
-    "noResults": "We could not find that question. Tell us about your problem and we will look at it together in the pre-analysis.",
-    "clear": "Clear search",
-    "shortAnswer": "Short answer",
-    "related": "Related questions",
-    "cta": "Is this your question? Free pre-analysis",
-    "permalink": "Link to this question",
-    "bottomTitle": "Did not find your question?",
-    "bottomBody": "Briefly describe where and when the problem happens, and we will assess it with a free pre-analysis.",
-    "bottomButton": "Free pre-analysis",
+    "metaTitle": "Knowledge Centre: articles on sound, vibration and measurement",
+    "subtitle": "Articles that explain how sound and vibration problems arise, which solution works where, and what a measurement tells you.",
+    "metaDescription": "Technical articles on booster pump vibration, impact sound, mass-spring-mass, floating floors, sound bridges and acoustic measurement.",
+    "readingTime": "{minutes} min read",
+    "back": "Knowledge Centre",
+    "contents": "In this article",
+    "related": "Related articles",
+    "faqTitle": "Frequently asked questions",
+    "faqAll": "See all questions",
+    "serviceTitle": "Do you have a similar problem?",
+    "generalNote": "This article gives general information. The right solution depends on the sound source, the building and the target.",
+    "serviceLink": "See our service: {service}",
+    "askTitle": "Did not find your answer?",
+    "askBody": "Briefly tell us where and when the problem occurs. We will review it and get back to you.",
+    "askButton": "Request a preliminary assessment",
+    "moved": {
+      "title": "This page has moved",
+      "body": "The blog posts are now part of the Knowledge Centre. We are taking you to the new page."
+    },
     "term": {
       "open": "What is “{term}”?",
       "more": "Read more →"
