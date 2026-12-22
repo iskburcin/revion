@@ -48,7 +48,7 @@ Aşağıdaki değerler IEC 61672-1 standardındaki ağırlıklandırma eğrileri
 
 ## Hangisine ne zaman bakılır? {#hangisine-ne-zaman-bakilir}
 
-- **dBA:** Genel gürültü düzeyi ve mevzuat değerlendirmeleri
+- **dBA:** Genel gürültü düzeyi ve mevzuat değerlendirmelerinin çoğu
 - **dBC:** Bas içeriği yüksek kaynaklar; dBA ile birlikte okunur
 - **Frekans bandı (oktav ya da 1/3 oktav):** Çözüm tasarımı
 
@@ -111,7 +111,7 @@ A 63 Hz hum measured in dBA appears about 26 dB lower than its unweighted value.
 
 ## Which one is used when? {#hangisine-ne-zaman-bakilir}
 
-- **dBA:** general noise level and regulatory assessments
+- **dBA:** general noise level and most regulatory assessments
 - **dBC:** sources with a lot of bass; read together with dBA
 - **Frequency bands (octave or 1/3 octave):** designing the solution
 

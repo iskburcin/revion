@@ -60,7 +60,7 @@ export interface ContentRepository {
   getPostRedirect(legacySlug: string): string | undefined;
   /** Retired blog slugs that get a redirect page. */
   listLegacyPostSlugs(): string[];
-  /** Posts sharing a door with `post`, newest first. */
+  /** Posts sharing a door with `post`: same category first, then content order. */
   relatedPosts(post: BlogPost, limit?: number): BlogPost[];
   /** The six building-type pages (brief §6), in display order. */
   listBuildingTypes(): BuildingTypePage[];

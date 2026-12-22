@@ -320,7 +320,6 @@
     "consent": "Please give your consent to continue"
   },
   "blog": {
-    "readingTime": "{minutes} min read",
     "share": "Share",
     "copyLink": "Copy link",
     "copied": "Copied"
@@ -382,8 +381,9 @@
   },
   "faqPage": {
     "title": "Frequently asked questions",
+    "metaTitle": "Sound insulation and vibration isolation: FAQ",
     "subtitle": "What people ask most about sound insulation and vibration isolation. The answers are general; a definite result cannot be stated without an on-site inspection.",
-    "metaDescription": "Clear, conditional answers to 12 questions about sound insulation, impact sound, pump vibration, installation time and price."
+    "metaDescription": "Clear, conditional answers to common questions about sound insulation, impact sound, pump vibration, installation time and price."
   },
   "buildingTypes": {
     "eyebrow": "Solutions by building type",

@@ -7,6 +7,7 @@ import { articleAnchors, countSentences, countWords, GLOSSARY_MAX_WORDS, LOCALES
 import { glossaryTerms, siteFaqs } from '@zarf/content';
 import messages from '../messages/tr.json';
 import enMessages from '../messages/en.json';
+import { ARTICLE_FIGURES } from '@/components/knowledge/article-figure';
 import { LegacyAnchors } from '@/components/knowledge/legacy-anchors';
 import { TermPopover } from '@/components/knowledge/term-popover';
 import { ContentValidationError, getContent } from '@/lib/content/static-repository';
@@ -84,6 +85,10 @@ describe('articles (ZARF brief §6.7, ADR-0026)', () => {
       });
       expect(anchors[0], slug).toEqual(anchors[1]);
     }
+  });
+
+  it('keeps every drawing attached to a real article', () => {
+    for (const slug of Object.keys(ARTICLE_FIGURES)) expect(ARTICLE_SLUGS).toContain(slug);
   });
 
   it('link to the main service page, and every internal link resolves', () => {

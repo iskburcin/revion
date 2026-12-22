@@ -320,7 +320,6 @@
     "consent": "Devam etmek için onay vermeniz gerekiyor"
   },
   "blog": {
-    "readingTime": "{minutes} dk okuma",
     "share": "Paylaş",
     "copyLink": "Bağlantıyı kopyala",
     "copied": "Kopyalandı"
@@ -382,8 +381,9 @@
   },
   "faqPage": {
     "title": "Sık sorulan sorular",
+    "metaTitle": "Ses yalıtımı ve titreşim izolasyonu: sık sorulan sorular",
     "subtitle": "Ses yalıtımı ve titreşim izolasyonu hakkında en çok sorulanlar. Cevaplar geneldir; kesin sonuç, yerinde inceleme yapılmadan söylenemez.",
-    "metaDescription": "Ses yalıtımı, darbe sesi, hidrofor titreşimi, uygulama süresi ve fiyat hakkında 12 soruya koşullarıyla birlikte verilen açık cevaplar."
+    "metaDescription": "Ses yalıtımı, darbe sesi, hidrofor titreşimi, uygulama süresi ve fiyat hakkında sık sorulan sorulara koşullarıyla birlikte verilen açık cevaplar."
   },
   "buildingTypes": {
     "eyebrow": "Yapı tipine göre çözümler",

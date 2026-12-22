@@ -102,7 +102,7 @@ export function parseBlocks(source: string): Block[] {
 // Absolute http(s), same-site paths (not protocol-relative //host or /\host) and anchors.
 const SAFE_HREF = /^(https?:\/\/|\/(?![/\\])|#)/i;
 /** Browsers drop tabs and newlines inside URLs (`/<TAB>/host` → `//host`); no real link has them. */
-const UNSAFE_HREF_CHARS = /[\u0000-\u0020\\]/;
+const UNSAFE_HREF_CHARS = /[\s\\]/;
 const INLINE = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
 
 /** Turns a plain text run into nodes (identity unless glossary linking is on). */
@@ -182,24 +182,25 @@ export function Markdown({
             const hasHead = block.head.some(Boolean);
             return (
               // Stacks into label/value cards below `sm` (globals.css), so no horizontal scroll.
+              // Explicit roles: `display: block` can drop the table semantics.
               <div key={i} className="prose-table">
-                <table>
+                <table role="table">
                   {hasHead && (
-                    <thead>
-                      <tr>
+                    <thead role="rowgroup">
+                      <tr role="row">
                         {block.head.map((cell, j) => (
-                          <th key={j} scope="col">
+                          <th key={j} role="columnheader" scope="col">
                             {inline(cell)}
                           </th>
                         ))}
                       </tr>
                     </thead>
                   )}
-                  <tbody>
+                  <tbody role="rowgroup">
                     {block.rows.map((row, r) => (
-                      <tr key={r}>
+                      <tr key={r} role="row">
                         {row.map((cell, j) => (
-                          <td key={j} data-label={hasHead ? block.head[j]?.replace(/[*`]/g, '') : undefined}>
+                          <td key={j} role="cell" data-label={hasHead ? block.head[j]?.replace(/[*`]/g, '') : undefined}>
                             {inline(cell, body)}
                           </td>
                         ))}

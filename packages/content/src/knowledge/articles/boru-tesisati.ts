@@ -50,7 +50,7 @@ Borunun harçla duvara gömülmesi [ses köprüsü](/bilgi-merkezi/ses-koprusu-d
 
 Ceketleme, cidardan yayılan sesi azaltmaya yöneliktir. Tipik düzende boru önce mineral yün gibi gözenekli bir katmanla, ardından ağır ve sızdırmaz bir dış katmanla sarılır. Gözenekli katman burada yay ve yutucu görevi görür; dış katman kütleyi sağlar.
 
-Etkisi frekansa bağlıdır. Orta ve yüksek frekanslarda daha belirgindir, düşük frekanslarda sınırlı kalır; sistemin rezonans bölgesinde kazanç oluşmayabilir. Yalnızca ince köpük sarmak ısı yalıtımı sağlar ama ağır bir dış katman olmadan ses üzerindeki etkisi sınırlıdır.
+Etkisi frekansa bağlıdır. Orta ve yüksek frekanslarda daha belirgindir, düşük frekanslarda sınırlı kalır; sistemin rezonans bölgesinde kazanç oluşmayabilir, hatta ses bir miktar artabilir. Yalnızca ince köpük sarmak ısı yalıtımı sağlar ama ağır bir dış katman olmadan ses üzerindeki etkisi sınırlıdır.
 
 Endüstriyel hatlarda yüzey sıcaklığı, yoğuşma, korozyon, sökülebilirlik ve yangın sınıfı katman seçimini belirler.
 
@@ -60,7 +60,7 @@ Endüstriyel hatlarda yüzey sıcaklığı, yoğuşma, korozyon, sökülebilirli
 2. Boru yakınında mı, yoksa duvarın genelinden mi geliyor?
 3. Hat nereden geçiyor, nerelerde sabitlenmiş?
 
-Bu soruların cevabı, işin askı ve bağlantı mı yoksa ceketleme mi gerektirdiğini gösterir; çoğu projede ikisi birlikte planlanır. Tesislere yönelik çalışmalarımız için [Mekanik ve Endüstriyel Akustik](/mekanik-endustriyel/), konut içi tesisat sesi için [Yapı Akustiği ve Ses Yalıtımı](/yapi-akustigi/) sayfasına bakabilirsiniz.`,
+Bu soruların cevabı, işin askı ve bağlantı mı yoksa ceketleme mi gerektirdiğini gösterir; gerektiğinde ikisi birlikte planlanır. Tesislere yönelik çalışmalarımız için [Mekanik ve Endüstriyel Akustik](/mekanik-endustriyel/), konut içi tesisat sesi için [Yapı Akustiği ve Ses Yalıtımı](/yapi-akustigi/) sayfasına bakabilirsiniz.`,
   },
   en: {
     title: 'Vibration and sound transmission in pipework',
@@ -108,7 +108,7 @@ A pipe set in mortar in the wall creates a [sound bridge](/bilgi-merkezi/ses-kop
 
 Lagging is meant to reduce the sound radiated by the pipe wall. In a typical build-up the pipe is wrapped in a porous layer such as mineral wool, then in a heavy, airtight outer layer. The porous layer works as spring and absorber; the outer layer provides the mass.
 
-The effect depends on frequency. It is clearer at medium and high frequencies and limited at low ones; around the resonance of the system there may be no gain. Thin foam alone provides thermal insulation, but without a heavy outer layer its effect on sound is limited.
+The effect depends on frequency. It is clearer at medium and high frequencies and limited at low ones; around the resonance of the system there may be no gain, or even a slight increase. Thin foam alone provides thermal insulation, but without a heavy outer layer its effect on sound is limited.
 
 On industrial lines, surface temperature, condensation, corrosion, removability and fire class decide the layers.
 
@@ -118,6 +118,6 @@ On industrial lines, surface temperature, condensation, corrosion, removability 
 2. Does it come from near the pipe or from the wall as a whole?
 3. Where does the line run, and where is it fixed?
 
-The answers show whether the job calls for hangers and connections or for lagging; in most projects both are planned together. For industrial sites see [Mechanical and Industrial Acoustics](/mekanik-endustriyel/); for plumbing noise in homes see [Building Acoustics and Sound Insulation](/yapi-akustigi/).`,
+The answers show whether the job calls for hangers and connections or for lagging; where needed, both are planned together. For industrial sites see [Mechanical and Industrial Acoustics](/mekanik-endustriyel/); for plumbing noise in homes see [Building Acoustics and Sound Insulation](/yapi-akustigi/).`,
   },
 };

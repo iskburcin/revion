@@ -17,7 +17,7 @@ export const impactSound: Article = {
     tags: ['darbe sesi', 'ayak sesi', 'üst kat', 'tavan'],
     body: `## Havadan gelen ses ile darbe sesi arasındaki fark nedir? {#havadan-ses-darbe-sesi-farki}
 
-Havadan gelen ses (konuşma, müzik, TV) havada yayılır ve duvarı ya da döşemeyi titreştirerek diğer tarafa geçer. Darbe sesi (ayak sesi, düşen cisim) ise doğrudan yapıya çarparak yapıyı titreştirir.
+Havadan gelen ses (hava doğuşlu ses: konuşma, müzik, TV) havada yayılır ve duvarı ya da döşemeyi titreştirerek diğer tarafa geçer. Darbe sesi (ayak sesi, düşen cisim) ise doğrudan yapıya çarparak yapıyı titreştirir.
 
 Çözümleri de farklıdır. Havadan gelen sesi çoğunlukla kütle, sızdırmazlık ve ayrık katmanlar azaltır. Darbe sesinde ise öncelik, darbenin yapıya geçişini sınırlayan elastik katmandır.
 
@@ -35,7 +35,7 @@ Ayak sesi yapıyı titreştirir, titreşim betonarme döşeme ve duvarlardan alt
 
 ### Üst katta, kaynağa yakın
 
-En etkili yaklaşım genellikle darbeyi yapıya girmeden karşılamaktır: elastik katman üzerinde [yüzer döşeme](/bilgi-merkezi/yuzer-doseme-nasil-calisir/) ya da uygun bir kaplama altlığı. Halı gibi yumuşak kaplamalar da topuk ve sandalye sesini azaltır. Bu yol üst kat kullanıcısının onayını ve döşeme yüksekliğini gerektirir.
+En etkili yaklaşım genellikle darbeyi yapıya girmeden karşılamaktır: elastik katman üzerinde [yüzer döşeme](/bilgi-merkezi/yuzer-doseme-nasil-calisir/) ya da uygun bir kaplama altlığı. Halı gibi yumuşak kaplamalar da tıkırtı ve sandalye sesini azaltabilir; tok adım seslerinde etkileri daha sınırlıdır. Bu yol üst kat kullanıcısının onayını ve döşeme yüksekliğini gerektirir.
 
 ### Alt katta, tavanda
 
@@ -43,7 +43,7 @@ En etkili yaklaşım genellikle darbeyi yapıya girmeden karşılamaktır: elast
 
 ## Betonarme yapıda neden hâlâ ses duyulur? {#betonarme-ses-duyulur}
 
-Betonarme kütle olarak yüksek olduğu için havadan gelen sesi iyi tutar. Ancak yapı sertliği nedeniyle darbe ve titreşim sesi yapı boyunca kolayca yayılır. Ayrıca tesisat, priz kutuları ve kapı/pencere gibi zayıf noktalar sesi geçirir. “Bina beton, ses geçmemeli” beklentisi bu yüzden darbe sesinde karşılığını bulmaz.
+Betonarme kütle olarak yüksek olduğu için havadan gelen sesi iyi tutar. Ancak yapının rijitliği nedeniyle darbe ve titreşim sesi yapı boyunca kolayca yayılır. Ayrıca tesisat, priz kutuları ve kapı/pencere gibi zayıf noktalar sesi geçirir. “Bina beton, ses geçmemeli” beklentisi bu yüzden darbe sesinde karşılığını bulmaz.
 
 ## Değerlendirmede neye bakılır? {#degerlendirmede-neye-bakilir}
 
@@ -57,7 +57,7 @@ Gerektiğinde standart darbe makinesiyle ölçüm yapılır ve sonuç L’nT,w g
 
 ## Beklenti nasıl kurulmalı? {#beklenti-nasil-kurulmali}
 
-Ses tamamen kaybolmaz; amaç, darbelerin duyulma düzeyini ve rahatsız ediciliğini azaltmaktır. Tok ve düşük frekanslı topuk sesi, hafif tıkırtılara göre daha inatçıdır. Bu yüzden hedef, yapı ve erişim koşulları anlaşıldıktan sonra belirlenir. Darbe sesi çalışmalarımız [Yapı Akustiği ve Ses Yalıtımı](/yapi-akustigi/) hizmetimizin parçasıdır.`,
+Ses tamamen kaybolmaz; amaç, darbelerin duyulma düzeyini ve rahatsız ediciliğini azaltmaktır. Tok ve düşük frekanslı topuk sesi, hafif tıkırtılara göre daha zor azaltılır. Bu yüzden hedef, yapı ve erişim koşulları anlaşıldıktan sonra belirlenir. Darbe sesi çalışmalarımız [Yapı Akustiği ve Ses Yalıtımı](/yapi-akustigi/) hizmetimizin parçasıdır.`,
   },
   en: {
     title: 'How is impact sound from the floor above assessed?',
@@ -90,7 +90,7 @@ Footsteps make the structure vibrate, and the vibration spreads through the conc
 
 ### Upstairs, close to the source
 
-The most effective approach is usually to catch the impact before it enters the structure: a [floating floor](/bilgi-merkezi/yuzer-doseme-nasil-calisir/) on an elastic layer or a suitable underlay. Soft finishes such as carpet also reduce heel and chair noise. This needs the upstairs occupant's consent and some floor height.
+The most effective approach is usually to catch the impact before it enters the structure: a [floating floor](/bilgi-merkezi/yuzer-doseme-nasil-calisir/) on an elastic layer or a suitable underlay. Soft finishes such as carpet can also reduce tapping and chair noise; they help less with dull footfall thuds. This needs the upstairs occupant's consent and some floor height.
 
 ### Downstairs, in the ceiling
 
@@ -112,6 +112,6 @@ Where needed, a measurement is made with a standard tapping machine and expresse
 
 ## What should you expect? {#beklenti-nasil-kurulmali}
 
-The sound does not disappear; the aim is to reduce how loud and how disturbing the impacts are. Dull, low-frequency heel thuds are more stubborn than light tapping. That is why the target is set after the structure and the access are understood. Impact sound is part of our [Building Acoustics and Sound Insulation](/yapi-akustigi/) service.`,
+The sound does not disappear; the aim is to reduce how loud and how disturbing the impacts are. Dull, low-frequency heel thuds are harder to reduce than light tapping. That is why the target is set after the structure and the access are understood. Impact sound is part of our [Building Acoustics and Sound Insulation](/yapi-akustigi/) service.`,
   },
 };

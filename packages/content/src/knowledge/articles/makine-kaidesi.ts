@@ -17,7 +17,7 @@ export const machineBase: Article = {
     tags: ['takoz', 'yaylı izolatör', 'atalet kaidesi', 'doğal frekans'],
     body: `## Takoz nasıl çalışır? {#takoz-nasil-calisir}
 
-Takoz (titreşim izolatörü), makine ile taşıyıcı yapı arasına konan elastik bir elemandır. Makine ile takoz birlikte bir kütle-yay sistemi oluşturur. Titreşimin yapıya ne kadar geçeceğini, makinenin çalışma frekansı ile bu sistemin doğal frekansı arasındaki oran belirler:
+Takoz (titreşim izolatörü), makine ile taşıyıcı yapı arasına konan elastik bir elemandır. Makine ile takoz birlikte bir kütle-yay sistemi oluşturur. Titreşimin yapıya ne kadar geçeceğini, makinenin çalışma frekansının bu sistemin doğal frekansına oranı belirler:
 
 - Oran 1'e yaklaşırsa rezonans oluşur ve titreşim azalmak yerine büyür.
 - Oran yaklaşık 1,4'ü (√2) aştığında iletilen titreşim azalmaya başlar.
@@ -39,7 +39,7 @@ Yaylı takozlar büyük sehim sağlar. Düşük doğal frekans gerektiğinde, ö
 
 ## Atalet kaidesi ne işe yarar? {#atalet-kaidesi-ne-ise-yarar}
 
-Atalet kaidesi, makinenin altına eklenen ve onunla birlikte izolatörlerin üzerinde duran ağır bir tabandır. Doğal frekansı tek başına düşürmez, çünkü ağırlık arttığında izolatör de yeni yüke göre seçilir. Asıl katkıları şunlardır:
+Atalet kaidesi, makinenin altına eklenen ve onunla birlikte izolatörlerin üzerinde duran ağır bir tabandır. İzolatörler yeni yüke göre aynı statik sehimi verecek şekilde seçildiğinde doğal frekans değişmez; yani kaidenin asıl görevi doğal frekansı düşürmek değildir. Asıl katkıları şunlardır:
 
 - Makinenin kendi salınım genliğini azaltır.
 - Ağırlık merkezini aşağı çeker ve sistemi kararlı kılar.
@@ -60,7 +60,7 @@ Hafif ve dengeli bir ekipmanda gerekmeyebilir. Gerekli olup olmadığına ekipma
 
 ## Montajda sık görülen sorunlar {#montajda-sik-gorulen-sorunlar}
 
-- İzolatörün yanında kalan harç, somun ya da kutunun kaideyi döşemeye rijit bağlaması
+- İzolatörün yanında kalan harç, somun ya da moloz parçasının kaideyi döşemeye rijit bağlaması
 - Bütün köşelerde aynı izolatörün kullanılması ve kaidenin eğik oturması
 - İzolatöre alınan makinenin boru bağlantılarının sert bırakılması
 
@@ -79,7 +79,7 @@ Bu noktalar [ses köprüsünün](/bilgi-merkezi/ses-koprusu-dolayli-ses-iletimi/
     tags: ['mount', 'spring isolator', 'inertia base', 'natural frequency'],
     body: `## How does an anti-vibration mount work? {#takoz-nasil-calisir}
 
-An anti-vibration mount (vibration isolator) is an elastic element placed between a machine and the supporting structure. Machine and mount together form a mass-spring system. How much vibration reaches the structure depends on the ratio between the machine's operating frequency and the natural frequency of this system:
+An anti-vibration mount (vibration isolator) is an elastic element placed between a machine and the supporting structure. Machine and mount together form a mass-spring system. How much vibration reaches the structure depends on the ratio of the machine's operating frequency to the natural frequency of this system (operating ÷ natural):
 
 - As the ratio approaches 1, resonance occurs and the vibration grows instead of decreasing.
 - Above about 1.4 (√2) the transmitted vibration starts to decrease.
@@ -101,7 +101,7 @@ Spring mounts provide large deflection. They are used when a low natural frequen
 
 ## What does an inertia base do? {#atalet-kaidesi-ne-ise-yarar}
 
-An inertia base is a heavy base under the machine that sits on the isolators together with it. It does not lower the natural frequency by itself, because the isolators are then selected for the new load. Its real contributions are:
+An inertia base is a heavy base under the machine that sits on the isolators together with it. When the isolators are selected for the new load with the same static deflection, the natural frequency stays the same; lowering it is not the main purpose of the base. Its real contributions are:
 
 - It reduces the machine's own movement.
 - It lowers the centre of gravity and makes the system stable.

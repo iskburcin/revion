@@ -15,7 +15,7 @@ export const pumpRoom: Article = {
     },
     category: ARTICLE_CATEGORIES.mechanical.tr,
     tags: ['hidrofor', 'pompa', 'titreşim', 'mekanik oda'],
-    body: `## Ses pompada başlar, yapıda büyür {#ses-pompada-baslar-yapida-buyur}
+    body: `## Ses pompada başlar, yapı boyunca taşınır {#ses-pompada-baslar-yapi-boyunca-tasinir}
 
 Bir pompa çalışırken iki tür enerji üretir. Birincisi gövdeden, motordan ve fandan havaya yayılan sestir; pompa dairesinin içinde duyduğunuz budur. İkincisi pompanın döner parçalarından kaideye ve borulara geçen titreşimdir. Üst katlarda rahatsızlık yaratan çoğu zaman ikincisidir.
 
@@ -28,7 +28,7 @@ Makine, pompa, jeneratör gibi kaynakların, kendi hareketini bağlı olduğu ya
 ## Titreşim yapıya hangi yollardan geçer? {#titresim-yapiya-hangi-yollardan-gecer}
 
 - **Kaide:** Pompa döşemeye rijit bağlıysa ya da altındaki elastik eleman yüke uygun değilse titreşim doğrudan betona geçer.
-- **Boru hattı:** Pompa izolatör üzerinde dursa bile sert boru bağlantısı titreşimi kolektöre ve kolon hattına taşır.
+- **Boru hattı:** Pompa izolatör üzerinde dursa bile sert boru bağlantısı titreşimi kolektöre ve düşey ana boruya taşır. Basınç dalgaları suyun içinden de ilerler.
 - **Askı, kelepçe ve geçişler:** Boru duvara ya da tavana sert kelepçeyle bağlandığında her bağlantı noktası yeni bir geçiş noktası olur.
 - **Hava:** Oda içindeki ses kapı, havalandırma açıklığı ve şaft boşluğundan komşu mahallere yayılır.
 
@@ -37,7 +37,7 @@ Yollardan yalnızca birini ele almak çoğu zaman sonucu sınırlar. İzolatöre
 ## Belirtiler ne anlatır? {#belirtiler-ne-anlatir}
 
 - Su kullanıldığında başlayan ve kesilince biten uğultu, pompanın çalışmasıyla ilişkili olabilir.
-- Pompa dururken duyulan vuruntu, çekvalf kapanmasını ya da koç darbesini düşündürür.
+- Pompanın durduğu anda duyulan vuruntu, çekvalf kapanmasını ya da koç darbesini düşündürür.
 - Yalnızca belirli bir devirde artan ses, bir yapı ya da boru elemanının rezonansına işaret edebilir. Frekans konvertörlü sistemlerde devir değiştiği için bu durum aralıklı görülür.
 
 Bunlar birer ipucudur; teşhis yerinde inceleme ve gerektiğinde ölçümle konur.
@@ -71,7 +71,7 @@ Pompanın etiket bilgisi (güç, devir, ağırlık), kaidenin ve boru bağlantı
     },
     category: ARTICLE_CATEGORIES.mechanical.en,
     tags: ['booster pump', 'pump', 'vibration', 'plant room'],
-    body: `## The sound starts at the pump and grows in the building {#ses-pompada-baslar-yapida-buyur}
+    body: `## The sound starts at the pump and travels through the building {#ses-pompada-baslar-yapi-boyunca-tasinir}
 
 A running pump produces two kinds of energy. The first is sound radiated into the air by the casing, motor and fan; this is what you hear inside the pump room. The second is vibration passed from the rotating parts to the base and the pipes. The disturbance on the upper floors is usually the second.
 
@@ -84,7 +84,7 @@ It is when sources such as machines, pumps or generators transfer their own moti
 ## Which paths does the vibration take? {#titresim-yapiya-hangi-yollardan-gecer}
 
 - **Base:** if the pump is fixed rigidly to the slab, or the elastic element under it does not suit the load, vibration passes straight into the concrete.
-- **Pipework:** even with the pump on isolators, a rigid pipe connection carries vibration to the manifold and the riser.
+- **Pipework:** even with the pump on isolators, a rigid pipe connection carries vibration to the manifold and the riser. Pressure waves also travel through the water itself.
 - **Hangers, clamps and penetrations:** every rigid clamp on a wall or ceiling is another entry point.
 - **Air:** sound in the room spreads through the door, ventilation openings and shafts.
 

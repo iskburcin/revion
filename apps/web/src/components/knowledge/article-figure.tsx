@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { ComparisonFigure, type ComparisonRow } from '@/components/home/comparison-figure';
 
 /** Articles that share a drawing with the home page comparison (common practice vs system). */
-const FIGURES: Readonly<Record<string, ComparisonRow>> = {
+export const ARTICLE_FIGURES: Readonly<Record<string, ComparisonRow>> = {
   'akustik-sunger-ses-yalitimi-farki': 'foam',
   'kutle-yay-kutle-sistemi': 'wall',
   'boru-tesisatinda-titresim-ve-ses': 'fixing',
@@ -11,7 +11,7 @@ const FIGURES: Readonly<Record<string, ComparisonRow>> = {
 
 /** Two schematic drawings side by side, with the captions of the home page comparison. */
 export async function ArticleFigure({ slug }: { slug: string }) {
-  const row = Object.hasOwn(FIGURES, slug) ? FIGURES[slug] : undefined;
+  const row = Object.hasOwn(ARTICLE_FIGURES, slug) ? ARTICLE_FIGURES[slug] : undefined;
   if (!row) return null;
   const t = await getTranslations('home.compare');
   return (

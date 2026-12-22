@@ -87,6 +87,7 @@ export function articleJsonLd(post: BlogPost) {
       name: 'ZARF Akustik',
       logo: { '@type': 'ImageObject', url: absoluteUrl('/icon.svg') },
     },
+    image: absoluteUrl('/og-image.png'),
     mainEntityOfPage: absoluteUrl(`/${post.locale}${articlePath(post.slug)}`),
   };
 }

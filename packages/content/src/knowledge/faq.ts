@@ -20,8 +20,8 @@ export const siteFaqs: SiteFaq[] = [
     group: 'expectations',
     question: t('Ses yalıtımı yaptırınca ses tamamen ortadan kalkar mı?', 'Does sound disappear completely after sound insulation?'),
     answer: t(
-      'Hayır. Tam sessizlik vaat edilemez. Azalma; sesin türüne, yapıya, iletim yollarına ve uygulama kalitesine göre değişir. Amaç, rahatsız edici sesi kabul edilebilir bir düzeye indirmektir. Hedef, mevcut durum incelendikten ve gerekiyorsa ölçüldükten sonra belirlenir.',
-      'No. Total silence cannot be promised. The reduction depends on the type of sound, the building, the transmission paths and the quality of the installation. The aim is to bring disturbing sound down to an acceptable level. The target is set after the existing situation has been inspected and, where needed, measured.',
+      'Hayır. Tam sessizlik vaat edilemez. Azalma; sesin türüne, yapıya, iletim yollarına ve uygulama kalitesine göre değişir. Amaç, rahatsız edici sesi projeye göre belirlenen hedef doğrultusunda azaltmaktır. Hedef, mevcut durum incelendikten ve gerekiyorsa ölçüldükten sonra belirlenir.',
+      'No. Total silence cannot be promised. The reduction depends on the type of sound, the building, the transmission paths and the quality of the installation. The aim is to reduce the disturbing sound towards a target set for the project. The target is set after the existing situation has been inspected and, where needed, measured.',
     ),
     article: 'db-dba-dbc-farklari',
   },

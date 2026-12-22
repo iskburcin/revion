@@ -28,7 +28,7 @@ Bu, [kütle-yay-kütle](/bilgi-merkezi/kutle-yay-kutle-sistemi/) ilkesinin döş
 3. Ayırıcı örtü: şap suyunun levha aralarına sızmasını önler
 4. Çimento esaslı şap: kütleyi sağlar
 5. Kaplama: seramik, parke ya da başka bir bitiş
-6. Çevrede kenar bandı: bütün katmanların duvarla temasını keser
+6. Çevrede kenar bandı: şaptan önce yerleştirilir, şap ve kaplamanın duvarla temasını keser
 
 Şapın kalınlığı ve donatısı, elastik katmanın sıkışması ve taşıyacağı yükle birlikte belirlenir.
 
@@ -44,7 +44,7 @@ Hayır. “Yüzer şap”, kütleli ve elastik katmanla ayrılmış bir sistemdi
 
 Levhanın yalnızca kalınlığı değil, dinamik rijitliği önemlidir. Daha esnek bir katman sistemin doğal frekansını düşürür ve etkili olduğu frekans aralığını genişletir. Ancak çok yumuşak bir katman yük altında fazla çöker, şapta çatlak ve kenarda oturma riski doğurur. Seçim, akustik hedef ile taşıma koşulları arasında dengelenir.
 
-Çok yumuşak ya da birden fazla katmanlı çözümler, müzik stüdyosu ve spor salonu gibi yüksek darbeli mekânlarda ayrıca tasarlanır.
+Spor salonu gibi yüksek darbeli ya da müzik stüdyosu gibi bas içeriği yüksek mekânlarda daha düşük doğal frekanslı sistemler gerekebilir; bunlar ayrıca hesaplanır.
 
 ## Uygulamada kritik noktalar {#uygulamada-kritik-noktalar}
 
@@ -84,7 +84,7 @@ This is the [mass-spring-mass](/bilgi-merkezi/kutle-yay-kutle-sistemi/) principl
 3. Separating sheet: stops screed water running between the boards
 4. Cement-based screed: provides the mass
 5. Finish: tiles, parquet or another covering
-6. Edge strip all round: breaks the contact of all layers with the wall
+6. Edge strip all round: fitted before the screed, keeps screed and finish off the wall
 
 The thickness and reinforcement of the screed are decided together with the compression of the elastic layer and the load it will carry.
 
@@ -100,7 +100,7 @@ No. A “floating screed” is a system with mass, separated by an elastic layer
 
 Not only the thickness of the board matters but its dynamic stiffness. A softer layer lowers the natural frequency of the system and widens the range in which it works. But a layer that is too soft compresses too much under load, with a risk of cracks in the screed and settlement at the edges. The choice balances the acoustic target and the loads.
 
-Very soft or multi-layer solutions are designed separately for spaces with strong impacts, such as music studios and gyms.
+Spaces with strong impacts, such as gyms, or with a lot of bass, such as music studios, may need systems with a lower natural frequency; these are calculated separately.
 
 ## Critical points on site {#uygulamada-kritik-noktalar}
 

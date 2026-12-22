@@ -29,6 +29,14 @@ test.describe('Bilgi Merkezi', () => {
     expect(descriptions.size).toBe(10);
   });
 
+  test('group headings line up, the FAQ block included (regression: anchors took grid cells)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('tr/bilgi-merkezi/');
+    const lefts = await page.locator('main section > h2').evaluateAll((nodes) => nodes.map((n) => Math.round(n.getBoundingClientRect().left)));
+    expect(lefts).toHaveLength(4);
+    expect(new Set(lefts).size).toBe(1);
+  });
+
   test('old #question links open the section or FAQ entry that answers them now', async ({ page }) => {
     await page.goto('tr/bilgi-merkezi/#kutle-yasasi');
     await expect(page).toHaveURL(/\/tr\/bilgi-merkezi\/kutle-yay-kutle-sistemi\/#kutle-yasasi$/);

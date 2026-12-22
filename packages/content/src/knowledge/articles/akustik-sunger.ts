@@ -32,7 +32,7 @@ Sünger oda içindeki toplam ses düzeyini bir miktar düşürebilir, konuşmay�
 
 ## Yankı süresi nedir? {#yanki-suresi}
 
-Yankı süresi (reverberasyon süresi), ses kesildikten sonra oda içindeki ses seviyesinin 60 dB düşmesi için geçen süredir. Sert yüzeylerin çok olduğu odada uzun, emici yüzeylerin çok olduğu odada kısadır. Uygun değer mekânın hacmine ve kullanımına bağlıdır: toplantı odası, restoran ve kayıt stüdyosu farklı süreler ister.
+Yankı süresi (çınlama ya da reverberasyon süresi), ses kesildikten sonra oda içindeki ses seviyesinin 60 dB düşmesi için geçen süredir. Sert yüzeylerin çok olduğu odada uzun, emici yüzeylerin çok olduğu odada kısadır. Uygun değer mekânın hacmine ve kullanımına bağlıdır: toplantı odası, restoran ve kayıt stüdyosu farklı süreler ister.
 
 Yalıtım ölçümünde de önemlidir. Alıcı odadaki ses seviyesi odanın yankısına göre değiştiği için sonuç yankı süresine göre düzeltilir.
 
@@ -56,7 +56,7 @@ Malzemenin yangına tepki sınıfı, özellikle halka açık mekânlarda, seçim
 |---|---|---|
 | Amaç | Oda içindeki yankıyı azaltmak | Odalar arası geçişi azaltmak |
 | Tipik malzeme | Sünger, mineral yün panel, kumaş kaplı yutucu | Ağır levha, ayrık karkas, dolgu ve sızdırmazlık |
-| Tek başına komşu sesinde | Belirgin etki beklenmez | Doğru yola uygulanırsa etkilidir |
+| Tek başına komşu sesinde | Belirgin etki beklenmez | Doğru yola uygulandığında azalma sağlayabilir |
 
 Oda akustiği ve kutu içinde kutu sistemleri için [Ticari ve Özel Mekân Akustiği](/ticari-ozel-mekan/), komşu sesi için [Yapı Akustiği ve Ses Yalıtımı](/yapi-akustigi/) sayfasından devam edebilirsiniz.`,
   },
@@ -112,7 +112,7 @@ First the path is found: wall, ceiling, floor, door or service shaft. Then a sys
 |---|---|---|
 | Purpose | Reduce reverberation in the room | Reduce transmission between rooms |
 | Typical materials | Foam, mineral wool panels, fabric-covered absorbers | Heavy boards, decoupled frame, infill and sealing |
-| Alone, against neighbour noise | No noticeable effect expected | Effective when applied to the right path |
+| Alone, against neighbour noise | No noticeable effect expected | Can reduce it when applied to the right path |
 
 For room acoustics and box-in-box systems continue with [Commercial and Special Space Acoustics](/ticari-ozel-mekan/); for neighbour noise see [Building Acoustics and Sound Insulation](/yapi-akustigi/).`,
   },

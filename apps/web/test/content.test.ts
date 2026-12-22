@@ -170,6 +170,7 @@ describe('StaticContentRepository', () => {
     const post = content.getPost('tr', 'ust-kattan-gelen-darbe-sesi')!;
     const related = content.relatedPosts(post);
     expect(related).not.toContainEqual(post);
+    expect(related.every((p) => p.category === post.category), 'same category first').toBe(true);
     expect(related.every((p) => p.doors.some((d) => post.doors.includes(d)))).toBe(true);
   });
 

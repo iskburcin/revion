@@ -266,6 +266,7 @@ export class StaticContentRepository implements ContentRepository {
   relatedPosts(post: BlogPost, limit = 3) {
     return this.posts[post.locale]
       .filter((p) => p.slug !== post.slug && p.doors.some((d) => post.doors.includes(d)))
+      .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
       .slice(0, limit);
   }
 

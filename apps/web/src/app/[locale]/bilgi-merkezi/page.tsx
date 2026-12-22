@@ -72,11 +72,11 @@ export default async function KnowledgePage({ params }: { params: Params }) {
       ))}
 
       <section aria-labelledby="faq-link-title" className="mt-12 grid gap-4 border-t-2 border-ink pt-5 sm:mt-16 lg:grid-cols-12 lg:gap-10">
-        <OldAnchors slugs={topics.filter((topic) => topic.faq).map((topic) => topic.slug)} />
         <h2 id="faq-link-title" className="text-xl leading-snug font-semibold break-words lg:col-span-3">
           {t('faqTitle')}
         </h2>
         <div className="min-w-0 lg:col-span-9">
+          <OldAnchors slugs={topics.filter((topic) => topic.faq).map((topic) => topic.slug)} />
           <ul>
             {getKnowledge()
               .listFaqs()

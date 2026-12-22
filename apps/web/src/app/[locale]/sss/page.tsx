@@ -17,7 +17,7 @@ type Params = Promise<{ locale: Locale }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'faqPage' });
-  return pageMetadata({ locale, path: ROUTES.faq, title: t('title'), description: t('metaDescription') });
+  return pageMetadata({ locale, path: ROUTES.faq, title: t('metaTitle'), description: t('metaDescription') });
 }
 
 /**
@@ -46,8 +46,8 @@ export default async function FaqPage({ params }: { params: Params }) {
             {group.items.map((faq) => {
               const article = faq.article ? content.getPost(locale, faq.article) : undefined;
               return (
-                <section key={faq.slug} id={faq.slug} aria-labelledby={`${faq.slug}-q`} className="scroll-mt-24 border-b border-border py-6 first:pt-0 last:border-b-0">
-                  <h3 id={`${faq.slug}-q`} className="font-display text-xl leading-snug break-words sm:text-2xl">
+                <div key={faq.slug} id={faq.slug} className="scroll-mt-24 border-b border-border py-6 first:pt-0 last:border-b-0">
+                  <h3 className="font-display text-xl leading-snug break-words sm:text-2xl">
                     {localize(faq.question, locale)}
                   </h3>
                   <p className="mt-3 max-w-3xl text-base leading-relaxed">{localize(faq.answer, locale)}</p>
@@ -57,7 +57,7 @@ export default async function FaqPage({ params }: { params: Params }) {
                       <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </Link>
                   )}
-                </section>
+                </div>
               );
             })}
           </div>

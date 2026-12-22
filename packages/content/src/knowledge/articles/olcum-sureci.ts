@@ -18,7 +18,7 @@ export const measurement: Article = {
     body: `## İki tür ölçüm vardır {#iki-tur-olcum-vardir}
 
 - **Ön inceleme ölçümü:** Sorunu anlamak, iletim yolunu bulmak ve çözüm seçeneklerini karşılaştırmak için yapılır. Resmî belge değildir.
-- **Akredite ölçüm:** Yetkisi belgelenmiş bir laboratuvarın, belirli bir standarda göre yaptığı ve raporladığı ölçümdür.
+- **Akredite ölçüm:** Yeterliliği belgelenmiş bir laboratuvarın, belirli bir standarda göre yaptığı ve raporladığı ölçümdür.
 
 İkisi birbirinin yerine kullanılmaz. ZARF Akustik akredite bir ölçüm kuruluşu değildir. Akredite ölçüm gereken projelerde ölçümü, ilgili kapsamda akredite bir kuruluşla birlikte planlarız.
 
@@ -43,7 +43,7 @@ Bina akustiği ölçümlerinde IEC 61672-1’e göre 1. sınıf ses seviye ölç
 
 ## Rw, DnT,w ve L’nT,w ne anlatır? {#rw-dntw-lntw-gostergeler}
 
-| Gösterge | Neyi ifade eder | İyi yön |
+| Gösterge | Neyi ifade eder | İstenen değer |
 |---|---|---|
 | Rw | Yapı elemanının laboratuvarda ölçülen havadan ses yalıtımı | Yüksek |
 | DnT,w | Sahada iki oda arasında ölçülen havadan ses yalıtımı | Yüksek |

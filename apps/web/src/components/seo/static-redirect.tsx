@@ -19,10 +19,13 @@ export interface RedirectTarget {
 }
 
 export function staticRedirectMetadata({ locale, path, label }: RedirectTarget): Metadata {
+  const url = absoluteUrl(`/${locale}${path}`);
   return {
     title: label,
     robots: { index: false, follow: true },
-    alternates: { canonical: absoluteUrl(`/${locale}${path}`) },
+    alternates: { canonical: url },
+    // Old shared links preview the new page, not the home page.
+    openGraph: { title: label, url, siteName: 'ZARF Akustik', images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630 }] },
   };
 }
 

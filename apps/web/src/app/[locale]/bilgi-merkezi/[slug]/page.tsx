@@ -81,7 +81,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 <ol className="mt-2 border-l border-border">
                   {sections.map((section) => (
                     <li key={section.id}>
-                      <a href={`#${section.id}`} className="flex min-h-11 items-center py-1.5 pl-4 text-sm break-words text-muted hover:text-accent lg:min-h-9">
+                      <a href={`#${section.id}`} className="flex min-h-11 items-center py-1.5 pl-4 text-sm break-words text-muted hover:text-accent">
                         {section.text}
                       </a>
                     </li>

@@ -23,7 +23,7 @@ Bitişik duvardan gelen konuşma, televizyon ve müzik gibi havadan yayılan ses
 
 ## Yalnızca kütle eklemek neden yetmez? {#kutle-yasasi}
 
-Tek bir katmanda kütle arttıkça havadan gelen ses geçişi azalır. Buna kütle yasası denir. Teorik olarak kütle iki katına çıktığında yalıtım yaklaşık 5-6 dB artar, pratikte biraz daha az. Bir sonraki aynı kazanç için kütleyi yeniden iki katına çıkarmak gerekir. Bu yol kısa sürede ağır, kalın ve taşıyıcı sistem için sorunlu hâle gelir. Kütleyi ayrıştırmayla birleştirmek bu yüzden tercih edilir.
+Tek bir katmanda kütle arttıkça havadan gelen ses geçişi azalır. Buna kütle yasası denir. Basitleştirilmiş teoride kütle iki katına çıktığında yalıtım yaklaşık 6 dB artar; gerçek artış frekansa, malzemenin rijitliğine ve yapıya göre değişir. Benzer bir kazanç için kütleyi yeniden iki katına çıkarmak gerekir. Bu yol kısa sürede ağır, kalın ve taşıyıcı sistem için sorunlu hâle gelir. Kütleyi ayrıştırmayla birleştirmek bu yüzden tercih edilir.
 
 ## Rezonans sistemi nasıl sınırlar? {#rezonans-bosluk-rezonansi}
 
@@ -35,7 +35,7 @@ Havayla dolu bir boşluk yay gibi çalışır ama içeride sesin yansıyıp rezo
 
 ## Alçıpanı çift kat yapmak yeterli mi? {#cift-kat-alcipan}
 
-Kütle artar ve yalıtım iyileşebilir. Ama levha mevcut duvara profil ve vidayla sert bağlanmışsa, ek yerleri açık kalmışsa ya da boşluk çok darsa kazanç sınırlıdır. Aynı levhalar bağımsız bir karkas üzerinde, ek yerleri şaşırtmalı ve çevresi elastik mastikle kapatılmış olarak çok daha verimli çalışır. Ayrıntı için [ses köprüsü](/bilgi-merkezi/ses-koprusu-dolayli-ses-iletimi/) yazısına bakabilirsiniz.
+Kütle artar ve yalıtım iyileşebilir. Ama levha mevcut duvara profil ve vidayla sert bağlanmışsa, ek yerleri açık kalmışsa ya da boşluk çok darsa kazanç sınırlıdır. Aynı levhalar bağımsız bir karkas üzerinde, ek yerleri şaşırtmalı ve çevresi elastik mastikle kapatılmış olarak genellikle daha iyi sonuç verir. Ayrıntı için [ses köprüsü](/bilgi-merkezi/ses-koprusu-dolayli-ses-iletimi/) yazısına bakabilirsiniz.
 
 ## Bas sesler neden daha zor? {#dusuk-frekans-bas-sesler}
 
@@ -82,7 +82,7 @@ It is used for airborne sound such as speech, television and music through a par
 
 ## Why is adding mass alone not enough? {#kutle-yasasi}
 
-In a single layer, airborne sound transmission decreases as mass increases. This is the mass law. In theory, doubling the mass increases insulation by about 5-6 dB; in practice a little less. The same gain again requires doubling the mass again. This soon becomes heavy, thick and a problem for the structure. That is why mass is combined with decoupling.
+In a single layer, airborne sound transmission decreases as mass increases. This is the mass law. In simplified theory, doubling the mass increases insulation by about 6 dB; the real gain varies with frequency, the stiffness of the material and the building. A similar further gain requires doubling the mass again. This soon becomes heavy, thick and a problem for the structure. That is why mass is combined with decoupling.
 
 ## How does resonance limit the system? {#rezonans-bosluk-rezonansi}
 
@@ -94,7 +94,7 @@ An air-filled cavity works like a spring, but sound can also reflect and resonat
 
 ## Is a double layer of plasterboard enough? {#cift-kat-alcipan}
 
-Mass increases and insulation may improve. But if the board is fixed rigidly to the existing wall with studs and screws, the joints are open, or the gap is very narrow, the gain is limited. The same boards work far more efficiently on an independent frame, with staggered joints and the perimeter closed with elastic sealant. See the article on [sound bridges](/bilgi-merkezi/ses-koprusu-dolayli-ses-iletimi/).
+Mass increases and insulation may improve. But if the board is fixed rigidly to the existing wall with studs and screws, the joints are open, or the gap is very narrow, the gain is limited. The same boards usually perform better on an independent frame, with staggered joints and the perimeter closed with elastic sealant. See the article on [sound bridges](/bilgi-merkezi/ses-koprusu-dolayli-ses-iletimi/).
 
 ## Why is bass harder? {#dusuk-frekans-bas-sesler}
 
