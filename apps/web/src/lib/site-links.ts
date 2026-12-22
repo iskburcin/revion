@@ -1,5 +1,3 @@
-import { knownBuildingType, type BuildingType, type DoorId, type NoiseType } from '@zarf/schemas';
-
 /**
  * Every internal route the site shell and the home page link to, in one place, so the
  * modules that own those pages (building types, knowledge centre, trust pages) can
@@ -12,13 +10,20 @@ export const ROUTES = {
   contact: '/iletisim',
   blog: '/blog',
   privacy: '/kvkk',
-  /** Home section until the "/nasil-calisiyoruz" page exists (Z4). */
-  howWeWork: '/#nasil-calisiyoruz',
+  /** The 7-step process and the measurement approach (ADR-0025). */
+  howWeWork: '/nasil-calisiyoruz',
+  /** Technical section drawings (ADR-0025). */
+  systems: '/teknik-sistemler',
   /** Home page block (closing CTA; footer link). */
   serviceAreas: '/#hizmet-bolgeleri',
   /** "Biz kimiz" page (G1). `null` hides the link until the page exists. */
   about: null as string | null,
 } as const;
+
+/** Anchor of one technical system on `/teknik-sistemler`. */
+export function systemHref(slug: string): string {
+  return `${ROUTES.systems}/#${slug}`;
+}
 
 /**
  * Knowledge-centre anchors (brief §7.1: `/bilgi-merkezi/#<slug>`). Shared with the
@@ -36,47 +41,6 @@ export type KnowledgeKey = keyof typeof KNOWLEDGE_SLUGS;
 
 export function knowledgeHref(key: KnowledgeKey): string {
   return `${ROUTES.knowledge}/#${KNOWLEDGE_SLUGS[key]}`;
-}
-
-/**
- * Door scenarios a noise answer maps to with certainty (brief §5.1 scenario names map
- * one-to-one to a noise type). Anything else is left for the visitor to pick.
- */
-const SCENARIOS: Partial<Record<DoorId, Partial<Record<NoiseType, string>>>> = {
-  building: { impact: 'footsteps', airborne: 'neighbour-wall' },
-};
-
-export function scenarioFor(door: DoorId, noise: NoiseType | null): string | null {
-  return (noise && SCENARIOS[door]?.[noise]) ?? null;
-}
-
-export interface DoorLinkInput {
-  readonly slug: string;
-  readonly scenario?: string | null;
-  readonly noise?: NoiseType | null;
-  readonly building?: BuildingType | null;
-}
-
-/**
- * Door page link that carries a visitor's answers to the door page and the form (the old
- * lobby finder is gone since Z3/ADR-0022; kept for door-page deep links, Z4 decides)
- * (`?senaryo=&ses=&yapi=`). "Not sure" / "don't know" are dropped: the form
- * treats them as empty (ADR-0013).
- */
-export function doorHref({ slug, scenario, noise, building }: DoorLinkInput): string {
-  const params = new URLSearchParams();
-  if (scenario) params.set('senaryo', scenario);
-  if (noise && noise !== 'unsure') params.set('ses', noise);
-  const known = knownBuildingType(building ?? null);
-  if (known) params.set('yapi', known);
-  const query = params.toString();
-  return `/${slug}/${query ? `?${query}` : ''}`;
-}
-
-/** "Summary for your building" link on the finder result card. */
-export function buildingTypeHref(building: BuildingType | null): string {
-  const known = knownBuildingType(building);
-  return known ? `${ROUTES.buildingTypes}/#${known}` : `${ROUTES.buildingTypes}/`;
 }
 
 /** wa.me click-to-chat link; the number is reduced to digits (it may come from CMS data in phase 2). */

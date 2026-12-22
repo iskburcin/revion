@@ -1,56 +1,50 @@
 import { expect, test } from '@playwright/test';
 
-/** Brief §5: the 7-block door template (ADR-0017). Runs in the desktop and mobile projects. */
-test.describe('door page template', () => {
-  test('scenario and building type travel to the form and swap the texts', async ({ page }) => {
+/** Three service pages with their own order (ADR-0025). Runs in the desktop and mobile projects. */
+test.describe('service pages', () => {
+  /** Section ids per page, in reading order: each page has its own story. */
+  const SECTIONS = {
+    'mekanik-endustriyel': ['ekipman', 'titresimin-yolu', 'izolator-secimi', 'surec', 'yapi', 'sss'],
+    'yapi-akustigi': ['sesin-turu', 'yuzeyler', 'ses-kopruleri', 'yapi', 'proje', 'sss'],
+    'ticari-ozel-mekan': ['iki-is', 'mekanlar', 'box-in-box', 'yanki-kontrolu', 'yalitim', 'surec', 'yapi', 'sss'],
+  };
+
+  for (const [slug, ids] of Object.entries(SECTIONS)) {
+    test(`/${slug}/ has its own sections in order and only pre-filled links to its own form`, async ({ page }) => {
+      await page.goto(`tr/${slug}/`);
+      const found = await page.$$eval('main [id]', (nodes) => nodes.map((n) => n.id));
+      expect(found.filter((id) => ids.includes(id))).toEqual(ids);
+      const hrefs = await page.$$eval('main a[href*="/kesif"]', (links) => links.map((l) => l.getAttribute('href') ?? ''));
+      expect(hrefs.filter((h) => h.includes('senaryo=')).length).toBeGreaterThanOrEqual(6);
+      for (const href of hrefs) expect(href).toContain(`/tr/${slug}/kesif`);
+      await expect(page.getByRole('heading', { name: 'Ne vaat ederiz, ne etmeyiz' })).toBeVisible();
+      // Packages stay hidden until client question S23 is answered.
+      await expect(page.locator('#packages')).toHaveCount(0);
+    });
+  }
+
+  test('a scenario row opens the form with the answers filled in', async ({ page }) => {
     await page.goto('tr/yapi-akustigi/');
-    const cta = page.locator('main a[href*="/yapi-akustigi/kesif"]').first();
-    await expect(cta).toHaveAttribute('href', /\/yapi-akustigi\/kesif\/?$/);
-
-    await page.getByRole('button', { name: /Üst kat ayak sesi/ }).click();
-    await expect(page).toHaveURL(/\?senaryo=footsteps$/);
-    await expect(page.getByRole('status').filter({ hasText: 'Seçiminiz' })).toBeVisible();
-
-    const cause = page.locator('#neden');
-    await expect(cause).toContainText('darbe sesi denir');
-    await page.locator('#yapi').getByText('Hafif çelik (LGSF)').click();
-    await expect(page).toHaveURL(/senaryo=footsteps&yapi=light-steel/);
-    await expect(cause).toContainText('Hafif çelik (LGSF) için');
-    await expect(cause).toContainText('bas sesler');
-    await expect(cta).toHaveAttribute('href', /kesif\/?\?senaryo=footsteps&yapi=light-steel$/);
-
-    // A type without a draft falls back to the general text.
-    await page.locator('#yapi').getByText('Prefabrik / sandviç panel').click();
-    await expect(cause).toContainText('darbe sesi denir');
-    await page.locator('#yapi').getByText('Bilmiyorum').click();
-    await expect(page.locator('#yapi')).toContainText('yapım yılını');
+    await page.locator('main a[href*="senaryo=footsteps"]').first().click();
+    await expect(page).toHaveURL(/\/yapi-akustigi\/kesif\/?\?senaryo=footsteps&ses=impact$/);
+    await expect(page.getByRole('radio', { name: 'Konut (daire, müstakil ev, villa)' })).toBeChecked();
   });
 
-  test('a shared link opens the page in the same state', async ({ page }) => {
-    await page.goto('tr/ticari-ozel-mekan/?senaryo=home-cinema&yapi=concrete');
-    await expect(page.getByRole('button', { name: /Ev sineması/ })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#neden')).toContainText('Betonarme için');
+  test('a selection in the page URL reaches the general form button', async ({ page }) => {
+    await page.goto('tr/ticari-ozel-mekan/?senaryo=home-cinema&ses=airborne');
+    await expect(page.locator('main a[href*="/kesif"]').first()).toHaveAttribute('href', /kesif\/?\?senaryo=home-cinema&ses=airborne$/);
   });
 
-  test('layers open their detail and "?" links point to the knowledge centre', async ({ page }) => {
+  test('building types stay reachable from the building door, and terms point to the knowledge centre', async ({ page }) => {
     await page.goto('tr/yapi-akustigi/');
-    await expect(page.getByText('Örnek şema')).toBeVisible();
-    const layer = page.locator('#katmanlar details').first();
-    await layer.locator('summary').click();
-    await expect(layer).toHaveAttribute('open', '');
+    const rows = page.locator('#yapi details');
+    const steel = page.locator('#yapi details[data-building-type="light-steel"]');
+    await steel.locator('summary').click();
+    await expect(steel).toHaveAttribute('open', '');
+    expect(await rows.count()).toBeGreaterThanOrEqual(4);
     await expect(page.locator('[data-term="yuzer-doseme-nedir"]').first()).toHaveAttribute('href', /\/tr\/bilgi-merkezi\/?#yuzer-doseme-nedir$/);
-    await expect(page.getByRole('heading', { name: 'Ne vaat ederiz, ne etmeyiz' })).toBeVisible();
-    // Packages stay hidden until client question S23 is answered.
-    await expect(page.locator('#packages')).toHaveCount(0);
-  });
-
-  test('the building-acoustics door shows the building-type matrix', async ({ page, isMobile }) => {
-    await page.goto('tr/yapi-akustigi/');
-    await expect(page.getByRole('heading', { name: 'Yapı sisteminize göre yalıtım yaklaşımı' })).toBeVisible();
-    // M3's BuildingTypeMatrix: stacked cards on phones, a table from md up.
-    const matrix = page.getByTestId('building-type-matrix');
-    if (!isMobile) await expect(matrix.getByRole('table')).toBeVisible();
-    await expect(matrix.locator('[data-building-type]:visible')).toHaveCount(6);
+    await steel.getByRole('link').click();
+    await expect(page).toHaveURL(/\/tr\/yapi-tipleri\/hafif-celik\/$/);
   });
 
   test('phones get one sticky bar whose button keeps the selection', async ({ page, isMobile }) => {
@@ -63,14 +57,24 @@ test.describe('door page template', () => {
     const box = await sticky.boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
   });
+});
 
-  test('every door renders all seven blocks', async ({ page }) => {
-    for (const slug of ['mekanik-endustriyel', 'yapi-akustigi', 'ticari-ozel-mekan']) {
-      await page.goto(`tr/${slug}/`);
-      for (const id of ['senaryo', 'yapi', 'neden', 'katmanlar', 'surec', 'sss']) {
-        await expect(page.locator(`#${id}`), `${slug} #${id}`).toHaveCount(1);
-      }
-    }
+test.describe('technical systems and process pages (ADR-0025)', () => {
+  test('eight systems, each with a labelled drawing, reachable by anchor from a service page', async ({ page }) => {
+    await page.goto('tr/teknik-sistemler/');
+    await expect(page.locator('[data-system]')).toHaveCount(8);
+    await expect(page.locator('[data-system] svg[role="img"]')).toHaveCount(8);
+    await page.goto('tr/mekanik-endustriyel/');
+    await page.locator('main a[href*="#yayli-makine-kaidesi"]').first().click();
+    await expect(page).toHaveURL(/\/tr\/teknik-sistemler\/?#yayli-makine-kaidesi$/);
+    await expect(page.locator('#yayli-makine-kaidesi')).toBeInViewport();
+  });
+
+  test('seven steps and a plain statement that ZARF is not accredited', async ({ page }) => {
+    await page.goto('tr/nasil-calisiyoruz/');
+    await expect(page.locator('[data-step]')).toHaveCount(7);
+    await expect(page.getByTestId('not-accredited')).toContainText('akredite bir ölçüm kuruluşu değildir');
+    await expect(page.getByText(/TÜRKAK/)).toHaveCount(0);
   });
 });
 
@@ -87,7 +91,7 @@ test.describe('retired door URLs', () => {
     test(`/${old}/ redirects to /${current}/`, async ({ page }) => {
       await page.goto(`tr/${old}/`);
       await expect(page).toHaveURL(new RegExp(`/tr/${current}/$`));
-      await expect(page.locator('#senaryo')).toHaveCount(1);
+      await expect(page.locator('#door-title')).toHaveCount(1);
     });
   }
 

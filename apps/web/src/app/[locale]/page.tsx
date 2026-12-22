@@ -12,6 +12,7 @@ import { TechnicalComparison } from '@/components/home/technical-comparison';
 import { JsonLd } from '@/components/seo/json-ld';
 import { buttonClasses } from '@/components/ui/button';
 import { Container } from '@/components/ui/layout';
+import { MoreLink } from '@/components/ui/more-link';
 import { Link } from '@/i18n/navigation';
 import { getContent } from '@/lib/content/static-repository';
 import { localBusinessJsonLd } from '@/lib/seo';
@@ -124,7 +125,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <Container>
           <SectionHeading id="process-title" index={2} kicker={t('process.kicker')} title={t('process.title')} intro={t('process.intro')} />
           <div className="mt-12">
-            <ProcessDiagram />
+            <ProcessDiagram process={content.getWorkProcess()} locale={locale} />
           </div>
           <aside aria-labelledby="principle-title" className="mt-10 grid gap-2 border-t border-border-strong pt-5 lg:grid-cols-12 lg:gap-10">
             <h3 id="principle-title" className="text-base font-semibold lg:col-span-3">
@@ -132,6 +133,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             </h3>
             <p className="max-w-3xl text-base text-muted lg:col-span-9">{t('process.principle')}</p>
           </aside>
+          <MoreLink href={ROUTES.howWeWork} className="mt-6">
+            {t('process.more')}
+          </MoreLink>
         </Container>
       </HomeSection>
 
@@ -148,6 +152,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <Container>
           <SectionHeading id="compare-title" index={4} kicker={t('compare.kicker')} title={t('compare.title')} intro={t('compare.intro')} />
           <TechnicalComparison />
+          <MoreLink href={ROUTES.systems} className="mt-6">
+            {t('compare.more')}
+          </MoreLink>
         </Container>
       </HomeSection>
 

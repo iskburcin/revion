@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next';
 import { BUILDING_TYPES_PATH, buildingTypePath } from '@/lib/building-types';
 import { getContent } from '@/lib/content/static-repository';
 import { absoluteUrl } from '@/lib/paths';
+import { ROUTES } from '@/lib/site-links';
 
 export const dynamic = 'force-static';
 
@@ -16,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/iletisim',
     '/kvkk',
     ...content.listDoors().map((d) => `/${d.slug}`),
+    ROUTES.howWeWork,
+    ROUTES.systems,
     BUILDING_TYPES_PATH,
     ...content.listBuildingTypes().map(buildingTypePath),
   ];

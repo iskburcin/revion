@@ -6,7 +6,6 @@ import {
   doorSchema,
   parseDoorQuery,
   preAnalysisPrefill,
-  resolveDoorText,
   type DoorInput,
 } from '../src';
 
@@ -23,20 +22,18 @@ const base: DoorInput = {
   scope: [s('a'), s('b'), s('c')],
   hero: { title: s('problem'), subtitle: s('sub') },
   problems: [card('a'), card('b'), card('c')],
-  cause: { text: s('general cause'), diagram: 'floor-ceiling', parts: [{ label: s('1') }, { label: s('2') }] },
+  cause: { text: s('general cause') },
   approach: s('general approach'),
-  variants: { concrete: { cause: s('concrete cause') }, 'light-steel': { approach: s('lgsf approach') } },
+  variants: { concrete: { cause: s('concrete cause'), approach: s('concrete approach') } },
   solutions: [card('w'), card('x'), card('y'), card('z')],
   process: [{ title: s('t'), body: s('b') }],
   promise: { will: [s('a'), s('b')], wont: [s('c'), s('d')] },
   formId: 'building-v1',
 };
 
-describe('door schema (brief §5 template, ADR-0017)', () => {
-  it('accepts a complete door and defaults the flags to hidden', () => {
+describe('door schema (ADR-0017, ADR-0025)', () => {
+  it('accepts a complete door and fills the defaults', () => {
     const door = doorSchema.parse(base);
-    expect(door.showPackages).toBe(false);
-    expect(door.buildingMatrix).toBe(false);
     expect(door.faqs).toEqual([]);
     expect(door.solutions[0]?.terms).toEqual([]);
   });
@@ -51,22 +48,11 @@ describe('door schema (brief §5 template, ADR-0017)', () => {
   it('allows at most 4 door FAQs and rejects a variant for "unknown"', () => {
     const faq = { question: s('q'), answer: s('a') };
     expect(doorSchema.safeParse({ ...base, faqs: [faq, faq, faq, faq, faq] }).success).toBe(false);
-    expect(doorSchema.safeParse({ ...base, variants: { unknown: { cause: s('x') } } }).success).toBe(false);
-  });
-});
-
-describe('resolveDoorText (door × building type, S42)', () => {
-  const door = doorSchema.parse(base);
-
-  it('uses the variant where it exists and the general text otherwise', () => {
-    expect(resolveDoorText(door, 'concrete')).toEqual({ cause: s('concrete cause'), approach: s('general approach'), specific: true });
-    expect(resolveDoorText(door, 'light-steel').approach).toEqual(s('lgsf approach'));
-    expect(resolveDoorText(door, 'timber-clt')).toEqual({ cause: s('general cause'), approach: s('general approach'), specific: false });
+    expect(doorSchema.safeParse({ ...base, variants: { unknown: { cause: s('x'), approach: s('y') } } }).success).toBe(false);
   });
 
-  it('treats "unknown" and no selection as general', () => {
-    expect(resolveDoorText(door, 'unknown').specific).toBe(false);
-    expect(resolveDoorText(door, null).cause).toEqual(s('general cause'));
+  it('asks for both the difference and the approach of a structure (ADR-0025)', () => {
+    expect(doorSchema.safeParse({ ...base, variants: { concrete: { cause: s('x') } } }).success).toBe(false);
   });
 });
 

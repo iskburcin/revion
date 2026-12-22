@@ -19,7 +19,9 @@
     "whatsappShort": "WhatsApp",
     "services": "Services",
     "ctaShort": "Assessment",
-    "newTab": "(opens in a new tab)"
+    "newTab": "(opens in a new tab)",
+    "systems": "Technical systems",
+    "systemsHint": "Sections of eight systems and how they work"
   },
   "theme": {
     "toggle": "Toggle theme",
@@ -63,45 +65,11 @@
       "kicker": "Process",
       "title": "How we work",
       "intro": "We do not propose a solution before the problem is defined. The work follows seven steps, adapted to the scope.",
-      "phases": {
-        "understand": "Definition and analysis",
-        "design": "Design and specification",
-        "deliver": "Installation and checks"
-      },
-      "steps": {
-        "define": {
-          "title": "Need and problem definition",
-          "body": "Defining the need and the problem"
-        },
-        "assess": {
-          "title": "Preliminary assessment",
-          "body": "Preliminary assessment and, where needed, an on-site survey"
-        },
-        "measure": {
-          "title": "Measurement and analysis",
-          "body": "Where required, measurement and analysis with suitable specialists or accredited measurement bodies"
-        },
-        "design": {
-          "title": "System design",
-          "body": "Developing the technical solution and the system details"
-        },
-        "specify": {
-          "title": "Specification",
-          "body": "Design drawings, technical specification and room schedule"
-        },
-        "install": {
-          "title": "Installation",
-          "body": "Installation and site coordination"
-        },
-        "verify": {
-          "title": "Checks",
-          "body": "Checks and performance assessment suited to the scope of work"
-        }
-      },
       "conditional": "where required",
       "legend": "Dashed outline: a step carried out only where required.",
       "principleTitle": "Our measurement principle",
-      "principle": "Preliminary survey data does not replace an accredited measurement report. In projects that need measurement, the final technical targets and performance criteria are set after the measurement and assessment."
+      "principle": "Preliminary survey data does not replace an accredited measurement report. In projects that need measurement, the final technical targets and performance criteria are set after the measurement and assessment.",
+      "more": "Read about the process and our measurement approach"
     },
     "cases": {
       "kicker": "Examples",
@@ -157,7 +125,8 @@
           "system": "Inertia base on spring isolators",
           "systemBody": "Spring isolators chosen for the equipment weight and running speed, an inertia base where needed, and flexible connectors on the pipework."
         }
-      }
+      },
+      "more": "See the sections of eight systems"
     },
     "faq": {
       "kicker": "Questions",
@@ -174,41 +143,93 @@
   "door": {
     "movedTitle": "This page has moved",
     "movedBody": "What you are looking for is now on the “{door}” page. Taking you there.",
-    "scenariosTitle": "Which one sounds like you?",
-    "scenarioHint": "Pick the situation closest to yours. Your choice is carried over to the assessment form.",
-    "scenarioChosen": "Your choice: {scenario}. It will be carried over to the assessment form.",
-    "buildingTitle": "What is your building made of?",
-    "buildingIntro": "The same noise is solved differently depending on the structure. If you choose one, the “why it happens” and “what we do” texts below adapt to your building. Not sure? That's fine.",
-    "variantFor": "For {building}",
-    "variantGeneral": "Showing general information for this building type",
-    "causeTitle": "Why does it happen?",
     "understandWhy": "Understand why",
-    "diagramCaption": "Example drawing",
-    "diagramTitle": "{door}: the noise path and solution layers, example drawing",
-    "approachTitle": "What we do",
-    "layerDetail": "Details",
-    "matrixTitle": "Insulation approach by structural system",
-    "matrixNote": "These are general acoustic and building-physics principles; they do not replace the calculation for a specific project. For these buildings we work with project-specific calculations.",
-    "matrixSystem": "Structural system",
-    "matrixProblem": "Where is the problem?",
-    "matrixDirection": "Direction of the solution",
-    "packagesTitle": "Packages",
-    "days": "{min}–{max} days",
-    "recommended": "Recommended",
-    "priceOnRequest": "Price confirmed after the survey",
-    "processTitle": "How we work",
     "promiseTitle": "What we promise, and what we don't",
     "promiseWill": "We do",
     "promiseWont": "We don't",
-    "ctaTitle": "Describe your problem in a few steps",
-    "ctaBody": "The situation and building type you chose are carried over to the form. We review your request and get back to you. No obligation.",
-    "ctaButton": "Free initial assessment",
-    "stickyButton": "Free initial assessment",
     "faqTitle": "Frequently asked",
     "faqMore": "Read more",
     "guidesTitle": "Helpful guides",
-    "backToLobby": "Back to lobby",
-    "otherDoors": "Other solutions"
+    "back": "Home",
+    "otherServices": "Other services",
+    "ctaButton": "Let’s assess your project",
+    "stickyButton": "Assessment",
+    "scenarioCta": "Let’s assess this case",
+    "ctaTitle": "Let’s assess your project together",
+    "ctaBody": "Describe the source, the building and your expectations in three short steps. We review your request and get back to you. The preliminary assessment is not a binding diagnosis or quotation.",
+    "stepsMore": "The full seven-step process",
+    "systemMore": "More about this system",
+    "structureCause": "What changes",
+    "structureApproach": "Approach",
+    "structureLink": "{type} page",
+    "structureNote": "General principles; they do not replace the calculation for a specific project.",
+    "structureAll": "All building types",
+    "mechanical": {
+      "scheduleKicker": "Equipment",
+      "scheduleTitle": "Which equipment is heard, and by which path?",
+      "scheduleIntro": "The same hum can come from different equipment and by different paths. Find your equipment in the list and see the path the sound takes and the details we treat.",
+      "equipment": "Equipment",
+      "heard": "How it is heard",
+      "path": "Transmission path",
+      "treatment": "Details treated",
+      "routeKicker": "The vibration’s route",
+      "routeTitle": "Three points of action, from source to air",
+      "selectionKicker": "Isolator selection",
+      "selectionTitle": "The data we ask for",
+      "selectionIntro": "Without this information we do not select an isolator. A photo of the rating plate and the equipment data sheet are usually a good start.",
+      "stepsKicker": "In a running plant",
+      "stepsTitle": "We plan around the shutdown",
+      "structureKicker": "Structure",
+      "structureTitle": "Differences by structural system"
+    },
+    "building": {
+      "pathsCaption": "The paths that lead around an insulated wall.",
+      "kindsKicker": "Diagnosis",
+      "kindsTitle": "First, the type of sound",
+      "kindsIntro": "The right surface depends on the type of sound. One of the three will sound familiar; two can also occur together.",
+      "clue": "How to recognise it",
+      "travels": "How it travels",
+      "response": "Direction of the solution",
+      "surfacesKicker": "Systems",
+      "surfacesTitle": "Wall, floor, ceiling",
+      "bridgesKicker": "Sound bridges",
+      "bridgesTitle": "Six details that bypass the insulation",
+      "bridgesIntro": "A small rigid contact or gap can noticeably reduce the effect of a well-chosen system. These are the first things we look for in a survey.",
+      "structureKicker": "Structure",
+      "structureTitle": "Differences by building type",
+      "structureIntro": "Light and heavy steel buildings need different details from concrete. Find your building; each type also has its own page.",
+      "steelCta": "Let’s assess your steel building",
+      "projectKicker": "Design stage",
+      "projectTitle": "During construction: specification and room schedule",
+      "projectCta": "Send us your project",
+      "scheduleCaption": "Example rows of a room schedule. They do not belong to a real project; the performance target is set from project data and, where needed, measurement.",
+      "room": "Room",
+      "adjacent": "Adjacent room",
+      "sound": "Type of sound",
+      "system": "System"
+    },
+    "commercial": {
+      "jobsTitle": "Two separate jobs, one plan",
+      "jobsNote": "One does not replace the other. An absorbent panel does not solve sound reaching the neighbours, and a heavy wall does not solve echo inside.",
+      "venuesKicker": "Spaces",
+      "venuesTitle": "Priorities for your space",
+      "outward": "Insulation",
+      "inward": "Room acoustics",
+      "boxKicker": "Box-in-box",
+      "boxTitle": "When is a room within a room needed?",
+      "whenNeeded": "Worth considering",
+      "whenNot": "A simpler solution comes first",
+      "partsKicker": "Parts of the insulation",
+      "partsTitle": "We treat the places sound escapes from together",
+      "reverbKicker": "Echo and reverberation",
+      "reverbTitle": "Shaping the sound inside the space",
+      "use": "Right use",
+      "limit": "Limit",
+      "stepsKicker": "Installation",
+      "stepsTitle": "Around your opening hours",
+      "structureKicker": "Structure",
+      "structureTitle": "Differences by structural system"
+    }
   },
   "form": {
     "title": "Pre-assessment form",
@@ -470,5 +491,43 @@
       "closing": "I can add a short description here too."
     },
     "callAlternative": "Prefer not to use WhatsApp? Call us: {phone}"
+  },
+  "drawings": {
+    "caption": "Schematic section, not to scale. Actual details are set per project."
+  },
+  "systems": {
+    "metaTitle": "Technical systems: sound and vibration isolation sections",
+    "metaDescription": "Mass-spring-mass wall, independent frame, floating floor, spring-isolated machine base, pipe hangers and acoustic enclosure: eight systems in section, how they work and their limits.",
+    "title": "Technical systems",
+    "intro": "Eight basic systems in section: how they work and where they reach their limit. The source, the building and the target decide which one fits; a project often combines several.",
+    "legend": "Dark lines and hatching show structure and mass; coloured elements show decoupling. In the flanking section, the coloured arrows are the paths around the wall.",
+    "indexLabel": "Systems",
+    "purpose": "What it is for",
+    "principle": "How it works",
+    "watchOuts": "What decides it on site",
+    "limit": "Its limit",
+    "usedIn": "Related service",
+    "closingTitle": "Which system suits you?",
+    "closingBody": "The sections show the general principle. The right build-up for you is chosen once the source and the transmission path are known.",
+    "processLink": "Read how we work"
+  },
+  "processPage": {
+    "metaTitle": "How we work: process and measurement approach",
+    "metaDescription": "Seven steps from defining the problem to installation and checks; the difference between a preliminary check and an accredited measurement, and how a performance target is set.",
+    "stepsKicker": "Steps",
+    "stepsTitle": "What happens in each step?",
+    "output": "Outcome",
+    "conditional": "Where required",
+    "measureKicker": "Measurement",
+    "measureTitle": "Measurement and performance approach",
+    "who": "Who does it",
+    "use": "What it is for",
+    "limit": "Its limit",
+    "principlesTitle": "How do we set a performance target?",
+    "contractTitle": "What the contract spells out",
+    "contractBody": "Where the work includes a performance commitment, the following is defined before installation starts.",
+    "closingTitle": "First step: let’s define the problem",
+    "closingBody": "The assessment form takes a few minutes. It is not a binding diagnosis or quotation.",
+    "systemsLink": "See the sections of the technical systems"
   }
 }

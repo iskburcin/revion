@@ -1,3 +1,4 @@
+import { localize, type Locale, type WorkProcess } from '@zarf/schemas';
 import { getTranslations } from 'next-intl/server';
 import { cn } from '@/lib/utils';
 
@@ -5,30 +6,22 @@ import { cn } from '@/lib/utils';
  * The 7-step process of ZARF brief §6.3 as a diagram, not a card grid: one line
  * with numbered nodes, horizontal from `lg`, a vertical timeline on phones and
  * tablets. Steps are grouped into three phases. A dashed node marks the step that
- * runs only where required (measurement). Reusable by the "/nasil-calisiyoruz" page (Z4).
+ * runs only where required (measurement). The steps are content data (`getWorkProcess()`),
+ * shared with `/nasil-calisiyoruz` (ADR-0025).
  */
-export const PROCESS_STEPS = [
-  { key: 'define', phase: 'understand', conditional: false },
-  { key: 'assess', phase: 'understand', conditional: false },
-  { key: 'measure', phase: 'understand', conditional: true },
-  { key: 'design', phase: 'design', conditional: false },
-  { key: 'specify', phase: 'design', conditional: false },
-  { key: 'install', phase: 'deliver', conditional: false },
-  { key: 'verify', phase: 'deliver', conditional: false },
-] as const;
-
-export async function ProcessDiagram() {
+export async function ProcessDiagram({ process, locale }: { process: WorkProcess; locale: Locale }) {
   const t = await getTranslations('home.process');
+  const { steps, phases } = process;
 
   return (
     <div>
       <ol className="lg:grid lg:grid-cols-7">
-        {PROCESS_STEPS.map((step, i) => {
-          const firstOfPhase = i === 0 || PROCESS_STEPS[i - 1]!.phase !== step.phase;
-          const last = i === PROCESS_STEPS.length - 1;
-          const phase = t(`phases.${step.phase}`);
+        {steps.map((step, i) => {
+          const firstOfPhase = i === 0 || steps[i - 1]!.phase !== step.phase;
+          const last = i === steps.length - 1;
+          const phase = localize(phases[step.phase], locale);
           return (
-            <li key={step.key} className="flex gap-4 lg:flex-col lg:gap-0">
+            <li key={step.id} className="flex gap-4 lg:flex-col lg:gap-0">
               {/* lg: phase header row above the line (an invisible spacer keeps the nodes aligned) */}
               <p
                 className={cn(
@@ -57,10 +50,10 @@ export async function ProcessDiagram() {
                 {firstOfPhase && <p className="mb-1 h-5 text-xs leading-5 font-semibold tracking-[0.14em] text-accent uppercase lg:hidden">{phase}</p>}
                 <h3 className="pt-2.5 text-lg leading-snug font-semibold break-words lg:pt-0">
                   <span className="sr-only">{i + 1}. </span>
-                  {t(`steps.${step.key}.title`)}
+                  {localize(step.title, locale)}
                 </h3>
                 <p className="mt-1 text-base text-muted lg:text-sm">
-                  {t(`steps.${step.key}.body`)}
+                  {localize(step.summary, locale)}
                   {step.conditional && <span className="sr-only"> ({t('conditional')})</span>}
                 </p>
               </div>
