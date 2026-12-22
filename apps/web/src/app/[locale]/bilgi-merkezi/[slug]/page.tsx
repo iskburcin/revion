@@ -38,7 +38,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   });
 }
 
-/** Knowledge-centre article (ZARF brief §6.7, ADR-0026): all text is in the page, nothing in a dialog. */
+/**
+ * Knowledge-centre article (ZARF brief §6.7, ADR-0026): all text is in the page, nothing in a dialog.
+ * Page ids start with `_`, which a `{#anchor}` cannot contain, so they never collide.
+ */
 export default async function ArticlePage({ params }: { params: Params }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
@@ -70,9 +73,9 @@ export default async function ArticlePage({ params }: { params: Params }) {
           </header>
 
           <div className="mt-8 grid gap-8 border-t-2 border-ink pt-6 lg:grid-cols-12 lg:gap-10">
-            <nav aria-labelledby="toc-title" className="min-w-0 lg:order-2 lg:col-span-4 lg:col-start-9">
+            <nav aria-labelledby="_toc" className="min-w-0 lg:order-2 lg:col-span-4 lg:col-start-9">
               <div className="lg:sticky lg:top-24">
-                <h2 id="toc-title" className="text-sm font-semibold">
+                <h2 id="_toc" className="text-sm font-semibold">
                   {t('contents')}
                 </h2>
                 <ol className="mt-2 border-l border-border">
@@ -91,8 +94,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
               <ArticleFigure slug={post.slug} />
               <Markdown source={post.body} glossary={glossaryLinking(locale)} locale={locale} resolveHref={articleHrefResolver(locale)} />
 
-              <aside aria-labelledby="service-title" className="mt-10 border-t-4 border-accent pt-6">
-                <h2 id="service-title" className="font-display text-2xl leading-tight break-words">
+              <aside aria-labelledby="_service" className="mt-10 border-t-4 border-accent pt-6">
+                <h2 id="_service" className="font-display text-2xl leading-tight break-words">
                   {t('serviceTitle')}
                 </h2>
                 <p className="mt-3 text-base text-muted">{t('generalNote')}</p>

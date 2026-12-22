@@ -10,7 +10,7 @@ apps/web            Next.js (App Router), static export → GitHub Pages (phase 
 apps/cms            Payload CMS 3 admin panel + public API (Node server, Postgres, MinIO, ClamAV)
 infra/              docker-compose for the local stack (and future production topology)
 scripts/dev.mjs     one-command dev orchestration (Docker infra + apps)
-packages/content    Phase-1 content as typed data (doors, forms, blog, site) — web build + CMS seed
+packages/content    Phase-1 content as typed data (doors, forms, knowledge centre, site) — web build + CMS seed
 packages/schemas    Zod schemas + domain types (single source of truth for validation & content shape)
 packages/logger     Structured logger (pino-compatible API, PII redaction, correlation ids)
 packages/storage    File storage abstraction: upload policy, validation (magic bytes), providers
@@ -32,7 +32,7 @@ docs/               Architecture, ADRs, security, devops, testing, questions
 ## Engineering rules (apply to every change)
 1. **SOLID / DRY / KISS / YAGNI.** One responsibility per module. Depend on interfaces (ports), inject adapters.
 2. **Validation lives in `packages/schemas` only.** Forms and (phase 2) server handlers import the same schema.
-3. **Content is data.** Door pages, packages, form steps, blog posts are typed data under `packages/content/src`, loaded through a `ContentRepository`, so phase 2 can swap in the CMS.
+3. **Content is data.** Door pages, packages, form steps, knowledge-centre articles are typed data under `packages/content/src`, loaded through a `ContentRepository`, so phase 2 can swap in the CMS.
 4. **Every user-facing string is translated** (`apps/web/messages/{tr,en}.json`). `tr` is the default locale.
 5. **Logging is mandatory** for every service/adapter via `@zarf/logger` (`createLogger({ module })`). Never log PII.
 6. **Tests accompany every change** (Vitest unit/component; Playwright for flows). Bug fix ⇒ regression test.

@@ -87,12 +87,29 @@ export const glossaryTermSchema = z.object({
 export type GlossaryTerm = z.infer<typeof glossaryTermSchema>;
 export type GlossaryTermInput = z.input<typeof glossaryTermSchema>;
 
-/** `## Heading {#anchor}` in an article body (the web renderer uses the same pattern). */
-export const HEADING_LINE = /^(#{2,3})\s+(.+?)(?:\s+\{#([a-z0-9]+(?:-[a-z0-9]+)*)\})?$/;
+/** `## Heading {#anchor}`: level, text and optional anchor. */
+export interface MarkdownHeading {
+  readonly level: 2 | 3;
+  readonly text: string;
+  readonly id?: string;
+}
+
+/**
+ * Reads one trimmed Markdown line as a heading (shared with the web renderer). Two anchored
+ * patterns instead of one with a lazy middle, so a long line cannot cause backtracking.
+ */
+export function parseHeading(line: string): MarkdownHeading | null {
+  const heading = /^(#{2,3})\s+(\S.*)$/.exec(line);
+  if (!heading) return null;
+  const level = heading[1] === '##' ? 2 : 3;
+  const text = heading[2]!;
+  const anchor = /\s\{#([a-z0-9]+(?:-[a-z0-9]+)*)\}$/.exec(text);
+  return anchor ? { level, text: text.slice(0, anchor.index).trimEnd(), id: anchor[1]! } : { level, text };
+}
 
 /** Anchors defined in an article body, in order (duplicates kept, so checks can report them). */
 export function articleAnchors(body: string): string[] {
-  return body.split('\n').flatMap((line) => HEADING_LINE.exec(line.trim())?.[3] ?? []);
+  return body.split('\n').flatMap((line) => parseHeading(line.trim())?.id ?? []);
 }
 
 export interface KnowledgeGraph {

@@ -1,4 +1,4 @@
-import { HEADING_LINE, type Locale } from '@zarf/schemas';
+import { parseHeading, type Locale } from '@zarf/schemas';
 import { Fragment, type ReactNode } from 'react';
 import { TermPopover } from '@/components/knowledge/term-popover';
 import { createGlossaryLinker } from '@/lib/knowledge/glossary-linker';
@@ -74,14 +74,14 @@ export function parseBlocks(source: string): Block[] {
       blocks.push({ type: 'hr' });
       continue;
     }
-    const heading = HEADING_LINE.exec(line);
+    const heading = parseHeading(line);
     const bullet = /^[-*]\s+(.*)$/.exec(line);
     const ordered = /^\d+\.\s+(.*)$/.exec(line);
     const quote = /^>\s?(.*)$/.exec(line);
 
     if (heading) {
       flush();
-      blocks.push({ type: heading[1] === '##' ? 'h2' : 'h3', text: heading[2]!, ...(heading[3] ? { id: heading[3] } : {}) });
+      blocks.push({ type: heading.level === 2 ? 'h2' : 'h3', text: heading.text, ...(heading.id ? { id: heading.id } : {}) });
     } else if (bullet || ordered) {
       const type = bullet ? 'ul' : 'ol';
       if (paragraph.length || (list && list.type !== type)) flush();
@@ -101,6 +101,8 @@ export function parseBlocks(source: string): Block[] {
 
 // Absolute http(s), same-site paths (not protocol-relative //host or /\host) and anchors.
 const SAFE_HREF = /^(https?:\/\/|\/(?![/\\])|#)/i;
+/** Browsers drop tabs and newlines inside URLs (`/<TAB>/host` → `//host`); no real link has them. */
+const UNSAFE_HREF_CHARS = /[\u0000-\u0020\\]/;
 const INLINE = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
 
 /** Turns a plain text run into nodes (identity unless glossary linking is on). */
@@ -123,7 +125,7 @@ export function renderInline(
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
     if (link) {
       const href = resolveHref(link[2]!.trim());
-      if (!SAFE_HREF.test(href)) return <Fragment key={i}>{link[1]}</Fragment>;
+      if (!SAFE_HREF.test(href) || UNSAFE_HREF_CHARS.test(href)) return <Fragment key={i}>{link[1]}</Fragment>;
       const external = /^https?:/i.test(href);
       return (
         <a key={i} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>

@@ -51,6 +51,11 @@ describe('<Markdown>', () => {
     expect(screen.getByRole('link', { name: 'site' })).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
+  it('rejects links with control characters or backslashes (browsers strip tabs: "/<TAB>/host" → "//host")', () => {
+    const { container } = render(<Markdown source={'[a](/\t/evil.example) [b](/x\\y) [c](/a b)'} />);
+    expect(container.querySelector('a')).toBeNull();
+  });
+
   it('never renders raw HTML or javascript: links', () => {
     const { container } = render(<Markdown source={'<img src=x onerror=alert(1)> [x](javascript:alert(1))'} />);
     expect(container.querySelector('img')).toBeNull();

@@ -6,6 +6,7 @@ import {
   glossaryTermSchema,
   knowledgeIntegrityIssues,
   knowledgeTopicSchema,
+  parseHeading,
   siteFaqSchema,
   type KnowledgeGraph,
 } from '../src';
@@ -31,6 +32,12 @@ describe('text helpers', () => {
     expect(countSentences('Hayır. Ses yalıtımı farklıdır.')).toBe(2);
     expect(countSentences('Örnek bir cümle. İkinci cümle. “Üçüncü” cümle.')).toBe(3);
     expect(countSentences('Ölçümleri 1. sınıf cihazlarla yapıyoruz.')).toBe(1);
+  });
+
+  it('parses a very long heading line quickly (regression: quadratic backtracking)', () => {
+    const started = performance.now();
+    expect(parseHeading(`## a${' '.repeat(100_000)}x`)?.id).toBeUndefined();
+    expect(performance.now() - started).toBeLessThan(500);
   });
 
   it('reads heading anchors from an article body and ignores anything that is not one', () => {

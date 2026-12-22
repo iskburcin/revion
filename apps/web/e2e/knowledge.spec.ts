@@ -22,7 +22,7 @@ test.describe('Bilgi Merkezi', () => {
       expect(data.map((d) => d['@type'])).toContain('Article');
       expect(data.map((d) => d['@type'])).not.toContain('FAQPage');
       expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toContain(new URL(href).pathname);
-      await expect(page.locator('.prose-zarf a[href*="/tr/"]').first()).toBeVisible();
+      await expect(page.locator('.prose-zarf a[href*="/tr/"]:visible').first()).toBeVisible();
       await expect(page.getByRole('link', { name: /hizmetini inceleyin/ })).toBeVisible();
     }
     expect(titles.size).toBe(10);

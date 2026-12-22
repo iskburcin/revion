@@ -240,21 +240,35 @@ async function seedPosts(payload: Payload) {
   }
 }
 
-/**
- * Posts merged into knowledge-centre articles (ADR-0026) go back to draft in databases seeded
- * before the merge. Nothing is deleted: text and version history stay in the admin.
- */
-async function retireLegacyPosts(payload: Payload) {
+/** Retired posts (ADR-0026) whose replacement article is not in the database yet. */
+async function findPostsToRetire(payload: Payload): Promise<string[]> {
   const { docs } = await payload.find({
     collection: 'blog-posts',
-    where: { and: [{ slug: { in: Object.keys(legacyPostSlugs) } }, { _status: { equals: 'published' } }] },
+    where: { slug: { in: Object.values(legacyPostSlugs) } },
+    limit: 100,
+    depth: 0,
+    overrideAccess: true,
+  });
+  const existing = new Set(docs.map((doc) => doc.slug));
+  return Object.keys(legacyPostSlugs).filter((slug) => !existing.has(legacyPostSlugs[slug]!));
+}
+
+/**
+ * Sets merged posts back to draft, once: on the seed that first adds their replacement. A post
+ * an editor publishes again later stays published. Nothing is deleted.
+ */
+async function retirePosts(payload: Payload, slugs: string[]) {
+  if (slugs.length === 0) return;
+  const { docs } = await payload.find({
+    collection: 'blog-posts',
+    where: { and: [{ slug: { in: slugs } }, { _status: { equals: 'published' } }] },
     limit: 100,
     depth: 0,
     overrideAccess: true,
   });
   for (const doc of docs)
     await payload.update({ collection: 'blog-posts', id: doc.id, data: { _status: 'draft' }, overrideAccess: true });
-  if (docs.length > 0) log.info('retired blog posts set to draft', { count: docs.length });
+  if (docs.length > 0) log.info('retired blog posts set to draft', { slugs: docs.map((doc) => doc.slug) });
 }
 
 /**
@@ -378,11 +392,12 @@ async function seedSettings(payload: Payload) {
 }
 
 const payload = await getPayload({ config });
+const postsToRetire = await findPostsToRetire(payload);
 // Posts first: form info boxes link to them.
 await seedPosts(payload);
 const formIds = await seedForms(payload);
 // After the forms, whose guide links have moved to the new articles by now.
-await retireLegacyPosts(payload);
+await retirePosts(payload, postsToRetire);
 await seedDoors(payload, formIds);
 await seedSettings(payload);
 await seedLegalPages(payload);

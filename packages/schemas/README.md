@@ -8,7 +8,7 @@ Used by the web app today and by the Payload CMS / API in phase 2.
 | `i18n.ts` | `LOCALES` (`tr` default, `en`), `LocalizedString`, `localize()` |
 | `door.ts` | The three service doors (`DOOR_IDS`, ADR-0021) with `scope`, the retired ids (`LEGACY_DOOR_MAP`, `resolveDoorId()`) and the 7-block door page (ADR-0017): scenario cards (`problems`), cause + example drawing, `approach`, door × building-type `variants` with `resolveDoorText()` fallback, solution layers with detail and "?" `terms`, promise box, FAQ with `knowledgeSlug`, `showPackages` / `buildingMatrix` flags |
 | `door-query.ts` | URL contract door page → form: `?senaryo=` / `?yapi=` / `?ses=` (`DOOR_QUERY`, `parseDoorQuery`, `doorFormHref`); unknown values are dropped |
-| `blog.ts` | Blog post front-matter + body |
+| `blog.ts` | Knowledge-centre article (`BlogPost`, the CMS `blog-posts` shape): front matter, optional `seo`, Markdown body |
 | `site.ts` | Company identity (activity line, tax office, optional 10-digit VKN — TCKN rejected for KVKK — and domain), slogan placements (`sloganAllowed()`), contact, map location, social links (https only) |
 | `content-flags.ts` | Owner-switched flags: payment badges, instalments, verified accredited partner; `readContentFlags()` accessor, all off by default (ADR-0021) |
 | `legal-page.ts` | Corporate/legal pages: 9 slugs, version, effective date, Markdown body, `draft`/`lawyer-approved` (approval needs a date and no `TODO(hukuk)`) |
@@ -16,7 +16,7 @@ Used by the web app today and by the Payload CMS / API in phase 2.
 | `form-definition.ts` | Data-driven stepper forms: steps, fields (`choice`, `text`, `textarea`, `number`, `email`, `tel`, `files`, `consent`), inline guides, `pii` flag |
 | `taxonomy.ts` | Shared vocabulary: `BUILDING_TYPES`, `NOISE_TYPES` (ADR-0013) |
 | `building-type-page.ts` | Building-type page content (brief §6): problem → solution direction → watch-outs → measurement, matrix summary, SEO; `KnownBuildingType` (ADR-0014) |
-| `knowledge.ts` | Bilgi Merkezi questions (`KnowledgeQuestion`), "?" glossary terms (`GlossaryTerm`, one sentence ≤ 25 words), `fullAnswer()`, `knowledgeIntegrityIssues()` (ADR-0015) |
+| `knowledge.ts` | Knowledge-centre topics (`KnowledgeTopic`: old question slug → article section or FAQ entry), FAQ entries (`SiteFaq`), "?" glossary terms (`GlossaryTerm`, one sentence ≤ 25 words), heading anchors (`articleAnchors()`), `knowledgeIntegrityIssues()` (ADR-0015, ADR-0026) |
 | `lead.ts` | `buildStepSchema()` / `buildLeadAnswersSchema()` turn a form definition into a Zod schema; conditional fields (`showIf`, `isFieldVisible()`) are validated only while visible and dropped when hidden (ADR-0018); dependent options (`when`, `isOptionVisible()`, `visibleOptions()`, `pruneHiddenOptions()`) are pruned before validation (ADR-0023); `leadSubmissionSchema` envelope with honeypot |
 | `pre-analysis.ts` | Shared pre-assessment form contract (ADR-0018/0023): field ids, `SPACE_TYPES`, `SYMPTOMS`, `ScenarioAnswers`, `preAnalysisPrefill(selection, scenarios)` |
 | `lead-summary.ts` | `summarizeLeadAnswers()`: non-PII answer summary for the result screen and the WhatsApp hand-off (ADR-0023) |
