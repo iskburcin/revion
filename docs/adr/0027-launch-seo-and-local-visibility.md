@@ -35,3 +35,17 @@ The site must be able to move from `https://<user>.github.io/<repo>` to its own 
 - On the custom domain, form drafts keep personal fields in the visitor's own browser (ADR-0005).
 - English pages stay indexable although the language switch is hidden (open question Z-S9).
 - All pages share one social image.
+
+## Verification (2026-12-22)
+Lighthouse (headless Chrome, simulated throttling) on the local static export with gzip, custom-domain mode. One run per page; the live site was not measured.
+
+| Page | Mobile performance | Desktop performance | Accessibility, best practices, SEO (both) |
+|---|---|---|---|
+| Home | 97 | 100 | 100 |
+| `/mekanik-endustriyel` | 99 | 100 | 100 |
+| Article (hydrophore room) | 99 | 100 | 100 |
+| `/on-analiz` | 100 | 100 | 100 |
+| `/sss` | 100 | 100 | 100 |
+| `/hizmet-bolgesi` | 100 | 100 | 100 |
+
+The SEO audit (110 pages, 0 problems) and Playwright (229 passed) ran in both address modes.
