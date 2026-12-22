@@ -9,6 +9,7 @@ import messages from '../messages/tr.json';
 import en from '../messages/en.json';
 import { DIAGRAM_MARKERS, DoorDiagramFigure } from '@/components/door/door-diagram';
 import { BuildingSelector, DoorFormLink, ScenarioCards, VariantText } from '@/components/door/door-interactive';
+import { getKnowledge } from '@/lib/knowledge/repository';
 import { getContent } from '@/lib/content/static-repository';
 
 vi.mock('@/i18n/navigation', () => ({
@@ -55,18 +56,8 @@ describe('door content (brief §5 template)', () => {
     }
   });
 
-  it('uses the knowledge-centre slugs agreed with that module (its ADR slug table)', () => {
-    // Copied from the knowledge-centre ADR (branch claude/bilgi-merkezi). After merge,
-    // replace this list with the knowledge data itself.
-    const knowledgeSlugs = [
-      'ses-yalitimi-ses-emilimi-farki', 'havadan-ses-darbe-sesi-farki', 'ses-tamamen-kesilir-mi', 'kutle-yay-kutle',
-      'ses-koprusu', 'dusuk-frekans-bas-sesler', 'yuzer-doseme-nedir', 'yuzer-sap-yuzer-parke-farki', 'kenar-bandi',
-      'ayak-sesi-nasil-azaltilir', 'kapi-pencere-havalandirma-zayif-halka', 'yalitim-oda-yuksekligi-alani',
-      'yapisal-titresim', 'takoz-nasil-calisir', 'elastomerik-yayli-takoz-farki', 'dogal-frekans',
-      'hafif-celik-ses-yalitimi', 'betonarme-ses-duyulur', 'ses-yalitimi-yonetmeligi', 'uygulama-suresi-tasinma',
-      'fiyat-nasil-belirlenir',
-    ];
-    for (const slug of doorTermSlugs) expect(knowledgeSlugs).toContain(slug);
+  it('uses only knowledge-centre topics as "?" targets', () => {
+    for (const slug of doorTermSlugs) expect(getKnowledge().getQuestion(slug), slug).toBeDefined();
   });
 
   it('keeps packages hidden until the client decides (S23)', () => {
@@ -194,7 +185,7 @@ describe('door page blocks', () => {
     wrap(<DoorDiagramFigure diagram={home.cause.diagram} parts={home.cause.parts} locale="tr" caption="Örnek şema" title="şema" />);
     expect(screen.getByText('Örnek şema')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'şema' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Yüzer döşeme nedir?' })).toHaveAttribute('href', '/bilgi-merkezi/#yuzer-doseme-nedir');
+    expect(screen.getByRole('link', { name: 'Yüzer döşeme nedir?' })).toHaveAttribute('href', '/bilgi-merkezi/yuzer-doseme-nasil-calisir/#yuzer-doseme-nedir');
   });
 
 });

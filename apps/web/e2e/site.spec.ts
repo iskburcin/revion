@@ -67,15 +67,15 @@ test.describe('home & navigation', () => {
   });
 
   test('English is hidden from the switcher (brief §12a) but EN pages still work', async ({ page, isMobile }) => {
-    await page.goto('tr/blog/');
+    await page.goto('tr/sss/');
     await expect(page.getByRole('link', { name: 'English' })).toHaveCount(0);
-    await page.goto('en/blog/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Guides & Blog');
+    await page.goto('en/sss/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Frequently asked questions');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     // Phones: the switcher sits in the menu drawer.
     if (isMobile) await page.getByRole('button', { name: 'Menu' }).click();
     await page.getByRole('link', { name: 'Türkçe' }).filter({ visible: true }).click();
-    await expect(page).toHaveURL(/\/tr\/blog\/$/);
+    await expect(page).toHaveURL(/\/tr\/sss\/$/);
   });
 
   test('theme toggle switches to dark mode and persists', async ({ page }) => {
@@ -179,7 +179,7 @@ test.describe('lead form', () => {
 
 
 test.describe('accessibility', () => {
-  for (const path of ['tr/', 'tr/yapi-akustigi/', 'tr/yapi-akustigi/kesif/', 'en/blog/', 'tr/iletisim/']) {
+  for (const path of ['tr/', 'tr/yapi-akustigi/', 'tr/yapi-akustigi/kesif/', 'tr/bilgi-merkezi/', 'tr/bilgi-merkezi/db-dba-dbc-farklari/', 'en/bilgi-merkezi/kutle-yay-kutle-sistemi/', 'tr/sss/', 'tr/iletisim/']) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();

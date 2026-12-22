@@ -9,7 +9,7 @@ import { LocaleSwitcher } from '@/components/layout/locale-switcher';
 import { isDoorPage, isFormPage, MobileActionBar } from '@/components/layout/mobile-action-bar';
 import { getContent } from '@/lib/content/static-repository';
 import { isEnglishVisible, visibleLocales } from '@/lib/site-flags';
-import { buildingTypeHref, doorHref, knowledgeHref, ROUTES, scenarioFor, whatsappHref } from '@/lib/site-links';
+import { buildingTypeHref, doorHref, ROUTES, scenarioFor, whatsappHref } from '@/lib/site-links';
 
 const nav = vi.hoisted(() => ({ pathname: '/' }));
 
@@ -48,11 +48,10 @@ describe('site links', () => {
     expect(doorHref({ slug: 'yapi-akustigi', noise: 'unsure', building: 'unknown' })).toBe('/yapi-akustigi/');
   });
 
-  it('maps only certain scenarios and links knowledge anchors', () => {
+  it('maps only certain scenarios and building types', () => {
     expect(scenarioFor('building', 'airborne')).toBe('neighbour-wall');
     expect(scenarioFor('building', 'machine')).toBeNull();
     expect(scenarioFor('commercial', 'impact')).toBeNull();
-    expect(knowledgeHref('massSpringMass')).toBe('/bilgi-merkezi/#kutle-yay-kutle');
     expect(buildingTypeHref('unknown')).toBe('/yapi-tipleri/');
   });
 

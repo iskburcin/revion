@@ -1,23 +1,26 @@
-import { createHash } from 'node:crypto';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { countSentences, countWords, GLOSSARY_MAX_WORDS, KNOWLEDGE_CATEGORIES, localize } from '@zarf/schemas';
-import { glossaryTerms, knowledgeQuestions } from '@zarf/content';
+import { articleAnchors, countSentences, countWords, GLOSSARY_MAX_WORDS, LOCALES, localize } from '@zarf/schemas';
+import { glossaryTerms, siteFaqs } from '@zarf/content';
 import messages from '../messages/tr.json';
 import enMessages from '../messages/en.json';
-import { KnowledgeCenter, type KnowledgeItemView } from '@/components/knowledge/knowledge-center';
+import { LegacyAnchors } from '@/components/knowledge/legacy-anchors';
 import { TermPopover } from '@/components/knowledge/term-popover';
-import { ContentValidationError } from '@/lib/content/static-repository';
+import { ContentValidationError, getContent } from '@/lib/content/static-repository';
+import { articleHrefResolver } from '@/lib/knowledge/article-links';
 import { createGlossaryLinker } from '@/lib/knowledge/glossary-linker';
 import { getKnowledge, StaticKnowledgeRepository, defaultKnowledgeSources } from '@/lib/knowledge/repository';
-import { buildSearchIndex, normalizeForSearch, searchKnowledge } from '@/lib/knowledge/search';
 import { glossaryLinking, knowledgeHref, resolveTerm } from '@/lib/knowledge/terms';
-import { Markdown } from '@/lib/markdown';
+import { Markdown, parseBlocks } from '@/lib/markdown';
+import { articlePath, asset, isOnFaqPage } from '@/lib/paths';
+
+const router = vi.hoisted(() => ({ replace: vi.fn() }));
 
 vi.mock('@/i18n/navigation', () => ({
+  useRouter: () => router,
   Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => (
     <a href={href} {...rest}>
       {children}
@@ -33,50 +36,108 @@ const wrap = (ui: ReactNode) =>
   );
 
 const knowledge = getKnowledge();
+const content = getContent();
 
+afterEach(() => router.replace.mockReset());
 afterEach(() => window.history.replaceState(null, '', window.location.pathname));
 
-describe('Bilgi Merkezi content (brief v3 §7.3)', () => {
-  it('has all 35 §7.3 questions with unique, URL-safe slugs', () => {
-    const slugs = knowledge.listQuestions().map((q) => q.slug);
-    expect(slugs).toHaveLength(35);
-    expect(new Set(slugs).size).toBe(slugs.length);
+/** Brief §6.7: the ten curated articles, in the brief's subject order. */
+const ARTICLE_SLUGS = [
+  'hidrofor-pompa-dairesi-titresim-gurultu',
+  'makine-kaidesi-yayli-izolator-secimi',
+  'boru-tesisatinda-titresim-ve-ses',
+  'ust-kattan-gelen-darbe-sesi',
+  'kutle-yay-kutle-sistemi',
+  'akustik-sunger-ses-yalitimi-farki',
+  'yuzer-doseme-nasil-calisir',
+  'ses-koprusu-dolayli-ses-iletimi',
+  'db-dba-dbc-farklari',
+  'akredite-akustik-olcum-sureci',
+];
+
+describe('articles (ZARF brief §6.7, ADR-0026)', () => {
+  it('are the ten curated articles, the same in both languages', () => {
+    for (const locale of LOCALES) expect(content.listPosts(locale).map((p) => p.slug)).toEqual(ARTICLE_SLUGS);
   });
 
-  it('keeps the slugs the Lobby already links to', () => {
-    for (const slug of ['kutle-yay-kutle', 'yuzer-doseme-nedir', 'havadan-ses-darbe-sesi-farki', 'hafif-celik-ses-yalitimi']) {
-      expect(knowledge.getQuestion(slug), slug).toBeDefined();
-    }
-  });
-
-  it('keeps the Turkish text verbatim (checksum of the brief text, see ADR-0015)', () => {
-    const text = knowledgeQuestions
-      .map((q) => `${q.question.tr} ${q.shortAnswer.tr}${q.details ? ` ${q.details.tr}` : ''}`)
-      .join('\n');
-    // Changing a single character of §7.3 breaks this on purpose: the brief text is not edited.
-    // Only exception so far: the ZARF brand rules (brand doc §3, ADR-0021) replaced the unverified
-    // "TÜRKAK-accredited partner" sentences with "accredited measurement bodies" (2026-12-20).
-    expect(createHash('sha256').update(text, 'utf8').digest('hex')).toBe('447f32be9504a74891acf9a7912597e3152c050604ee2ded14828fa5eef562c1');
-  });
-
-  it('starts every answer with a 1–2 sentence short answer and fills every category', () => {
-    for (const q of knowledge.listQuestions()) {
-      for (const locale of ['tr', 'en'] as const) {
-        const n = countSentences(q.shortAnswer[locale]);
-        expect(n, `${q.slug}/${locale}`).toBeGreaterThanOrEqual(1);
-        expect(n, `${q.slug}/${locale}`).toBeLessThanOrEqual(2);
+  it('have a unique title, meta title and meta description per language', () => {
+    for (const locale of LOCALES) {
+      const posts = content.listPosts(locale);
+      for (const pick of [(p: (typeof posts)[number]) => p.title, (p: (typeof posts)[number]) => p.seo.title, (p: (typeof posts)[number]) => p.seo.description]) {
+        const values = posts.map(pick);
+        expect(values.every(Boolean)).toBe(true);
+        expect(new Set(values).size).toBe(posts.length);
       }
     }
-    for (const id of KNOWLEDGE_CATEGORIES) expect(knowledge.listQuestions().some((q) => q.category === id), id).toBe(true);
   });
 
-  it('resolves every related slug and links 2–3 other questions', () => {
-    for (const q of knowledge.listQuestions()) {
-      expect(q.related.length).toBeGreaterThanOrEqual(2);
-      for (const slug of q.related) expect(knowledge.getQuestion(slug), `${q.slug} → ${slug}`).toBeDefined();
+  it('start with an H2, give every H2 the same anchor in both languages and never use an H1', () => {
+    for (const slug of ARTICLE_SLUGS) {
+      const anchors = LOCALES.map((locale) => {
+        const { body } = content.getPost(locale, slug)!;
+        const headings = parseBlocks(body).filter((b) => b.type === 'h2' || b.type === 'h3');
+        expect(body, slug).not.toMatch(/^# /m);
+        expect(headings[0]?.type, slug).toBe('h2');
+        expect(headings.filter((h) => h.type === 'h2' && !('id' in h)), `${locale}/${slug}`).toEqual([]);
+        expect(headings.filter((h) => h.type === 'h2').length, slug).toBeGreaterThanOrEqual(3);
+        return articleAnchors(body);
+      });
+      expect(anchors[0], slug).toEqual(anchors[1]);
     }
   });
 
+  it('link to the main service page, and every internal link resolves', () => {
+    const pages = new Set([...content.listDoors().map((d) => `/${d.slug}/`), ...ARTICLE_SLUGS.map(articlePath), '/sss/', '/on-analiz/', '/bilgi-merkezi/']);
+    for (const locale of LOCALES) {
+      for (const post of content.listPosts(locale)) {
+        const links = [...post.body.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]!);
+        for (const href of links) {
+          const [path, hash] = href.split('#');
+          expect(pages.has(path!), `${locale}/${post.slug} → ${href}`).toBe(true);
+          const target = content.getPost(locale, path!.split('/')[2] ?? '');
+          if (hash) expect(articleAnchors(target?.body ?? ''), href).toContain(hash);
+        }
+        expect(links, `${locale}/${post.slug}`).toContain(`/${content.getDoor(post.doors[0]!).slug}/`);
+      }
+    }
+  });
+});
+
+describe('topics (old question anchors, ADR-0015 → ADR-0026)', () => {
+  it('keeps all 35 public anchors and sends each to an article section or an FAQ entry', () => {
+    const topics = knowledge.listTopics();
+    expect(topics).toHaveLength(35);
+    for (const topic of topics) {
+      const href = knowledgeHref(topic.slug);
+      if (topic.faq) expect(href).toBe(`/sss/#${topic.faq}`);
+      else expect(href).toBe(`/bilgi-merkezi/${topic.article}/#${topic.slug}`);
+    }
+  });
+
+  it('resolves FAQ slugs and falls back to the index for anything unknown', () => {
+    expect(knowledgeHref('tek-duvar-yeterli-mi')).toBe('/sss/#tek-duvar-yeterli-mi');
+    expect(isOnFaqPage('fiyat-nasil-belirlenir')).toBe(true);
+    expect(isOnFaqPage('kenar-bandi')).toBe(false);
+    for (const slug of ['x', 'toString', '__proto__', '//evil.example', 'javascript:alert(1)']) expect(knowledgeHref(slug)).toBe('/bilgi-merkezi/');
+  });
+});
+
+describe('FAQ (ZARF brief §6.8)', () => {
+  it('has the 12 questions in three filled groups, with unique anchors', () => {
+    expect(knowledge.listFaqs()).toHaveLength(12);
+    expect(knowledge.listFaqGroups().map((g) => g.items.length)).toEqual([5, 3, 4]);
+    expect(knowledge.listFaqGroups().flatMap((g) => g.items)).toEqual(knowledge.listFaqs());
+  });
+
+  it('gives conditional answers: no figures, no promise', () => {
+    for (const faq of siteFaqs) {
+      expect(faq.answer.tr, faq.slug).not.toMatch(/\d|garanti ed|kesinlikle/i);
+      expect(faq.answer.en, faq.slug).not.toMatch(/\d|guarantee|definitely/i);
+    }
+  });
+});
+
+describe('glossary', () => {
   it('defines every §7.2 "?" term in one sentence of ≤ 25 words, pointing at a real answer', () => {
     const ids = knowledge.listTerms().map((t) => t.id);
     for (const id of ['desibel', 'kutle-yay-kutle', 'yuzer-doseme', 'yuzer-sap', 'ses-koprusu', 'darbe-sesi', 'havadan-gelen-ses', 'yapisal-titresim', 'takoz', 'dogal-frekans', 'yanki-suresi', 'ses-emilimi', 'rw', 'dntw', 'lntw', 'akredite-olcum']) {
@@ -87,55 +148,30 @@ describe('Bilgi Merkezi content (brief v3 §7.3)', () => {
         expect(countWords(term.definition[locale]), `${term.id}/${locale}`).toBeLessThanOrEqual(GLOSSARY_MAX_WORDS);
         expect(countSentences(term.definition[locale])).toBe(1);
       }
-      expect(knowledge.getQuestion(term.questionSlug)).toBeDefined();
+      expect(knowledgeHref(term.questionSlug), term.id).toMatch(/\/#[a-z0-9-]+$/);
     }
   });
 
   it('makes no zero-noise promise and no "engineer" claim (brief §1)', () => {
-    const all = JSON.stringify([knowledgeQuestions, glossaryTerms]);
+    const all = JSON.stringify([content.listPosts('tr'), content.listPosts('en'), siteFaqs, glossaryTerms]);
     expect(all).not.toMatch(/mühendis|engineer|garantili|%100/i);
   });
 
-  it('reports the newest update date and has translated UI strings in both locales', () => {
-    expect(knowledge.lastUpdated()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  it('has translated UI strings in both locales', () => {
+    expect(Object.keys(enMessages.faqPage).sort()).toEqual(Object.keys(messages.faqPage).sort());
     expect(Object.keys(enMessages.knowledge).sort()).toEqual(Object.keys(messages.knowledge).sort());
   });
 });
 
 describe('StaticKnowledgeRepository validation', () => {
-  it('fails the build on a dangling related slug or an over-long definition', () => {
-    const [first, ...rest] = defaultKnowledgeSources.questions as Record<string, unknown>[];
-    expect(
-      () => new StaticKnowledgeRepository({ ...defaultKnowledgeSources, questions: [{ ...first, related: ['nope', 'desibel-nedir'] }, ...rest] }),
-    ).toThrow(ContentValidationError);
+  it('fails the build on a missing section, a dangling target or an over-long definition', () => {
+    const build = (sources: Partial<typeof defaultKnowledgeSources>) => () => new StaticKnowledgeRepository({ ...defaultKnowledgeSources, ...sources });
+    expect(build({ articles: defaultKnowledgeSources.articles.map((a) => ({ ...a, body: a.body.replace(' {#kenar-bandi}', '') })) })).toThrow(/no section "#kenar-bandi"/);
+    expect(build({ faqs: defaultKnowledgeSources.faqs.slice(1) })).toThrow(/unknown faq/);
     const [term, ...terms] = defaultKnowledgeSources.terms as Record<string, unknown>[];
+    expect(build({ terms: [{ ...term, questionSlug: 'nope' }, ...terms] })).toThrow(ContentValidationError);
     const long = { tr: `${'çok '.repeat(30)}uzun.`, en: 'Short.' };
-    expect(() => new StaticKnowledgeRepository({ ...defaultKnowledgeSources, terms: [{ ...term, definition: long }, ...terms] })).toThrow(
-      ContentValidationError,
-    );
-  });
-});
-
-describe('search', () => {
-  const index = buildSearchIndex(
-    knowledge.listQuestions().map((q) => ({ slug: q.slug, question: q.question.tr, answer: `${q.shortAnswer.tr} ${q.details?.tr ?? ''}` })),
-  );
-
-  it('folds Turkish letters and case', () => {
-    expect(normalizeForSearch('YÜZER ŞAP Işık İç')).toBe('yuzer sap isik ic');
-  });
-
-  it('returns null for an empty query and ranks question matches first', () => {
-    expect(searchKnowledge(index, '   ')).toBeNull();
-    const hits = searchKnowledge(index, 'kenar bandi')!;
-    expect(hits[0]).toBe('kenar-bandi');
-    expect(hits).toContain('yuzer-doseme-nedir');
-  });
-
-  it('requires every word (AND) and finds accent-free input', () => {
-    expect(searchKnowledge(index, 'takoz rezonans')).toEqual(expect.arrayContaining(['takoz-nasil-calisir']));
-    expect(searchKnowledge(index, 'kopru')).toContain('ses-koprusu');
-    expect(searchKnowledge(index, 'zzzz takoz')).toEqual([]);
+    expect(build({ terms: [{ ...term, definition: long }, ...terms] })).toThrow(ContentValidationError);
   });
 });
 
@@ -174,7 +210,6 @@ describe('terms', () => {
       definition: localize(knowledge.getTerm('takoz')!.definition, 'tr'),
       href: knowledgeHref('takoz-nasil-calisir'),
     });
-    expect(knowledgeHref('x')).toBe('/bilgi-merkezi/#x');
     expect(() => resolveTerm('nope', 'tr')).toThrow(/Unknown glossary term/);
   });
 });
@@ -191,7 +226,7 @@ describe('<TermPopover>', () => {
     expect(button).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText(term.definition)).toBeVisible();
     const more = screen.getByRole('link', { name: 'Devamı →' });
-    expect(more).toHaveAttribute('href', '/bilgi-merkezi/#kutle-yay-kutle');
+    expect(more).toHaveAttribute('href', '/bilgi-merkezi/kutle-yay-kutle-sistemi/#kutle-yay-kutle');
     await user.tab();
     expect(more).toHaveFocus();
     await user.keyboard('{Escape}');
@@ -239,60 +274,32 @@ describe('<Markdown glossary>', () => {
   });
 });
 
-describe('<KnowledgeCenter>', () => {
-  const items: KnowledgeItemView[] = knowledge.listQuestions().map((q) => ({
-    slug: q.slug,
-    category: q.category,
-    question: q.question.tr,
-    shortAnswer: q.shortAnswer.tr,
-    ...(q.details ? { details: q.details.tr } : {}),
-    updatedAt: q.updatedAt,
-    updatedLabel: q.updatedAt,
-    related: q.related.map((slug) => ({ slug, question: knowledge.getQuestion(slug)!.question.tr })),
-  }));
-  const categories = knowledge.listCategories().map((c) => ({ id: c.id, label: c.label.tr }));
+describe('<LegacyAnchors>', () => {
+  const targets = { 'ses-koprusu': knowledgeHref('ses-koprusu') };
 
-  it('groups by category with question headings and toggles an item', async () => {
-    const user = userEvent.setup();
-    wrap(<KnowledgeCenter items={items} categories={categories} />);
-    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(categories.map((c) => c.label));
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(35);
-    const q = screen.getByRole('button', { name: 'Yüzer döşeme nedir?' });
-    await user.click(q);
-    expect(q).toHaveAttribute('aria-expanded', 'true');
-    const region = screen.getByRole('region', { name: 'Yüzer döşeme nedir?' });
-    expect(within(region).getByText('Kısa cevap')).toBeInTheDocument();
-    expect(within(region).getByRole('link', { name: 'Sorunuz bu mu? Ücretsiz ön analiz' })).toHaveAttribute('href', '/on-analiz');
-    await user.click(q);
-    expect(q).toHaveAttribute('aria-expanded', 'false');
-  });
-
-  it('filters by category and by search, with a live result count', async () => {
-    const user = userEvent.setup();
-    wrap(<KnowledgeCenter items={items} categories={categories} />);
-    await user.click(screen.getByRole('button', { name: 'Titreşim' }));
-    expect(screen.getByRole('button', { name: 'Titreşim' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4);
-    await user.click(screen.getByRole('button', { name: 'Tümü' }));
-    await user.type(screen.getByLabelText('Sorularda ara'), 'kenar bandı');
-    expect(screen.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent('Kenar bandı neden önemlidir?');
-    await user.clear(screen.getByLabelText('Sorularda ara'));
-    await user.type(screen.getByLabelText('Sorularda ara'), 'qqqq');
-    expect(screen.getByText('Soru bulunamadı')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Aramayı temizle' }));
-    expect(screen.getByText('35 soru')).toBeInTheDocument();
-  });
-
-  it('opens the item named in the URL hash and on hashchange (related links)', () => {
+  it('opens the new section for an old #anchor, on load and on hashchange', () => {
     window.history.replaceState(null, '', '#ses-koprusu');
-    wrap(<KnowledgeCenter items={items} categories={categories} />);
-    const bridge = screen.getByRole('button', { name: 'Ses köprüsü nedir?' });
-    expect(bridge).toHaveAttribute('aria-expanded', 'true');
-    expect(bridge).toHaveFocus();
-    act(() => {
-      window.history.replaceState(null, '', '#takoz-nasil-calisir');
-      window.dispatchEvent(new HashChangeEvent('hashchange'));
-    });
-    expect(screen.getByRole('button', { name: 'Takoz nasıl çalışır?' })).toHaveAttribute('aria-expanded', 'true');
+    render(<LegacyAnchors targets={targets} />);
+    expect(router.replace).toHaveBeenCalledExactlyOnceWith('/bilgi-merkezi/ses-koprusu-dolayli-ses-iletimi/#ses-koprusu');
+    act(() => void window.dispatchEvent(new HashChangeEvent('hashchange')));
+    expect(router.replace).toHaveBeenCalledTimes(2);
+  });
+
+  it('ignores unknown, inherited and hostile hashes', () => {
+    for (const hash of ['', '#nope', '#toString', '#__proto__', '#//evil.example', '#javascript:alert(1)']) {
+      window.history.replaceState(null, '', hash || window.location.pathname);
+      render(<LegacyAnchors targets={targets} />).unmount();
+    }
+    expect(router.replace).not.toHaveBeenCalled();
+  });
+});
+
+describe('articleHrefResolver', () => {
+  const resolve = articleHrefResolver('en');
+
+  it('adds base path and language to site paths only', () => {
+    expect(resolve('/yapi-akustigi/')).toBe(asset('/en/yapi-akustigi/'));
+    expect(resolve('/bilgi-merkezi/x/#y')).toBe(asset('/en/bilgi-merkezi/x/#y'));
+    for (const href of ['https://example.com/', '//evil.example/', '/\\evil', '/../x', '/a?b', '#x', 'javascript:alert(1)']) expect(resolve(href)).toBe(href);
   });
 });

@@ -29,14 +29,7 @@
   --door-projects: var(--accent);
   --door-engineering: var(--accent);
   --door-commercial: var(--accent);
-  
-
-/* Section anchors (knowledge centre, ADR-0026): clear of the sticky header. */
-.prose-zarf :is(h2, h3)[id] {
-  scroll-margin-top: 6rem;
-}
-
-/* Signature image: one colour per sound path (graphics contrast >= 3:1 on surface). */
+  /* Signature image: one colour per sound path (graphics contrast >= 3:1 on surface). */
   --path-airborne: #2856c7;
   --path-impact: var(--accent);
   --path-vibration: #0f766e;
@@ -191,6 +184,78 @@
 }
 .prose-zarf strong {
   font-weight: 650;
+}
+.prose-zarf code {
+  font-size: 0.9em;
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.25rem;
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+}
+.prose-zarf hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+/* Tables (legal pages, Z7): a grid from `sm`, label/value cards below it (rule 11: no horizontal scroll). */
+.prose-zarf .prose-table {
+  margin: 0 0 1.4rem;
+}
+.prose-zarf table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.prose-zarf th,
+.prose-zarf td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.prose-zarf th {
+  font-weight: 600;
+  background: var(--surface-2);
+}
+@media (max-width: 639px) {
+  .prose-zarf table,
+  .prose-zarf tbody,
+  .prose-zarf tr,
+  .prose-zarf td {
+    display: block;
+  }
+  .prose-zarf thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .prose-zarf tr {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding: 0.25rem 0;
+  }
+  .prose-zarf td {
+    border-bottom: 0;
+    padding: 0.35rem 0.85rem;
+  }
+  .prose-zarf td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}
+/* Section anchors (knowledge centre, ADR-0026): clear of the sticky header. */
+.prose-zarf :is(h2, h3)[id] {
+  scroll-margin-top: 6rem;
 }
 
 /* Signature image (brief v3 §4.3a): dashes travel along each sound path. */

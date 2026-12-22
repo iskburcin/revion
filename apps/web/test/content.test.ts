@@ -142,14 +142,32 @@ describe('StaticContentRepository', () => {
     const tr = content.listPosts('tr').map((p) => p.slug).sort();
     const en = content.listPosts('en').map((p) => p.slug).sort();
     expect(tr).toEqual(en);
-    expect(tr.length).toBeGreaterThanOrEqual(5);
+    expect(tr).toHaveLength(10);
+  });
+
+  it('redirects every retired blog slug to a current article (ADR-0026)', () => {
+    const legacy = content.listLegacyPostSlugs();
+    expect(legacy).toHaveLength(5);
+    for (const slug of legacy) {
+      expect(content.getPost('tr', slug)).toBeUndefined();
+      expect(content.getPost('tr', content.getPostRedirect(slug)!), slug).toBeDefined();
+    }
+    for (const slug of ['toString', '__proto__', 'nope']) expect(content.getPostRedirect(slug)).toBeUndefined();
+  });
+
+  it('fails the build when a retired blog slug is unsafe, reused or points nowhere, or a translation is missing', () => {
+    const build = (sources: object) => () => new StaticContentRepository({ ...defaultSources, ...sources });
+    expect(build({ legacyPostSlugs: { eski: 'nope' } })).toThrow(/unknown article/);
+    expect(build({ legacyPostSlugs: { 'db-dba-dbc-farklari': 'db-dba-dbc-farklari' } })).toThrow(/used by a current article/);
+    expect(build({ legacyPostSlugs: { '../x': 'db-dba-dbc-farklari' } })).toThrow(/kebab-case/);
+    expect(build({ posts: { ...defaultSources.posts, en: defaultSources.posts.en.slice(1) } })).toThrow(/differ between languages/);
   });
 
   it('filters posts by door and finds related posts', () => {
     const commercial = content.listPosts('tr', { door: 'commercial' });
     expect(commercial.length).toBeGreaterThan(0);
     expect(commercial.every((p) => p.doors.includes('commercial'))).toBe(true);
-    const post = content.getPost('tr', 'darbe-sesi-ve-hava-dogusu-ses-farki')!;
+    const post = content.getPost('tr', 'ust-kattan-gelen-darbe-sesi')!;
     const related = content.relatedPosts(post);
     expect(related).not.toContainEqual(post);
     expect(related.every((p) => p.doors.some((d) => post.doors.includes(d)))).toBe(true);
@@ -160,7 +178,7 @@ describe('StaticContentRepository', () => {
     for (const door of content.listDoors()) {
       for (const step of content.getForm(door.formId).steps) {
         for (const field of step.fields) {
-          if (field.guide?.blogSlug) expect(slugs, field.id).toContain(field.guide.blogSlug);
+          if (field.guide?.blogSlug) expect(slugs, field.id).toContain(content.getPostRedirect(field.guide.blogSlug) ?? field.guide.blogSlug);
         }
       }
     }

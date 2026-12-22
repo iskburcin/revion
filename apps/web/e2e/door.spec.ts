@@ -38,7 +38,7 @@ test.describe('door page template', () => {
     const layer = page.locator('#katmanlar details').first();
     await layer.locator('summary').click();
     await expect(layer).toHaveAttribute('open', '');
-    await expect(page.locator('[data-term="yuzer-doseme-nedir"]').first()).toHaveAttribute('href', /\/tr\/bilgi-merkezi\/?#yuzer-doseme-nedir$/);
+    await expect(page.locator('[data-term="yuzer-doseme-nedir"]').first()).toHaveAttribute('href', /\/tr\/bilgi-merkezi\/yuzer-doseme-nasil-calisir\/?#yuzer-doseme-nedir$/);
     await expect(page.getByRole('heading', { name: 'Ne vaat ederiz, ne etmeyiz' })).toBeVisible();
     // Packages stay hidden until client question S23 is answered.
     await expect(page.locator('#packages')).toHaveCount(0);

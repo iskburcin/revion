@@ -103,7 +103,7 @@ test.describe('pre-assessment form', () => {
     const text = lines.join('\n');
     for (const pii of ['Test Kişi', '0532', 'test@example.com', 'Atatürk']) expect(text).not.toContain(pii);
     await expect(page.getByTestId('whatsapp-handoff')).toHaveAttribute('target', '_blank');
-    await expect(result.getByRole('link', { name: /ses ölçümü/i })).toHaveAttribute('href', /bilgi-merkezi\/#ses-olcumu-nasil-yapilir/);
+    await expect(result.getByRole('link', { name: /ses ölçümü/i })).toHaveAttribute('href', /bilgi-merkezi\/akredite-akustik-olcum-sureci\/#ses-olcumu-nasil-yapilir$/);
     // No answer ever lands in the page URL.
     expect(page.url()).not.toMatch(/Test|0532|example|Karacabey/);
   });
