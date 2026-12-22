@@ -85,3 +85,10 @@
 - WhatsApp (Meta) is outside Turkish infrastructure. The site never sends data there itself: the visitor sends a message they can see, and it carries no contact data beyond their own WhatsApp account. The KVKK text (Z7, lawyer review) should mention WhatsApp as a channel the visitor may choose.
 - The builder still offers every symptom in the CMS preview until M6 adds condition settings.
 - Z3's mobile action bar can set `--mobile-action-bar-h` (for example `0px` if it hides on form pages). Without it, the fallback keeps the actions clear of the bar.
+
+## Verification (2026-12-22)
+- Reviews:
+  - security: 3 MED and 5 LOW findings. The MED ones and the text-sanitising LOW are fixed: acknowledgement-style consent, WhatsApp/Meta notice with a call alternative, pruning before validation, and control/bidi stripping.
+  - backend/dba: 2 HIGH and 1 MED. Fixed: pruning before validation, the seed warning and overlay re-validation. Open: seed archiving before production.
+  - tester: a unit test for the WhatsApp text was added; the class-name assertion was dropped in favour of e2e.
+- Checks passed: lint, typecheck, `pnpm test` (420 tests), `build:web` with basePath `/zarf-akustik`, and Playwright (130 passed on desktop and mobile, covering the tr/en happy paths, the WhatsApp text, prefill and 320–1440 px).
