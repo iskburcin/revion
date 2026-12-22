@@ -128,22 +128,22 @@ test.describe('mobile action bar (brief §8, ADR-0022)', () => {
 test.describe('lead form', () => {
   test('advances through the optional steps and keeps the draft after a reload', async ({ page }) => {
     await page.goto('tr/yapi-akustigi/kesif/');
-    await expect(page.getByRole('heading', { name: 'Sorun nerede, nasıl bir ses?' })).toBeVisible();
-    await page.getByText('Betonarme', { exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Projeniz ve sorunun kaynağı' })).toBeVisible();
+    await page.getByText('Konut (daire, müstakil ev, villa)', { exact: true }).click();
     await page.getByRole('button', { name: 'Devam' }).click();
-    await expect(page.getByRole('heading', { name: 'Sorunu biraz anlatın' })).toBeVisible();
-    await page.getByText('Gece', { exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Ne yaşıyorsunuz?' })).toBeVisible();
+    await page.getByText('Boru ve tesisat kaynaklı ses', { exact: true }).click();
     await expect(page.getByText('Taslak bu cihazda kaydedildi')).toBeVisible();
 
     await page.reload();
     await expect(page.getByText('Kaldığınız yerden devam ediyorsunuz.')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Sorunu biraz anlatın' })).toBeVisible();
-    await expect(page.getByRole('radio', { name: 'Gece' })).toBeChecked();
+    await expect(page.getByRole('heading', { name: 'Ne yaşıyorsunuz?' })).toBeVisible();
+    await expect(page.getByRole('checkbox', { name: 'Boru ve tesisat kaynaklı ses' })).toBeChecked();
   });
 
   test('accepts a real image and rejects a disguised file', async ({ page }) => {
     await page.goto('tr/yapi-akustigi/kesif/');
-    // Jump to the details step (files) through a stored draft.
+    // Jump to the contact step (files) through a stored draft.
     await page.evaluate(async () => {
       const req = indexedDB.open('zarf', 1);
       await new Promise((resolve) => {
@@ -156,13 +156,13 @@ test.describe('lead form', () => {
         req.onsuccess = resolve;
       });
       const tx = req.result.transaction('drafts', 'readwrite');
-      tx.objectStore('drafts').put({ formId: 'building-v1', door: 'building', stepIndex: 1, answers: {}, schemaVersion: 2, updatedAt: '', expiresAt: '2999-01-01T00:00:00.000Z' });
+      tx.objectStore('drafts').put({ formId: 'building-v1', door: 'building', stepIndex: 2, answers: {}, schemaVersion: 3, updatedAt: '', expiresAt: '2999-01-01T00:00:00.000Z' });
       await new Promise((resolve) => (tx.oncomplete = resolve));
       req.result.close();
     });
     await page.reload();
-    await expect(page.getByRole('heading', { name: 'Sorunu biraz anlatın' })).toBeVisible();
-    await expect(page.getByText('Ses kaydı ölçüm yerine geçmez', { exact: false })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Size nasıl dönelim?' })).toBeVisible();
+    await expect(page.getByText('Kayıtlar ölçüm yerine geçmez', { exact: false })).toBeVisible();
 
     const png = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8cfc0f01f0005000201a5f6a1d40000000049454e44ae426082', 'hex');
     await page.locator('input[type=file]').setInputFiles([

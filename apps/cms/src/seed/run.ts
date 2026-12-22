@@ -96,9 +96,16 @@ async function seedForms(payload: Payload) {
       depth: 0,
       overrideAccess: true,
     });
-    const existing = docs[0] as { id: string | number; lockedAt?: string | null } | undefined;
+    const existing = docs[0] as { id: string | number; lockedAt?: string | null; version?: number | null } | undefined;
     if (existing?.lockedAt) {
-      log.info('form locked, seed skipped', { formKey: definition.id });
+      // ADR-0023: the website posts the content version; an older locked form answers 409.
+      if ((existing.version ?? 0) < definition.version)
+        log.warn('locked form is older than the website form: leads will get 409 form_outdated until it is unlocked and re-seeded', {
+          formKey: definition.id,
+          stored: existing.version,
+          content: definition.version,
+        });
+      else log.info('form locked, seed skipped', { formKey: definition.id });
       ids[definition.id] = existing.id;
       continue;
     }

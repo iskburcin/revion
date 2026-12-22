@@ -12,6 +12,8 @@ export {
   mechanicalForm,
   preAnalysisForm,
   preAnalysisForms,
+  preAssessmentNotes,
+  scenarioAnswers,
 } from './forms/pre-analysis';
 export { contentFlags } from './flags';
 export { legalPages } from './legal-pages';

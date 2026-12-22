@@ -1,13 +1,14 @@
 'use client';
 
-import { isFieldVisible, localize, type FieldDefinition, type FormDefinition, type Locale } from '@zarf/schemas';
+import { isFieldVisible, localize, visibleOptions, type FieldDefinition, type FormDefinition, type Locale } from '@zarf/schemas';
 import { ArrowLeft, ArrowRight, Check, CircleCheck, Cloud, CloudOff, History, Loader2, ShieldCheck } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { submitErrorKey } from '@/lib/leads/errors';
-import { useLeadForm, type LeadFormState, type SaveStatus } from '@/hooks/use-lead-form';
+import { useLeadForm, type LeadFormState, type SaveStatus, type SubmittedSnapshot } from '@/hooks/use-lead-form';
+import type { SubmitLeadResult } from '@/lib/leads/lead-service';
 import type { ClientServices } from '@/lib/services';
 import type { PersistencePolicy } from '@/lib/offline/persistence-policy';
 import { cn } from '@/lib/utils';
@@ -74,7 +75,8 @@ function RenderField({ field, formId, state }: { field: FieldDefinition; formId:
   };
   switch (field.type) {
     case 'choice':
-      return <ChoiceField field={field} {...common} />;
+      // Dependent options (ADR-0023): only those that fit the earlier answers.
+      return <ChoiceField field={{ ...field, options: visibleOptions(field, state.answers) }} {...common} />;
     case 'text':
     case 'textarea':
       return <TextField field={field} {...common} />;
@@ -158,10 +160,18 @@ export interface LeadStepperProps {
   successExtra?: ReactNode;
   /** Shown above the step progress (e.g. the chosen door on /on-analiz). */
   header?: ReactNode;
+  /** Replaces the default confirmation screen (pre-assessment result, ADR-0023). */
+  renderResult?: (context: ResultContext) => ReactNode;
+}
+
+export interface ResultContext {
+  readonly result: SubmitLeadResult;
+  readonly submitted: SubmittedSnapshot;
+  readonly onNew: () => void;
 }
 
 /** Data-driven, accessible multi-step lead form. */
-export function LeadStepper({ form, services, policy, initialAnswers, successExtra, header }: LeadStepperProps) {
+export function LeadStepper({ form, services, policy, initialAnswers, successExtra, header, renderResult }: LeadStepperProps) {
   const t = useTranslations('form');
   const locale = useLocale() as Locale;
   const state = useLeadForm({ form, locale, services, policy, initialAnswers });
@@ -188,6 +198,7 @@ export function LeadStepper({ form, services, policy, initialAnswers, successExt
   }
 
   if (state.result) {
+    if (renderResult) return <>{renderResult({ result: state.result, submitted: state.submitted, onNew: () => void state.reset() })}</>;
     return (
       <SuccessPanel reference={state.result.reference} status={state.result.status} onNew={() => void state.reset()} extra={successExtra} />
     );
@@ -258,9 +269,17 @@ export function LeadStepper({ form, services, policy, initialAnswers, successExt
           </p>
         )}
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+        {/*
+          Step actions: sticky at the bottom of the viewport on phones so "Devam" is always in
+          reach, above the site's mobile action bar (--mobile-action-bar-h, 0 from lg up).
+          Buttons stack below 400 px, primary on top.
+        */}
+        <div
+          data-testid="step-actions"
+          className="sticky bottom-[var(--mobile-action-bar-h,calc(4.5rem+env(safe-area-inset-bottom)))] z-10 -mx-6 mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface px-6 py-4 sm:-mx-8 sm:px-8 lg:bottom-0"
+        >
           <SaveIndicator status={state.saveStatus} />
-          <div className="flex w-full flex-col-reverse gap-3 min-[400px]:w-auto min-[400px]:flex-row">
+          <div className="flex w-full flex-col-reverse gap-3 min-[400px]:w-auto min-[400px]:flex-row [&>*]:min-h-11">
             {state.stepIndex > 0 && (
               <Button variant="secondary" onClick={state.back}>
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />

@@ -1,7 +1,7 @@
 'use client';
 
 import { createCorrelationId } from '@zarf/logger';
-import { buildStepSchema, type FormDefinition, type Locale } from '@zarf/schemas';
+import { buildStepSchema, pruneHiddenOptions, type FormDefinition, type Locale } from '@zarf/schemas';
 import {
   getUploadPolicy,
   InMemoryStorageProvider,
@@ -24,6 +24,13 @@ export type SaveStatus = 'idle' | 'saving' | 'saved' | 'disabled' | 'error';
 export type FieldErrors = Record<string, string>;
 
 const SAVE_DEBOUNCE_MS = 400;
+
+/** What was sent, kept in memory for the result screen (never persisted). */
+export interface SubmittedSnapshot {
+  readonly answers: Readonly<Record<string, unknown>>;
+  readonly fileCount: number;
+}
+const EMPTY_SNAPSHOT: SubmittedSnapshot = { answers: {}, fileCount: 0 };
 
 export interface UseLeadFormOptions {
   readonly form: FormDefinition;
@@ -73,12 +80,15 @@ export function useLeadForm({
   const [saveStatus, setSaveStatus] = useState<SaveStatus>(policy.draftsEnabled ? 'idle' : 'disabled');
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmitLeadResult | null>(null);
+  // Answers as submitted, for the result screen summary (memory only, never persisted).
+  const [submitted, setSubmitted] = useState<SubmittedSnapshot>(EMPTY_SNAPSHOT);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // One idempotency key per submission attempt series; renewed after success/reset.
   const clientFormId = useRef<string>(createCorrelationId());
   // Keyed on content, not identity: callers may pass a fresh object on every render.
   const prefillKey = JSON.stringify(initialAnswers ?? {});
+  const allFields = useMemo(() => form.steps.flatMap((s) => s.fields), [form]);
 
   // Restore draft + files once.
   useEffect(() => {
@@ -102,7 +112,7 @@ export function useLeadForm({
         }
         const prefill = JSON.parse(prefillKey) as Record<string, unknown>;
         if (!cancelled && Object.keys(prefill).length > 0) {
-          setAnswers((prev) => ({ ...prev, ...prefill }));
+          setAnswers((prev) => pruneHiddenOptions(allFields, { ...prev, ...prefill }));
           // Field ids only: the values are validated content keys, but keep logs minimal.
           log.info('answers pre-filled', { fields: Object.keys(prefill) });
         }
@@ -115,7 +125,7 @@ export function useLeadForm({
     return () => {
       cancelled = true;
     };
-  }, [form, policy.draftsEnabled, policy.ttlDays, services, fileStore, log, prefillKey]);
+  }, [form, allFields, policy.draftsEnabled, policy.ttlDays, services, fileStore, log, prefillKey]);
 
   const persist = useCallback(
     (nextAnswers: Record<string, unknown>, nextStep: number) => {
@@ -140,7 +150,8 @@ export function useLeadForm({
   const setAnswer = useCallback(
     (fieldId: string, value: unknown) => {
       setAnswers((prev) => {
-        const next = { ...prev, [fieldId]: value };
+        // A changed answer can withdraw options of later questions (ADR-0023): drop those values.
+        const next = pruneHiddenOptions(allFields, { ...prev, [fieldId]: value });
         persist(next, stepIndex);
         return next;
       });
@@ -150,7 +161,7 @@ export function useLeadForm({
         return rest;
       });
     },
-    [persist, stepIndex],
+    [allFields, persist, stepIndex],
   );
 
   const step = form.steps[stepIndex]!;
@@ -262,6 +273,7 @@ export function useLeadForm({
         clearTimeout(saveTimer.current);
         // Phase 1 never transmits files: drop the local copies once queued.
         await fileStore.deleteByOwner(form.id);
+        setSubmitted({ answers, fileCount: files.length });
         setResult(outcome);
       } catch (err) {
         const code = (err as { code?: string }).code ?? 'unknown';
@@ -285,6 +297,7 @@ export function useLeadForm({
     setStepIndex(0);
     setRestored(false);
     setResult(null);
+    setSubmitted(EMPTY_SNAPSHOT);
     setSaveStatus(policy.draftsEnabled ? 'idle' : 'disabled');
     log.info('form reset');
   }, [fileStore, form.id, log, policy.draftsEnabled, services]);
@@ -303,6 +316,7 @@ export function useLeadForm({
     saveStatus,
     submitting,
     result,
+    submitted,
     submitError,
     setAnswer,
     next,

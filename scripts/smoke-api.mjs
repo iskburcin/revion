@@ -40,30 +40,32 @@ check('complete queues the virus scan', complete.status === 200 && complete.body
 
 const submission = {
   formId: 'building-v1',
-  formVersion: 2,
+  formVersion: 3,
   door: 'building',
   locale: 'tr',
   submittedAt: new Date().toISOString(),
   website: '',
-  // Shared pre-analysis form v2 (ADR-0018): field ids from @zarf/content forms/pre-analysis.ts.
+  // Shared pre-assessment form v3 (ADR-0023): field ids from @zarf/content forms/pre-analysis.ts.
   answers: {
-    scenario: 'footsteps',
+    spaceType: 'residential',
     noiseType: 'impact',
-    buildingType: 'concrete',
-    description: 'Smoke test — gece ayak sesi',
-    whenHeard: 'night',
-    attachments: [{ id: presign.body.uploadId, name: 'oda.png', size: png.length, type: 'image/png', kind: 'png' }],
+    symptom: ['impact-above', 'neighbour-speech'],
     fullName: 'Smoke Test',
     phone: '0532 000 00 00',
-    channel: 'email',
     email: 'smoke@example.com',
     city: 'Bursa / Karacabey',
-    urgency: 'this-month',
+    area: 120,
+    description: 'Smoke test — gece ayak sesi',
+    attachments: [{ id: presign.body.uploadId, name: 'oda.png', size: png.length, type: 'image/png', kind: 'png' }],
     kvkkConsent: true,
   },
 };
 const lead = await post('/lead-intake', { submission, clientFormId });
 check('lead accepted with a reference', lead.status === 201 && /^RV-\d{6}-[A-Z2-9]{4}$/.test(lead.body.reference ?? ''), JSON.stringify(lead.body));
+
+// `neighbour-speech` is not offered for an impact source (option condition, ADR-0023):
+// the server drops it, as the browser does. Not observable from the public response;
+// covered by apps/cms/test/services.test.ts.
 
 const again = await post('/lead-intake', { submission, clientFormId });
 check('resubmit is idempotent', again.status === 200 && again.body.reference === lead.body.reference);

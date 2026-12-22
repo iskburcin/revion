@@ -34,10 +34,12 @@ import {
   postsEn,
   postsTr,
   preAnalysisForms,
+  preAssessmentNotes,
+  scenarioAnswers,
   siteConfig as rawSite,
 } from '@zarf/content';
 import { createAppLogger } from '../logger';
-import type { BuildingTypeVocabulary, ContentRepository } from './repository';
+import type { BuildingTypeVocabulary, ContentRepository, PreAssessmentContent } from './repository';
 
 const log = createAppLogger('content/static');
 
@@ -223,6 +225,10 @@ export class StaticContentRepository implements ContentRepository {
 
   getBuildingTypeVocabulary(): BuildingTypeVocabulary {
     return { labels: buildingTypeLabels, unknownHint: buildingTypeUnknownHint };
+  }
+
+  getPreAssessmentContent(): PreAssessmentContent {
+    return { scenarioAnswers, notes: preAssessmentNotes };
   }
 
   getPost(locale: Locale, slug: string) {

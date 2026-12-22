@@ -13,23 +13,21 @@ const memory = createMemoryTransport();
 const logger = createLogger({ module: 'test', level: 'debug', transports: [memory] });
 
 const validAnswers = {
-  scenario: 'footsteps',
+  spaceType: 'residential',
   noiseType: 'impact',
-  buildingType: 'light-steel',
-  direction: ['above'],
-  description: 'Gece 2’de başlıyor',
-  attachments: [{ id: 'up-1', name: 'oda.png', size: 100, type: 'image/png', kind: 'png' }],
+  symptom: ['impact-above'],
   fullName: 'Ayşe Yılmaz',
   phone: '0532 123 45 67',
-  channel: 'email',
   email: 'ayse@example.com',
   city: 'İstanbul',
-  urgency: 'this-month',
+  area: 85,
+  description: 'Gece 2’de başlıyor',
+  attachments: [{ id: 'up-1', name: 'oda.png', size: 100, type: 'image/png', kind: 'png' }],
   kvkkConsent: true,
 };
 const request = (answers: Record<string, unknown> = validAnswers, extra: Record<string, unknown> = {}) => ({
   clientFormId: '7f0c3f43-9a70-4e5a-9d4c-0b3a3f1e9a11',
-  submission: { formId: 'building-v1', formVersion: 2, door: 'building', locale: 'tr', answers, submittedAt: '2026-11-28T10:00:00Z', website: '', ...extra },
+  submission: { formId: 'building-v1', formVersion: 3, door: 'building', locale: 'tr', answers, submittedAt: '2026-11-28T10:00:00Z', website: '', ...extra },
 });
 
 function fakeLeadStore(overrides: Partial<LeadStore> = {}) {
@@ -60,12 +58,21 @@ describe('LoggingLeadNotifier (S24: no notification channel yet)', () => {
 });
 
 describe('LeadIntakeService', () => {
-  it('drops the e-mail when the preferred channel is not e-mail (S26)', async () => {
+  it('drops a symptom that is not offered for the chosen source (ADR-0023)', async () => {
     const { store, created } = fakeLeadStore();
     const service = new LeadIntakeService({ store, notifier: { leadReceived: vi.fn(async () => {}) }, logger, reference: () => 'RV-261128-ABCE' });
-    await service.submit(request({ ...validAnswers, channel: 'phone' }));
-    expect(created[0]).toMatchObject({ phone: '0532 123 45 67' });
+    await service.submit(request({ ...validAnswers, symptom: ['neighbour-speech', 'impact-above', 'unsure'] }));
+    expect(created[0]!.answers).toMatchObject({ symptom: ['impact-above', 'unsure'] });
+  });
+
+  it('keeps the e-mail optional and ignores answers of the old v2 form', async () => {
+    const { store, created } = fakeLeadStore();
+    const { email: _email, ...withoutEmail } = validAnswers;
+    const service = new LeadIntakeService({ store, notifier: { leadReceived: vi.fn(async () => {}) }, logger, reference: () => 'RV-261128-ABCF' });
+    await service.submit(request({ ...withoutEmail, channel: 'phone', urgency: 'this-week', buildingType: 'concrete' }));
     expect(created[0]).not.toHaveProperty('email');
+    expect(created[0]!.answers).not.toHaveProperty('channel');
+    expect(created[0]!.answers).not.toHaveProperty('buildingType');
   });
 
   const make = (store: LeadStore, notify = vi.fn(async () => {})) =>
@@ -78,8 +85,8 @@ describe('LeadIntakeService', () => {
 
     expect(result).toEqual({ reference: 'RV-261128-ABCD', status: 'received', created: true });
     const lead = created[0]!;
-    expect(lead).toMatchObject({ fullName: 'Ayşe Yılmaz', phone: '0532 123 45 67', email: 'ayse@example.com', city: 'İstanbul', door: 'building', formDefinition: 11, schemaVersion: 2, consentKvkkAt: '2026-11-28T10:00:00.000Z' });
-    expect(lead.answers).toEqual({ scenario: 'footsteps', noiseType: 'impact', buildingType: 'light-steel', direction: ['above'], channel: 'email', urgency: 'this-month' });
+    expect(lead).toMatchObject({ fullName: 'Ayşe Yılmaz', phone: '0532 123 45 67', email: 'ayse@example.com', city: 'İstanbul', door: 'building', formDefinition: 11, schemaVersion: 3, consentKvkkAt: '2026-11-28T10:00:00.000Z' });
+    expect(lead.answers).toEqual({ spaceType: 'residential', noiseType: 'impact', symptom: ['impact-above'], area: 85 });
     expect(lead.privateAnswers).toEqual({ description: 'Gece 2’de başlıyor' });
     expect(store.claimUploads).toHaveBeenCalledWith(['up-1'], 99, '7f0c3f43-9a70-4e5a-9d4c-0b3a3f1e9a11');
     // Notification carries no PII.

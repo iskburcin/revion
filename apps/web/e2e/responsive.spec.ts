@@ -96,7 +96,7 @@ test.describe('responsive layout', () => {
     await page.goto('tr/yapi-akustigi/kesif/');
     const box = await page.getByRole('button', { name: 'Devam' }).boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
-    const option = await page.getByText('Betonarme', { exact: true }).locator('xpath=ancestor::label').boundingBox();
+    const option = await page.getByText('Konut (daire, müstakil ev, villa)', { exact: true }).locator('xpath=ancestor::label').boundingBox();
     expect(option?.height ?? 0).toBeGreaterThanOrEqual(44);
   });
 });
