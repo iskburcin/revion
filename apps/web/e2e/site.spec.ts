@@ -28,7 +28,7 @@ test.describe('home & navigation', () => {
     await expect(menu.getByRole('link')).toHaveText(['Nasıl çalışıyoruz', 'Bilgi Merkezi', 'İletişim']);
     await expect(page.getByRole('banner').getByRole('link', { name: 'Ön Değerlendirme Talep Et' })).toHaveAttribute('href', /\/tr\/on-analiz\/$/);
     await menu.getByRole('link', { name: 'Nasıl çalışıyoruz' }).click();
-    await expect(page.locator('#nasil-calisiyoruz')).toBeInViewport();
+    await expect(page).toHaveURL(/\/tr\/nasil-calisiyoruz\/$/);
     await page.getByRole('contentinfo').getByRole('link', { name: 'Hizmet bölgeleri' }).click();
     await expect(page.locator('#hizmet-bolgeleri')).toBeInViewport();
   });
@@ -38,7 +38,8 @@ test.describe('home & navigation', () => {
     await page.goto('tr/');
     await page.getByRole('button', { name: 'Hizmetler' }).click();
     const menu = page.locator('#services-menu');
-    await expect(menu.getByRole('link')).toHaveCount(3);
+    await expect(menu.getByRole('link')).toHaveCount(4);
+    await expect(menu.getByRole('link', { name: /Teknik sistemler/ })).toHaveAttribute('href', /\/tr\/teknik-sistemler\/$/);
     await expect(menu.getByText('Hidrofor ve pompa odaları')).toBeVisible();
     await menu.getByRole('link', { name: /Mekanik ve Endüstriyel/ }).click();
     await expect(page).toHaveURL(/\/tr\/mekanik-endustriyel\/$/);
@@ -55,7 +56,7 @@ test.describe('home & navigation', () => {
     const faq = page.locator('#sss details').first();
     await faq.locator('summary').click();
     await expect(faq).toHaveAttribute('open', '');
-    await expect(page.getByRole('navigation', { name: 'Diğer çözümler' })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Diğer hizmetler' })).toBeVisible();
     const ldTypes = await page.$$eval('script[type="application/ld+json"]', (nodes) => nodes.map((n) => JSON.parse(n.textContent ?? '{}')['@type']));
     expect(ldTypes).toContain('FAQPage');
   });
@@ -179,7 +180,7 @@ test.describe('lead form', () => {
 
 
 test.describe('accessibility', () => {
-  for (const path of ['tr/', 'tr/yapi-akustigi/', 'tr/yapi-akustigi/kesif/', 'en/blog/', 'tr/iletisim/']) {
+  for (const path of ['tr/', 'tr/mekanik-endustriyel/', 'tr/yapi-akustigi/', 'tr/ticari-ozel-mekan/', 'tr/teknik-sistemler/', 'tr/nasil-calisiyoruz/', 'tr/yapi-akustigi/kesif/', 'en/blog/', 'tr/iletisim/']) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
       await page.goto(path);
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();

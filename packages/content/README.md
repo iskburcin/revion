@@ -13,12 +13,14 @@ Phase-1 site content as typed data: lobby doors, packages, stepper form definiti
 
 Edit content here until the client takes over editing in the admin panel.
 
-## Door pages (ADR-0017, ADR-0021)
-- `doors.ts`: the three service doors (mechanical, building, commercial) with their `scope` and all seven blocks. `legacyDoorSlugs` maps the retired door URLs to the new doors (redirect pages). Copy comes from brief v3 §5 and §6 only: no figures, thickness, dB values or experience claims (tests enforce it).
-- Door × building-type `variants` are drafts: `TODO(client S42)`. An empty pair shows the general text.
-- `showPackages` stays `false` until client question S23 is answered.
-- `faqs.ts`: door FAQs are verbatim brief §7.3 answers, linked to the knowledge centre with `knowledgeSlug`.
-- `door-terms.ts`: the knowledge-centre slugs used by the door pages. Rename a slug here only.
+## Service pages (ADR-0021, ADR-0025)
+- `doors.ts`: the three service doors with `scope`, scenarios, solutions, building-type `variants`, promise and steps. `legacyDoorSlugs` maps the retired door URLs to the new doors (redirect pages).
+- `service-pages.ts`: what only one page has: equipment schedule and isolator data (mechanical); sound kinds, surfaces, sound bridges and the example room schedule (building); the two jobs, venues, box-in-box and reverberation (commercial). Scenario and solution ids are checked at build time.
+- `systems.ts`: the eight technical systems of `/teknik-sistemler`. `drawing.parts` is the numbered legend: its order and length must match the callouts of the same drawing in `apps/web/src/components/systems/drawings.tsx` (tested).
+- `process.ts`: the seven steps and the measurement approach. **The only source** for the home diagram, `/nasil-calisiyoruz` and the step titles on the service pages.
+- No figures, dB values or absolute claims (tests enforce it); ZARF is never described as accredited. All technical texts wait for the owner's approval (`TODO(abi)`).
+- `faqs.ts`: door FAQs are verbatim brief §7.3 answers, linked to the knowledge centre with `knowledgeSlug`. `door-terms.ts`: the knowledge-centre slugs the pages use; rename a slug there only.
+- `packages` is seeded to the CMS but not shown on the site until client question S23 is answered.
 
 ## Company, flags, legal pages, cases (ADR-0021)
 - `site.ts`: activity line, tax office (VKN `TODO(abi Z-S1)`), slogan placements (`TODO(abi Z-S10)`).

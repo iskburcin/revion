@@ -1,14 +1,13 @@
 import { doorTermSlugs } from '@zarf/content';
 import { KNOWN_BUILDING_TYPES } from '@zarf/schemas';
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import messages from '../messages/tr.json';
 import en from '../messages/en.json';
-import { DIAGRAM_MARKERS, DoorDiagramFigure } from '@/components/door/door-diagram';
-import { BuildingSelector, DoorFormLink, ScenarioCards, VariantText } from '@/components/door/door-interactive';
+import { pickSolutions, ScenarioLink, SolutionRows, StructureNotes } from '@/components/door/door-blocks';
+import { DoorFormLink } from '@/components/door/door-interactive';
 import { getContent } from '@/lib/content/static-repository';
 
 vi.mock('@/i18n/navigation', () => ({
@@ -18,6 +17,13 @@ vi.mock('@/i18n/navigation', () => ({
     </a>
   ),
 }));
+
+// Server components read their strings through next-intl/server: serve the Turkish catalogue.
+vi.mock('next-intl/server', async () => {
+  const { createTranslator } = await import('next-intl');
+  const tr = (await import('../messages/tr.json')).default;
+  return { getTranslations: async (namespace: string) => createTranslator({ locale: 'tr', messages: tr, namespace: namespace as never }) };
+});
 
 const wrap = (ui: ReactNode) =>
   render(
@@ -41,7 +47,7 @@ function texts(value: unknown): string[] {
 }
 
 describe('door content (brief §5 template)', () => {
-  it('gives every door the 7-block data within the brief limits', () => {
+  it('gives every door its data within the brief limits', () => {
     for (const door of doors) {
       expect(door.problems.length, door.id).toBeGreaterThanOrEqual(3);
       expect(door.problems.length, door.id).toBeLessThanOrEqual(6);
@@ -50,8 +56,6 @@ describe('door content (brief §5 template)', () => {
       expect(door.faqs.length, door.id).toBeGreaterThanOrEqual(3);
       expect(door.faqs.length, door.id).toBeLessThanOrEqual(4);
       expect(door.promise.will.length && door.promise.wont.length).toBeTruthy();
-      // The numbered legend matches the drawing's markers.
-      expect(door.cause.parts, door.id).toHaveLength(DIAGRAM_MARKERS[door.cause.diagram].length);
     }
   });
 
@@ -69,19 +73,10 @@ describe('door content (brief §5 template)', () => {
     for (const slug of doorTermSlugs) expect(knowledgeSlugs).toContain(slug);
   });
 
-  it('keeps packages hidden until the client decides (S23)', () => {
-    for (const door of doors) expect(door.showPackages, door.id).toBe(false);
-  });
-
-  it('shows the building-type matrix on the building-acoustics door only, with all six types', () => {
-    expect(doors.filter((d) => d.buildingMatrix).map((d) => d.id)).toEqual(['building']);
-    expect(content.listBuildingTypes().map((t) => t.id)).toEqual([...KNOWN_BUILDING_TYPES]);
-  });
-
   it('links door FAQs and "?" buttons to known knowledge-centre slugs', () => {
     for (const door of doors) {
       for (const faq of door.faqs) expect(doorTermSlugs, faq.question.tr).toContain(faq.knowledgeSlug);
-      const refs = [...door.cause.terms, ...door.cause.parts.flatMap((p) => (p.term ? [p.term] : [])), ...door.solutions.flatMap((s) => s.terms)];
+      const refs = [...door.cause.terms, ...door.solutions.flatMap((s) => s.terms)];
       for (const ref of refs) expect(doorTermSlugs).toContain(ref.slug);
     }
   });
@@ -106,67 +101,16 @@ describe('door content (brief §5 template)', () => {
     }
   });
 
-  it('has the same door message keys in both locales', () => {
-    expect(Object.keys(en.door).sort()).toEqual(Object.keys(messages.door).sort());
+  it('has the same message keys in both locales, nested ones included', () => {
+    const keys = (value: unknown, path = ''): string[] =>
+      value && typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => keys(v, `${path}.${k}`)) : [path];
+    expect(keys(en).sort()).toEqual(keys(messages).sort());
   });
 });
 
-describe('door page islands', () => {
-  const scenarios = home.problems.map((p) => ({ id: p.id, icon: p.icon, title: p.title.tr, summary: p.summary.tr }));
-
-  it('writes the chosen scenario to ?senaryo= and carries it to the form link', async () => {
-    const user = userEvent.setup();
-    wrap(
-      <>
-        <ScenarioCards scenarios={scenarios} />
-        <DoorFormLink slug={home.slug} scenarioIds={scenarioIds}>
-          form
-        </DoorFormLink>
-      </>,
-    );
-    expect(screen.getByRole('link', { name: 'form' })).toHaveAttribute('href', '/yapi-akustigi/kesif');
-    const card = screen.getByRole('button', { name: /Üst kat ayak sesi/ });
-    await user.click(card);
-    expect(card).toHaveAttribute('aria-pressed', 'true');
-    expect(window.location.search).toBe('?senaryo=footsteps');
-    expect(screen.getByRole('status')).toHaveTextContent('Seçiminiz: Üst kat ayak sesi');
-    expect(screen.getByRole('link', { name: 'form' })).toHaveAttribute('href', '/yapi-akustigi/kesif?senaryo=footsteps');
-    // Clicking again clears the choice.
-    await user.click(card);
-    expect(window.location.search).toBe('');
-  });
-
-  it('swaps the cause text by building type and falls back to the general text', async () => {
-    const user = userEvent.setup();
-    const labels = { concrete: 'Betonarme', 'timber-clt': 'Ahşap / CLT' };
-    wrap(
-      <>
-        <BuildingSelector
-          options={[
-            { id: 'concrete', label: 'Betonarme' },
-            { id: 'prefab-panel', label: 'Prefabrik' },
-            { id: 'unknown', label: 'Bilmiyorum' },
-          ]}
-          unknownHint="Yapım yılını yazın"
-          scenarioIds={scenarioIds}
-        />
-        <VariantText general="GENEL" byType={{ concrete: 'BETON' }} labels={labels} scenarioIds={scenarioIds} />
-      </>,
-    );
-    expect(screen.getByText('GENEL')).toBeInTheDocument();
-    await user.click(screen.getByLabelText('Betonarme'));
-    expect(window.location.search).toBe('?yapi=concrete');
-    expect(screen.getByText('BETON')).toBeInTheDocument();
-    expect(screen.getByText('Betonarme için')).toBeInTheDocument();
-    await user.click(screen.getByLabelText('Prefabrik'));
-    expect(screen.getByText('GENEL')).toBeInTheDocument();
-    expect(screen.getByText('Bu yapı için genel bilgi gösteriliyor')).toBeInTheDocument();
-    await user.click(screen.getByLabelText('Bilmiyorum'));
-    expect(screen.getByText('Yapım yılını yazın')).toBeInTheDocument();
-  });
-
-  it('opens in the state of a shared link and ignores invalid values', () => {
-    window.history.replaceState(null, '', '/?senaryo=neighbour-wall&yapi=castle');
+describe('door → form links', () => {
+  it('carries a valid selection from the page URL and drops invalid values', () => {
+    window.history.replaceState(null, '', '/?senaryo=neighbour-wall&yapi=castle&ses=%3Cscript%3E');
     wrap(
       <DoorFormLink slug={home.slug} scenarioIds={scenarioIds}>
         form
@@ -175,26 +119,46 @@ describe('door page islands', () => {
     expect(screen.getByRole('link', { name: 'form' })).toHaveAttribute('href', '/yapi-akustigi/kesif?senaryo=neighbour-wall');
   });
 
-  it('drops invalid values from the URL on the next change and keeps unrelated params (security review)', async () => {
-    const user = userEvent.setup();
-    window.history.replaceState(null, '', '/?senaryo=%3Cscript%3E&yapi=castle&ses=impact');
+  it('links to the plain form without a selection', () => {
     wrap(
-      <BuildingSelector options={[{ id: 'concrete', label: 'Betonarme' }]} unknownHint="hint" scenarioIds={scenarioIds} />,
+      <DoorFormLink slug={home.slug} scenarioIds={scenarioIds}>
+        form
+      </DoorFormLink>,
     );
-    await user.click(screen.getByLabelText('Betonarme'));
-    const params = new URLSearchParams(window.location.search);
-    expect(params.get('senaryo')).toBeNull();
-    expect(params.get('yapi')).toBe('concrete');
-    expect(params.get('ses')).toBe('impact');
+    expect(screen.getByRole('link', { name: 'form' })).toHaveAttribute('href', '/yapi-akustigi/kesif');
+  });
+
+  it('pre-fills the scenario and the noise type, and names the scenario for screen readers', async () => {
+    wrap(await ScenarioLink({ door: home, locale: 'tr', scenario: 'footsteps', noise: 'impact' }));
+    const title = home.problems.find((p) => p.id === 'footsteps')!.title.tr;
+    expect(screen.getByRole('link', { name: `Bu durumu değerlendirelim: ${title}` })).toHaveAttribute('href', '/yapi-akustigi/kesif?senaryo=footsteps&ses=impact');
+  });
+
+  it('does not repeat the scenario name when it is the visible label (regression)', async () => {
+    const title = home.problems[0]!.title.tr;
+    wrap(await ScenarioLink({ door: home, locale: 'tr', scenario: home.problems[0]!.id, label: title }));
+    expect(screen.getByRole('link').textContent).toBe(title);
+  });
+
+  it('fails on a renamed solution or scenario id instead of leaving a gap', async () => {
+    expect(() => pickSolutions(home, ['renamed'])).toThrow(/renamed/);
+    await expect(ScenarioLink({ door: home, locale: 'tr', scenario: 'renamed' })).rejects.toHaveProperty('message', expect.stringContaining('renamed'));
   });
 });
 
 describe('door page blocks', () => {
-  it('labels the drawing as an example and links its parts to the knowledge centre', () => {
-    wrap(<DoorDiagramFigure diagram={home.cause.diagram} parts={home.cause.parts} locale="tr" caption="Örnek şema" title="şema" />);
-    expect(screen.getByText('Örnek şema')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'şema' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Yüzer döşeme nedir?' })).toHaveAttribute('href', '/bilgi-merkezi/#yuzer-doseme-nedir');
+  it('shows solution details in plain sight with their knowledge-centre links', () => {
+    const floor = home.solutions.filter((s) => s.terms.length > 0).slice(0, 1);
+    wrap(<SolutionRows items={floor} locale="tr" />);
+    expect(screen.getByRole('heading', { name: floor[0]!.title.tr })).toBeInTheDocument();
+    expect(screen.getAllByRole('link')[0]).toHaveAttribute('href', expect.stringContaining('/bilgi-merkezi/#'));
   });
 
+  it('lists each drafted structure once, linked to its building-type page', async () => {
+    const { container } = wrap(await StructureNotes({ door: home, locale: 'tr', showIndex: true }));
+    const rows = container.querySelectorAll('details');
+    expect(rows).toHaveLength(Object.keys(home.variants).length);
+    expect(within(rows[0] as HTMLElement).getByRole('link', { hidden: true })).toHaveAttribute('href', expect.stringMatching(/^\/yapi-tipleri\/[a-z-]+$/));
+    expect(screen.getAllByRole('link', { hidden: true }).at(-1)).toHaveAttribute('href', '/yapi-tipleri');
+  });
 });

@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { localizedStringSchema, type LocalizedString } from './i18n';
-import { knownBuildingTypeSchema, type BuildingType } from './taxonomy';
+import { localizedStringSchema } from './i18n';
+import { knownBuildingTypeSchema } from './taxonomy';
 
 /**
  * The three service doors (ZARF Akustik brand doc §5.2, ADR-0021). Each door has its own
@@ -84,30 +84,12 @@ export const packageSchema = z.object({
 });
 export type Package = z.infer<typeof packageSchema>;
 
-/**
- * The "örnek şema" drawn next to the cause block. The web app owns the drawing; content
- * owns the numbered legend, so the legend length must match the drawing's markers.
- */
-export const DOOR_DIAGRAMS = ['floor-ceiling', 'machine-isolation', 'build-stage', 'room-in-room', 'venue'] as const;
-export type DoorDiagram = (typeof DOOR_DIAGRAMS)[number];
-
-export const diagramPartSchema = z.object({
-  label: localizedStringSchema,
-  /** Optional "?" link for this part of the drawing. */
-  term: termRefSchema.optional(),
-});
-export type DiagramPart = z.infer<typeof diagramPartSchema>;
-
-/**
- * Door × building type text (brief §5 block 3, client question S42). Both fields are
- * optional: an empty field falls back to the door's general text.
- */
+/** Door × building type text (client question S42). */
 export const doorVariantSchema = z.object({
-  cause: localizedStringSchema.optional(),
-  approach: localizedStringSchema.optional(),
+  cause: localizedStringSchema,
+  approach: localizedStringSchema,
 });
 export type DoorVariant = z.infer<typeof doorVariantSchema>;
-
 
 export const doorSchema = z.object({
   id: doorIdSchema,
@@ -122,60 +104,35 @@ export const doorSchema = z.object({
    * odaları". Shown on the home page service list and the door page.
    */
   scope: z.array(localizedStringSchema).min(3).max(8),
-  /** Block 1 (brief §5): `title` is the problem the visitor lives with, not a product name. */
+  /** `title` is the problem the visitor lives with, not a product name. */
   hero: z.object({ title: localizedStringSchema, subtitle: localizedStringSchema }),
-  /** Block 2: scenario cards (3–6; merged doors list more). Ids go into `?senaryo=`. */
+  /** Scenario cards (3–6; merged doors list more). Ids go into `?senaryo=`. */
   problems: z.array(solutionSchema).min(3).max(6),
-  /** Block 4: "Neden oluyor?" (2–3 sentences), its "?" links and the example drawing. */
+  /** "Neden oluyor?" (2–3 sentences) and its "?" links. */
   cause: z.object({
     text: localizedStringSchema,
     terms: z.array(termRefSchema).max(4).default([]),
-    diagram: z.enum(DOOR_DIAGRAMS),
-    parts: z.array(diagramPartSchema).min(2).max(6),
   }),
-  /** Block 5 intro: "Ne yaparız?" (the brief's "Çözüm yönü"). */
+  /** "Ne yaparız?" (the brief's "Çözüm yönü"). */
   approach: localizedStringSchema,
-  /** Block 3: door × building type texts; missing types use the general texts. */
+  /** "Yapı tipine göre fark": how cause and approach change with the structure. */
   variants: z.partialRecord(knownBuildingTypeSchema, doorVariantSchema).default({}),
-  /** Block 5: solution layers (brief §5: 4–6 items, detail in an expandable panel). */
+  /** Solution layers (4–6). The service page places them by id (`servicePagesSchema`). */
   solutions: z.array(solutionSchema).min(4).max(6),
   /** Scope note shown under the layers (e.g. studio: room acoustics with partners). */
   note: localizedStringSchema.optional(),
-  /** Building-acoustics door: show the building-type matrix (data owned by the building-types module). */
-  buildingMatrix: z.boolean().default(false),
+  /** Seeds the CMS `packages` collection; the website shows no packages (ADR-0025). */
   packages: z.array(packageSchema).default([]),
-  /** Packages stay in the data but are hidden until the client decides (S23). */
-  showPackages: z.boolean().default(false),
-  /** Block 6: ordered process steps. */
+  /** What the process means on this door; titles come from the shared process. */
   process: z.array(z.object({ title: localizedStringSchema, body: localizedStringSchema })),
-  /** Block 6: "Ne vaat ederiz, ne etmeyiz". */
+  /** "Ne vaat ederiz, ne etmeyiz". */
   promise: z.object({
     will: z.array(localizedStringSchema).min(2).max(5),
     wont: z.array(localizedStringSchema).min(2).max(5),
   }),
-  /** Block 7: door FAQ (brief §5: 3–4 questions, linked to the knowledge centre). */
+  /** Door FAQ (brief §5: 3–4 questions, linked to the knowledge centre). */
   faqs: z.array(faqItemSchema).max(4).default([]),
   formId: z.string(),
 });
 export type Door = z.infer<typeof doorSchema>;
 export type DoorInput = z.input<typeof doorSchema>;
-
-export interface ResolvedDoorText {
-  cause: LocalizedString;
-  approach: LocalizedString;
-  /** True when at least one of the two texts is specific to the building type. */
-  specific: boolean;
-}
-
-/** Door × building type text with the general text as fallback (brief §5 block 3). */
-export function resolveDoorText(
-  door: Pick<Door, 'cause' | 'approach' | 'variants'>,
-  building: BuildingType | null | undefined,
-): ResolvedDoorText {
-  const variant = building && building !== 'unknown' ? door.variants[building] : undefined;
-  return {
-    cause: variant?.cause ?? door.cause.text,
-    approach: variant?.approach ?? door.approach,
-    specific: Boolean(variant?.cause || variant?.approach),
-  };
-}

@@ -161,6 +161,16 @@ export function Header({ services = [] }: { services?: HeaderService[] }) {
                           </li>
                         ))}
                       </ul>
+                      <Link
+                        href={ROUTES.systems}
+                        onClick={close}
+                        aria-current={isActive(ROUTES.systems) ? 'page' : undefined}
+                        className="mt-1 flex min-h-11 items-center gap-3 border-t border-border px-4 py-2 text-sm hover:text-accent"
+                      >
+                        <span className="font-semibold">{t('systems')}</span>
+                        <span className="min-w-0 flex-1 text-xs text-muted">{t('systemsHint')}</span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                      </Link>
                     </div>
                   )}
                 </li>
@@ -232,6 +242,16 @@ export function Header({ services = [] }: { services?: HeaderService[] }) {
                         </Link>
                       </li>
                     ))}
+                    <li>
+                      <Link
+                        href={ROUTES.systems}
+                        onClick={close}
+                        aria-current={isActive(ROUTES.systems) ? 'page' : undefined}
+                        className="flex min-h-12 items-center rounded-xl py-2 pr-3 pl-11 text-base hover:bg-surface-2"
+                      >
+                        {t('systems')}
+                      </Link>
+                    </li>
                   </ul>
                 </>
               )}

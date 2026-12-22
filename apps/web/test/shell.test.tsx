@@ -9,7 +9,7 @@ import { LocaleSwitcher } from '@/components/layout/locale-switcher';
 import { isDoorPage, isFormPage, MobileActionBar } from '@/components/layout/mobile-action-bar';
 import { getContent } from '@/lib/content/static-repository';
 import { isEnglishVisible, visibleLocales } from '@/lib/site-flags';
-import { buildingTypeHref, doorHref, knowledgeHref, ROUTES, scenarioFor, whatsappHref } from '@/lib/site-links';
+import { knowledgeHref, ROUTES, systemHref, whatsappHref } from '@/lib/site-links';
 
 const nav = vi.hoisted(() => ({ pathname: '/' }));
 
@@ -40,20 +40,10 @@ beforeEach(() => {
 });
 
 describe('site links', () => {
-  it('builds door links with the lobby answers (?senaryo=&ses=&yapi=)', () => {
-    expect(doorHref({ slug: 'yapi-akustigi' })).toBe('/yapi-akustigi/');
-    expect(doorHref({ slug: 'yapi-akustigi', scenario: 'footsteps', noise: 'impact', building: 'concrete' })).toBe(
-      '/yapi-akustigi/?senaryo=footsteps&ses=impact&yapi=concrete',
-    );
-    expect(doorHref({ slug: 'yapi-akustigi', noise: 'unsure', building: 'unknown' })).toBe('/yapi-akustigi/');
-  });
-
-  it('maps only certain scenarios and links knowledge anchors', () => {
-    expect(scenarioFor('building', 'airborne')).toBe('neighbour-wall');
-    expect(scenarioFor('building', 'machine')).toBeNull();
-    expect(scenarioFor('commercial', 'impact')).toBeNull();
+  it('links the Z4 routes, system anchors and knowledge anchors (ADR-0025)', () => {
+    expect(ROUTES.howWeWork).toBe('/nasil-calisiyoruz');
+    expect(systemHref('yuzer-doseme')).toBe('/teknik-sistemler/#yuzer-doseme');
     expect(knowledgeHref('massSpringMass')).toBe('/bilgi-merkezi/#kutle-yay-kutle');
-    expect(buildingTypeHref('unknown')).toBe('/yapi-tipleri/');
   });
 
   it('keeps only digits in WhatsApp numbers', () => {
@@ -89,8 +79,9 @@ describe('<Header>', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Hizmetler' }));
     const menu = document.getElementById('services-menu')!;
     const links = within(menu).getAllByRole('link');
-    expect(links).toHaveLength(3);
+    expect(links).toHaveLength(4);
     expect(links[0]).toHaveTextContent('Mekanik ve Endüstriyel Akustik');
+    expect(links[3]).toHaveAttribute('href', '/teknik-sistemler');
     expect(within(menu).getByText('Hidrofor ve pompa odaları')).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
     expect(document.getElementById('services-menu')).toBeNull();

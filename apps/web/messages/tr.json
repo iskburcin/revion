@@ -19,7 +19,9 @@
     "whatsappShort": "WhatsApp",
     "services": "Hizmetler",
     "ctaShort": "Ön değerlendirme",
-    "newTab": "(yeni sekmede açılır)"
+    "newTab": "(yeni sekmede açılır)",
+    "systems": "Teknik sistemler",
+    "systemsHint": "Sekiz sistemin kesiti ve çalışma mantığı"
   },
   "theme": {
     "toggle": "Temayı değiştir",
@@ -63,45 +65,11 @@
       "kicker": "Süreç",
       "title": "Nasıl çalışıyoruz",
       "intro": "Problemi tanımlamadan çözüm önermiyoruz. Süreç yedi adımdan oluşur ve işin kapsamına göre uyarlanır.",
-      "phases": {
-        "understand": "Tanım ve analiz",
-        "design": "Tasarım ve proje",
-        "deliver": "Uygulama ve kontrol"
-      },
-      "steps": {
-        "define": {
-          "title": "İhtiyaç ve problem tanımı",
-          "body": "İhtiyacın ve problemin tanımlanması"
-        },
-        "assess": {
-          "title": "Ön değerlendirme",
-          "body": "Ön değerlendirme ve gerektiğinde yerinde keşif"
-        },
-        "measure": {
-          "title": "Ölçüm ve analiz",
-          "body": "Gerekli durumlarda uygun uzman veya akredite ölçüm kuruluşlarıyla ölçüm ve analiz"
-        },
-        "design": {
-          "title": "Sistem tasarımı",
-          "body": "Teknik çözümün ve sistem detaylarının oluşturulması"
-        },
-        "specify": {
-          "title": "Projelendirme",
-          "body": "Projelendirme, teknik şartname ve mahal listesi hazırlığı"
-        },
-        "install": {
-          "title": "Uygulama",
-          "body": "Uygulama ve saha koordinasyonu"
-        },
-        "verify": {
-          "title": "Kontrol",
-          "body": "İşin kapsamına uygun kontrol ve performans değerlendirmesi"
-        }
-      },
       "conditional": "gerekli durumlarda",
       "legend": "Kesikli çerçeve: yalnızca gerekli durumlarda uygulanan adım.",
       "principleTitle": "Ölçüm ilkemiz",
-      "principle": "Ön inceleme verileri akredite ölçüm raporu yerine geçmez. Ölçüm gerektiren projelerde nihai teknik hedefler ve performans kriterleri, ölçüm ve değerlendirme sürecinden sonra belirlenir."
+      "principle": "Ön inceleme verileri akredite ölçüm raporu yerine geçmez. Ölçüm gerektiren projelerde nihai teknik hedefler ve performans kriterleri, ölçüm ve değerlendirme sürecinden sonra belirlenir.",
+      "more": "Süreci ve ölçüm yaklaşımını okuyun"
     },
     "cases": {
       "kicker": "Örnekler",
@@ -157,7 +125,8 @@
           "system": "Yaylı izolatörlü atalet kaidesi",
           "systemBody": "Ekipman ağırlığına ve çalışma devrine göre seçilen yaylı izolatörler, gerektiğinde atalet kaidesi ve boru bağlantılarında esnek bağlantı."
         }
-      }
+      },
+      "more": "Sekiz sistemin kesitini inceleyin"
     },
     "faq": {
       "kicker": "Sorular",
@@ -174,41 +143,91 @@
   "door": {
     "movedTitle": "Bu sayfa taşındı",
     "movedBody": "Aradığınız içerik artık “{door}” sayfasında. Sizi oraya yönlendiriyoruz.",
-    "scenariosTitle": "Hangisi size benziyor?",
-    "scenarioHint": "Size en yakın durumu seçin. Seçiminiz ön analiz formuna taşınır.",
-    "scenarioChosen": "Seçiminiz: {scenario}. Ön analiz formuna taşınacak.",
-    "buildingTitle": "Yapınız hangisi?",
-    "buildingIntro": "Aynı ses, yapı tipine göre farklı çözülür. Seçerseniz aşağıdaki “neden oluyor” ve “ne yaparız” metinleri yapınıza göre değişir. Bilmiyorsanız sorun değil.",
-    "variantFor": "{building} için",
-    "variantGeneral": "Bu yapı için genel bilgi gösteriliyor",
-    "causeTitle": "Neden oluyor?",
-    "understandWhy": "Nedenini anlayın",
-    "diagramCaption": "Örnek şema",
-    "diagramTitle": "{door}: sesin yolu ve çözüm katmanları, örnek şema",
-    "approachTitle": "Ne yaparız?",
-    "layerDetail": "Detay",
-    "matrixTitle": "Yapı sisteminize göre yalıtım yaklaşımı",
-    "matrixNote": "Bunlar genel akustik ve yapı fiziği prensipleridir, belirli bir projenin hesabı yerine geçmez. Bu tür yapılarda proje bazlı hesapla ilerliyoruz.",
-    "matrixSystem": "Yapı sistemi",
-    "matrixProblem": "Sorun nerede?",
-    "matrixDirection": "Çözüm yönü",
-    "packagesTitle": "Paketler",
-    "days": "{min}–{max} gün",
-    "recommended": "Önerilen",
-    "priceOnRequest": "Fiyat keşif sonrası netleşir",
-    "processTitle": "Nasıl çalışıyoruz?",
     "promiseTitle": "Ne vaat ederiz, ne etmeyiz",
     "promiseWill": "Yaparız",
     "promiseWont": "Yapmayız",
-    "ctaTitle": "Sorununuzu birkaç adımda anlatın",
-    "ctaBody": "Seçtiğiniz durum ve yapı tipi forma taşınır. Talebinizi inceliyor, size dönüyoruz. Yükümlülük yok.",
-    "ctaButton": "Ücretsiz ön analiz",
-    "stickyButton": "Ücretsiz ön analiz",
     "faqTitle": "Sık sorulanlar",
     "faqMore": "Devamı",
     "guidesTitle": "Faydalı rehberler",
-    "backToLobby": "Lobiye dön",
-    "otherDoors": "Diğer çözümler"
+    "back": "Ana sayfa",
+    "otherServices": "Diğer hizmetler",
+    "ctaButton": "Projenizi Değerlendirelim",
+    "stickyButton": "Ön değerlendirme",
+    "scenarioCta": "Bu durumu değerlendirelim",
+    "ctaTitle": "Projenizi birlikte değerlendirelim",
+    "ctaBody": "Kaynağı, yapıyı ve beklentinizi üç kısa adımda anlatın. Talebinizi inceleyip size dönelim. Ön değerlendirme bağlayıcı bir teşhis ya da teklif değildir.",
+    "stepsMore": "Yedi adımlı sürecin tamamı",
+    "systemMore": "Sistemin ayrıntısı",
+    "structureCause": "Ne değişir",
+    "structureApproach": "Yaklaşım",
+    "structureLink": "{type} sayfası",
+    "structureNote": "Genel ilkelerdir; belirli bir projenin hesabı yerine geçmez.",
+    "structureAll": "Tüm yapı tipleri",
+    "mechanical": {
+      "scheduleKicker": "Ekipman",
+      "scheduleTitle": "Hangi ekipman, hangi yoldan duyuluyor?",
+      "scheduleIntro": "Aynı uğultu farklı ekipmandan ve farklı yoldan gelebilir. Listede ekipmanınızı bulun, sesin izlediği yolu ve ele aldığımız detayları görün.",
+      "equipment": "Ekipman",
+      "heard": "Nasıl duyulur",
+      "path": "İletim yolu",
+      "treatment": "Ele alınan detaylar",
+      "routeKicker": "Titreşimin yolu",
+      "routeTitle": "Kaynaktan havaya üç müdahale noktası",
+      "selectionKicker": "İzolatör seçimi",
+      "selectionTitle": "Seçim için istediğimiz veriler",
+      "selectionIntro": "Bu bilgiler eksikse izolatör seçmeyiz. Etiket fotoğrafı ve ekipman dokümanı çoğu zaman iyi bir başlangıçtır.",
+      "stepsKicker": "Çalışan tesiste",
+      "stepsTitle": "Duruşu planlayarak ilerleriz",
+      "structureKicker": "Yapı",
+      "structureTitle": "Yapı sistemine göre fark"
+    },
+    "building": {
+      "pathsCaption": "Yalıtımlı bir duvarın çevresinden dolaşan yollar.",
+      "kindsKicker": "Ayrım",
+      "kindsTitle": "Önce sesin türü",
+      "kindsIntro": "Doğru yüzey, sesin türüne göre değişir. Üç türden biri size tanıdık gelecektir; ikisi birlikte de görülebilir.",
+      "clue": "Nasıl tanınır",
+      "travels": "Nasıl geçer",
+      "response": "Çözüm yönü",
+      "surfacesKicker": "Sistemler",
+      "surfacesTitle": "Duvar, döşeme, tavan",
+      "bridgesKicker": "Ses köprüleri ve sızıntılar",
+      "bridgesTitle": "Yalıtımı atlayan altı detay",
+      "structureKicker": "Yapı",
+      "structureTitle": "Yapı tipine göre fark",
+      "structureIntro": "Hafif ve ağır çelik yapılar, betonarmeden farklı detay ister. Yapınızı bulun; ayrıntılı sayfaya da geçebilirsiniz.",
+      "steelCta": "Çelik yapınızı değerlendirelim",
+      "projectKicker": "Proje aşaması",
+      "projectTitle": "İnşaat sürerken: şartname ve mahal listesi",
+      "projectCta": "Projenizi gönderin",
+      "scheduleCaption": "Örnek mahal listesi satırları. Gerçek bir projeye ait değildir; performans hedefi, proje verileri ve gerektiğinde ölçümle belirlenir.",
+      "room": "Mahal",
+      "adjacent": "Bitişik mahal",
+      "sound": "Ses türü",
+      "system": "Sistem"
+    },
+    "commercial": {
+      "jobsTitle": "İki ayrı iş, tek plan",
+      "jobsNote": "Biri diğerinin yerine geçmez. Yutucu panel komşuya geçen sesi, ağır duvar içerideki yankıyı çözmez.",
+      "venuesKicker": "Mekânlar",
+      "venuesTitle": "Mekânınıza göre öncelikler",
+      "outward": "Yalıtım",
+      "inward": "Hacim akustiği",
+      "boxKicker": "Oda içinde oda",
+      "boxTitle": "Box-in-box ne zaman gerekir?",
+      "whenNeeded": "Değerlendirilir",
+      "whenNot": "Önce daha basit çözüm aranır",
+      "partsKicker": "Yalıtımın parçaları",
+      "partsTitle": "Sesin çıktığı yerleri birlikte ele alırız",
+      "reverbKicker": "Yankı ve çınlama",
+      "reverbTitle": "Mekânın içindeki sesi düzenlemek",
+      "use": "Doğru kullanımı",
+      "limit": "Sınırı",
+      "stepsKicker": "Uygulama",
+      "stepsTitle": "İşletmenizin saatlerine göre",
+      "structureKicker": "Yapı",
+      "structureTitle": "Yapı sistemine göre fark"
+    }
   },
   "form": {
     "title": "Ön değerlendirme formu",
@@ -522,5 +541,43 @@
       },
       "linkPayment": "Linkle Ödeme"
     }
+  },
+  "drawings": {
+    "caption": "Şematik kesit, ölçeksizdir. Gerçek detaylar projeye göre belirlenir."
+  },
+  "systems": {
+    "metaTitle": "Teknik sistemler: ses ve titreşim izolasyonu kesitleri",
+    "metaDescription": "Kütle-yay-kütle duvar, bağımsız karkas, yüzer döşeme, yaylı makine kaidesi, boru askısı ve akustik kabin: sekiz sistemin kesiti, çalışma mantığı ve sınırları.",
+    "title": "Teknik sistemler",
+    "intro": "Sekiz temel sistemin kesiti, çalışma mantığı ve sınırı. Hangisinin uygun olduğunu kaynak, yapı ve hedef belirler; bir projede çoğu zaman birkaçı birlikte kullanılır.",
+    "legend": "Koyu çizgi ve tarama yapıyı ve kütleyi, renkli öğeler ayrıştırma elemanlarını gösterir. Dolaylı iletim kesitinde renkli oklar sesin yan yollarıdır.",
+    "indexLabel": "Sistemler",
+    "purpose": "Ne için",
+    "principle": "Nasıl çalışır",
+    "watchOuts": "Sahada belirleyici olan",
+    "limit": "Sınırı",
+    "usedIn": "İlgili hizmet",
+    "closingTitle": "Hangi sistem size uygun?",
+    "closingBody": "Kesitler genel ilkeyi gösterir. Sizin için doğru kurgu, kaynağın ve iletim yolunun belirlenmesinden sonra seçilir.",
+    "processLink": "Nasıl çalıştığımızı okuyun"
+  },
+  "processPage": {
+    "metaTitle": "Nasıl çalışıyoruz: süreç ve ölçüm yaklaşımı",
+    "metaDescription": "Problemin tanımından uygulama ve kontrole yedi adım; ön inceleme ile akredite ölçüm arasındaki fark ve performans hedefinin nasıl belirlendiği.",
+    "stepsKicker": "Adımlar",
+    "stepsTitle": "Her adımda ne olur?",
+    "output": "Çıktı",
+    "conditional": "Gerekli durumlarda",
+    "measureKicker": "Ölçüm",
+    "measureTitle": "Ölçüm ve performans yaklaşımı",
+    "who": "Kim yapar",
+    "use": "Ne için",
+    "limit": "Sınırı",
+    "principlesTitle": "Performans hedefini nasıl belirleriz?",
+    "contractTitle": "Sözleşmede açıkça yazılanlar",
+    "contractBody": "Performans taahhüdü içeren işlerde aşağıdakiler uygulama başlamadan önce tanımlanır.",
+    "closingTitle": "İlk adım: problemi tanımlayalım",
+    "closingBody": "Ön değerlendirme formu birkaç dakikanızı alır. Bağlayıcı bir teşhis ya da teklif değildir.",
+    "systemsLink": "Teknik sistemlerin kesitlerini inceleyin"
   }
 }

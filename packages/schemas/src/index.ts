@@ -17,3 +17,6 @@ export * from './legal-page';
 export * from './case-scenario';
 export * from './payment-link';
 export * from './reference';
+export * from './technical-system';
+export * from './work-process';
+export * from './service-page';

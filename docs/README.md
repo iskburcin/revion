@@ -3,7 +3,7 @@
 ## Public (in git)
 | Folder | Contents |
 |---|---|
-| [`adr/`](adr/) | Architecture Decision Records (0001–0022) |
+| [`adr/`](adr/) | Architecture Decision Records (0001–0025) |
 | [`architecture/`](architecture/) | Overview, phase-1 plan, data model |
 | [`security/`](security/) | Threat model |
 | [`devops/`](devops/) | Infrastructure, local development, service-worker kill switch, virtual-POS application checklist ([`sanal-pos-basvuru.md`](devops/sanal-pos-basvuru.md)) |

@@ -8,7 +8,7 @@ import { FaqList } from '@/components/faq/faq-list';
 import { CaseScenarios } from '@/components/home/case-scenarios';
 import { COMPARISON_ROWS } from '@/components/home/comparison-figure';
 import { HeroFacts } from '@/components/home/hero-facts';
-import { PROCESS_STEPS, ProcessDiagram } from '@/components/home/process-diagram';
+import { ProcessDiagram } from '@/components/home/process-diagram';
 import { SECTION_LEGEND, SectionDrawing } from '@/components/home/section-drawing';
 import { ServiceAreas } from '@/components/home/service-areas';
 import { TechnicalComparison } from '@/components/home/technical-comparison';
@@ -115,12 +115,13 @@ describe('<ServiceAreas> (brief §6.2)', () => {
 
 describe('<ProcessDiagram> (brief §6.3)', () => {
   it('lists the seven steps in order and marks the conditional measurement step', async () => {
-    render(await ProcessDiagram());
+    const process = content.getWorkProcess();
+    render(await ProcessDiagram({ process, locale: 'tr' }));
     const steps = screen.getAllByRole('heading', { level: 3 });
-    expect(steps.map((h) => h.textContent)).toEqual(PROCESS_STEPS.map((s, i) => `${i + 1}. ${messages.home.process.steps[s.key].title}`));
+    expect(steps.map((h) => h.textContent)).toEqual(process.steps.map((s, i) => `${i + 1}. ${s.title.tr}`));
     expect(screen.getAllByText('(gerekli durumlarda)', { exact: false })).toHaveLength(1);
     expect(screen.getByText(/akredite ölçüm kuruluşlarıyla ölçüm ve analiz/)).toBeInTheDocument();
-    for (const phase of Object.values(messages.home.process.phases)) expect(screen.getAllByText(phase).length).toBeGreaterThan(0);
+    for (const phase of Object.values(process.phases)) expect(screen.getAllByText(phase.tr).length).toBeGreaterThan(0);
   });
 });
 
