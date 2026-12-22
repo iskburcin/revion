@@ -19,6 +19,7 @@ import { LeadFiles } from './collections/LeadFiles';
 import { Leads } from './collections/Leads';
 import { Media } from './collections/Media';
 import { Packages } from './collections/Packages';
+import { PaymentLinks } from './collections/PaymentLinks';
 import { ServiceCategories } from './collections/ServiceCategories';
 import { Users } from './collections/Users';
 import { publicEndpoints } from './endpoints/public';
@@ -81,6 +82,7 @@ export default buildConfig({
     FormDefinitions,
     Leads,
     LeadFiles,
+    PaymentLinks,
     Users,
     AuditLogs,
   ],

@@ -23,7 +23,11 @@ Edit content here until the client takes over editing in the admin panel.
 ## Company, flags, legal pages, cases (ADR-0021)
 - `site.ts`: activity line, tax office (VKN `TODO(abi Z-S1)`), slogan placements (`TODO(abi Z-S10)`).
 - `flags.ts`: payment badges, instalments and the accredited partner, all off until the contract or a verified lab exists.
-- `legal-pages.ts`: the nine corporate/legal pages as drafts with a `TODO(hukuk)` placeholder (texts in Z7, lawyer approval before go-live).
+- `legal-pages.ts` + `legal/bodies-{tr,en}.ts` (Z7, ADR-0024): the nine corporate/legal texts, all `draft` until a lawyer approves them. English is a short summary (`TODO(abi Z-S9)`).
+  - Notes (`TODO(abi)`, `TODO(hukuk)`) live in HTML comments and are never rendered.
+  - `<!-- if:paymentBadges|installments|email|domain|vkn -->…<!-- /if:… -->` blocks show only with that flag or value.
+  - `{{legalName}}`, `{{address}}`, `{{email}}` and the other tokens are filled from `site.ts`.
+  - The web resolver (`apps/web/src/lib/legal-body.ts`) fails the build on anything unknown or left over.
 - `cases.ts`: three illustrative scenarios ("Tipik bir uygulamada…", no client claims, no figures).
 
 ## Pre-analysis form (ADR-0018)

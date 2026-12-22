@@ -6,7 +6,7 @@
 | [`adr/`](adr/) | Architecture Decision Records (0001–0020) |
 | [`architecture/`](architecture/) | Overview, phase-1 plan, data model |
 | [`security/`](security/) | Threat model |
-| [`devops/`](devops/) | Infrastructure, local development, service-worker kill switch |
+| [`devops/`](devops/) | Infrastructure, local development, service-worker kill switch, virtual-POS application checklist ([`sanal-pos-basvuru.md`](devops/sanal-pos-basvuru.md)) |
 | [`testing.md`](testing.md) | Test strategy |
 
 ## Private (`docs/private/`, gitignored)

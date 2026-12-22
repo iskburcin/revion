@@ -79,13 +79,13 @@ export const auditAfterDelete: CollectionAfterDeleteHook = async ({ doc, req, co
   return doc;
 };
 
-/** One audit row per list/bulk read of leads (how many records, never their contents). */
-export const auditLeadList: CollectionAfterOperationHook = async ({ operation, req, result }) => {
+/** One audit row per list/bulk read (how many records, never their contents): leads, payment links. */
+export const auditList: CollectionAfterOperationHook = async ({ operation, req, result, collection }) => {
   if (operation === 'find' && req.user) {
     const docs = (result as { docs?: { id: unknown }[] }).docs ?? [];
     await write(req, {
-      action: 'leads.list',
-      entityType: 'leads',
+      action: `${collection.slug}.list`,
+      entityType: collection.slug,
       entityId: docs
         .slice(0, 50)
         .map((d) => String(d.id))
@@ -96,9 +96,13 @@ export const auditLeadList: CollectionAfterOperationHook = async ({ operation, r
   return result;
 };
 
-/** Logs single-document reads of leads (list views are audited by auditLeadList). */
-export const auditLeadRead: CollectionAfterReadHook = async ({ doc, req, findMany }) => {
+/** Logs single-document reads (list views are audited by auditList). */
+export const auditRead: CollectionAfterReadHook = async ({ doc, req, findMany, collection }) => {
   if (req.user && !findMany)
-    await write(req, { action: 'leads.read', entityType: 'leads', entityId: String(doc.id) });
+    await write(req, { action: `${collection.slug}.read`, entityType: collection.slug, entityId: String(doc.id) });
   return doc;
 };
+
+/** Lead aliases (kept for existing imports). */
+export const auditLeadList = auditList;
+export const auditLeadRead = auditRead;

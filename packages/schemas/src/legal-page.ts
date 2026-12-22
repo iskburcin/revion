@@ -30,6 +30,14 @@ export type LegalPageKind = (typeof LEGAL_PAGE_KINDS)[number];
 /** Placeholder marker for texts still waiting for the lawyer (Z7). */
 export const LEGAL_TODO_MARKER = 'TODO(hukuk)';
 
+/**
+ * Any open note in a legal text: TODO(hukuk), TODO(abi), TODO(dev)… (Z7 drafts keep them in
+ * HTML comments). An approved text must have none.
+ */
+export function hasLegalTodo(body: string): boolean {
+  return /TODO\(/.test(body);
+}
+
 export const legalPageSchema = z
   .object({
     slug: legalPageSlugSchema,
@@ -49,8 +57,8 @@ export const legalPageSchema = z
     if (page.reviewStatus !== 'lawyer-approved') return;
     if (!page.effectiveDate)
       ctx.addIssue({ code: 'custom', path: ['effectiveDate'], message: 'an approved text needs an effective date' });
-    if (page.body.tr.includes(LEGAL_TODO_MARKER) || page.body.en.includes(LEGAL_TODO_MARKER))
-      ctx.addIssue({ code: 'custom', path: ['body'], message: `an approved text must not contain ${LEGAL_TODO_MARKER}` });
+    if (hasLegalTodo(page.body.tr) || hasLegalTodo(page.body.en))
+      ctx.addIssue({ code: 'custom', path: ['body'], message: 'an approved text must not contain TODO notes' });
   });
 export type LegalPage = z.infer<typeof legalPageSchema>;
 export type LegalPageInput = z.input<typeof legalPageSchema>;

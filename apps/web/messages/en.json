@@ -417,5 +417,56 @@
       "open": "What is “{term}”?",
       "more": "Read more →"
     }
+  },
+  "legal": {
+    "draftNotice": "Draft — awaiting legal review.",
+    "draftNoticeBody": "This text is not binding until a lawyer approves it; this note disappears when the approved version is published.",
+    "version": "Version {version}",
+    "effective": "Effective date: {date}",
+    "effectivePending": "Effective date to be set after approval",
+    "descriptions": {
+      "hakkimizda": "ZARF Akustik: mechanical and building acoustics, sound and vibration isolation design and installation. What we do, where we work and our company details.",
+      "iletisim": "Contact ZARF Akustik by phone, WhatsApp or the pre-assessment form. Based in Karacabey / Bursa, site surveys across the Marmara region.",
+      "hizmet-ve-odeme-sureci": "Our process from survey to handover: why we do not publish fixed prices, written quotation, contract, payment by bank transfer or payment link.",
+      "mesafeli-hizmet-sozlesmesi": "Summary of the ZARF Akustik distance service contract: parties, service, price, performance, withdrawal and disputes.",
+      "on-bilgilendirme-formu": "Pre-contract information form sent to consumers before a contract: provider, service, total price, payment and withdrawal.",
+      "iptal-iade-cayma": "Cancellation, refund and 14-day withdrawal terms for consumers and business customers.",
+      "kvkk": "Privacy notice under the Turkish data protection law (KVKK art. 10): what we process, why, who receives it and your rights.",
+      "gizlilik": "What is collected when you use our site, where it is kept and how it is protected. Card details are never taken on this site.",
+      "cerez-politikasi": "What our site stores on your device: no advertising or tracking cookies; form drafts and an offline cache."
+    },
+    "register": {
+      "title": "Company details",
+      "legalName": "Legal name",
+      "type": "Business type",
+      "typeValue": "Sole proprietorship",
+      "taxOffice": "Tax office",
+      "taxOfficeValue": "{office} Tax Office",
+      "vkn": "Tax number (VKN)",
+      "vknPending": "To be added",
+      "address": "Registered address",
+      "phone": "Phone / WhatsApp",
+      "email": "E-mail",
+      "web": "Web",
+      "activity": "Activity"
+    },
+    "footer": {
+      "corporate": "Company",
+      "companyLabel": "Company details",
+      "taxOffice": "{office} Tax Office",
+      "vkn": "Tax no. {vkn}",
+      "paymentsLabel": "Payment methods",
+      "links": {
+        "hakkimizda": "About us",
+        "iletisim": "Contact",
+        "hizmet-ve-odeme-sureci": "Service and payment process",
+        "mesafeli-hizmet-sozlesmesi": "Distance service contract",
+        "on-bilgilendirme-formu": "Pre-contract information",
+        "iptal-iade-cayma": "Cancellation and withdrawal",
+        "kvkk": "Privacy notice (KVKK)",
+        "gizlilik": "Privacy policy",
+        "cerez-politikasi": "Cookie policy"
+      }
+    }
   }
 }

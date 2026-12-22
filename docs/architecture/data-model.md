@@ -148,6 +148,8 @@ DB **and** object storage; backups age out per §4 (documented in the privacy no
 | Audit log | 2 years — TODO(client/lawyer) | drop monthly partitions older than retention |
 | Application logs (no PII by design) | 90 days | log store retention setting |
 | Staff user accounts | deactivated on leave; deleted 1 year later (audit keeps `actor_user_id`, name resolved as "former user") | manual + yearly review |
+| Payment-link record (Z7, ADR-0024), `paid` | 5 years from the end of the year of payment (VUK md. 253); 10 years if the business counts as a merchant (TTK md. 82) — TODO(lawyer): confirm which applies before the purge job is written | no app delete; future yearly job. The lead FK is SET NULL, so the lead purge never removes it; `description` / `notes` must hold no PII |
+| Payment-link record, `draft` / `cancelled` / `expired` | 1 year after last change (proposal) | future yearly job (not built yet) |
 | Data-subject erasure request | within 30 days of request | admin "erase lead" action (hard delete + audit entry without PII) |
 
 Purge jobs log counts only, write one `audit_log` row per run, and are covered by integration tests.

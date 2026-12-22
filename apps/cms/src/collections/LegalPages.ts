@@ -4,6 +4,7 @@ import {
   LEGAL_PAGE_SLUGS,
   LEGAL_REVIEW_STATUSES,
   LEGAL_TODO_MARKER,
+  hasLegalTodo,
 } from '@zarf/schemas';
 import { hasRole, isContentEditor } from '../access/roles';
 import { auditAfterChange, auditAfterDelete } from '../hooks/audit';
@@ -42,7 +43,7 @@ export function legalApprovalIssues(data: LegalData): string[] {
   if (data.reviewStatus !== 'lawyer-approved') return [];
   const issues: string[] = [];
   if (!data.effectiveDate) issues.push('Avukat onaylı metin için yürürlük tarihi gerekli.');
-  if (data.body?.includes(LEGAL_TODO_MARKER)) issues.push(`Onaylı metinde "${LEGAL_TODO_MARKER}" kalamaz.`);
+  if (data.body && hasLegalTodo(data.body)) issues.push(`Onaylı metinde "${LEGAL_TODO_MARKER}" / "TODO(abi)" notu kalamaz.`);
   return issues;
 }
 
@@ -78,8 +79,8 @@ export function legalStatusAfterEdit(args: {
 /** An approved text must be final in every locale, not only in the one being saved. */
 export function legalLocaleIssues(bodies: Record<string, string | null | undefined>): string[] {
   return Object.entries(bodies)
-    .filter(([, body]) => typeof body === 'string' && body.includes(LEGAL_TODO_MARKER))
-    .map(([locale]) => `"${locale}" dilindeki metinde "${LEGAL_TODO_MARKER}" var; onay tüm diller için geçerlidir.`);
+    .filter(([, body]) => typeof body === 'string' && hasLegalTodo(body))
+    .map(([locale]) => `"${locale}" dilindeki metinde TODO notu var; onay tüm diller için geçerlidir.`);
 }
 
 const beforeChangeReview: CollectionBeforeChangeHook = async ({ data, originalDoc, operation, req }) => {

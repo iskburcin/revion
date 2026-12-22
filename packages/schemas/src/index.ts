@@ -14,3 +14,4 @@ export * from './pre-analysis';
 export * from './content-flags';
 export * from './legal-page';
 export * from './case-scenario';
+export * from './payment-link';
