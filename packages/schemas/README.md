@@ -6,7 +6,10 @@ Used by the web app today and by the Payload CMS / API in phase 2.
 | Module | What it defines |
 |---|---|
 | `i18n.ts` | `LOCALES` (`tr` default, `en`), `LocalizedString`, `localize()` |
-| `door.ts` | The three service doors (`DOOR_IDS`, ADR-0021) with `scope`, the retired ids (`LEGACY_DOOR_MAP`, `resolveDoorId()`) and the 7-block door page (ADR-0017): scenario cards (`problems`), cause + example drawing, `approach`, door × building-type `variants` with `resolveDoorText()` fallback, solution layers with detail and "?" `terms`, promise box, FAQ with `knowledgeSlug`, `showPackages` / `buildingMatrix` flags |
+| `door.ts` | The three service doors (`DOOR_IDS`, ADR-0021) with `scope`, the retired ids (`LEGACY_DOOR_MAP`, `resolveDoorId()`) and the content every service page needs (ADR-0017, ADR-0025): scenarios (`problems`), `cause`, `approach`, building-type `variants`, solutions with detail and "?" `terms`, promise box, FAQ with `knowledgeSlug` |
+| `service-page.ts` | `servicePagesSchema`: the page-specific data of the three service pages (equipment schedule, sound kinds, venues…), one shape per door (ADR-0025) |
+| `technical-system.ts` | `SYSTEM_IDS`, `DRAWING_IDS`, `drawingSchema` (alt text + numbered parts) and `technicalSystemSchema` for `/teknik-sistemler` (ADR-0025) |
+| `work-process.ts` | `workProcessSchema`: the seven steps in fixed order and the measurement approach (preliminary vs accredited), ADR-0025 |
 | `door-query.ts` | URL contract door page → form: `?senaryo=` / `?yapi=` / `?ses=` (`DOOR_QUERY`, `parseDoorQuery`, `doorFormHref`); unknown values are dropped |
 | `blog.ts` | Blog post front-matter + body |
 | `site.ts` | Company identity (activity line, tax office, optional 10-digit VKN — TCKN rejected for KVKK — and domain), slogan placements (`sloganAllowed()`), contact, map location, social links (https only) |

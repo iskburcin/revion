@@ -22,7 +22,7 @@
   - **Markdown:** safe rendering, with no HTML and no `javascript:` links.
   - **Postbuild:** CSP hashing and injection, the precache manifest, segment flattening.
   - **Stepper:** validation, focus management, guides, draft restore after a remount, full submit.
-- **e2e:** root redirect, door-specific content, language switch, a persisted dark theme, the CSP meta tag, click-to-load maps, draft surviving a reload, real versus disguised uploads surviving a reload, and axe on 5 pages.
+- **e2e:** root redirect, door-specific content, language switch, a persisted dark theme, the CSP meta tag, click-to-load maps, draft surviving a reload, real versus disguised uploads surviving a reload, and axe on the main pages (home, the three service pages, technical systems, process, form, blog, contact).
 
 ## Rules
 - Test behaviour through public APIs; no UI snapshots.

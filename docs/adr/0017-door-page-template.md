@@ -1,6 +1,6 @@
 # ADR-0017 — Door page template (brief v3 §5)
 
-- Status: accepted (2026-12-11)
+- Status: superseded in part by [ADR-0025](0025-service-pages-and-technical-systems.md) (2026-12-22): the shared 7-block layout, the building-type selector and the matrix on the door page are gone; the URL contract, the promise box and the knowledge links stay. Accepted 2026-12-11.
 - Builds on: ADR-0006 (lobby doors) and ADR-0013 (five doors, shared vocabulary).
 - Numbering: 0014–0016 are left to the lobby, building-types and knowledge-centre modules, which were developed in parallel.
 

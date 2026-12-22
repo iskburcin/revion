@@ -143,7 +143,7 @@ const doorList: DoorInput[] = [
       {
         id: 'inertia-base',
         icon: 'square-stack',
-        title: t('Atalet kasnağı / taban', 'Inertia base'),
+        title: t('Atalet kaidesi', 'Inertia base'),
         summary: t('Takozlar üzerinde duran, makineye kütle ekleyen taban.', 'A base on the mounts that adds mass to the machine.'),
         detail: t('Gerekip gerekmediği makine hesabıyla belirlenir.', 'Whether one is needed is decided by calculating the machine.'),
       },

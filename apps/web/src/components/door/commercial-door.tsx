@@ -32,15 +32,15 @@ export async function CommercialDoor({ door, locale }: DoorPageProps) {
 
   return (
     <>
-      <section aria-labelledby="door-title" className="bg-ink text-bg">
+      <section aria-labelledby="door-title" className="bg-ink text-bg dark:bg-surface-2 dark:text-ink">
         <Container className="pt-6 pb-12 sm:pb-16">
-          <BackLink label={t('back')} className="opacity-80 hover:opacity-100 focus-visible:outline-bg" />
+          <BackLink label={t('back')} className="opacity-80 hover:opacity-100 focus-visible:outline-bg dark:focus-visible:outline-(--focus)" />
           <p className="mt-4 text-sm font-semibold tracking-[0.14em] uppercase opacity-80">{localize(door.label, locale)}</p>
           <h1 id="door-title" className="mt-4 max-w-5xl font-display text-[2rem] leading-[1.1] break-words sm:text-5xl xl:text-6xl">
             {localize(door.hero.title, locale)}
           </h1>
           <p className="mt-5 max-w-2xl text-base opacity-85 sm:text-lg">{localize(door.hero.subtitle, locale)}</p>
-          <DoorCta door={door} className="mt-8 focus-visible:outline-bg" />
+          <DoorCta door={door} className="mt-8 focus-visible:outline-bg dark:focus-visible:outline-(--focus)" />
         </Container>
       </section>
 
