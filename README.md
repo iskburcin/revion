@@ -37,12 +37,12 @@ pnpm lint && pnpm typecheck
 ```
 Production-like preview (same base path as GitHub Pages):
 ```bash
-NEXT_PUBLIC_BASE_PATH=/zarf pnpm build
-NEXT_PUBLIC_BASE_PATH=/zarf node apps/web/scripts/serve-out.mjs   # http://localhost:4173/zarf-akustik/
+NEXT_PUBLIC_BASE_PATH=/zarf-akustik pnpm build:web
+NEXT_PUBLIC_BASE_PATH=/zarf-akustik node apps/web/scripts/serve-out.mjs   # http://localhost:4173/zarf-akustik/
 pnpm --filter @zarf/web test:e2e                                    # Playwright + axe
 ```
 
 ## Documentation
-- [Local development](docs/devops/local-development.md) · [Phase 1 plan](docs/architecture/phase-1-plan.md) · [Architecture overview](docs/architecture/overview.md) · [Data model](docs/architecture/data-model.md)
+- [Launch runbook (Turkish)](docs/devops/yayin-rehberi.md) · [Local development](docs/devops/local-development.md) · [Phase 1 plan](docs/architecture/phase-1-plan.md) · [Architecture overview](docs/architecture/overview.md) · [Data model](docs/architecture/data-model.md)
 - [Threat model](docs/security/threat-model-phase-1.md) · [Infrastructure](docs/devops/infrastructure.md) · [Testing](docs/testing.md)
 - [ADRs](docs/adr/) · [Docs overview](docs/README.md) (version history, user guide and developer docs are kept privately in `docs/private/`)

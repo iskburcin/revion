@@ -25,6 +25,6 @@ The company is now **ZARF Akustik** (formerly Revion). Before any work read `doc
 Z0 is done (ADR-0019): packages are `@zarf/*`, buckets `zarf-public`/`zarf-private`, DB and IndexedDB `zarf`, repo `iskburcin/zarf-akustik`. Never show "Revion" to users; `apps/web/test/brand-guard.test.ts` enforces it.
 Your rules:
 - **Domain** `zarfakustik.com` (with www), e-mail `info@zarfakustik.com`, both on Cloudflare DNS.
-- **Repo:** rename `iskburcin/revion` → `iskburcin/zarf-akustik` (GitHub keeps redirects). Until the custom domain is live, the Pages base path becomes `/zarf-akustik`. Then set `NEXT_PUBLIC_BASE_PATH=''`, `NEXT_PUBLIC_SITE_URL=https://www.zarfakustik.com` and add a CNAME.
+- **Repo:** rename `iskburcin/revion` → `iskburcin/zarf-akustik` (GitHub keeps redirects). Until the custom domain is live, the Pages base path becomes `/zarf-akustik`. Then set the repository variable `SITE_URL=https://www.zarfakustik.com` (ADR-0027, `docs/devops/yayin-rehberi.md`); no `CNAME` file.
 - **Infra rename:** compose project `zarf`, buckets `zarf-public`/`zarf-private`, DB `zarf`. Do it with a data migration note; the local dev reset is acceptable.
 - **HTTPS** is a prerequisite for PayTR/Paynkolay approval.

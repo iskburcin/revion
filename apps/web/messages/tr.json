@@ -327,7 +327,7 @@
       },
       "travel": "Bursa dışındaki keşiflerde ulaşım bedeli, ön değerlendirmeden sonra ve tekliften önce yazılı olarak bildirilir."
     },
-    "metaDescription": "Üç kısa aşamada projenizi ve sorunu anlatın; isterseniz fotoğraf veya video ekleyin. Sonunda yanıtlarınızın özetini görür, dilerseniz WhatsApp ile bize iletirsiniz."
+    "metaDescription": "Ses veya titreşim sorununuzu üç kısa aşamada anlatın, isterseniz fotoğraf veya video ekleyin. Yanıtlarınızın özetini WhatsApp ile bize iletebilirsiniz."
   },
   "validation": {
     "required": "Bu alan zorunlu",
@@ -369,7 +369,7 @@
     "doors": "Çözümler",
     "company": "Kurumsal",
     "explore": "Keşfedin",
-    "serviceAreas": "Hizmet bölgeleri",
+    "serviceAreas": "Hizmet bölgesi",
     "about": "Biz kimiz",
     "centre": "Merkez Karacabey, Bursa · Marmara Bölgesi'nde hizmet",
     "paymentLink": "Onaylanan projelerde kişiye özel ödeme linki (Linkle Ödeme)",
@@ -581,14 +581,14 @@
   },
   "serviceArea": {
     "metaTitle": "Bursa ve Marmara’da ses ve titreşim izolasyonu",
-    "metaDescription": "Karacabey merkezli ZARF Akustik Bursa ve Marmara’da yerinde keşif ve uygulama yapar. Uzaktan ne netleşir, yerinde neye bakılır, keşiften önce ne hazırlanır?",
-    "title": "Karacabey’den Bursa ve Marmara’ya yerinde keşif ve uygulama",
-    "intro": "Her şehir için aynı metni yazmak yerine, hangi mesafede ne yaptığımızı ve keşfe nasıl hazırlanabileceğinizi anlatıyoruz.",
+    "metaDescription": "Karacabey merkezli ZARF Akustik, Bursa ve Marmara’da ses ve titreşim izolasyonu için yerinde keşif ve uygulama yapar. Kapsam, keşif ve hazırlık bilgileri.",
+    "title": "Bursa ve Marmara’da ses ve titreşim izolasyonu",
+    "intro": "Karacabey’deki merkezimizden yerinde keşif ve uygulama yapıyoruz. Hangi mesafede nasıl çalıştığımızı, uzaktan neyi değerlendirdiğimizi ve keşfe nasıl hazırlanacağınızı burada bulabilirsiniz.",
     "scopeKicker": "Kapsam",
     "scopeTitle": "Mesafeye göre çalışma biçimi",
     "provinces": "Yerinde keşif ve uygulama yaptığımız iller",
     "workKicker": "Keşif",
-    "workTitle": "Uzaktan netleşenler, yerinde bakılanlar",
+    "workTitle": "Uzaktan değerlendirdiklerimiz, yerinde incelediklerimiz",
     "remote": "Uzaktan ön değerlendirmede",
     "onSite": "Yerinde keşifte",
     "measurement": "Resmî belge gerekiyorsa ölçümü, o kapsamda akredite bağımsız bir kuruluş yapar.",

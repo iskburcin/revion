@@ -13,7 +13,7 @@ export const serviceArea: ServiceArea = {
       title: t('Karacabey ve Bursa', 'Karacabey and Bursa'),
       scope: t('Yerinde keşif ve uygulama', 'On-site survey and installation'),
       body: t(
-        'Merkezimiz Karacabey’de. Bursa genelinde konut, ticari mekân, bina mekanik dairesi ve sanayi tesisi için yerinde keşif ve uygulama yapıyoruz.',
+        'Merkezimiz Karacabey’de. Bursa genelinde konutlar, ticari mekânlar, binaların mekanik odaları ve sanayi tesisleri için yerinde keşif ve uygulama yapıyoruz.',
         'We are based in Karacabey. Across Bursa province we carry out surveys and installation for homes, commercial spaces, building plant rooms and industrial facilities.',
       ),
     },
@@ -22,8 +22,8 @@ export const serviceArea: ServiceArea = {
       title: t('Marmara Bölgesi', 'Marmara region'),
       scope: t('Yerinde keşif ve uygulama', 'On-site survey and installation'),
       body: t(
-        'Bölgedeki diğer illerde de keşif ve uygulama yapıyoruz. İş uzaktan ön değerlendirmeyle başlar. Bursa dışındaki keşiflerin yol koşulu, tekliften önce yazılı olarak paylaşılır.',
-        'We also carry out surveys and installation in the other provinces of the region. The work starts with a remote preliminary assessment. For surveys outside Bursa, the travel terms are shared in writing before the offer.',
+        'Bölgedeki diğer illerde de keşif ve uygulama yapıyoruz. İş uzaktan ön değerlendirmeyle başlar. Bursa dışındaki keşiflerde ulaşım koşulları, ön değerlendirmeden sonra ve keşiften önce yazılı olarak bildirilir.',
+        'We also carry out surveys and installation in the other provinces of the region. The work starts with a remote preliminary assessment. For surveys outside Bursa, the travel terms are shared in writing after the assessment and before the survey.',
       ),
     },
     {
@@ -54,8 +54,8 @@ export const serviceArea: ServiceArea = {
     {
       title: t('Kısa bir kayıt', 'A short recording'),
       body: t(
-        'Sesin duyulduğu odada çekilmiş bir video. Kayıt fikir verir, ölçümün yerini tutmaz.',
-        'A video made in the room where the noise is heard. It gives an idea; it does not replace a measurement.',
+        'Sesin duyulduğu odada çekilmiş bir video. Fikir verir, ölçümün yerini tutmaz. Kişilerin göründüğü ya da konuşmaların anlaşıldığı kayıtları göndermeyin.',
+        'A video made in the room where the noise is heard. It gives an idea; it does not replace a measurement. Please do not send recordings that show people or contain intelligible speech.',
       ),
     },
     {
@@ -75,7 +75,7 @@ export const serviceArea: ServiceArea = {
     {
       title: t('Plan veya kesit', 'A plan or section'),
       body: t(
-        'Varsa mimari plan, kesit ya da elle çizilmiş bir kroki. Kat yüksekliğini de not edin.',
+        'Varsa mimari plan, kesit ya da elle çizilmiş bir kroki. Tavan yüksekliğini de not edin.',
         'An architectural plan or section if you have one, or a hand sketch. Please note the ceiling height too.',
       ),
     },

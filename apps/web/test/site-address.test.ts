@@ -25,6 +25,12 @@ describe('site address (ADR-0027)', () => {
   });
 });
 
+it('rejects SITE_URL set to github.io in CI, where the base path would be lost', () => {
+  const env = { CI: 'true', NEXT_PUBLIC_SITE_URL: DEFAULT_ORIGIN, NEXT_PUBLIC_BASE_PATH: '' };
+  expect(() => resolveSiteAddress(env)).toThrow(/delete the SITE_URL variable/);
+  expect(resolveSiteAddress({ ...env, NEXT_PUBLIC_BASE_PATH: '/zarf-akustik' }).basePath).toBe('/zarf-akustik');
+});
+
 describe('seo audit', () => {
   const address = { origin: 'https://www.example.com', basePath: '' };
   const html = ({ canonical = 'https://www.example.com/tr/', link = '/tr/', head = '' } = {}) =>

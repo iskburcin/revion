@@ -31,5 +31,9 @@ export function resolveSiteAddress(env = process.env) {
   if (basePath && !local && !url.hostname.endsWith('.github.io')) {
     throw new Error(`NEXT_PUBLIC_BASE_PATH must be empty on a custom domain (${url.hostname}), got "${basePath}"`);
   }
+  // Explicit github.io address in SITE_URL: CI would drop the base path and deploy a site without assets.
+  if (!basePath && env.NEXT_PUBLIC_SITE_URL && env.CI && url.hostname.endsWith('.github.io')) {
+    throw new Error('A github.io address needs a base path: delete the SITE_URL variable instead of setting it to github.io');
+  }
   return { origin: url.origin, basePath };
 }

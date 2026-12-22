@@ -327,7 +327,7 @@
       },
       "travel": "For surveys outside Bursa, the travel cost is shared in writing after the pre-assessment and before the offer."
     },
-    "metaDescription": "Describe your project and the problem in three short stages, with photos or videos if you like. You get a summary you can send to us on WhatsApp."
+    "metaDescription": "Describe your noise or vibration problem in three short stages, with photos or videos if you like. You get a summary you can send to us on WhatsApp."
   },
   "validation": {
     "required": "This field is required",
@@ -369,7 +369,7 @@
     "doors": "Solutions",
     "company": "Company",
     "explore": "Explore",
-    "serviceAreas": "Service areas",
+    "serviceAreas": "Service area",
     "about": "About us",
     "centre": "Based in Karacabey, Bursa · serving the Marmara region",
     "paymentLink": "Personal payment link for approved projects",
@@ -581,14 +581,14 @@
   },
   "serviceArea": {
     "metaTitle": "Sound and vibration isolation in Bursa and Marmara",
-    "metaDescription": "Based in Karacabey, ZARF Akustik surveys and installs on site in Bursa and Marmara: what is settled remotely, what we check on site and how to prepare.",
-    "title": "On-site surveys and installation from Karacabey to Bursa and Marmara",
-    "intro": "Instead of repeating the same text for every city, this page explains what we do at each distance and how you can prepare for a survey.",
+    "metaDescription": "Based in Karacabey, ZARF Akustik surveys for and installs sound and vibration isolation in Bursa and Marmara: scope, site survey and what to prepare.",
+    "title": "Sound and vibration isolation in Bursa and Marmara",
+    "intro": "We carry out on-site surveys and installation from our base in Karacabey. Here is how we work at each distance, what we assess remotely and how to prepare for a survey.",
     "scopeKicker": "Scope",
     "scopeTitle": "How we work at each distance",
     "provinces": "Provinces where we survey and install on site",
     "workKicker": "Survey",
-    "workTitle": "What is settled remotely, what we check on site",
+    "workTitle": "What we assess remotely, what we check on site",
     "remote": "In the remote preliminary assessment",
     "onSite": "During the on-site survey",
     "measurement": "If an official document is needed, an independent body accredited for that scope carries out the measurement.",

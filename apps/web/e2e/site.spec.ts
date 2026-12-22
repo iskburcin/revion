@@ -29,8 +29,9 @@ test.describe('home & navigation', () => {
     await expect(page.getByRole('banner').getByRole('link', { name: 'Ön Değerlendirme Talep Et' })).toHaveAttribute('href', /\/tr\/on-analiz\/$/);
     await menu.getByRole('link', { name: 'Nasıl çalışıyoruz' }).click();
     await expect(page).toHaveURL(/\/tr\/nasil-calisiyoruz\/$/);
-    await page.getByRole('contentinfo').getByRole('link', { name: 'Hizmet bölgeleri' }).click();
-    await expect(page.locator('#hizmet-bolgeleri')).toBeInViewport();
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Hizmet bölgesi' }).click();
+    await expect(page).toHaveURL(/\/tr\/hizmet-bolgesi\/$/);
+    await expect(page.locator('[data-level]')).toHaveCount(3);
   });
 
   test('services menu lists the three doors with their sub-items', async ({ page, isMobile }) => {
@@ -87,6 +88,18 @@ test.describe('home & navigation', () => {
     await page.reload();
     await expect(page.locator('html')).toHaveClass(/dark/);
   });
+
+  for (const path of ['tr/', 'tr/yapi-akustigi/kesif/']) {
+    test(`${path} runs without a CSP violation`, async ({ page }) => {
+      await page.addInitScript(() => {
+        const seen: string[] = ((window as unknown as { cspSeen: string[] }).cspSeen = []);
+        addEventListener('securitypolicyviolation', (e) => seen.push(`${e.violatedDirective} ${e.blockedURI}`));
+      });
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      expect(await page.evaluate(() => (window as unknown as { cspSeen: string[] }).cspSeen)).toEqual([]);
+    });
+  }
 
   test('every page ships a hashed CSP without unsafe-inline scripts', async ({ page }) => {
     await page.goto('tr/iletisim/');
