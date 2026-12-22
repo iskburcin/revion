@@ -31,9 +31,9 @@ const wrap = (ui: ReactNode, locale = 'tr') =>
     </NextIntlClientProvider>,
   );
 
-const solutions = getContent()
+const services = getContent()
   .listDoors()
-  .map((d) => ({ id: d.id, slug: d.slug, icon: d.icon, label: d.label.tr, teaser: d.teaser.tr }));
+  .map((d) => ({ id: d.id, slug: d.slug, label: d.label.tr, scope: d.scope.map((s) => s.tr) }));
 
 beforeEach(() => {
   nav.pathname = '/';
@@ -78,27 +78,29 @@ describe('EN flag (brief §12a)', () => {
 });
 
 describe('<Header>', () => {
-  it('has the brief §4.1 menu, the solutions dropdown and the pre-analysis button', async () => {
-    wrap(<Header solutions={solutions} />);
+  it('has the ZARF menu (ADR-0022), the services dropdown and the pre-assessment button', async () => {
+    wrap(<Header services={services} />);
     const primary = screen.getAllByRole('navigation', { name: 'Ana menü' })[0]!;
-    for (const label of ['Yapı tipine göre', 'Nasıl çalışıyoruz', 'Bilgi Merkezi', 'İletişim']) {
-      expect(within(primary).getByRole('link', { name: label })).toBeInTheDocument();
-    }
-    expect(PRIMARY_NAV.map((n) => n.href)).toContain(ROUTES.knowledge);
-    expect(screen.getByRole('link', { name: 'Ücretsiz ön analiz' })).toHaveAttribute('href', '/on-analiz');
+    expect(within(primary).getAllByRole('link').map((l) => l.textContent)).toEqual(['Nasıl çalışıyoruz', 'Bilgi Merkezi', 'İletişim']);
+    expect(within(primary).queryByRole('link', { name: 'Yapı tipine göre' })).toBeNull();
+    expect(PRIMARY_NAV.map((n) => n.href)).toEqual([ROUTES.howWeWork, ROUTES.knowledge, ROUTES.contact]);
+    expect(screen.getByRole('link', { name: 'Ön Değerlendirme Talep Et' })).toHaveAttribute('href', '/on-analiz');
 
-    await userEvent.click(screen.getByRole('button', { name: 'Çözümler' }));
-    const menu = document.getElementById('solutions-menu')!;
-    expect(within(menu).getAllByRole('link')).toHaveLength(3);
+    await userEvent.click(screen.getByRole('button', { name: 'Hizmetler' }));
+    const menu = document.getElementById('services-menu')!;
+    const links = within(menu).getAllByRole('link');
+    expect(links).toHaveLength(3);
+    expect(links[0]).toHaveTextContent('Mekanik ve Endüstriyel Akustik');
+    expect(within(menu).getByText('Hidrofor ve pompa odaları')).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
-    expect(document.getElementById('solutions-menu')).toBeNull();
+    expect(document.getElementById('services-menu')).toBeNull();
   });
 
   it('opens a mobile drawer with the CTA, the three doors and the menu', async () => {
-    wrap(<Header solutions={solutions} />);
+    wrap(<Header services={services} />);
     await userEvent.click(screen.getByRole('button', { name: 'Menü' }));
     const drawer = document.getElementById('mobile-nav')!;
-    expect(within(drawer).getByRole('link', { name: /ücretsiz ön analiz/i })).toBeInTheDocument();
+    expect(within(drawer).getByRole('link', { name: /ön değerlendirme talep et/i })).toBeInTheDocument();
     expect(within(drawer).getByRole('link', { name: 'Ticari ve Özel Mekân Akustiği' })).toHaveAttribute('href', '/ticari-ozel-mekan');
     expect(within(drawer).getByRole('link', { name: 'Bilgi Merkezi' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Kapat' }));
@@ -107,10 +109,10 @@ describe('<Header>', () => {
 });
 
 describe('<MobileActionBar>', () => {
-  it('shows the pre-analysis button and WhatsApp', () => {
+  it('shows the pre-assessment button and WhatsApp', () => {
     wrap(<MobileActionBar whatsapp="905424565482" />);
     const bar = screen.getByTestId('mobile-action-bar');
-    expect(within(bar).getByRole('link', { name: /ücretsiz ön analiz/i })).toHaveAttribute('href', '/on-analiz');
+    expect(within(bar).getByRole('link', { name: /ön değerlendirme talep et/i })).toHaveAttribute('href', '/on-analiz');
     expect(within(bar).getByRole('link', { name: /whatsapp/i }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\/905424565482\?text=/);
   });
 
@@ -124,14 +126,20 @@ describe('<MobileActionBar>', () => {
     expect(within(screen.getByTestId('mobile-action-bar')).getByRole('link', { name: 'Kapı formu' })).toBeInTheDocument();
   });
 
-  it('keeps only WhatsApp on form pages', () => {
+  it('is not rendered on form pages, which have their own actions (ADR-0022)', () => {
     expect(isFormPage('/on-analiz/')).toBe(true);
     expect(isFormPage('/yapi-akustigi/kesif')).toBe(true);
     expect(isFormPage('/yapi-akustigi')).toBe(false);
     nav.pathname = '/yapi-akustigi/kesif';
-    wrap(<MobileActionBar whatsapp="905424565482" />);
-    const bar = screen.getByTestId('mobile-action-bar');
-    expect(within(bar).queryByRole('link', { name: /ön analiz/i })).toBeNull();
-    expect(within(bar).getByRole('link', { name: /whatsapp/i })).toBeInTheDocument();
+    const { container } = wrap(<MobileActionBar whatsapp="905424565482" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('reserves its own height (safe-area aware) so it never covers the last content', () => {
+    const { container } = wrap(<MobileActionBar whatsapp="905424565482" />);
+    const spacer = container.firstElementChild as HTMLElement;
+    expect(spacer).toHaveAttribute('aria-hidden', 'true');
+    expect(spacer.className).toContain('env(safe-area-inset-bottom)');
+    expect(screen.getByTestId('mobile-action-bar').className).toContain('env(safe-area-inset-bottom)');
   });
 });

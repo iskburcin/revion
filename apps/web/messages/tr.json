@@ -5,19 +5,21 @@
   },
   "nav": {
     "skip": "İçeriğe geç",
-    "home": "Lobi",
+    "home": "Ana sayfa",
     "blog": "Rehber",
     "contact": "İletişim",
-    "cta": "Ücretsiz ön analiz",
+    "cta": "Ön Değerlendirme Talep Et",
     "menu": "Menü",
     "close": "Kapat",
     "primary": "Ana menü",
-    "solutions": "Çözümler",
     "homeLabel": "ZARF Akustik ana sayfa",
     "buildingTypes": "Yapı tipine göre",
     "howWeWork": "Nasıl çalışıyoruz",
     "knowledge": "Bilgi Merkezi",
-    "whatsappShort": "WhatsApp"
+    "whatsappShort": "WhatsApp",
+    "services": "Hizmetler",
+    "ctaShort": "Ön değerlendirme",
+    "newTab": "(yeni sekmede açılır)"
   },
   "theme": {
     "toggle": "Temayı değiştir",
@@ -30,116 +32,144 @@
     "tr": "Türkçe",
     "en": "English"
   },
-  "lobby": {
-    "eyebrow": "Ses ve titreşim yalıtımı",
+  "home": {
     "hero": {
-      "title": "Duyduğunuz sesin yolunu bulur, ölçer ve keseriz.",
-      "trustLabel": "Neden ZARF Akustik",
-      "trust": {
-        "device": "1. sınıf ölçüm cihazları",
-        "lab": "Gerektiğinde akredite ölçüm kuruluşlarıyla",
-        "location": "Merkez Karacabey, Bursa, hizmet Türkiye geneli"
+      "title": "Ses ve titreşim problemlerine, kaynağından yapıya uzanan sistem çözümleri.",
+      "ctaPrimary": "Projenizi Değerlendirelim",
+      "ctaSecondary": "WhatsApp ile İletişime Geçin",
+      "note": "Ön değerlendirme bağlayıcı bir teşhis ya da teklif değildir. Talebinizi inceleyip size dönüyoruz.",
+      "region": "Karacabey/Bursa merkezli; Bursa ve Marmara Bölgesi’nde yerinde keşif ve uygulama",
+      "partner": "Ölçümde TÜRKAK akreditasyonlu laboratuvar ortağımız: {name}, akreditasyon no. {number} ({scope})",
+      "areasLabel": "Hizmet alanları"
+    },
+    "drawing": {
+      "label": "Bir binanın şematik kesiti: kaynağında ayrıştırılmış pompa, esnek boru bağlantısı, kütle-yay-kütle duvar ve yüzer döşeme.",
+      "caption": "Şematik kesit, ölçeksizdir. Gerçek detaylar projeye göre belirlenir.",
+      "legend": {
+        "base": "Yaylı izolatörlü atalet kaidesi",
+        "pipe": "Esnek bağlantı ve elastik boru geçişi",
+        "wall": "Kütle-yay-kütle duvar",
+        "floor": "Yüzer döşeme"
       }
     },
-    "ctaPrimary": "Ücretsiz ön analiz",
-    "ctaSecondary": "WhatsApp’tan yazın",
-    "ctaNote": "Yükümlülük yok. Talebinizi inceliyor, size dönüyoruz.",
-    "signature": {
-      "badge": "Örnek şema",
-      "title": "Ses binada üç yoldan ilerler",
-      "hint": "Bir yola dokunun, ilgili çözüme gidin.",
-      "pathLink": "{n}. {path}: {door}",
-      "paths": {
-        "airborne": {
-          "title": "Havadan gelen ses",
-          "body": "Konuşma, müzik ve TV sesi duvarı titreştirerek yan daireye geçer."
+    "services": {
+      "kicker": "Hizmetler",
+      "title": "Üç hizmet alanı",
+      "intro": "Ses ve titreşimi kaynağında, iletim yolunda ve mekânın içinde ele alıyoruz. Her alanın kendi problemi ve kendi teknik yaklaşımı var.",
+      "more": "Hizmeti inceleyin",
+      "moreLabel": "{door}: hizmeti inceleyin"
+    },
+    "process": {
+      "kicker": "Süreç",
+      "title": "Nasıl çalışıyoruz",
+      "intro": "Problemi tanımlamadan çözüm önermiyoruz. Süreç yedi adımdan oluşur ve işin kapsamına göre uyarlanır.",
+      "phases": {
+        "understand": "Tanım ve analiz",
+        "design": "Tasarım ve proje",
+        "deliver": "Uygulama ve kontrol"
+      },
+      "steps": {
+        "define": {
+          "title": "İhtiyaç ve problem tanımı",
+          "body": "İhtiyacın ve problemin tanımlanması"
         },
-        "impact": {
-          "title": "Darbe sesi",
-          "body": "Ayak sesi doğrudan döşemeye çarpar ve alt kata iner."
+        "assess": {
+          "title": "Ön değerlendirme",
+          "body": "Ön değerlendirme ve gerektiğinde yerinde keşif"
         },
-        "vibration": {
-          "title": "Yapısal titreşim",
-          "body": "Pompa ve makinelerin titreşimi yapı boyunca ilerler, başka katlarda ses olarak duyulur."
+        "measure": {
+          "title": "Ölçüm ve analiz",
+          "body": "Gerekli durumlarda uygun uzman veya akredite ölçüm kuruluşlarıyla ölçüm ve analiz"
+        },
+        "design": {
+          "title": "Sistem tasarımı",
+          "body": "Teknik çözümün ve sistem detaylarının oluşturulması"
+        },
+        "specify": {
+          "title": "Projelendirme",
+          "body": "Projelendirme, teknik şartname ve mahal listesi hazırlığı"
+        },
+        "install": {
+          "title": "Uygulama",
+          "body": "Uygulama ve saha koordinasyonu"
+        },
+        "verify": {
+          "title": "Kontrol",
+          "body": "İşin kapsamına uygun kontrol ve performans değerlendirmesi"
+        }
+      },
+      "conditional": "gerekli durumlarda",
+      "legend": "Kesikli çerçeve: yalnızca gerekli durumlarda uygulanan adım.",
+      "principleTitle": "Ölçüm ilkemiz",
+      "principle": "Ön inceleme verileri akredite ölçüm raporu yerine geçmez. Ölçüm gerektiren projelerde nihai teknik hedefler ve performans kriterleri, ölçüm ve değerlendirme sürecinden sonra belirlenir."
+    },
+    "cases": {
+      "kicker": "Örnekler",
+      "title": "Örnek uygulama senaryoları",
+      "intro": "Yaklaşımımızı tipik durumlar üzerinden anlatıyoruz. Bunlar gerçek müşteri projeleri değil, örnek senaryolardır.",
+      "badge": {
+        "illustrative": "Örnek senaryo",
+        "real": "Vaka analizi"
+      },
+      "problem": "Problem",
+      "application": "Uygulama",
+      "result": "Hedef ve değerlendirme",
+      "door": "İlgili hizmet: {door}"
+    },
+    "compare": {
+      "kicker": "Karşılaştırma",
+      "title": "Teknik karşılaştırma",
+      "intro": "Sık görülen uygulamalar ile sistem tasarımı arasındaki fark. Her malzemenin doğru bir kullanım alanı ve bir sınırı vardır; doğru sistem yapıya, kaynağa ve hedefe göre belirlenir.",
+      "common": "Sık görülen uygulama",
+      "system": "Sistem tasarımı",
+      "use": "Doğru kullanımı",
+      "limit": "Sınırı",
+      "rows": {
+        "foam": {
+          "title": "Akustik sünger ve ses yalıtımı",
+          "common": "Duvara akustik sünger",
+          "use": "Oda içindeki yansımaları ve yankıyı, özellikle orta ve yüksek frekanslarda azaltmaya yardımcı olabilir.",
+          "limit": "Hafif ve gözenekli olduğu için tek başına komşu mekândan gelen hava doğuşlu sesi engelleyen bir yalıtım sistemi değildir.",
+          "system": "Bağımsız karkaslı ses yalıtım kaplaması",
+          "systemBody": "Ses yalıtımı kütle, ayrıştırma, sızdırmazlık ve boşlukta yutucu katmanla kurulur. Yüzey yutucuları gerekiyorsa hacim akustiği için bunlara ek olarak kullanılır."
+        },
+        "wall": {
+          "title": "Tek kat alçıpan ve kütle-yay-kütle",
+          "common": "Tek kat alçıpan kaplama",
+          "use": "Bölme ve kaplama için hızlı ve hafif bir çözümdür.",
+          "limit": "Tek kat ve rijit bağlantıyla eklenen kütle sınırlı kalır; titreşim bağlantı noktalarından geçer ve dar boşluklu kaplamalarda düşük frekanslarda rezonans nedeniyle performans düşebilir.",
+          "system": "Kütle-yay-kütle duvar",
+          "systemBody": "İki kütle katmanı (ör. mevcut duvar ve yeni levhalar) arasında mineral yün dolgulu bir boşluk; yeni katman mevcut yapıdan bağımsız bir karkasa ya da elastik bağlantılara monte edilir. Katman sayısı ve boşluk derinliği hedefe ve mevcut yapıya göre seçilir."
+        },
+        "fixing": {
+          "title": "Rijit bağlantı ve ayrıştırılmış bağlantı",
+          "common": "Rijit askı ve vida bağlantısı",
+          "use": "Taşıyıcılık ve stabilite için gereklidir; birçok detayda doğru tercihtir.",
+          "limit": "Titreşimi doğrudan yapıya aktarabilir ve akustik katmanın etkisini köprüleyebilir (ses köprüsü).",
+          "system": "Titreşimden ayrıştırılmış bağlantı",
+          "systemBody": "Elastomerik askı, takoz ve izolasyon bantları. Ürün, taşıyacağı yüke ve kontrol edilecek frekansa göre seçilir."
+        },
+        "base": {
+          "title": "Doğrudan montaj ve yaylı atalet kaidesi",
+          "common": "Makine doğrudan döşemede",
+          "use": "Hafif ve düşük titreşimli ekipmanda yeterli olabilir.",
+          "limit": "Pompa ve kompresör gibi ekipmanda titreşim döşemeye ve yapıya geçebilir; uzak mahallerde ses olarak duyulabilir.",
+          "system": "Yaylı izolatörlü atalet kaidesi",
+          "systemBody": "Ekipman ağırlığına ve çalışma devrine göre seçilen yaylı izolatörler, gerektiğinde atalet kaidesi ve boru bağlantılarında esnek bağlantı."
         }
       }
     },
-    "choose": "Size uygun kapıyı seçin",
-    "enter": "İçeri girin",
-    "doors": {
-      "mechanical": "Makine sesi ve titreşimi binaya nasıl geçiyor?",
-      "building": "Komşudan, üst kattan ya da dışarıdan gelen ses.",
-      "commercial": "Mekânınız hem komşuya hem kulağa iyi gelsin."
+    "faq": {
+      "kicker": "Sorular",
+      "title": "Sık sorulan sorular",
+      "all": "Tüm soruları görün"
     },
-    "finder": {
-      "title": "Doğru çözümü bulun",
-      "subtitle": "Üç kısa soru; sizi doğru kapıya yönlendirelim. Cevaplarınız forma taşınır.",
-      "where": "Sorun nerede?",
-      "whereOptions": {
-        "mechanical": "Makine dairesi / tesis",
-        "building": "Evimde ya da binamda",
-        "commercial": "İşletme, stüdyo, sinema odası"
-      },
-      "what": "Ne tür ses?",
-      "building": "Yapınız hangisi?",
-      "result": "Size uygun kapı",
-      "go": "Girin",
-      "buildingSummary": "Yapınız için özet",
-      "pick": "Önce sorunun nerede olduğunu seçin.",
-      "noiseHelp": "Ses türünden emin değil misiniz? Havadan gelen ses ile darbe sesi farkını okuyun.",
-      "buildingHelp": "Hangi bilgileri göndermeniz yeterli?"
-    },
-    "process": {
-      "title": "Nasıl çalışırız?",
-      "survey": {
-        "title": "Yerinde keşif ve ölçüm",
-        "body": "Sesin kaynağını ve yapıyı yerinde inceler, gerektiğinde ölçüm yaparız."
-      },
-      "design": {
-        "title": "Katman kurgusu ve hesap",
-        "body": "Yapıya uygun katman kurgusu ve hesap, gerektiğinde konusunda uzman çözüm ortaklarının desteğiyle."
-      },
-      "install": {
-        "title": "Temiz ve planlı uygulama",
-        "body": "Eşyalar korunur, toz kontrol altında tutulur, iş takvimi baştan planlanır."
-      },
-      "verify": {
-        "title": "Sonucu doğrulama",
-        "body": "Uygulama sonrası kontrol ve gerektiğinde ölçümle sonucu birlikte değerlendiririz."
-      }
-    },
-    "db": {
-      "title": "Desibel ne anlatır?",
-      "body": "Yaklaşık 10 dB azalma (orta frekanslarda) sesin yaklaşık yarı kadar yüksek algılanması demektir. Gerçek sonuç yapıya ve kaynağa göre değişir.",
-      "help": "Desibel nedir?",
-      "before": "Önce",
-      "after": "Yaklaşık 10 dB azalma sonrası: yaklaşık yarı kadar yüksek algılanır",
-      "note": "Genel akustik bilgisidir, sonuç vaadi değildir."
-    },
-    "team": {
-      "title": "Ekibimiz ve çalışma şeklimiz",
-      "body": "Keşif, ölçüm ve uygulamayı kendimiz yürütüyoruz. Gerektiğinde konusunda uzman çözüm ortaklarıyla çalışıyoruz.",
-      "about": "Biz kimiz"
-    },
-    "knowledge": {
-      "title": "Bilgi Merkezi’nden",
-      "all": "Bilgi Merkezi’ne git",
-      "read": "Cevabı okuyun",
-      "cards": {
-        "massSpringMass": "Kütle-yay-kütle nedir?",
-        "floatingFloor": "Yüzer döşeme nedir?",
-        "airborneVsImpact": "Havadan gelen ses ile darbe sesi farkı",
-        "lightSteel": "Hafif çelik yapıda ses yalıtımı neden zordur?"
-      }
-    },
-    "areas": {
-      "title": "Hizmet bölgeleri",
-      "body": "Merkezimiz Karacabey, Bursa. Bursa ve çevre illerde düzenli çalışıyoruz. Türkiye genelinde de projeye göre yerinde keşif ve uygulamaya gidiyoruz.",
-      "outsideTitle": "Bölge dışı projeler",
-      "outsideBody": "Bursa dışı projelerde keşif ve ulaşım bedeli ile planlama, ön analizden sonra baştan açıklanır.",
-      "cta": "Ön analizle başlayın"
-    },
-    "faqAll": "Tüm soruları gör"
+    "closing": {
+      "title": "Projenizi birlikte değerlendirelim",
+      "body": "Kaynağı, yapıyı ve hedefi birlikte tanımlayalım. Gerekirse yerinde keşif ve ölçümle devam ederiz.",
+      "areasTitle": "Hizmet bölgesi",
+      "areasBody": "Karacabey/Bursa merkezliyiz; Bursa ve Marmara Bölgesi genelinde yerinde keşif ve uygulama yapıyoruz. Büyük ölçekli ve uygun kapsamlı endüstriyel projelerde Türkiye genelinde hizmet veriyoruz."
+    }
   },
   "door": {
     "movedTitle": "Bu sayfa taşındı",

@@ -3,7 +3,7 @@
 ## Public (in git)
 | Folder | Contents |
 |---|---|
-| [`adr/`](adr/) | Architecture Decision Records (0001–0020) |
+| [`adr/`](adr/) | Architecture Decision Records (0001–0022) |
 | [`architecture/`](architecture/) | Overview, phase-1 plan, data model |
 | [`security/`](security/) | Threat model |
 | [`devops/`](devops/) | Infrastructure, local development, service-worker kill switch |

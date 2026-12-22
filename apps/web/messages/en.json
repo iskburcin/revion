@@ -5,19 +5,21 @@
   },
   "nav": {
     "skip": "Skip to content",
-    "home": "Lobby",
+    "home": "Home",
     "blog": "Guides",
     "contact": "Contact",
-    "cta": "Free assessment",
+    "cta": "Request a preliminary assessment",
     "menu": "Menu",
     "close": "Close",
     "primary": "Main menu",
-    "solutions": "Solutions",
     "homeLabel": "ZARF Akustik home",
     "buildingTypes": "By building type",
     "howWeWork": "How we work",
     "knowledge": "Knowledge Centre",
-    "whatsappShort": "WhatsApp"
+    "whatsappShort": "WhatsApp",
+    "services": "Services",
+    "ctaShort": "Assessment",
+    "newTab": "(opens in a new tab)"
   },
   "theme": {
     "toggle": "Toggle theme",
@@ -30,116 +32,144 @@
     "tr": "Türkçe",
     "en": "English"
   },
-  "lobby": {
-    "eyebrow": "Sound and vibration insulation",
+  "home": {
     "hero": {
-      "title": "We find the path of the noise you hear, measure it and cut it off.",
-      "trustLabel": "Why ZARF Akustik",
-      "trust": {
-        "device": "Class 1 measuring instruments",
-        "lab": "With accredited measurement bodies where needed",
-        "location": "Based in Karacabey, Bursa, serving all of Türkiye"
+      "title": "System solutions for sound and vibration problems, from the source to the structure.",
+      "ctaPrimary": "Let’s assess your project",
+      "ctaSecondary": "Contact us on WhatsApp",
+      "note": "The preliminary assessment is not a binding diagnosis or quote. We review your request and get back to you.",
+      "region": "Based in Karacabey/Bursa; on-site surveys and installation across Bursa and the Marmara region",
+      "partner": "Measurements by our TÜRKAK-accredited partner laboratory: {name}, accreditation no. {number} ({scope})",
+      "areasLabel": "Service areas"
+    },
+    "drawing": {
+      "label": "Schematic section of a building: a pump isolated at the source, a flexible pipe connection, a mass-spring-mass wall and a floating floor.",
+      "caption": "Schematic section, not to scale. Actual details are set per project.",
+      "legend": {
+        "base": "Inertia base on spring isolators",
+        "pipe": "Flexible connector and resilient pipe penetration",
+        "wall": "Mass-spring-mass wall",
+        "floor": "Floating floor"
       }
     },
-    "ctaPrimary": "Free assessment",
-    "ctaSecondary": "Message us on WhatsApp",
-    "ctaNote": "No obligation. We review your request and get back to you.",
-    "signature": {
-      "badge": "Example diagram",
-      "title": "Sound travels through a building in three ways",
-      "hint": "Tap a path to see the matching solution.",
-      "pathLink": "{n}. {path}: {door}",
-      "paths": {
-        "airborne": {
-          "title": "Airborne sound",
-          "body": "Speech, music and TV make the wall vibrate and pass into the flat next door."
+    "services": {
+      "kicker": "Services",
+      "title": "Three service areas",
+      "intro": "We deal with sound and vibration at the source, along the transmission path and inside the space. Each area has its own problems and its own technical approach.",
+      "more": "View the service",
+      "moreLabel": "{door}: view the service"
+    },
+    "process": {
+      "kicker": "Process",
+      "title": "How we work",
+      "intro": "We do not propose a solution before the problem is defined. The work follows seven steps, adapted to the scope.",
+      "phases": {
+        "understand": "Definition and analysis",
+        "design": "Design and specification",
+        "deliver": "Installation and checks"
+      },
+      "steps": {
+        "define": {
+          "title": "Need and problem definition",
+          "body": "Defining the need and the problem"
         },
-        "impact": {
-          "title": "Impact sound",
-          "body": "Footsteps strike the floor directly and travel to the flat below."
+        "assess": {
+          "title": "Preliminary assessment",
+          "body": "Preliminary assessment and, where needed, an on-site survey"
         },
-        "vibration": {
-          "title": "Structural vibration",
-          "body": "Vibration from pumps and machines travels through the structure and is heard as noise on other floors."
+        "measure": {
+          "title": "Measurement and analysis",
+          "body": "Where required, measurement and analysis with suitable specialists or accredited measurement bodies"
+        },
+        "design": {
+          "title": "System design",
+          "body": "Developing the technical solution and the system details"
+        },
+        "specify": {
+          "title": "Specification",
+          "body": "Design drawings, technical specification and room schedule"
+        },
+        "install": {
+          "title": "Installation",
+          "body": "Installation and site coordination"
+        },
+        "verify": {
+          "title": "Checks",
+          "body": "Checks and performance assessment suited to the scope of work"
+        }
+      },
+      "conditional": "where required",
+      "legend": "Dashed outline: a step carried out only where required.",
+      "principleTitle": "Our measurement principle",
+      "principle": "Preliminary survey data does not replace an accredited measurement report. In projects that need measurement, the final technical targets and performance criteria are set after the measurement and assessment."
+    },
+    "cases": {
+      "kicker": "Examples",
+      "title": "Example application scenarios",
+      "intro": "We explain our approach through typical situations. These are example scenarios, not real client projects.",
+      "badge": {
+        "illustrative": "Example scenario",
+        "real": "Case study"
+      },
+      "problem": "Problem",
+      "application": "Application",
+      "result": "Aim and assessment",
+      "door": "Related service: {door}"
+    },
+    "compare": {
+      "kicker": "Comparison",
+      "title": "Technical comparison",
+      "intro": "The difference between common practice and system design. Every material has a right use and a limit; the right system depends on the building, the source and the target.",
+      "common": "Common practice",
+      "system": "System design",
+      "use": "Right use",
+      "limit": "Limit",
+      "rows": {
+        "foam": {
+          "title": "Acoustic foam and sound insulation",
+          "common": "Acoustic foam on the wall",
+          "use": "Can help reduce reflections and reverberation inside the room, especially at mid and high frequencies.",
+          "limit": "Being light and porous, on its own it is not an insulation system against airborne sound from a neighbouring space.",
+          "system": "Independent-frame sound-insulating lining",
+          "systemBody": "Sound insulation is built from mass, decoupling, airtightness and an absorbent layer in the cavity. Surface absorbers are added for room acoustics where needed."
+        },
+        "wall": {
+          "title": "Single-layer plasterboard and mass-spring-mass",
+          "common": "Single layer of plasterboard",
+          "use": "A quick, light solution for partitions and linings.",
+          "limit": "With one layer and rigid fixing the added mass stays small; vibration passes through the fixings, and narrow-cavity linings can lose performance at low frequencies because of resonance.",
+          "system": "Mass-spring-mass wall",
+          "systemBody": "Two mass layers (e.g. the existing wall and new boards) separated by a cavity filled with mineral wool; the new layer is mounted on a frame independent of the structure or on resilient fixings. Layer count and cavity depth are chosen for the target and the existing structure."
+        },
+        "fixing": {
+          "title": "Rigid and decoupled fixing",
+          "common": "Rigid hangers and screw fixing",
+          "use": "Needed for load-bearing and stability; the right choice in many details.",
+          "limit": "Can pass vibration straight into the structure and bridge the acoustic layer (a sound bridge).",
+          "system": "Vibration-decoupled fixing",
+          "systemBody": "Elastomeric hangers, mounts and isolation strips, each selected for the load it carries and the frequency to be controlled."
+        },
+        "base": {
+          "title": "Direct mounting and spring-isolated inertia base",
+          "common": "Machine set directly on the floor",
+          "use": "Can be enough for light, low-vibration equipment.",
+          "limit": "With pumps and compressors the vibration can pass into the floor and the structure and be heard as noise in distant rooms.",
+          "system": "Inertia base on spring isolators",
+          "systemBody": "Spring isolators chosen for the equipment weight and running speed, an inertia base where needed, and flexible connectors on the pipework."
         }
       }
     },
-    "choose": "Choose the door that fits you",
-    "enter": "Step inside",
-    "doors": {
-      "mechanical": "How do machine noise and vibration get into the building?",
-      "building": "Noise from neighbours, upstairs or outside.",
-      "commercial": "A space that suits both the neighbours and the ear."
+    "faq": {
+      "kicker": "Questions",
+      "title": "Frequently asked questions",
+      "all": "See all questions"
     },
-    "finder": {
-      "title": "Find the right solution",
-      "subtitle": "Three short questions and we point you to the right door. Your answers go with you to the form.",
-      "where": "Where is the problem?",
-      "whereOptions": {
-        "mechanical": "Plant room / facility",
-        "building": "At home or in my building",
-        "commercial": "Business, studio, cinema room"
-      },
-      "what": "What kind of noise?",
-      "building": "What is your building?",
-      "result": "Your door",
-      "go": "Go",
-      "buildingSummary": "Summary for your building",
-      "pick": "First choose where the problem is.",
-      "noiseHelp": "Not sure about the noise type? Read the difference between airborne and impact sound.",
-      "buildingHelp": "What information is enough to send?"
-    },
-    "process": {
-      "title": "How we work",
-      "survey": {
-        "title": "On-site survey and measurement",
-        "body": "We examine the source and the building on site and measure where needed."
-      },
-      "design": {
-        "title": "Layer design and calculation",
-        "body": "A build-up and calculation suited to the building, with specialist partners where needed."
-      },
-      "install": {
-        "title": "Clean, planned installation",
-        "body": "Belongings are protected, dust is kept under control and the schedule is planned up front."
-      },
-      "verify": {
-        "title": "Verifying the result",
-        "body": "We check the result together after installation, with a measurement where needed."
-      }
-    },
-    "db": {
-      "title": "What does a decibel tell you?",
-      "body": "A reduction of roughly 10 dB (at mid frequencies) means the sound is perceived as roughly half as loud. The real result depends on the building and the source.",
-      "help": "What is a decibel?",
-      "before": "Before",
-      "after": "After a reduction of roughly 10 dB: perceived as roughly half as loud",
-      "note": "General acoustics knowledge, not a promised result."
-    },
-    "team": {
-      "title": "Our team and how we work",
-      "body": "We carry out the survey, measurement and installation ourselves. Where needed, we work with specialist partners.",
-      "about": "About us"
-    },
-    "knowledge": {
-      "title": "From the Knowledge Centre",
-      "all": "Go to the Knowledge Centre",
-      "read": "Read the answer",
-      "cards": {
-        "massSpringMass": "What is mass-spring-mass?",
-        "floatingFloor": "What is a floating floor?",
-        "airborneVsImpact": "Airborne sound vs. impact sound",
-        "lightSteel": "Why is sound insulation harder in light steel buildings?"
-      }
-    },
-    "areas": {
-      "title": "Service areas",
-      "body": "We are based in Karacabey, Bursa. We work regularly in Bursa and the surrounding provinces, and travel across Türkiye for on-site surveys and installation, depending on the project.",
-      "outsideTitle": "Projects outside the region",
-      "outsideBody": "For projects outside Bursa, survey and travel costs and the schedule are explained up front, after the free assessment.",
-      "cta": "Start with a free assessment"
-    },
-    "faqAll": "See all questions"
+    "closing": {
+      "title": "Let’s assess your project together",
+      "body": "Let’s define the source, the building and the target together. Where needed, we continue with an on-site survey and measurement.",
+      "areasTitle": "Service area",
+      "areasBody": "We are based in Karacabey/Bursa and carry out on-site surveys and installation across Bursa and the Marmara region. Large industrial projects of suitable scope are served across Türkiye."
+    }
   },
   "door": {
     "movedTitle": "This page has moved",
