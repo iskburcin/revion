@@ -27,10 +27,10 @@ export const siteConfig: SiteConfig = {
   ),
   // Brand communication only (brand doc §1). TODO(abi Z-S10): confirm the surfaces.
   sloganPlacements: ['hero', 'footer'],
-  // Brief v3 §4.2 subtitle. The slogan above is shown as the hero's second line (TODO(client S35)).
+  // ZARF brief §6.1 hero sub-copy (home page, Z3 / ADR-0022).
   heroSubtitle: t(
-    'Konut, bina mekaniği, stüdyo ve endüstriyel tesislerde ses, darbe ve titreşim yalıtımı.',
-    'Sound, impact and vibration insulation for homes, building services, studios and industrial facilities.',
+    'Makine ve tesisat kaynaklı titreşimlerden yapı içindeki hava doğuşlu ses ve darbe sesi problemlerine kadar; ölçüm, teknik değerlendirme, projelendirme ve uygulama süreçlerini bir bütün olarak ele alıyoruz.',
+    'From vibration caused by machines and building services to airborne and impact sound inside buildings, we handle measurement (with partner laboratories where required), technical assessment, design and installation as one whole.',
   ),
   disclaimer: t(
     'Saha ve yapı koşullarına göre her ortamda "sıfır ses" taahhüdü verilmez; amaç rahatsız edici gürültü ve titreşimi kontrol altına almaktır.',

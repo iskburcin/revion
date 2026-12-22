@@ -1,6 +1,6 @@
 # ADR-0016 — Lobby and site shell after brief v3 (module M1)
 
-- Status: accepted (2026-12-10)
+- Status: accepted (2026-12-10); superseded by [ADR-0022](0022-home-page.md) (2026-12-20): the lobby became the ZARF home page.
 - Partly supersedes: the lobby sections of [ADR-0008](0008-wide-layout-and-lobby-sections.md). The wide layout stays.
 - Context: brief v3 §4 (home page blocks), §12a (mobile, accessibility, EN) and 13-B (home page rework). The site shell (header, footer, mobile menu, sticky bottom buttons) belongs to the lobby module. Other modules build the pages the shell links to: building types (`/yapi-tipleri/`), knowledge centre (`/bilgi-merkezi/`), trust pages (G1).
 

@@ -2,10 +2,9 @@
 
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/logo';
 import { buttonClasses } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
 import { Container } from '@/components/ui/layout';
 import { Link, usePathname } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/site-links';
@@ -13,21 +12,27 @@ import { cn } from '@/lib/utils';
 import { LocaleSwitcher } from './locale-switcher';
 import { ThemeToggle } from './theme-toggle';
 
-/** Top menu after brief v3 §4.1 (Çözümler is the dropdown, rendered separately). */
+/**
+ * Top menu for the ZARF IA (brand doc §5, ADR-0022): "Hizmetler" (the three service
+ * doors, a dropdown rendered separately), then these links. "Yapı tipine göre" left the
+ * main menu; those pages stay reachable from the footer and the door pages.
+ */
 export const PRIMARY_NAV = [
-  { href: ROUTES.buildingTypes, key: 'buildingTypes' },
   { href: ROUTES.howWeWork, key: 'howWeWork' },
   { href: ROUTES.knowledge, key: 'knowledge' },
   { href: ROUTES.contact, key: 'contact' },
 ] as const;
 
-export interface HeaderSolution {
+export interface HeaderService {
   readonly id: string;
   readonly slug: string;
-  readonly icon: string;
   readonly label: string;
-  readonly teaser: string;
+  /** Sub-items (door scope), shown in the desktop dropdown. */
+  readonly scope?: readonly string[];
 }
+
+/** Sub-items per service in the dropdown; the door page lists the rest. */
+const DROPDOWN_SCOPE_ITEMS = 4;
 
 /** Closes a popup on Escape and on a click outside `ref`. */
 function useDismiss(open: boolean, close: () => void, ref: React.RefObject<HTMLElement | null>) {
@@ -47,34 +52,42 @@ function useDismiss(open: boolean, close: () => void, ref: React.RefObject<HTMLE
 }
 
 /**
- * Sticky site header: "Çözümler" dropdown + the brief v3 §4.1 menu and the
- * "Ücretsiz ön analiz" button from `lg`; a full-height drawer below `lg`.
+ * Sticky site header: "Hizmetler" dropdown (three doors, Mekanik ve Endüstriyel first
+ * and widest) + the menu and the pre-assessment button from `lg`; a full-height
+ * drawer below `lg`.
  */
-export function Header({ solutions = [] }: { solutions?: HeaderSolution[] }) {
+export function Header({ services = [] }: { services?: HeaderService[] }) {
   const t = useTranslations('nav');
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const menuRef = useRef<HTMLLIElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
   const isActive = (href: string) => !href.includes('#') && (href === '/' ? pathname === '/' : pathname.startsWith(href));
-  const solutionActive = solutions.some((s) => pathname.startsWith(`/${s.slug}`));
+  const serviceActive = services.some((s) => pathname.startsWith(`/${s.slug}`));
 
-  useDismiss(solutionsOpen, () => setSolutionsOpen(false), menuRef);
-  useDismiss(open, () => setOpen(false), drawerRef);
+  const servicesButtonRef = useRef<HTMLButtonElement>(null);
+  const closeServices = useCallback(() => {
+    setServicesOpen(false);
+    // Escape / outside click: give focus back to the toggle unless it already moved elsewhere.
+    if (menuRef.current?.contains(document.activeElement)) servicesButtonRef.current?.focus();
+  }, []);
+  const closeDrawer = useCallback(() => setOpen(false), []);
+  useDismiss(servicesOpen, closeServices, menuRef);
+  useDismiss(open, closeDrawer, drawerRef);
 
   // A navigation closes both menus (state adjusted during render, no effect needed).
   const [lastPathname, setLastPathname] = useState(pathname);
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
     setOpen(false);
-    setSolutionsOpen(false);
+    setServicesOpen(false);
   }
 
   const close = () => {
     setOpen(false);
-    setSolutionsOpen(false);
+    setServicesOpen(false);
   };
 
   return (
@@ -90,38 +103,61 @@ export function Header({ solutions = [] }: { solutions?: HeaderSolution[] }) {
 
           <nav aria-label={t('primary')} className="hidden lg:block">
             <ul className="flex items-center">
-              {solutions.length > 0 && (
-                <li ref={menuRef} className="relative">
+              {services.length > 0 && (
+                <li
+                  ref={menuRef}
+                  className="relative"
+                  // Tabbing out of the dropdown closes it.
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setServicesOpen(false);
+                  }}
+                >
                   <button
+                    ref={servicesButtonRef}
                     type="button"
-                    aria-expanded={solutionsOpen}
-                    aria-controls="solutions-menu"
-                    onClick={() => setSolutionsOpen((v) => !v)}
+                    aria-expanded={servicesOpen}
+                    aria-controls="services-menu"
+                    onClick={() => setServicesOpen((v) => !v)}
                     className={cn(
                       'inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap transition xl:px-4',
-                      solutionActive || solutionsOpen ? 'bg-surface-2 text-ink' : 'text-muted hover:text-ink',
+                      serviceActive || servicesOpen ? 'bg-surface-2 text-ink' : 'text-muted hover:text-ink',
                     )}
                   >
-                    {t('solutions')}
-                    <ChevronDown className={cn('h-4 w-4 transition', solutionsOpen && 'rotate-180')} aria-hidden="true" />
+                    {t('services')}
+                    <ChevronDown className={cn('h-4 w-4 transition', servicesOpen && 'rotate-180')} aria-hidden="true" />
                   </button>
-                  {solutionsOpen && (
+                  {servicesOpen && (
                     <div
-                      id="solutions-menu"
-                      className="absolute top-full left-0 mt-3 w-[min(46rem,calc(100vw-2rem))] rounded-3xl border border-border bg-surface p-3 shadow-card"
+                      id="services-menu"
+                      className="absolute top-full left-0 mt-3 w-[min(48rem,calc(100vw-2rem))] rounded-2xl border border-border bg-surface p-2 shadow-card"
                     >
-                      <ul className="grid gap-1 sm:grid-cols-2">
-                        {solutions.map((s) => (
-                          <li key={s.id}>
-                            <Link href={`/${s.slug}`} onClick={close} className="flex h-full gap-3 rounded-2xl p-3 transition hover:bg-surface-2">
-                              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-accent">
-                                <Icon name={s.icon} className="h-5 w-5" />
+                      <ul className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)] divide-x divide-border">
+                        {services.map((s, i) => (
+                          <li key={s.id} className="min-w-0 p-2">
+                            <Link
+                              href={`/${s.slug}`}
+                              onClick={close}
+                              aria-current={pathname.startsWith(`/${s.slug}`) ? 'page' : undefined}
+                              className={cn(
+                                'group flex min-h-11 items-start gap-2 rounded-xl p-2 transition hover:bg-surface-2',
+                                i === 0 && 'border-t-2 border-accent',
+                              )}
+                            >
+                              <span aria-hidden="true" className="pt-0.5 text-xs font-semibold text-accent tabular-nums">
+                                {String(i + 1).padStart(2, '0')}
                               </span>
-                              <span>
-                                <span className="block text-sm font-semibold text-ink">{s.label}</span>
-                                <span className="mt-0.5 line-clamp-2 block text-xs text-muted">{s.teaser}</span>
-                              </span>
+                              <span className="min-w-0 flex-1 text-sm font-semibold text-ink">{s.label}</span>
+                              <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                             </Link>
+                            {s.scope && s.scope.length > 0 && (
+                              <ul className="mt-1 space-y-1 px-2 pb-1 text-xs text-muted">
+                                {s.scope.slice(0, DROPDOWN_SCOPE_ITEMS).map((item) => (
+                                  <li key={item} className="break-words">
+                                    {item}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </li>
                         ))}
                       </ul>
@@ -177,11 +213,11 @@ export function Header({ solutions = [] }: { solutions?: HeaderSolution[] }) {
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
 
-              {solutions.length > 0 && (
+              {services.length > 0 && (
                 <>
-                  <p className="mt-6 px-3 text-xs font-semibold tracking-wide text-muted uppercase">{t('solutions')}</p>
-                  <ul className="mt-1 grid sm:grid-cols-2">
-                    {solutions.map((s) => (
+                  <p className="mt-6 px-3 text-xs font-semibold tracking-wide text-muted uppercase">{t('services')}</p>
+                  <ul className="mt-1">
+                    {services.map((s, i) => (
                       <li key={s.id}>
                         <Link
                           href={`/${s.slug}`}
@@ -189,8 +225,10 @@ export function Header({ solutions = [] }: { solutions?: HeaderSolution[] }) {
                           aria-current={pathname.startsWith(`/${s.slug}`) ? 'page' : undefined}
                           className="flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 hover:bg-surface-2"
                         >
-                          <Icon name={s.icon} className="h-5 w-5 shrink-0 text-accent" />
-                          <span className="text-base break-words">{s.label}</span>
+                          <span aria-hidden="true" className="w-5 shrink-0 text-sm font-semibold text-accent tabular-nums">
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                          <span className={cn('text-base break-words', i === 0 && 'font-semibold')}>{s.label}</span>
                         </Link>
                       </li>
                     ))}

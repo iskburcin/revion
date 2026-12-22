@@ -89,10 +89,21 @@ describe('brand guard (ZARF Akustik)', () => {
     // ZARF is not accredited; a partner lab is shown only via `trust.turkakPartner` once verified.
     // The knowledge centre may state the neutral fact of who accredits labs in Türkiye.
     const NEUTRAL_FACT = /akreditasyonu TÜRKAK verir|accreditation is granted by TÜRKAK/g;
+    // The one flag-gated string, `home.hero.partner` (rendered only when `trust.turkakPartner`
+    // is set, ADR-0022): messages are checked by key path below, not line by line.
+    const NAMED = /T[ÜU]RKAK|Türkak/;
+    const isMessages = (file: string) => file.startsWith('apps/web/messages/');
     const hits = scan(
-      (line, file) => file !== 'packages/schemas/src/content-flags.ts' && /T[ÜU]RKAK|Türkak/.test(line.replace(NEUTRAL_FACT, '')),
+      (line, file) => file !== 'packages/schemas/src/content-flags.ts' && !isMessages(file) && NAMED.test(line.replace(NEUTRAL_FACT, '')),
     );
     expect(hits).toEqual([]);
+    for (const locale of ['tr', 'en']) {
+      const strings = flatten(JSON.parse(readFileSync(join(ROOT, `apps/web/messages/${locale}.json`), 'utf8')));
+      const named = Object.entries(strings)
+        .filter(([key, value]) => key !== 'home.hero.partner' && NAMED.test(String(value).replace(NEUTRAL_FACT, '')))
+        .map(([key]) => `${locale}:${key}`);
+      expect(named).toEqual([]);
+    }
   });
 
   it('makes no absolute performance promises', () => {

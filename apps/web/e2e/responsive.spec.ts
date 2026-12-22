@@ -55,6 +55,19 @@ test.describe('responsive layout', () => {
     });
   }
 
+  test('home page at 320 px: short sticky label, wrapping hero actions, areas before the drawing', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('tr/');
+    const bar = page.getByTestId('mobile-action-bar');
+    await expect(bar.getByText('Ön değerlendirme', { exact: true })).toBeVisible();
+    await expect(bar.getByText('Ön Değerlendirme Talep Et')).toBeHidden();
+    const cta = await page.getByRole('main').getByRole('link', { name: /WhatsApp ile İletişime Geçin/ }).first().boundingBox();
+    expect(cta?.width ?? 999).toBeLessThanOrEqual(320);
+    const areas = await page.getByRole('navigation', { name: 'Hizmet alanları' }).boundingBox();
+    const drawing = await page.getByRole('img', { name: /şematik kesiti/ }).boundingBox();
+    expect(areas?.y ?? 0).toBeLessThan(drawing?.y ?? 0);
+  });
+
   test('mobile navigation is reachable at 320 px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('tr/');

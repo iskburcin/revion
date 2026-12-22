@@ -1,7 +1,7 @@
 import { knownBuildingType, type BuildingType, type DoorId, type NoiseType } from '@zarf/schemas';
 
 /**
- * Every internal route the site shell and the lobby link to, in one place, so the
+ * Every internal route the site shell and the home page link to, in one place, so the
  * modules that own those pages (building types, knowledge centre, trust pages) can
  * be wired in by changing a constant here (brief v3 §4.1, ADR-0016).
  */
@@ -12,9 +12,9 @@ export const ROUTES = {
   contact: '/iletisim',
   blog: '/blog',
   privacy: '/kvkk',
-  /** Lobby section until the "Nasıl çalışıyoruz" page exists (G1). */
-  howWeWork: '/#nasil-calisiriz',
-  /** Lobby section (brief §4.10; client question S38: footer link). */
+  /** Home section until the "/nasil-calisiyoruz" page exists (Z4). */
+  howWeWork: '/#nasil-calisiyoruz',
+  /** Home page block (closing CTA; footer link). */
   serviceAreas: '/#hizmet-bolgeleri',
   /** "Biz kimiz" page (G1). `null` hides the link until the page exists. */
   about: null as string | null,
@@ -39,7 +39,7 @@ export function knowledgeHref(key: KnowledgeKey): string {
 }
 
 /**
- * Door scenarios the lobby can infer with certainty (brief §5.1 scenario names map
+ * Door scenarios a noise answer maps to with certainty (brief §5.1 scenario names map
  * one-to-one to a noise type). Anything else is left for the visitor to pick.
  */
 const SCENARIOS: Partial<Record<DoorId, Partial<Record<NoiseType, string>>>> = {
@@ -58,7 +58,8 @@ export interface DoorLinkInput {
 }
 
 /**
- * Door page link that carries the lobby answers to the door page and the form
+ * Door page link that carries a visitor's answers to the door page and the form (the old
+ * lobby finder is gone since Z3/ADR-0022; kept for door-page deep links, Z4 decides)
  * (`?senaryo=&ses=&yapi=`). "Not sure" / "don't know" are dropped: the form
  * treats them as empty (ADR-0013).
  */

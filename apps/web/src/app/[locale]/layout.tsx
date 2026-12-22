@@ -60,12 +60,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider locale={locale} messages={messages}>
             <Header
-              solutions={content.listDoors().map((door) => ({
+              services={content.listDoors().map((door) => ({
                 id: door.id,
                 slug: door.slug,
-                icon: door.icon,
                 label: localize(door.label, locale),
-                teaser: localize(door.teaser, locale),
+                scope: door.scope.map((item) => localize(item, locale)),
               }))}
             />
             <main id="main" tabIndex={-1} className="outline-none">

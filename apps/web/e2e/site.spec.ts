@@ -1,48 +1,53 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test.describe('lobby & navigation', () => {
-  test('root redirects to the Turkish lobby with the brief v3 hero and three doors', async ({ page }) => {
+test.describe('home & navigation', () => {
+  test('root redirects to the Turkish home page with the brief §6.1 hero and the home sections', async ({ page }) => {
     await page.goto('./');
     await expect(page).toHaveURL(/\/tr\/$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Duyduğunuz sesin yolunu bulur, ölçer ve keseriz.');
-    await expect(page.getByText('Lüks görünen değil, duyulmayandır.')).toBeVisible();
-    await expect(page.getByText('Yükümlülük yok. Talebinizi inceliyor, size dönüyoruz.')).toBeVisible();
-    await expect(page.locator('#kapilar li')).toHaveCount(3);
-    await expect(page.getByText('Örnek şema')).toBeVisible();
-    for (const id of ['nasil-calisiriz', 'hizmet-bolgeleri', 'dogru-cozum']) await expect(page.locator(`#${id}`)).toHaveCount(1);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ses ve titreşim problemlerine, kaynağından yapıya uzanan sistem çözümleri.');
+    await expect(page.getByRole('main').getByRole('link', { name: 'Projenizi Değerlendirelim' }).first()).toHaveAttribute('href', /\/tr\/on-analiz\/$/);
+    await expect(page.getByRole('main').getByRole('link', { name: 'WhatsApp ile İletişime Geçin' }).first()).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+    // Three service areas on the first screen, Mekanik ve Endüstriyel first.
+    const areas = page.getByRole('navigation', { name: 'Hizmet alanları' }).getByRole('link');
+    await expect(areas).toHaveCount(3);
+    await expect(areas.first()).toContainText('Mekanik ve Endüstriyel Akustik');
+    for (const id of ['hizmetler', 'nasil-calisiyoruz', 'ornek-senaryolar', 'teknik-karsilastirma', 'sss', 'hizmet-bolgeleri']) {
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
+    await expect(page.locator('#nasil-calisiyoruz ol > li')).toHaveCount(7);
+    await expect(page.locator('#ornek-senaryolar').getByText('Örnek senaryo', { exact: true })).toHaveCount(3);
+    // Brand doc §3: no accreditation body is named while trust.turkakPartner is unset.
+    await expect(page.getByText(/TÜRKAK/)).toHaveCount(0);
   });
 
-  test('top menu follows brief §4.1 and service areas sit in the footer', async ({ page, isMobile }) => {
+  test('top menu follows the ZARF IA and service areas sit in the footer', async ({ page, isMobile }) => {
     test.skip(isMobile, 'desktop menu');
     await page.goto('tr/');
     const menu = page.getByRole('navigation', { name: 'Ana menü' });
-    await expect(menu.getByRole('link')).toHaveText(['Yapı tipine göre', 'Nasıl çalışıyoruz', 'Bilgi Merkezi', 'İletişim']);
-    await expect(page.getByRole('banner').getByRole('link', { name: 'Ücretsiz ön analiz' })).toHaveAttribute('href', /\/tr\/on-analiz\/$/);
+    await expect(menu.getByRole('link')).toHaveText(['Nasıl çalışıyoruz', 'Bilgi Merkezi', 'İletişim']);
+    await expect(page.getByRole('banner').getByRole('link', { name: 'Ön Değerlendirme Talep Et' })).toHaveAttribute('href', /\/tr\/on-analiz\/$/);
+    await menu.getByRole('link', { name: 'Nasıl çalışıyoruz' }).click();
+    await expect(page.locator('#nasil-calisiyoruz')).toBeInViewport();
     await page.getByRole('contentinfo').getByRole('link', { name: 'Hizmet bölgeleri' }).click();
     await expect(page.locator('#hizmet-bolgeleri')).toBeInViewport();
   });
 
-  test('solutions menu lists all five doors', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'desktop mega menu');
+  test('services menu lists the three doors with their sub-items', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'desktop dropdown');
     await page.goto('tr/');
-    await page.getByRole('button', { name: 'Çözümler' }).click();
-    const menu = page.locator('#solutions-menu');
+    await page.getByRole('button', { name: 'Hizmetler' }).click();
+    const menu = page.locator('#services-menu');
     await expect(menu.getByRole('link')).toHaveCount(3);
+    await expect(menu.getByText('Hidrofor ve pompa odaları')).toBeVisible();
     await menu.getByRole('link', { name: /Mekanik ve Endüstriyel/ }).click();
     await expect(page).toHaveURL(/\/tr\/mekanik-endustriyel\/$/);
   });
 
-  test('signature sound paths and the solution finder route to doors with the answers', async ({ page }) => {
+  test('service blocks link to their door pages', async ({ page }) => {
     await page.goto('tr/');
-    await page.getByRole('link', { name: '2. Darbe sesi: Yapı Akustiği ve Ses Yalıtımı' }).click();
-    await expect(page).toHaveURL(/yapi-akustigi\/\?senaryo=footsteps&ses=impact$/);
-    await page.goto('tr/');
-    await page.getByRole('button', { name: 'Evimde ya da binamda' }).click();
-    await page.getByRole('button', { name: /Konuşma, müzik, TV/ }).click();
-    await page.getByRole('button', { name: /Hafif çelik/ }).click();
-    await page.getByRole('link', { name: 'Girin', exact: true }).click();
-    await expect(page).toHaveURL(/yapi-akustigi\/\?senaryo=neighbour-wall&ses=airborne&yapi=light-steel$/);
+    await page.getByRole('link', { name: 'Yapı Akustiği ve Ses Yalıtımı: hizmeti inceleyin' }).click();
+    await expect(page).toHaveURL(/\/tr\/yapi-akustigi\/$/);
   });
 
   test('door pages show their FAQ and the other solutions', async ({ page }) => {
@@ -99,18 +104,18 @@ test.describe('lobby & navigation', () => {
   });
 });
 
-test.describe('mobile action bar (brief §12a)', () => {
-  test('stays at the bottom with the pre-analysis button and WhatsApp', async ({ page, isMobile }) => {
+test.describe('mobile action bar (brief §8, ADR-0022)', () => {
+  test('stays at the bottom with the pre-assessment button and WhatsApp, and leaves form pages alone', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile only');
     await page.goto('tr/');
     const bar = page.getByTestId('mobile-action-bar');
     await expect(bar).toBeInViewport();
-    await expect(bar.getByRole('link', { name: /Ücretsiz ön analiz/ })).toHaveAttribute('href', /\/tr\/on-analiz\/$/);
+    await expect(bar.getByRole('link', { name: /Ön Değerlendirme Talep Et/ })).toHaveAttribute('href', /\/tr\/on-analiz\/$/);
     await expect(bar.getByRole('link', { name: /WhatsApp/ })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
-    const box = await bar.getByRole('link', { name: /Ücretsiz ön analiz/ }).boundingBox();
+    const box = await bar.getByRole('link', { name: /Ön Değerlendirme Talep Et/ }).boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
     await page.goto('tr/yapi-akustigi/kesif/');
-    await expect(bar.getByRole('link', { name: /Ücretsiz ön analiz/ })).toHaveCount(0);
+    await expect(bar).toHaveCount(0);
   });
 
   test('is hidden on desktop, where the header button and floating WhatsApp take over', async ({ page, isMobile }) => {
