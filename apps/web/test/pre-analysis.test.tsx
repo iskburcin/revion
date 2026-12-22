@@ -59,7 +59,7 @@ function memoryServices(status: 'queued' | 'sent' = 'queued'): ClientServices {
     leads: {
       submit: vi.fn(async (input) => {
         buildSubmission(input, new Date());
-        return { reference: 'RV-261220-ABCD', status };
+        return { reference: 'ZA-261220-ABCD', status };
       }),
     },
     persistent: false,
@@ -143,7 +143,7 @@ describe('result screen and WhatsApp hand-off (ADR-0023)', { timeout: 20_000 }, 
     setClientServices(memoryServices('queued'));
     await completeForm();
     expect(screen.getByRole('heading', { name: 'Ön değerlendirme özetiniz hazır' })).toBeInTheDocument();
-    expect(screen.getByTestId('lead-reference')).toHaveTextContent('Referans: RV-261220-ABCD');
+    expect(screen.getByTestId('lead-reference')).toHaveTextContent('Referans: ZA-261220-ABCD');
     expect(screen.getByTestId('lead-disclaimer')).toHaveTextContent(
       'Bu bir ön değerlendirmedir; bağlayıcı teşhis, teklif veya garanti değildir.',
     );
@@ -164,7 +164,7 @@ describe('result screen and WhatsApp hand-off (ADR-0023)', { timeout: 20_000 }, 
     expect(text.split('\n')).toEqual([
       'Merhaba ZARF Akustik, web sitesinden ön değerlendirme talebi gönderiyorum.',
       '',
-      'Referans: RV-261220-ABCD',
+      'Referans: ZA-261220-ABCD',
       `Proje türü: ${doors.find((d) => d.id === 'mechanical')!.label}`,
       'Mekân veya tesis türü: Teknik hacim (hidrofor, pompa, jeneratör, makine dairesi)',
       'Sorunun kaynağı: Makine, pompa veya tesisat (titreşim, uğultu)',

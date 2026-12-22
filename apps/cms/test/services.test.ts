@@ -50,9 +50,9 @@ describe('LoggingLeadNotifier (S24: no notification channel yet)', () => {
   it('logs the reference and door only, never contact data', async () => {
     const transport = createMemoryTransport();
     const log = createLogger({ module: 'notifier', level: 'debug', transports: [transport] });
-    await new LoggingLeadNotifier(log).leadReceived({ reference: 'RV-261211-ABCD', door: 'building' });
+    await new LoggingLeadNotifier(log).leadReceived({ reference: 'ZA-261211-ABCD', door: 'building' });
     const entry = transport.records.at(-1)!;
-    expect(entry).toMatchObject({ level: 'info', context: { reference: 'RV-261211-ABCD', door: 'building' } });
+    expect(entry).toMatchObject({ level: 'info', context: { reference: 'ZA-261211-ABCD', door: 'building' } });
     expect(JSON.stringify(transport.records)).not.toMatch(/phone|fullName|email/);
   });
 });
@@ -60,7 +60,7 @@ describe('LoggingLeadNotifier (S24: no notification channel yet)', () => {
 describe('LeadIntakeService', () => {
   it('drops a symptom that is not offered for the chosen source (ADR-0023)', async () => {
     const { store, created } = fakeLeadStore();
-    const service = new LeadIntakeService({ store, notifier: { leadReceived: vi.fn(async () => {}) }, logger, reference: () => 'RV-261128-ABCE' });
+    const service = new LeadIntakeService({ store, notifier: { leadReceived: vi.fn(async () => {}) }, logger, reference: () => 'ZA-261128-ABCE' });
     await service.submit(request({ ...validAnswers, symptom: ['neighbour-speech', 'impact-above', 'unsure'] }));
     expect(created[0]!.answers).toMatchObject({ symptom: ['impact-above', 'unsure'] });
   });
@@ -68,7 +68,7 @@ describe('LeadIntakeService', () => {
   it('keeps the e-mail optional and ignores answers of the old v2 form', async () => {
     const { store, created } = fakeLeadStore();
     const { email: _email, ...withoutEmail } = validAnswers;
-    const service = new LeadIntakeService({ store, notifier: { leadReceived: vi.fn(async () => {}) }, logger, reference: () => 'RV-261128-ABCF' });
+    const service = new LeadIntakeService({ store, notifier: { leadReceived: vi.fn(async () => {}) }, logger, reference: () => 'ZA-261128-ABCF' });
     await service.submit(request({ ...withoutEmail, channel: 'phone', urgency: 'this-week', buildingType: 'concrete' }));
     expect(created[0]).not.toHaveProperty('email');
     expect(created[0]!.answers).not.toHaveProperty('channel');
@@ -76,27 +76,27 @@ describe('LeadIntakeService', () => {
   });
 
   const make = (store: LeadStore, notify = vi.fn(async () => {})) =>
-    new LeadIntakeService({ store, notifier: { leadReceived: notify }, logger, reference: () => 'RV-261128-ABCD', now: () => new Date('2026-11-28T10:00:00Z') });
+    new LeadIntakeService({ store, notifier: { leadReceived: notify }, logger, reference: () => 'ZA-261128-ABCD', now: () => new Date('2026-11-28T10:00:00Z') });
 
   it('creates a lead, splitting PII from answers and linking uploads', async () => {
     const { store, created } = fakeLeadStore();
     const notify = vi.fn(async () => {});
     const result = await make(store, notify).submit(request());
 
-    expect(result).toEqual({ reference: 'RV-261128-ABCD', status: 'received', created: true });
+    expect(result).toEqual({ reference: 'ZA-261128-ABCD', status: 'received', created: true });
     const lead = created[0]!;
     expect(lead).toMatchObject({ fullName: 'Ayşe Yılmaz', phone: '0532 123 45 67', email: 'ayse@example.com', city: 'İstanbul', door: 'building', formDefinition: 11, schemaVersion: 3, consentKvkkAt: '2026-11-28T10:00:00.000Z' });
     expect(lead.answers).toEqual({ spaceType: 'residential', noiseType: 'impact', symptom: ['impact-above'], area: 85 });
     expect(lead.privateAnswers).toEqual({ description: 'Gece 2’de başlıyor' });
     expect(store.claimUploads).toHaveBeenCalledWith(['up-1'], 99, '7f0c3f43-9a70-4e5a-9d4c-0b3a3f1e9a11');
     // Notification carries no PII.
-    expect(notify).toHaveBeenCalledWith({ reference: 'RV-261128-ABCD', door: 'building' });
+    expect(notify).toHaveBeenCalledWith({ reference: 'ZA-261128-ABCD', door: 'building' });
     expect(JSON.stringify(memory.records)).not.toContain('Ayşe');
   });
 
   it('is idempotent per clientFormId', async () => {
-    const { store } = fakeLeadStore({ findReferenceByClientFormId: vi.fn(async () => 'RV-261128-OLD1') });
-    await expect(make(store).submit(request())).resolves.toMatchObject({ reference: 'RV-261128-OLD1', created: false });
+    const { store } = fakeLeadStore({ findReferenceByClientFormId: vi.fn(async () => 'ZA-261128-OLD1') });
+    await expect(make(store).submit(request())).resolves.toMatchObject({ reference: 'ZA-261128-OLD1', created: false });
     expect(store.createLead).not.toHaveBeenCalled();
   });
 
@@ -115,14 +115,14 @@ describe('LeadIntakeService', () => {
   });
 
   it('resolves a concurrent duplicate via the unique constraint (regression)', async () => {
-    const find = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce('RV-261128-WIN1');
+    const find = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce('ZA-261128-WIN1');
     const { store } = fakeLeadStore({
       findReferenceByClientFormId: find,
       createLead: vi.fn(async () => {
         throw new Error('duplicate key value violates unique constraint');
       }),
     });
-    await expect(make(store).submit(request())).resolves.toMatchObject({ reference: 'RV-261128-WIN1', created: false });
+    await expect(make(store).submit(request())).resolves.toMatchObject({ reference: 'ZA-261128-WIN1', created: false });
     expect(store.claimUploads).not.toHaveBeenCalled();
   });
 

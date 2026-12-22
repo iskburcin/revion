@@ -43,20 +43,20 @@ describe('API contracts', () => {
   });
 
   it('lead intake responses carry a well-formed reference', () => {
-    expect(leadIntakeResponseSchema.safeParse({ reference: 'RV-261128-AB2C', status: 'received' }).success).toBe(true);
-    expect(leadIntakeResponseSchema.safeParse({ reference: 'RV-1', status: 'received' }).success).toBe(false);
+    expect(leadIntakeResponseSchema.safeParse({ reference: 'ZA-261128-AB2C', status: 'received' }).success).toBe(true);
+    expect(leadIntakeResponseSchema.safeParse({ reference: 'ZA-1', status: 'received' }).success).toBe(false);
   });
 });
 
 describe('createLeadReference', () => {
-  it('formats RV-YYMMDD-XXXX deterministically with an injected random source', () => {
-    expect(createLeadReference(new Date('2026-01-05T00:00:00Z'), () => 0)).toBe('RV-260105-AAAA');
-    expect(createLeadReference(new Date('2026-01-05T00:00:00Z'), () => 0.9999)).toBe('RV-260105-9999');
+  it('formats ZA-YYMMDD-XXXX deterministically with an injected random source', () => {
+    expect(createLeadReference(new Date('2026-01-05T00:00:00Z'), () => 0)).toBe('ZA-260105-AAAA');
+    expect(createLeadReference(new Date('2026-01-05T00:00:00Z'), () => 0.9999)).toBe('ZA-260105-9999');
   });
 
   it('uses crypto randomness by default and avoids ambiguous characters', () => {
     const refs = new Set(Array.from({ length: 50 }, () => createLeadReference()));
     expect(refs.size).toBeGreaterThan(45);
-    for (const ref of refs) expect(ref).toMatch(/^RV-\d{6}-[A-HJ-NP-Z2-9]{4}$/);
+    for (const ref of refs) expect(ref).toMatch(/^ZA-\d{6}-[A-HJ-NP-Z2-9]{4}$/);
   });
 });

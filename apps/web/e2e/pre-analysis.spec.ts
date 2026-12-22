@@ -91,7 +91,7 @@ test.describe('pre-assessment form', () => {
     expect(lines[0]).toBe('Merhaba ZARF Akustik, web sitesinden ön değerlendirme talebi gönderiyorum.');
     expect(lines).toEqual(
       expect.arrayContaining([
-        expect.stringMatching(/^Referans: RV-\d{6}-[A-Z2-9]{4}$/),
+        expect.stringMatching(/^Referans: ZA-\d{6}-[A-Z2-9]{4}$/),
         'Proje türü: Mekanik ve Endüstriyel Akustik',
         'Mekân veya tesis türü: Teknik hacim (hidrofor, pompa, jeneratör, makine dairesi)',
         'Sorunun kaynağı: Makine, pompa veya tesisat (titreşim, uğultu)',

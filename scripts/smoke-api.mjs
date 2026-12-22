@@ -61,7 +61,7 @@ const submission = {
   },
 };
 const lead = await post('/lead-intake', { submission, clientFormId });
-check('lead accepted with a reference', lead.status === 201 && /^RV-\d{6}-[A-Z2-9]{4}$/.test(lead.body.reference ?? ''), JSON.stringify(lead.body));
+check('lead accepted with a reference', lead.status === 201 && /^ZA-\d{6}-[A-Z2-9]{4}$/.test(lead.body.reference ?? ''), JSON.stringify(lead.body));
 
 // `neighbour-speech` is not offered for an impact source (option condition, ADR-0023):
 // the server drops it, as the browser does. Not observable from the public response;

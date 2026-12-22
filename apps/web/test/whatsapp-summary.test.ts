@@ -5,12 +5,12 @@ describe('whatsappSummaryText (ADR-0023)', () => {
   it('writes one line per answer with optional closing lines', () => {
     const text = whatsappSummaryText({
       greeting: 'Merhaba',
-      referenceLine: 'Referans: RV-1',
+      referenceLine: 'Referans: ZA-1',
       projectTypeLine: 'Proje türü: Yapı',
       lines: [{ fieldId: 'city', label: 'İl / ilçe', value: 'Bursa' }],
       closing: ['Fotoğrafları gönderebilirim.'],
     });
-    expect(text.split('\n')).toEqual(['Merhaba', '', 'Referans: RV-1', 'Proje türü: Yapı', 'İl / ilçe: Bursa', '', 'Fotoğrafları gönderebilirim.']);
+    expect(text.split('\n')).toEqual(['Merhaba', '', 'Referans: ZA-1', 'Proje türü: Yapı', 'İl / ilçe: Bursa', '', 'Fotoğrafları gönderebilirim.']);
   });
 
   it('a value cannot inject lines or spoof rendering (newline, bidi, zero-width, control)', () => {

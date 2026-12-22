@@ -39,7 +39,7 @@ export const leadIntakeRequestSchema = z.object({
 export type LeadIntakeRequest = z.infer<typeof leadIntakeRequestSchema>;
 
 export const leadIntakeResponseSchema = z.object({
-  reference: z.string().regex(/^RV-\d{6}-[A-Z2-9]{4}$/),
+  reference: z.string().regex(/^ZA-\d{6}-[A-Z2-9]{4}$/),
   status: z.literal('received'),
 });
 export type LeadIntakeResponse = z.infer<typeof leadIntakeResponseSchema>;
@@ -52,7 +52,7 @@ const cryptoRandom = (): number => {
   return buf[0]! / 2 ** 32;
 };
 
-/** Human-friendly lead reference, e.g. RV-261127-7K3M (no ambiguous 0/O/1/I). */
+/** Human-friendly lead reference, e.g. ZA-261127-7K3M (no ambiguous 0/O/1/I). */
 export function createLeadReference(
   now: Date = new Date(),
   random: () => number = cryptoRandom,
@@ -64,7 +64,7 @@ export function createLeadReference(
     { length: 4 },
     () => ALPHABET[Math.floor(random() * ALPHABET.length)],
   ).join('');
-  return `RV-${yy}${mm}${dd}-${suffix}`;
+  return `ZA-${yy}${mm}${dd}-${suffix}`;
 }
 
 /** Staff roles (single source; the CMS access rules import these). */

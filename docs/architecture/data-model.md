@@ -29,7 +29,7 @@ Field notes:
 - `updatedAt`, `expiresAt`, `addedAt`, `createdAt` — epoch ms (numbers index and compare cheaply).
 - `draftFiles.id` — UUID v4. `name` is display-only (user file name, never used as a key). `type` is the **sniffed** MIME
   (magic bytes via `UploadPolicy`), not the browser-reported one.
-- `outbox.reference` — human-readable reference shown to the user, e.g. `RV-2611-7K3Q` (no PII, no sequential ids).
+- `outbox.reference` — human-readable reference shown to the user, e.g. `ZA-2611-7K3Q` (no PII, no sequential ids).
 - `outbox.payload` — the full validated lead (`LeadSubmission` schema). `outbox.files` — array of
   `{ draftFileId, fieldName, name, type, size }` (metadata only; blobs stay in `draftFiles`).
 - `outbox.attempts` — phase 2 retry counter (exponential backoff, give up + surface to user after 10).

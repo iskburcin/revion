@@ -236,7 +236,7 @@ describe('<LeadStepper> with the shared pre-assessment form (brief §6.6, ADR-00
     await userEvent.click(screen.getByRole('checkbox', { name: /kvkk/i }));
     await userEvent.click(screen.getByRole('button', { name: /talebi gönder/i }));
 
-    expect(await screen.findByText('Sonuç RV-261127-AAAA')).toBeInTheDocument();
+    expect(await screen.findByText('Sonuç ZA-261127-AAAA')).toBeInTheDocument();
     const submit = vi.mocked(services.leads.submit);
     expect(submit).toHaveBeenCalledOnce();
     const payload = buildSubmission(submit.mock.calls[0]![0], new Date());

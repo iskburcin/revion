@@ -28,7 +28,7 @@ function api(overrides: Record<string, () => Response> = {}) {
     }
     if (url.endsWith('/uploads/complete')) return Response.json({ uploadId: 'up-9', status: 'pending' });
     if (url === 'http://localhost:9000/zarf-private') return new Response(null, { status: 204 });
-    if (url.endsWith('/lead-intake')) return Response.json({ reference: 'RV-261128-ABCD', status: 'received' }, { status: 201 });
+    if (url.endsWith('/lead-intake')) return Response.json({ reference: 'ZA-261128-ABCD', status: 'received' }, { status: 201 });
     return new Response(null, { status: 404 });
   });
 }
@@ -47,7 +47,7 @@ describe('HttpLeadService', () => {
       honeypot: '',
       getFile: async () => new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47])]),
     });
-    expect(result).toEqual({ reference: 'RV-261128-ABCD', status: 'sent' });
+    expect(result).toEqual({ reference: 'ZA-261128-ABCD', status: 'sent' });
     expect(fetch.mock.calls.map((c) => c[0])).toEqual([
       `${API}/api/uploads/presign`,
       'http://localhost:9000/zarf-private',

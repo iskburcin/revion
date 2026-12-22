@@ -24,9 +24,9 @@ const file = { key: 'building-v1/x', owner: 'building-v1', name: 'a.jpg', type: 
 const input = (answers: Record<string, unknown>, honeypot = '') => ({ form, answers, files: [file], locale: 'tr' as const, honeypot });
 
 describe('createReference', () => {
-  it('formats RV-YYMMDD-XXXX without ambiguous characters', () => {
-    expect(createReference(new Date('2026-11-27T10:00:00Z'), () => 0)).toBe('RV-261127-AAAA');
-    expect(createReference()).toMatch(/^RV-\d{6}-[A-HJ-NP-Z2-9]{4}$/);
+  it('formats ZA-YYMMDD-XXXX without ambiguous characters', () => {
+    expect(createReference(new Date('2026-11-27T10:00:00Z'), () => 0)).toBe('ZA-261127-AAAA');
+    expect(createReference()).toMatch(/^ZA-\d{6}-[A-HJ-NP-Z2-9]{4}$/);
   });
 });
 
@@ -62,7 +62,7 @@ describe('OutboxLeadService', () => {
     const result = await service.submit(input(validAnswers));
 
     expect(result.status).toBe('queued');
-    expect(result.reference).toMatch(/^RV-261127-/);
+    expect(result.reference).toMatch(/^ZA-261127-/);
     const outbox = await db.getAll('outbox');
     expect(outbox).toHaveLength(1);
     expect(outbox[0]).toMatchObject({ reference: result.reference, fileKeys: [file.key], attempts: 0 });
